@@ -17,7 +17,7 @@ function setup(records={},unit=1,extra='',request=async()=>JSON.stringify({meani
  const controller=w.GrowingStudentEnglishCourse.create({params:new URLSearchParams('unit=english-8a-'+String(unit).padStart(2,'0')+extra),storage,now:()=>at,active(){if(!alive)throw Error('expired');},request});
  return {w,controller,records,storage,get writes(){return writes;},get at(){return at;},fail(v){fail=v;},elapse(ms){at+=ms;for(const fn of intervals.values())fn();},expire(){alive=false;},close(){controller.destroy();},saved(){return JSON.parse(records[controller.model.storageKey]);}};
 }
-async function master(s,w=s.controller.model.word){const c=s.controller;c.actions.word(w.id);c.actions.recall();for(let i=0;i<7;i++){c.actions.recallInput(w.word);c.actions.submitRecall();}if(c.model.stage==='plural'){c.actions.recallInput(c.model.description.plurals[0]);c.actions.submitRecall();}c.actions.oralDraft('词义和全部词类');await c.actions.gradeOral();}
+async function master(s,w=s.controller.model.word){const c=s.controller;c.actions.word(w.id);c.actions.recall();for(let i=0;i<7;i++){c.actions.recallInput(w.word);c.actions.submitRecall();}if(c.model.stage==='plural'){c.actions.recallInput(c.model.description.plurals[0]);c.actions.submitRecall();}c.actions.oralDraft((c.model.description.pos==='短语'?'短语，':'')+w.meaning);await c.actions.gradeOral();}
 
 const clone=value=>JSON.parse(JSON.stringify(value));
 const courseKey='growing-english-course-v1:english-8a-01';

@@ -15,6 +15,8 @@ const assetUrl=name=>{const url=new URL(name,base);url.searchParams.set('student
   if(['student-english-course.js','english-pomodoro-catalog.js','english-pomodoro.js'].includes(name))name+='?mixed=20261128-relearn-1';
   if(name==='student-resources-model.js')name+='?graph=20261127-1';
   if(name.startsWith('vendor/learning-ui/'))name+='?appUi='+(page==='math-course'&&file==='math-course.html'?'20261128-math-study-focus-2':page==='english-course'?'20261128-patient-1':['math-course','math-resources-workbench','handwriting'].includes(page)?'20261127-week13-1':'20261127-polish-1');
+  if(page==='english-course'&&(['student-english-course.js','word-mastery-rules.js'].includes(name.split('?')[0])||name.startsWith('vendor/learning-ui/')))name+=(name.includes('?')?'&':'?')+'description=20261129-local-1';
+  if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261129-original-1';
   if(loads.has(name))return loads.get(name);
   const promise=new Promise((resolve,reject)=>{const el=document.createElement(css?'link':'script'),url=assetUrl(name);if(name==='student-catalog-model.js'||(['catalog','english-course'].includes(page)&&name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261126-review-dot-1');if(page==='math-course'&&(['math-pomodoro.js','math-pomodoro-session.js','course-pomodoro-plan.js','student-math-course.js'].includes(name)||name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261127-course-markers-1');if(page==='english-course'&&name.startsWith('vendor/learning-ui/'))url.searchParams.set('studentUi','20261127-english-balanced-1');if(name.split('?')[0]==='english-vocabulary.js')url.searchParams.set('studentUi','20261127-english-balanced-1');if(page==='english-course'&&(name==='english-pomodoro.js'||name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261127-english-25min-1');if(file==='physics-course.html'&&name.startsWith('vendor/learning-ui/'))url.searchParams.set('studentUi','20261128-physics-fork-sound-1');if(file==='math-course.html'&&(['student-math-course.js','math-study-focus.js','math-lab-models.js'].includes(name)||name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261128-math-study-focus-2');if(css){el.rel='stylesheet';el.href=url;}else el.src=url;el.onload=()=>resolve(!css&&name.startsWith('vendor/learning-ui/')?window.GrowingVantHome:undefined);el.onerror=()=>{el.remove();loads.delete(name);reject(Error('新版学习页面资源暂不可用，已保留原页面。'));};document.head.append(el);});loads.set(name,promise);return promise;
  }
@@ -37,7 +39,7 @@ const assetUrl=name=>{const url=new URL(name,base);url.searchParams.set('student
   const read=key=>{sessionActive();const raw=storage.getItem(key);return raw===null?null:JSON.parse(raw);};
   try{
    // Keep this page's renderer: companion controls may load another cached bundle later.
-   const [learningUI]=await Promise.all([file!=='physics-course.html'&&window.GrowingVantHome||load('vendor/learning-ui/learning-ui.js'),load('vendor/learning-ui/learning-ui.css',true)]);sessionActive();
+   const [learningUI]=await Promise.all([page!=='home'&&file!=='physics-course.html'&&window.GrowingVantHome||load('vendor/learning-ui/learning-ui.js'),load('vendor/learning-ui/learning-ui.css',true)]);sessionActive();
    if(!learningUI?.mountStudent)throw Error('新版学习页面版本不完整，已保留原页面。');
    if(page!=='home'){
     if(!window.GrowingCurriculum)await load('curriculum.js');

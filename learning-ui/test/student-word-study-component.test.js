@@ -67,6 +67,17 @@ test('formal Enter and Space submit once while phrase separators and composition
  }finally{s.close();}
 });
 
+test('local description results show an unconfirmed meaning without marking it wrong or revealing the answer',async()=>{
+ const s=await setup('StudentWordFormal');try{
+  s.model.stage='oral';s.model.run={answers:Array(7).fill('friendship'),draft:'名词，朋友之间的关系',oral:{meaningPassed:false,posPassed:true,meaningStatus:'unconfirmed',feedback:'请修改后重新提交。',errors:['有词义表述暂时无法确认，请换成教材中的简短释义。'],at:12}};s.model.oralSaved=true;await s.flush();
+  assert.match(s.w.document.querySelector('.mark-pending').textContent,/待确认/);
+  assert.equal(s.w.document.querySelector('textarea').value,'名词，朋友之间的关系');
+  assert.ok(!s.w.document.body.textContent.includes('友谊'));
+  const form=s.w.document.querySelector('textarea').closest('form');form.dispatchEvent(new s.w.Event('submit',{bubbles:true,cancelable:true}));
+  assert.deepEqual(s.calls.at(-1),['gradeOral']);
+ }finally{s.close();}
+});
+
 test('mobile Enter229 and line-break actions submit once without submitting IME candidates',async()=>{
  const s=await setup('StudentWordFormal');try{
   s.model.view='recall';s.model.stage='recall';s.model.run={answers:[],draft:''};s.model.recallDraft='friendship';await s.flush();

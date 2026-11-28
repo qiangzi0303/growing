@@ -2,6 +2,7 @@
 import { Cell,CellGroup } from 'vant';
 import 'vant/es/cell/style';
 import 'vant/es/cell-group/style';
+import DailyQuote from './DailyQuote.vue';
 defineProps({model:{type:Object,required:true}});
 </script>
 <template>
@@ -15,6 +16,7 @@ defineProps({model:{type:Object,required:true}});
     </template>
    </Cell>
   </CellGroup>
+  <DailyQuote />
  </section>
 </template>
 <style scoped>
