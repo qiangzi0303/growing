@@ -6,10 +6,11 @@ const emit=defineEmits(['close']);
 const dialog=ref(),data=ref(null),error=ref('');
 let alive=true,request=0,opener;
 const money=value=>(value/100).toFixed(2);
-const ratio=computed(()=>data.value?.progress?.total?data.value.progress.done/data.value.progress.total:0);
+const hasProgress=computed(()=>{const p=data.value?.progress;return !!p&&Number.isFinite(p.done)&&Number.isFinite(p.total)&&p.total>=0&&p.done>=0&&p.done<=p.total;});
+const ratio=computed(()=>hasProgress.value&&data.value.progress.total?data.value.progress.done/data.value.progress.total:0);
 const percent=computed(()=>Math.floor(ratio.value*1000+1e-8)/10);
 const progressText=computed(()=>ratio.value>0&&percent.value===0?'不足 0.1%':percent.value+'%');
-const retained=computed(()=>data.value&&(data.value.game>Math.floor(data.value.budgetGame*ratio.value+1e-8)||data.value.cash>Math.floor(data.value.budgetCash*ratio.value+1e-8)));
+const retained=computed(()=>hasProgress.value&&(data.value.game>Math.floor(data.value.budgetGame*ratio.value+1e-8)||data.value.cash>Math.floor(data.value.budgetCash*ratio.value+1e-8)));
 const rewards=computed(()=>data.value?[
  {id:'game',label:'游戏时间',unit:'分钟',earned:data.value.game,budget:data.value.budgetGame,paid:data.value.paidGame,available:data.value.availableGame},
  {id:'cash',label:'红包',unit:'元',earned:data.value.cash,budget:data.value.budgetCash,paid:data.value.paidCash,available:data.value.availableCash}
@@ -29,18 +30,19 @@ onBeforeUnmount(()=>{alive=false;dialog.value?.close();if(opener?.isConnected)op
   <header><div><p class="reward-eyebrow">单元奖励</p><h2 id="chapter-reward-title">{{unit.title}}</h2></div><button class="reward-close" aria-label="关闭奖励" autofocus @click="dialog.close()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5"/></svg></button></header>
   <LoadingState class="reward-state" :loading="!data&&!error" :error="error" label="正在读取奖励…" retry skeleton @retry="load"/>
   <template v-if="data&&!error">
-   <section class="reward-progress" aria-label="学习进度">
+   <section v-if="hasProgress" class="reward-progress" aria-label="学习进度">
     <div class="reward-progress-heading"><span>单元学习进度</span><strong>{{progressText}}</strong></div>
     <div class="reward-track" role="progressbar" aria-label="单元学习进度" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="ratio*100" :aria-valuetext="progressText"><span :style="{width:ratio*100+'%'}"/></div>
     <p v-if="data.enabled===false" class="reward-progress-note">奖励累计已暂停</p>
     <p v-else-if="!data.progress.total" class="reward-progress-note">暂无可计分的学习进度</p>
    </section>
+   <p v-else class="reward-footnote" role="status">学习进度暂不可用，重新打开本页可更新。</p>
    <div class="reward-balances">
     <section v-for="reward in rewards" :key="reward.id" class="reward-card" :class="'reward-'+reward.id" :aria-label="reward.label">
      <h3><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><template v-if="reward.id==='game'"><path d="M7 7h10a3 3 0 0 1 3 2.5l1 7a2 2 0 0 1-3.4 1.7L15 16H9l-2.6 2.2A2 2 0 0 1 3 16.5l1-7A3 3 0 0 1 7 7Z"/><path d="M7 10v4m-2-2h4m6-1h.01M18 13h.01"/></template><template v-else><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M5 7c4 5 10 5 14 0m-9 7 2 2 2-2m-2 2v2"/></template></svg>{{reward.label}}</h3>
      <p class="reward-earned-label">已获得</p>
      <p class="reward-number"><strong>{{amount(reward,reward.earned)}}</strong><span>{{reward.unit}}</span></p>
-     <p class="reward-target">{{reward.budget?'总奖励 '+amount(reward,reward.budget)+' '+reward.unit:'未设置奖励额度'}}</p>
+     <p class="reward-target">{{!Number.isFinite(reward.budget)?'总额度暂不可用':reward.budget?'总奖励 '+amount(reward,reward.budget)+' '+reward.unit:'未设置奖励额度'}}</p>
      <dl class="reward-ledger"><div><dt>待兑现</dt><dd class="reward-available">{{amount(reward,reward.available)}}<span>{{reward.unit}}</span></dd></div><div><dt>已兑现</dt><dd>{{amount(reward,reward.paid)}}<span>{{reward.unit}}</span></dd></div></dl>
     </section>
    </div>

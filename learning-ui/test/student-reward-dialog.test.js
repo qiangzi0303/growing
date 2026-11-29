@@ -30,6 +30,15 @@ test('reward dialog renders real fractional progress, retained balances, empty b
   assert.equal(root.querySelector('[role=progressbar]').getAttribute('aria-valuenow'),'0');
   assert.match(root.textContent,/奖励累计已暂停/);assert.equal(root.querySelectorAll('.reward-target').length,2);
   assert.doesNotMatch(root.textContent,/NaN|Infinity/);assert.match(root.textContent,/未设置奖励额度/);app.unmount();
+  // An already cached catalogue adapter returns balances without the newer metadata.
+  const legacy={game:50,cash:10000,paidGame:10,paidCash:2000,availableGame:40,availableCash:8000};
+  app=w.RewardTest.mount(root,async()=>legacy);await tick();
+  assert.equal(root.querySelectorAll('.reward-card').length,2);
+  assert.equal(root.querySelector('[role=progressbar]'),null,'missing metadata must not become a fabricated 0%');
+  assert.match(root.textContent,/学习进度暂不可用/);assert.match(root.textContent,/总额度暂不可用/);
+  assert.match(root.querySelector('.reward-cash .reward-available').textContent,/80.00/);
+  assert.match(root.querySelector('.reward-game .reward-available').textContent,/40/);
+  assert.doesNotMatch(root.textContent,/NaN|Infinity|未设置奖励额度/);app.unmount();
   let complete;let calls=0;
   app=w.RewardTest.mount(root,()=>{calls++;return calls===1?Promise.reject(Error('读取失败')):new Promise(resolve=>{complete=resolve;});});await tick();
   assert.match(root.textContent,/读取失败/);assert.equal(root.querySelector('[role=progressbar]'),null);
