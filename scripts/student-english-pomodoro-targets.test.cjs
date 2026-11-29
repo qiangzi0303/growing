@@ -21,6 +21,89 @@ async function master(s,w=s.controller.model.word){const c=s.controller;c.action
 
 const clone=value=>JSON.parse(JSON.stringify(value));
 const courseKey='growing-english-course-v1:english-8a-01';
+
+test('all eight units share textbook order and skip mastered words',async t=>{
+ for(let unit=1;unit<=8;unit++){
+  const seed=setup({},unit);t.after(()=>seed.close());const words=seed.controller.model.words,key=seed.controller.model.storageKey,state=clone(seed.controller.model.state);
+  const skipped=words[1];state.words[skipped.id]={protocol:'seven-recalls',answers:Array(7).fill(skipped.word)};delete state.pomodoro;
+  const s=setup({[key]:JSON.stringify(state)},unit);t.after(()=>s.close());const c=s.controller;
+  c.actions.startLearning();const round=c.model.pomodoro.rounds.at(-1),targets=round.targets.filter(t=>t.newWord);
+  assert.equal(c.model.word.id,targets[0].wordId);assert.notEqual(targets[1].wordId,skipped.id);
+  await master(s);assert.equal(c.model.nextWordId,targets[1].wordId);c.actions.nextWord();
+  assert.equal(c.model.word.id,targets[1].wordId);assert.equal(c.model.view,'word');
+  c.actions.navigate('words');c.actions.startLearning();assert.equal(c.model.word.id,targets[1].wordId,'learning entry uses the same remaining queue');
+  const restored=setup(s.records,unit);t.after(()=>restored.close());restored.controller.actions.startLearning();assert.equal(restored.controller.model.word.id,targets[1].wordId);
+ }
+});
+
+test('textbook order replaces a stale tomato queue and preserves completed work, timer and drafts',async t=>{
+ const seed=setup({},6);t.after(()=>seed.close());const state=clone(seed.controller.model.state),key=seed.controller.model.storageKey;
+ const all=state.pomodoro.plan.rounds.flatMap(r=>r.targets),targets=['stream','pool','lazy'].map(id=>clone(all.find(t=>t.newWord&&t.wordId===id)));
+ state.pomodoro.plan.rounds=[{id:'custom-order',title:'综合学习',kind:'mixed',targets:[...targets,clone(all.find(t=>t.kind==='point'))]}];
+ state.wordCursor='stream';
+ state.pomodoro=seed.w.GrowingEnglishPomodoro.start(state.pomodoro,'english-8a-06',seed.at-120000,{planRound:state.pomodoro.plan.rounds[0]});
+ state.pomodoro=seed.w.GrowingEnglishPomodoro.pause(state.pomodoro,'english-8a-06',seed.at-10000);
+ state.words.pool={practice:{answers:['pool','pool'],draft:'名词，水塘',recallDraft:'po',formalActive:true}};
+ const s=setup({[key]:JSON.stringify(state)},6);t.after(()=>s.close());const c=s.controller;c.actions.startLearning();assert.equal(c.model.word.id,'stream');
+ const beforeDraft=clone(s.saved().words.pool.practice),beforeRound=clone(s.saved().pomodoro.rounds[0]);
+ assert.deepEqual(beforeRound.targets.filter(t=>t.newWord).map(t=>t.wordId),['stream','shade','lazy']);
+ await master(s);assert.equal(c.model.nextWordId,'shade');c.actions.nextWord();assert.equal(c.model.word.id,'shade');
+ assert.deepEqual(s.saved().words.pool.practice,beforeDraft);
+ const after=s.saved().pomodoro.rounds[0];assert.equal(after.elapsedMs,beforeRound.elapsedMs);assert.equal(after.pauseUntil,beforeRound.pauseUntil);assert.ok(after.items.some(i=>i.id==='word:stream'&&i.newWord));
+ assert.ok(after.targets.some(t=>t.wordId==='stream'&&t.newWord));
+ const allNew=s.saved().pomodoro.plan.rounds.flatMap(r=>r.targets.filter(t=>t.newWord));assert.equal(new Set(allNew.map(t=>t.wordId)).size,allNew.length);assert.equal(allNew.length,c.model.words.filter(w=>!w.optional).length);
+ const again=setup(s.records,6);t.after(()=>again.close());again.controller.actions.startLearning();assert.equal(again.controller.model.word.id,'shade');
+ assert.deepEqual(again.saved().pomodoro.rounds[0],after);
+});
+
+test('a completed textbook batch returns to the list without adding more goals to the active tomato',async t=>{
+ const s=setup();t.after(()=>s.close());const c=s.controller;c.actions.startLearning();
+ const batch=c.model.words.filter(w=>!w.optional).slice(0,10);
+ for(let i=0;i<batch.length;i++){
+  assert.equal(c.model.word.id,batch[i].id);await master(s);
+  if(i<batch.length-1){assert.equal(c.model.nextWordId,batch[i+1].id);c.actions.nextWord();}
+ }
+ assert.equal(c.model.nextWordId,null);assert.equal(c.model.newWordIds.length,0);c.actions.nextWord();assert.equal(c.model.view,'words');
+ const round=s.saved().pomodoro.rounds[0];assert.equal(round.goal,10);assert.equal(round.items.filter(i=>i.newWord).length,10);
+ c.actions.startLearning();assert.equal(c.model.view,'words');assert.equal(s.saved().pomodoro.rounds.length,1);
+ c.actions.pomodoroEnd(round.id);c.actions.startLearning();assert.equal(c.model.word.id,c.model.words[10].id);
+ assert.equal(c.model.pomodoro.rounds.at(-1).targets.find(t=>t.newWord).wordId,c.model.word.id);
+});
+
+test('the final textbook word returns to the list and leaves earlier unfinished words available',async t=>{
+ const s=setup({},6);t.after(()=>s.close());const c=s.controller,last=c.model.words.at(-1);c.actions.word(last.id);await master(s,last);
+ assert.equal(c.model.nextWordId,null);c.actions.nextWord();assert.equal(c.model.view,'words');
+ c.actions.startLearning();assert.equal(c.model.word.id,c.model.words[0].id);
+ assert.equal(c.model.pomodoro.rounds.at(-1).targets.find(t=>t.newWord&&!c.model.wordPassed[t.wordId]).wordId,c.model.word.id);
+});
+
+test('review targets, completed targets, and learned-ahead words are excluded from new-word navigation',async t=>{
+ const seed=setup();t.after(()=>seed.close());const state=clone(seed.controller.model.state),plan=state.pomodoro.plan.rounds[0],fresh=plan.targets.filter(t=>t.newWord),ahead=seed.controller.model.words.find(w=>w.id===fresh[1].wordId);
+ state.words[ahead.id]={protocol:'seven-recalls',answers:Array(7).fill(ahead.word)};
+ const s=setup({[courseKey]:JSON.stringify(state)});t.after(()=>s.close());const c=s.controller;c.actions.startLearning();
+ assert.equal(c.model.pomodoro.rounds[0].targets.find(t=>t.wordId===ahead.id).review,true);
+ await master(s);assert.equal(c.model.nextWordId,fresh[2].wordId);c.actions.nextWord();assert.equal(c.model.word.id,fresh[2].wordId);
+});
+
+test('next-word save failures and account changes preserve the result and do not advance the queue',async t=>{
+ const s=setup();t.after(()=>s.close());const c=s.controller;c.actions.startLearning();await master(s);
+ const current=c.model.word.id,next=c.model.nextWordId,before=s.records[courseKey],draft=c.model.run.draft;
+ s.fail(true);c.actions.nextWord();assert.equal(c.model.word.id,current);assert.equal(c.model.view,'recall');assert.equal(c.model.run.draft,draft);assert.equal(s.records[courseKey],before);
+ s.fail(false);c.actions.nextWord();assert.equal(c.model.word.id,next);
+ await master(s);s.expire();assert.throws(()=>c.actions.nextWord(),/expired/);
+});
+
+test('changing tomato rounds follows the textbook cursor without replacing the open answer',async t=>{
+ const s=setup();t.after(()=>s.close());const c=s.controller;c.actions.startLearning();await master(s);const draft=c.model.run.draft;
+ const next=c.model.nextWordId;assert.ok(next);c.actions.pomodoroEnd(c.model.pomodoro.rounds.at(-1).id);
+ assert.equal(c.model.nextWordId,next);assert.equal(c.model.run.draft,draft);
+ const history=clone(s.saved().pomodoro.rounds[0]);
+ const planned=c.model.pomodoro.plan.rounds[2];c.actions.pomodoroStart(planned.id);
+ assert.equal(c.model.nextWordId,next);assert.equal(c.model.run.draft,draft);
+ assert.equal(c.model.pomodoro.rounds.at(-1).targets.find(t=>t.newWord).wordId,next);
+ c.actions.nextWord();assert.equal(c.model.word.id,next);assert.deepEqual(s.saved().pomodoro.rounds[0],history);
+});
+
 function targetFixture(t,kind,review=false){
  const seed=setup();t.after(()=>seed.close());
  const plan=clone(seed.controller.model.pomodoro.plan);
@@ -55,7 +138,7 @@ test('new plan persists once, freezes on reload and schedules ten fresh words',t
 test('any waiting round can start independently; manual end preserves it and permits an earlier round',t=>{
  const s=setup();t.after(()=>s.close());const c=s.controller,plan=c.model.pomodoro.plan;
  assert.equal(c.actions.pomodoroStart(plan.rounds[2].id),true);
- const third=c.model.pomodoro.rounds[0];assert.equal(third.planId,plan.rounds[2].id);assert.deepEqual(clone(third.targets),clone(plan.rounds[2].targets));
+ const third=c.model.pomodoro.rounds[0];assert.equal(third.planId,plan.rounds[2].id);assert.equal(third.targets.find(t=>t.newWord).wordId,c.model.words[0].id);assert.deepEqual(clone(third.targets.filter(t=>t.kind!=='word')),clone(plan.rounds[2].targets.filter(t=>t.kind!=='word')));
  assert.equal(c.actions.pomodoroStart(plan.rounds[0].id),false);assert.equal(c.model.pomodoro.rounds.length,1);
  s.elapse(60000);assert.equal(c.actions.pomodoroEnd(third.id),true);assert.equal(s.saved().pomodoro.rounds[0].endReason,'manual');
  const stopped=clone(s.saved().pomodoro.rounds[0]);c.actions.recall();c.actions.recallInput('draft');s.elapse(5000);
@@ -70,7 +153,7 @@ test('a future round target starts its selected round, including after save retr
  s.fail(false);c.actions.pomodoroRetry();assert.equal(c.model.pomodoro.rounds[0].planId,planned.id);
  c.actions.pomodoroEnd(c.model.pomodoro.rounds[0].id);
  const next=c.model.pomodoro.plan.rounds[1],word=next.targets.find(t=>t.kind==='word');
- assert.equal(c.actions.pomodoroOpenTarget(word.id,next.id),true);assert.equal(c.model.pomodoro.rounds[1].planId,next.id);assert.equal(c.model.word.id,word.wordId);
+ assert.equal(c.actions.pomodoroOpenTarget(word.id,next.id),true,c.model.notice);assert.equal(c.model.pomodoro.rounds[1].planId,next.id);assert.equal(c.model.word.id,word.wordId);
  c.actions.pomodoroEnd(c.model.pomodoro.rounds[1].id);
  assert.equal(c.actions.pomodoroStart(planned.id),false);assert.equal(c.actions.pomodoroStart('unknown'),false);assert.equal(c.model.pomodoro.rounds.length,2);
 });
@@ -83,7 +166,9 @@ test('all units can relearn the same tomato without replacing its history or dra
   assert.equal(c.actions.pomodoroRestart(first.id),true);
   const after=s.saved();assert.deepEqual(after.pomodoro.rounds[0],first);assert.equal(after.pomodoro.rounds[1].retryOf,first.id);
   assert.equal(after.pomodoro.rounds[1].planId,planned.id);assert.deepEqual(after.pomodoro.rounds[1].items,[]);assert.equal(after.pomodoro.rounds[1].elapsedMs,0);
-  assert.deepEqual(after.words,before.words);assert.equal(c.model.recallDraft,'saved draft');assert.equal(after.pomodoro.plan.rounds.length,before.pomodoro.plan.rounds.length);
+  assert.deepEqual(after.words,before.words);assert.equal(c.model.recallDraft,'saved draft');
+  const future=after.pomodoro.plan.rounds.filter(r=>!after.pomodoro.rounds.some(done=>done.planId===r.id)).flatMap(r=>r.targets.filter(t=>t.newWord));
+  const queued=after.pomodoro.rounds[1].targets.filter(t=>t.newWord).concat(future);assert.equal(new Set(queued.map(t=>t.wordId)).size,queued.length,'restart redistributes waiting words without duplicating them');
   const restored=setup(s.records,unit);t.after(()=>restored.close());assert.equal(restored.controller.model.pomodoro.rounds.length,2);assert.equal(restored.controller.model.pomodoro.error,'');
  }
 });
@@ -268,7 +353,7 @@ test('a word mastered ahead of its frozen target becomes review when the round s
  const round=c.model.pomodoro.rounds[0],target=round.targets[0];
  assert.equal(round.goal,0);assert.equal(target.review,true);assert.equal(target.newWord,false);
  assert.equal(target.eventId,'review:'+word.id);
- assert.equal(c.model.pomodoro.plan.rounds[0].targets[0].newWord,true,'the original frozen plan is not rewritten');
+ assert.equal(c.model.pomodoro.plan.rounds[0].targets[0].newWord,false,'the active plan shows the same review status');
  c.actions.pomodoroOpenTarget(target.id);
  c.actions.reviewInput(word.word);c.actions.submitReview();
  assert.equal(c.model.pomodoro.rounds[0].items.length,1);

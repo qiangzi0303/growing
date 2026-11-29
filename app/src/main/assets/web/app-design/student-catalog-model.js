@@ -4,6 +4,11 @@
  const root=window,version='flat-classroom-2';
  const has=(object,key)=>object&&Object.hasOwn(object,key);
  const catalogHref=(subject,term)=>'units.html?'+new URLSearchParams({subject,term,v:version});
+ function rewardView(E,ledger){
+  return {...E.amounts(ledger),paidGame:ledger.paidGame,paidCash:ledger.paidCash,
+   budgetGame:ledger.config.gameMinutes,budgetCash:Math.round(ledger.config.cashYuan*100),enabled:ledger.config.enabled,
+   progress:{done:ledger.done,total:ledger.total}};
+ }
  function create({page='catalog',params=new URLSearchParams(),read=()=>null,storage,load,active=()=>{},wrongSummary=null,wrongError='',now=()=>Date.now()}={}){
   const subject=params.get('subject')||'math',term=params.get('term')||'upper';
   const course=has(root.GrowingCurriculum,subject)?root.GrowingCurriculum[subject]:null;
@@ -25,7 +30,7 @@
     const E=root.GrowingRewards,key='growing-unit-rewards-v1:'+id;
     const ledger=E.accrue(E.restore(read(key),null,root.GrowingEnglishUnitScore.defaults),score.progress.done,score.progress.total);
     active();storage.setItem(key,JSON.stringify(ledger));
-    return {...E.amounts(ledger),paidGame:ledger.paidGame,paidCash:ledger.paidCash};
+    return rewardView(E,ledger);
    }
    await Promise.all(['math-chapter-score.js','math-wrong-index.js','math-feedback.js','course-tools.js'].map(name=>load(name)));
    if(!root.GrowingMath){
@@ -45,7 +50,7 @@
    const key='growing-unit-rewards-v1:'+id;
    const ledger=E.accrue(E.restore(read(key),null,{key:'math-score-v1',gameMinutes:100,cashYuan:200}),score.progress.done,score.progress.total);
    active();storage.setItem(key,JSON.stringify(ledger));
-   return {...E.amounts(ledger),paidGame:ledger.paidGame,paidCash:ledger.paidCash};
+   return rewardView(E,ledger);
   }
   const common={subject,subjectName:course.name,term,termName:book.name,edition:book.edition||course.edition,verified:!!book.verified,backHref:catalogHref(subject,term),readReward};
   function mastery(unit){

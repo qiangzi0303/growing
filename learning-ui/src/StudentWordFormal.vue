@@ -16,7 +16,7 @@ watch([()=>m.value.word.id,()=>blocked.value,()=>m.value.run?.answers.length],([
  if(!unsaved)savedRecalls.value=Math.max(0,Math.min(7,count||0));
 },{immediate:true});
 const oralPassed=computed(()=>m.value.run?.oral?.meaningPassed&&m.value.run.oral.posPassed&&!m.value.run.oral.errors.length);
-const nextLabel=computed(()=>m.value.words.indexOf(m.value.word)<m.value.words.length-1?'下一个单词':'返回本单元');
+const nextLabel=computed(()=>m.value.nextWordId!==undefined?(m.value.nextWordId?'下一个单词':'返回单词表'):m.value.words.indexOf(m.value.word)<m.value.words.length-1?'下一个单词':'返回本单元');
 function reload(){if(!m.value.reviewUnsaved||window.confirm('重新读取将使用已保存记录，放弃本页尚未保存的修改。是否继续？'))a.reloadReview();}
 let submitting=false,composing=false;
 async function focusInput(){await nextTick();input.value?.focus({preventScroll:true});}

@@ -9,6 +9,7 @@ const card=computed(()=>m.value.studyCards?.[m.value.word.id]);
 const session=computed(()=>m.value.reviewSession);
 const resumable=computed(()=>session.value&&!session.value.finished);
 const blocked=computed(()=>m.value.reviewUnsaved||!!m.value.reviewError);
+const newWords=computed(()=>m.value.newWordIds??m.value.reviewPlan?.freshIds??[]);
 const due=computed(()=>new Set(m.value.reviewPlan?.dueIds||[]));
 const date=value=>value?new Date(value+'T12:00:00').toLocaleDateString('zh-CN',{month:'long',day:'numeric'}):'';
 const filtered=computed(()=>{
@@ -37,7 +38,7 @@ watch([()=>m.value.view,()=>m.value.word.id,()=>session.value?.index,()=>!!sessi
    <header class="study-overview">
     <div class="study-actions">
      <button type="button" class="study-primary" data-action="review-due" :disabled="blocked||!resumable&&!due.size" @click="a.startReview()">{{ resumable?'继续上次复习':due.size?'复习到期词 · '+due.size:'今天暂无到期词' }}</button>
-     <button type="button" :disabled="blocked||!m.reviewPlan?.freshIds.length" @click="a.startLearning">学习新词{{ m.reviewPlan?.freshIds.length?' · '+m.reviewPlan.freshIds.length:'' }}</button>
+     <button type="button" :disabled="blocked||!newWords.length" @click="a.startLearning">学习新词{{ newWords.length?' · '+newWords.length:'' }}</button>
     </div>
     <p v-if="m.reviewPlan?.nextDue" class="study-muted">下一次复习：{{ date(m.reviewPlan.nextDue) }}</p>
    </header>
@@ -83,7 +84,7 @@ watch([()=>m.value.view,()=>m.value.word.id,()=>session.value?.index,()=>!!sessi
     <p v-if="m.reviewSummary?.hinted">其中 {{ m.reviewSummary.hinted }} 词使用过提示。</p>
     <p class="study-muted">每个词的下次复习已按首答表现安排，当天订正不提前延长间隔。</p>
     <div v-if="m.reviewSummary?.wrongIds.length" class="study-actions"><button v-for="id in m.reviewSummary.wrongIds" :key="id" type="button" @click="a.word(id)">{{ m.words.find(w=>w.id===id)?.word }} · 回看词卡</button></div>
-    <div class="study-actions"><button type="button" class="study-primary" @click="a.navigate('words')">返回词表</button><button v-if="m.reviewPlan?.freshIds.length" type="button" @click="a.startLearning">继续学新词</button></div>
+    <div class="study-actions"><button type="button" class="study-primary" @click="a.navigate('words')">返回词表</button><button v-if="newWords.length" type="button" @click="a.startLearning">继续学新词</button></div>
    </article>
    <article v-else class="study-review-question">
     <p class="study-muted">第 {{ session.index+1 }} / {{ session.ids.length }} 题 · 看义默写</p>

@@ -13,7 +13,7 @@
    for(const session of [restored.wordReviewSession,...(restored.parkedWordReviews||[])])if(session){E.restore({...restored,wordReviewSession:session});if(session.ids.some(wid=>!words.some(w=>w.id===wid)))throw Error('复习记录含有无法识别的单词，原记录已保留');}
    return restored;};
   let m={kind:'error',title:'请从英语目录选择单元',message:'请检查单元入口；下册内容待教材核对。',backHref:'units.html?subject=english&term=upper',storageKey:key};
-  const emit=()=>{if(alive)listener({...m});};
+  const emit=()=>{if(alive){if(m.kind==='english')wordNavigationModel();listener({...m});}};
   const notice=text=>{m.notice=text;emit();};
   if(!unit||!words||!lessons)return {get model(){return m;},actions:{},subscribe(fn){listener=fn;return ()=>{listener=()=>{};};},destroy(){alive=false;}};
   try{state=read();}catch(error){m.title='学习记录暂时无法读取';m.message=error.message+'。请先保留原记录，再检查浏览器的本地存储权限。';return {get model(){return m;},actions:{},subscribe(fn){listener=fn;return ()=>{listener=()=>{};};},destroy(){alive=false;}};}
@@ -41,6 +41,8 @@
    }else{
     latest.pomodoro.plan=PP.build(id,catalog());
    }
+   // Advance first so elapsed or resting history is never rewritten as an active round.
+   latest.pomodoro=P.advance(latest.pomodoro,id,now());
    const used=new Set();
    for(const round of latest.pomodoro.rounds){
     if(!round.planId)continue;
@@ -59,8 +61,57 @@
     latest.pomodoro.plan={...previous,...rebuilt,previousPlan:copy(previous),rounds:fixed.concat(rebuilt.rounds)};
     PP.validate(latest.pomodoro.plan,id);P.restore(latest.pomodoro,id);
    }
+   alignTextbookWords(latest);
   }
   const nextPlan=p=>p?.plan?.rounds.find(r=>!p.rounds.some(done=>done.planId===r.id));
+  function textbookWords(latest,cursor=latest.wordCursor,after=false){
+   const index=words.findIndex(w=>w.id===cursor);
+   return words.slice(Math.max(0,index+(after?1:0))).filter(w=>!w.optional&&!E.wordPassed(w,latest.words[w.id]));
+  }
+  function alignTextbookWords(latest){
+   if(!latest.pomodoro?.plan)return;
+   const p=latest.pomodoro,used=new Set(p.rounds.map(r=>r.planId)),last=p.rounds.at(-1);
+   const current=last?.phase==='learning'&&last.targets?last:null;
+   const pending=p.plan.rounds.filter(r=>!used.has(r.id));
+   const editable=[...(current?[current]:[]),...pending];
+   const done=(r,t)=>(r.items||[]).some(i=>(i.eventId||i.id)===t.eventId&&(!t.newWord||i.newWord));
+   const credited=new Set((current?.targets||[]).filter(t=>t.newWord&&done(current,t)).map(t=>t.wordId));
+   const fresh=textbookWords(latest),seen=new Set(fresh.map(w=>w.id));
+   // Earlier unfinished words remain scheduled after the textbook suffix.
+   const queue=fresh.concat(textbookWords(latest,null).filter(w=>!seen.has(w.id))).filter(w=>!credited.has(w.id));
+   let index=0;
+   for(const round of editable){
+    const fixed=round.targets.filter(t=>!t.newWord||done(round,t)||E.wordPassed(words.find(w=>w.id===t.wordId),latest.words[t.wordId]));
+    const slots=round.targets.length-fixed.length,assigned=queue.slice(index,index+slots);index+=assigned.length;
+    const ids=new Set(assigned.map(w=>w.id));
+    const targets=assigned.map(w=>({id:'word:'+w.id,eventId:'word:'+w.id,kind:'word',title:w.word,wordId:w.id,unitId:id,category:'words',newWord:true,review:false}));
+    // A word moved forward must not also appear as an unfinished review in that round.
+    round.targets=fixed.filter(t=>t.kind!=='word'||!ids.has(t.wordId)||done(round,t)).concat(targets);
+    if(round===current)round.goal=round.targets.filter(t=>t.newWord).length;
+   }
+   // Manual endings can leave new words without a waiting slot; keep them in later batches.
+   const planIds=new Set(p.plan.rounds.map(r=>r.id));
+   while(index<queue.length){
+    let n=1;while(planIds.has('textbook-'+n))n++;const planId='textbook-'+n;planIds.add(planId);
+    const targets=queue.slice(index,index+10).map(w=>({id:'word:'+w.id,eventId:'word:'+w.id,kind:'word',title:w.word,wordId:w.id,unitId:id,category:'words',newWord:true,review:false}));index+=targets.length;
+    p.plan.rounds.push({id:planId,title:'新词学习',kind:'words',targets});
+   }
+   p.plan.rounds=p.plan.rounds.filter(r=>r.targets.length);
+   if(current&&!current.retryOf){const planned=p.plan.rounds.find(r=>r.id===current.planId);planned.targets=copy(current.targets);}
+  }
+  function wordNavigationModel(){
+   try{
+    const available=canLearnNewWord(state),fresh=textbookWords(state);
+    m.nextWordId=available?textbookWords(state,word.id,true)[0]?.id||null:null;
+    m.newWordIds=available?(fresh.length?fresh:textbookWords(state,null)).map(w=>w.id):[];
+   }catch(error){m.nextWordId=null;m.newWordIds=[];m.pomodoro={...(m.pomodoro||{rounds:[]}),error:error.message};}
+  }
+  function canLearnNewWord(latest){
+   if(!P)return true;
+   const current=P.advance(latest.pomodoro,id,now()).rounds.at(-1);
+   if(current?.phase==='break')return false;
+   return current?.phase!=='learning'||!current.targets||current.targets.some(t=>t.newWord&&!E.wordPassed(words.find(w=>w.id===t.wordId),latest.words[t.wordId])&&!current.items.some(i=>(i.eventId||i.id)===t.eventId&&i.newWord));
+  }
   const decorated=(p,error='')=>({...p,nextPlanId:nextPlan(p)?.id||null,error});
   const pomodoroStamp=value=>JSON.stringify(value?.rounds.map(r=>[r.id,r.phase,r.pauseUntil,r.goal,r.items]));
   function pomodoroModel(raw=state.pomodoro){
@@ -126,7 +177,10 @@
      }
     }
     latest.pomodoro=P[method](latest.pomodoro,id,now(),engineOptions);
+    if(method==='start'&&options?.wordId)latest.wordCursor=options.wordId;
+    alignTextbookWords(latest);
     check();storage.setItem(key,JSON.stringify(latest));state.pomodoro=latest.pomodoro;
+    if(method==='start'&&options?.wordId)state.wordCursor=latest.wordCursor;
     pomodoroRetry=null;m.pomodoro=decorated(latest.pomodoro);emit();return true;
    }catch(error){pomodoroRetry=()=>pomodoroChange(method,options);m.pomodoro={...(m.pomodoro||{rounds:[]}),error:'番茄记录未保存：'+error.message};emit();return false;}
   }
@@ -142,14 +196,14 @@
    try{
     const latest=read(),before=P.restore(latest.pomodoro,id),hadPlan=before.plan!==undefined;ensurePlan(latest);sentenceCompletions(latest);
     const after=P.advance(latest.pomodoro,id,now());
-    if((!hadPlan&&after.plan)||before.plan?.layout!==after.plan?.layout||pomodoroStamp(before)!==pomodoroStamp(after)){latest.pomodoro=after;check();storage.setItem(key,JSON.stringify(latest));}
+    if((!hadPlan&&after.plan)||JSON.stringify(before.plan)!==JSON.stringify(after.plan)||JSON.stringify(before.rounds.map(r=>r.targets))!==JSON.stringify(after.rounds.map(r=>r.targets))||pomodoroStamp(before)!==pomodoroStamp(after)){latest.pomodoro=after;check();storage.setItem(key,JSON.stringify(latest));}
     state.pomodoro=latest.pomodoro;
     m.pomodoro=decorated(after,pomodoroRetry?m.pomodoro?.error||'':'');emit();
    }catch(error){try{check();m.pomodoro={...(m.pomodoro||{rounds:[]}),error:'番茄记录未保存：'+error.message};emit();}catch{}}
   }
   function restoreRecall(){const saved=state.words[word.id]?.practice;run=R.restore(word,saved);m.recallDraft=!saved?.recallFeedback&&typeof saved?.recallDraft==='string'?saved.recallDraft:'';m.recallFeedback=null;recallHinted=!saved?.recallFeedback&&!!saved?.hinted;m.recallHinted=recallHinted;m.failedAnswer=m.recallFeedback&&!m.recallFeedback.correct?m.recallFeedback.answer:'';}
   function recallRecord(){return {...copy(run),formalActive:true,recallDraft:m.recallDraft||'',recallFeedback:m.recallFeedback||null,hinted:recallHinted};}
-  function saveRecall(){return reviewChange(next=>{next.activeWordRecall=word.id;next.words[word.id]={...(next.words[word.id]||{}),practice:recallRecord()};});}
+  function saveRecall(){return reviewChange(next=>{next.wordCursor=word.id;next.activeWordRecall=word.id;next.words[word.id]={...(next.words[word.id]||{}),practice:recallRecord()};});}
   const cards=window.GrowingEnglishWordStudyData,unitCards=cards?.units?.[id]||(cards?.unitId===id?cards:null);
   m.studyEnabled=study;m.studyCards=Object.fromEntries((unitCards?.words||[]).map(w=>[w.id,w]));m.reviewUnsaved=false;m.reviewError='';
   function reviewModel(){if(!study)return;m.reviewPlan=WR.plan(words,state.wordReview||{},wid=>E.wordPassed(words.find(w=>w.id===wid),state.words[wid]),now());m.reviewStatus=Object.fromEntries(words.map(w=>{const due=state.wordReview?.[w.id]?.due;return [w.id,{due,label:due?(due<=WR.day(now())?'今天复习':due+' 复习'):E.wordPassed(w,state.words[w.id])?'待检查':'待学习'}];}));if(!pendingReview)m.reviewSession=state.wordReviewSession||null;const s=m.reviewSession;m.reviewSummary=s?{total:s.firstCount,correct:s.correct,hinted:s.hintCount||0,wrongIds:s.ids.slice(s.firstCount)}:null;}
@@ -158,7 +212,7 @@
      const reviewed=words.find(w=>w.id===feedback.wordId);
      if(reviewed)addCompletion(latest,{id:'review:'+reviewed.id,kind:'review',title:reviewed.word,detail:'独立复习拼写正确',newWord:false});
     }
-    latest.wordReview=next.wordReview||{};latest.wordReviewSession=next.wordReviewSession||null;latest.parkedWordReviews=next.parkedWordReviews||[];latest.words=next.words;latest.activeWordRecall=next.activeWordRecall||null;check();storage.setItem(key,JSON.stringify(latest));state=latest;reviewBase=reviewStamp(state);pendingReview=null;pendingReviewCompletion=false;m.reviewUnsaved=false;m.reviewError='';return true;}catch(error){pendingReview=next;pendingReviewCompletion=countCompletion;m.reviewUnsaved=true;m.reviewError=error.message;return false;}}
+    latest.wordReview=next.wordReview||{};latest.wordReviewSession=next.wordReviewSession||null;latest.parkedWordReviews=next.parkedWordReviews||[];latest.words=next.words;latest.activeWordRecall=next.activeWordRecall||null;if(next.wordCursor)latest.wordCursor=next.wordCursor;ensurePlan(latest);check();storage.setItem(key,JSON.stringify(latest));state=latest;reviewBase=reviewStamp(state);pendingReview=null;pendingReviewCompletion=false;m.reviewUnsaved=false;m.reviewError='';return true;}catch(error){pendingReview=next;pendingReviewCompletion=countCompletion;m.reviewUnsaved=true;m.reviewError=error.message;return false;}}
   function reviewChange(fn,countCompletion=false){check();if(m.reviewUnsaved)return false;const next=copy(state);fn(next);m.reviewSession=next.wordReviewSession||null;const saved=reviewSave(next,countCompletion);update();return saved;}
   function startReviewIds(ids,targeted=false){
    check();if(m.reviewUnsaved||m.pointUnsaved){notice('答案尚未保存，请先重试保存或重新读取。');return;}
@@ -183,7 +237,7 @@
   const parse=content=>JSON.parse(content.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
   function update(){m.state=state;m.word=word;m.description=R.describe(word);m.lesson=lesson;m.run=run;m.stage=run?R.stage(word,run):'';m.oralSaved=oralSaved;m.completed=completed;m.passed=words.filter(w=>E.wordPassed(w,state.words[w.id])).length;m.lessonPassed=Object.fromEntries(lessons.map(l=>[l.id,E.lessonPassed(l,state.lessons[l.id])]));m.feynmanPassed=Object.fromEntries(lessons.map(l=>[l.id,(state.feynman[l.id]?.attempts||[]).some(a=>validExplanation(a)&&a.score>=8&&!a.criticalErrors.length)]));m.wordPassed=Object.fromEntries(words.map(w=>[w.id,E.wordPassed(w,state.words[w.id])]));m.wordFullyPassed=R.passed(word,state.words[word.id]);m.hideWordMeaning=R.seven(word,state.words[word.id]?.practice);m.validExplanation=validExplanation(state.feynman[lesson.id]?.attempts?.at(-1));
    pomodoroModel();reviewModel();const exam=['quiz','recall','feynman','pilot','review'].includes(m.view),wordMode=['words','word'].includes(m.view);window.GrowingDuckContext={id:id+':'+(wordMode?word.id:lesson.id),title:'Unit '+unit.number+' · '+(wordMode?word.word:lesson.title),subject:'english',mode:exam?'exam':'learn',segments:exam?[]:wordMode?[word.word+'，'+word.meaning]:[...lesson.points,'例句：'+lesson.example]};window.dispatchEvent(new CustomEvent('duck:course-context',{detail:window.GrowingDuckContext}));emit();}
-  function save(kind,item,record,cursor){check();try{const next=read();if(study&&kind==='words'&&reviewStamp(next)!==reviewBase){m.reviewUnsaved=true;m.reviewError='学习记录已在另一页面更新，请重新读取';throw Error(m.reviewError);}savedCompletion(next,kind,item,record);if(kind==='feynman')record={...record,bestFeynman:window.GrowingEnglishUnitScore.keepBest(next.feynman[item.id],record.attempts?.at(-1))};if(kind==='lessons'){const best=window.GrowingEnglishUnitScore.bestQuiz(item,next.lessons[item.id],record);record={...next.lessons[item.id],...record,bestQuiz:{protocol:best.protocol,answers:best.answers,at:best.at}};}next[kind][item.id]=record;if(cursor)next.wordCursor=cursor;storage.setItem(key,JSON.stringify(next));state=next;reviewBase=reviewStamp(state);window.UnitRewards?.update(id);return true;}catch(error){active();notice('本次记录未保存：'+error.message+'。请恢复本地存储后重试。');return false;}}
+  function save(kind,item,record,cursor){check();try{const next=read();if(study&&kind==='words'&&reviewStamp(next)!==reviewBase){m.reviewUnsaved=true;m.reviewError='学习记录已在另一页面更新，请重新读取';throw Error(m.reviewError);}savedCompletion(next,kind,item,record);if(kind==='feynman')record={...record,bestFeynman:window.GrowingEnglishUnitScore.keepBest(next.feynman[item.id],record.attempts?.at(-1))};if(kind==='lessons'){const best=window.GrowingEnglishUnitScore.bestQuiz(item,next.lessons[item.id],record);record={...next.lessons[item.id],...record,bestQuiz:{protocol:best.protocol,answers:best.answers,at:best.at}};}next[kind][item.id]=record;if(cursor)next.wordCursor=cursor;if(kind==='words')ensurePlan(next);storage.setItem(key,JSON.stringify(next));state=next;reviewBase=reviewStamp(state);window.UnitRewards?.update(id);return true;}catch(error){active();notice('本次记录未保存：'+error.message+'。请恢复本地存储后重试。');return false;}}
   function cancel(){revision++;job?.abort();clearTimeout(jobTimer);job=null;jobKind='';m.busy=false;}
   const speaker=window.GrowingCourseSpeech.create({assets:window.GrowingEnglishAudio,onStatus:notice,label:'英语朗读'});
   function navigate(view){
@@ -243,11 +297,12 @@
      const target=(current||planned)?.targets?.find(t=>t.id===targetId);
      if(!target)throw Error('请选择当前或尚未开始番茄的学习目标。');
      targetValid(target);
-     if(!current&&!pomodoroChange('start',{planId:planned?.id}))return false;
+     if(!current&&!pomodoroChange('start',{planId:planned?.id,wordId:target.newWord?target.wordId:undefined}))return false;
      if(current)state.pomodoro=p;
-     const round=current||P.restore(state.pomodoro,id).rounds.at(-1),selected=round.targets.find(t=>t.id===targetId);
+     const round=current||P.restore(state.pomodoro,id).rounds.at(-1),selected=round.targets.find(t=>t.id===targetId)||(target.kind==='word'?round.targets.find(t=>t.wordId===target.wordId):null);
+     if(!selected)throw Error('目标已更新，请重新选择本轮目标。');
      if(selected.kind==='word'){
-      if(selected.review)return startReviewIds([selected.wordId],true);else actions.word(selected.wordId);
+      if(selected.review)return startReviewIds([selected.wordId],true);else return actions.word(selected.wordId);
      }else if(selected.kind==='point'){
       preparePointTarget(selected,round);actions.lesson(selected.lessonId);
       if(m.view!=='lesson'||lesson.id!==selected.lessonId)return false;
@@ -284,7 +339,13 @@
     }catch(error){m.pointUnsaved=true;notice('要点练习未保存：'+error.message);throw error;}
    },
    startReview(){reviewModel();startReviewIds(m.reviewPlan.dueIds);},
-   startLearning(){reviewModel();const target=words.find(w=>w.id===m.reviewPlan.freshIds[0]);if(target)actions.word(target.id);},
+   startLearning(){
+    check();if(m.reviewUnsaved||m.pointUnsaved||m.busy)return;
+    try{const latest=read();if(!canLearnNewWord(latest)){notice('本轮新词已完成或正在休息，请先完成其他番茄目标。');return;}
+     const target=textbookWords(latest)[0]||textbookWords(latest,null)[0];
+     if(target&&actions.word(target.id))pomodoroChange('start');
+    }catch(error){notice('新词暂时无法打开：'+error.message);}
+   },
    startWordReview(){startReviewIds([word.id]);},
    reviewInput(text){if(m.reviewSession?.feedback||m.reviewSession?.finished)return;reviewChange(next=>{next.wordReviewSession.draft=String(text);});},
    reviewHint(){if(m.view==='recall'){check();if(m.reviewUnsaved||m.recallFeedback)return;recallHinted=true;m.recallHinted=true;reviewChange(next=>{next.words[word.id]={...(next.words[word.id]||{}),practice:recallRecord()};next.wordReview||={};next.wordReview[word.id]=WR.answer(next.wordReview[word.id],false,true,now());});return;}if(!m.reviewSession||m.reviewSession.feedback||m.reviewSession.finished)return;reviewChange(next=>{const s=next.wordReviewSession;s.hinted=true;next.wordReview||={};next.wordReview[s.ids[s.index]]=WR.answer(next.wordReview[s.ids[s.index]],false,true,now());});},
@@ -297,7 +358,7 @@
    retryReviewSave(){check();if(pendingReview)reviewSave(pendingReview,pendingReviewCompletion);update();},
    reloadReview(){check();try{state=read();reviewBase=reviewStamp(state);pendingReview=null;m.reviewUnsaved=false;m.reviewError='';m.reviewSession=state.wordReviewSession||null;if(m.view==='recall')restoreRecall();if(m.view==='review'&&m.reviewSession&&!m.reviewSession.finished)word=words.find(w=>w.id===m.reviewSession.ids[m.reviewSession.index])||word;update();}catch(error){m.reviewError=error.message;emit();}},
    query(value){check();m.query=value;emit();},filter(value){check();m.filter=value;emit();},
-   word(value){check();if(m.reviewUnsaved||m.pointUnsaved)return;const target=words.find(w=>w.id===value);if(target){word=target;navigate('word');}},
+   word(value){check();if(m.reviewUnsaved||m.pointUnsaved)return false;const target=words.find(w=>w.id===value);if(target){if(!reviewChange(next=>{next.wordCursor=target.id;}))return false;word=target;navigate('word');return m.view==='word';}return false;},
    lesson(value){if(m.pointUnsaved){notice('要点练习尚未保存，请先重试保存。');return;}const target=lessons.find(l=>l.id===value);if(target){lesson=target;navigate('lesson');}},
    feynmanLesson(value){if(m.pointUnsaved)return;const target=lessons.find(l=>l.id===value);if(target){lesson=target;navigate('feynman');}},
    speak(example=false){check();speaker.play({id:example?lesson.example.split('（')[0]:word.word},{rate:.9});},
@@ -312,7 +373,13 @@
     oralSaved=persist();if(oralSaved&&R.oralPassed(run.oral))finish();update();
    },
    retryOralSave(){check();if(R.oralPassed(run?.oral))finish();else oralSaved=persist();update();},
-   nextWord(){check();if(m.busy||!run?.oral||!oralSaved||R.oralPassed(run.oral)&&!completed)return;const next=words[words.indexOf(word)+1];if(!save('words',word,read().words[word.id],next?.id||word.id))return;if(next){word=next;navigate('word');}else navigate('words');},
+   nextWord(){
+    check();if(m.busy||m.reviewUnsaved||m.pointUnsaved||!run?.oral||!oralSaved||R.oralPassed(run.oral)&&!completed)return;
+    try{const latest=read(),next=canLearnNewWord(latest)?textbookWords(latest,word.id,true)[0]:null;
+     if(!save('words',word,latest.words[word.id],next?.id||word.id))return;
+     if(next){word=next;navigate('word');}else navigate('words');
+    }catch(error){notice('下一个单词暂时无法打开：'+error.message);}
+   },
    quiz(){navigate('quiz');if(m.view!=='quiz')return;m.attempt={options:lesson.questions.map(q=>{const a=[...q.options];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;})};update();},
    submitQuiz(answers){check();if(m.view!=='quiz'||!m.attempt||m.attempt.result||answers.some(a=>!a)||answers.length!==lesson.questions.length)return;const correct=answers.filter((a,i)=>a===lesson.questions[i].answer).length,recorded=save('lessons',lesson,{protocol:correct===lesson.questions.length?'three-correct':'three-question-attempt',answers,at:Date.now()}),saved=correct===lesson.questions.length&&recorded;m.attempt.result={answers,correct,saved};update();},
    feynmanDraft(value){check();if(m.busy)return;try{const old=read().feynman[lesson.id]||{},record={...old,draft:value};if(!save('feynman',lesson,record))state.feynman[lesson.id]=record;}catch(error){active();state.feynman[lesson.id]={...state.feynman[lesson.id],draft:value};m.notice='草稿暂未保存：'+error.message+'。请保持页面打开并恢复存储。';}update();},

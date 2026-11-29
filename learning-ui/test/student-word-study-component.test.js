@@ -50,6 +50,19 @@ test('formal dictation keeps its input visible between attempts and hides meanin
  }finally{s.close();}
 });
 
+test('new-word entry and formal next label use the shared navigation model',async()=>{
+ const s=await setup();try{
+  s.model.newWordIds=['patient'];await s.flush();const button=[...s.w.document.querySelectorAll('button')].find(b=>b.textContent.includes('学习新词'));
+  assert.match(button.textContent,/1/);button.click();assert.equal(s.calls.at(-1)[0],'startLearning');
+  s.model.newWordIds=[];await s.flush();assert.equal(button.disabled,true);
+ }finally{s.close();}
+ const f=await setup('StudentWordFormal');try{
+  f.model.stage='oral';f.model.run={answers:Array(7).fill('friendship'),draft:'名词，友谊',oral:{meaningPassed:true,posPassed:true,errors:[]}};f.model.oralSaved=true;f.model.completed=true;f.model.nextWordId=null;await f.flush();
+  assert.ok([...f.w.document.querySelectorAll('button')].some(b=>b.textContent==='返回单词表'));
+  f.model.nextWordId='patient';await f.flush();const next=[...f.w.document.querySelectorAll('button')].find(b=>b.textContent==='下一个单词');assert.ok(next);next.click();assert.equal(f.calls.at(-1)[0],'nextWord');
+ }finally{f.close();}
+});
+
 test('formal Enter and Space submit once while phrase separators and composition remain editable',async()=>{
  const s=await setup('StudentWordFormal');try{
   s.model.view='recall';s.model.stage='recall';s.model.run={answers:[],draft:''};s.model.recallDraft='friendship';await s.flush();

@@ -17,12 +17,26 @@ async function setup(){
 test('catalog rewards accrue without opening a lesson, preserve earned and paid balances, and do not write lesson time',async()=>{
  const f=await setup();try{
   const first=await f.model.readReward('math-8b-11');assert.equal(first.game,16);assert.equal(first.cash,3200);
+  assert.equal(first.budgetGame,100);assert.equal(first.budgetCash,20000);assert.equal(first.enabled,true);
+  assert.equal(first.progress.done/first.progress.total,.16);
   assert.equal(f.storage.getItem('growing-math-lessons-v1'),null);
   const E=f.w.GrowingRewards,key='growing-unit-rewards-v1:math-8b-11';
   let ledger=E.accrue(E.restore(JSON.parse(f.storage.getItem(key))),500,1000);
   ledger=E.redeem(ledger,'cash','家长');f.storage.setItem(key,JSON.stringify(ledger));
   const next=await f.model.readReward('math-8b-11');assert.equal(next.game,50);assert.equal(next.cash,10000);assert.equal(next.paidCash,10000);assert.equal(next.availableCash,0);
+  assert.deepEqual(next.progress,first.progress,'current study progress must not be replaced with the historical reward peak');
   assert.equal(f.w.location.pathname,'/units.html');assert.equal(f.storage.getItem('growing-math-lessons-v1'),null);
+ }finally{f.close();}
+});
+
+test('reward metadata follows customized and paused budgets, including zero amounts',async()=>{
+ const f=await setup();try{
+  const E=f.w.GrowingRewards,key='growing-unit-rewards-v1:math-8b-11';
+  const ledger=E.configure(E.restore(null),0,35.25,false);
+  f.storage.setItem(key,JSON.stringify(ledger));
+  const reward=await f.model.readReward('math-8b-11');
+  assert.equal(reward.enabled,false);assert.equal(reward.budgetGame,0);assert.equal(reward.budgetCash,3525);
+  assert.equal(reward.game,0);assert.equal(reward.cash,0);assert.equal(reward.progress.done/reward.progress.total,.16);
  }finally{f.close();}
 });
 test('catalog rewards reject invalid records and revoked account sessions without overwriting storage',async()=>{
