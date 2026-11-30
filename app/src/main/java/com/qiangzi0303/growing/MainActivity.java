@@ -215,7 +215,7 @@ public final class MainActivity extends Activity {
         web.addJavascriptInterface(speech,"GrowingSpeech");
         try{
             java.io.ByteArrayOutputStream bytes=new java.io.ByteArrayOutputStream();
-            for(String asset:new String[]{"speech-bootstrap.js","bootstrap.js","web/cloud/sync-core.js","web/cloud/cloud-agent.js"}){
+            for(String asset:new String[]{"speech-bootstrap.js","bootstrap.js","web/cloud/sync-core.js","web/cloud/pomodoro-sync.js","web/cloud/trial-question-manifest.js","web/cloud/trial-question-reset.js","web/cloud/trial-question-client.js","web/cloud/cloud-agent.js"}){
                 try(InputStream stream=getAssets().open(asset)){
                     byte[] buffer=new byte[8192];int count;while((count=stream.read(buffer))!=-1)bytes.write(buffer,0,count);
                     bytes.write('\n');

@@ -2,7 +2,8 @@
   'use strict';
   const roles={Student:'学生',Parent:'家长',Admin:'管理员'};
   window.GrowingManagement={create(api,esc,alive,relogin=()=>{}){
-    let disposed=false,view=0,studentView=0;
+    let disposed=false,view=0,studentView=0,disposePomodoro=null;
+    function clearPomodoro(){disposePomodoro?.();disposePomodoro=null;}
     const controller=new AbortController(),valid=()=>!disposed&&alive();
     const date=v=>v?esc(new Date(v).toLocaleString('zh-CN')):'—';
     const amount=e=>e.kind==='cash'?'¥ '+(Number(e.amount)/100).toFixed(2):Number(e.amount)+' 分钟游戏';
@@ -35,6 +36,7 @@
       await load();
     }
     async function student(root,id,isAdmin=false){
+      clearPomodoro();
       const request=++studentView;root.innerHTML='<p role="status">正在读取学习情况…</p>';
       const current=()=>valid()&&root.isConnected&&request===studentView;
       try{
@@ -43,6 +45,8 @@
         const [report,growth,rewards]=all?[all.report,all.growth,all.rewards]:await Promise.all([api(prefix+'/report'),api(prefix+'/growth?days=30'),api(prefix+'/rewards')]);
         if(!current())return;
         root.innerHTML=`${all?`<h2>${esc(all.student.displayName)}的学习情况</h2>`:''}${summary(report)}${studyTime(report)}<section class="panel growth"><h2>成长曲线</h2><div class="actions chart-controls"><label>时间范围<select data-days><option value="7">近 7 天</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option></select></label><label>学科<select data-subject><option>数学</option><option>英语</option><option>物理</option></select></label><label>指标<select data-metric><option value="mastered">已掌握（项）</option><option value="read">已读 / 已记录（项）</option><option value="practice">练习记录（条）</option><option value="minutes">学习时长（分钟）</option></select></label></div><div data-chart></div><p class="muted">${esc(growth.note)}</p></section><section class="panel"><h2>奖励与家长核销</h2><p class="muted">${esc(rewards.note)}</p><div data-rewards></div></section><button data-refresh-report>刷新学习情况</button>`;
+        const pomodoroRoot=document.createElement('section');root.prepend(pomodoroRoot);
+        disposePomodoro=GrowingPomodoroReport.mount(pomodoroRoot,{api,active:current,studentId:id,isAdmin});
         const rankingRoot=document.createElement('section');root.insertBefore(rankingRoot,root.querySelector('.growth'));
         GrowingRankings.mount(rankingRoot,api,esc,current,prefix+'/rankings','孩子的排行榜');
         const handwritingRoot=document.createElement('section');root.append(handwritingRoot);
@@ -100,18 +104,21 @@
         }catch(e){fail(root.querySelector('#admin-overview'),e);}
       }
       async function members(){
+        clearPomodoro();
         const seq=++view;studentView++;selected('members');body.innerHTML='<p role="status">正在查询会员…</p>';
         try{const data=await api('/admin/members?'+new URLSearchParams({q:query,role,page:memberPage}));if(!valid()||seq!==view)return;
           body.innerHTML=`<section class="panel admin-data-panel"><form id="member-search" class="actions filters"><label>用户名或称呼<input name="q" maxlength="40" value="${esc(query)}" placeholder="搜索会员"></label><label>身份<select name="role">${Object.entries({'':'全部身份',...roles}).map(([key,label])=>`<option value="${key}" ${key===role?'selected':''}>${label}</option>`).join('')}</select></label><button type="submit" class="primary">查询</button><button type="button" data-reset-search>重置</button></form><div class="admin-table-heading"><h2>注册会员</h2><span class="muted">共 ${Number(data.total)} 位会员</span></div>${table(['会员','身份','注册时间','掌握项数','关联人数'],data.rows.map(m=>`<tr><td>${memberButton(m.id,m.displayName)}<br><small>${esc(m.username)}</small></td><td><span class="badge">${roles[m.role]}</span></td><td>${date(m.createdAt)}</td><td>${m.mastered===null?'尚无快照':m.mastered}</td><td>${m.connections}</td></tr>`))}${pager(data,'members')}<p class="muted admin-table-note">掌握项数来自最近一天的三科快照；没有快照时不推算历史。</p></section>`;
         }catch(e){if(seq===view)fail(body,e);}
       }
       async function ledger(){
+        clearPomodoro();
         const seq=++view;studentView++;selected('ledger');body.innerHTML='<p role="status">正在读取核销账本…</p>';
         try{const data=await api('/admin/redemptions?'+new URLSearchParams({page:ledgerPage,student:filterStudent,parent:filterParent}));if(!valid()||seq!==view)return;
           body.innerHTML=`<section class="panel"><h2>家长核销确认账本</h2><p class="muted">仅统计已登录并绑定的家长确认。未经确认的设备记录请进入学生详情查看。</p>${filterStudent||filterParent?'<p>当前按所选会员筛选 <button data-clear-filter>查看全站账本</button></p>':''}${ledgerTable(data.rows,true)}${pager(data,'ledger')}</section>`;
         }catch(e){if(seq===view)fail(body,e);}
       }
       async function member(id){
+        clearPomodoro();
         const seq=++view;studentView++;body.innerHTML='<p role="status">正在读取会员详情…</p>';
         try{const data=await api('/admin/members/'+id);if(!valid()||seq!==view)return;
           const m=data.member,relations=m.role==='Student'?data.parents:data.children;
@@ -227,6 +234,6 @@
       });
       await Promise.all([overview(),members()]);
     }
-    return {admin,student,dispose(){disposed=true;view++;studentView++;controller.abort();}};
+    return {admin,student,dispose(){disposed=true;view++;studentView++;clearPomodoro();controller.abort();}};
   }};
 })();

@@ -9,34 +9,22 @@
         'My best friend 用外貌、品质和具体事例介绍朋友。Betty 乐于助人、耐心倾听；Max 幽默、精力充沛，并鼓励朋友坚持。',
         '不要只堆形容词：先说品质，再给证据。help sb with sth 帮某人做某事；make sb laugh 使某人发笑。',
         '写作顺序：人物与外貌 → 品质及事例 → 对友谊的感受。下列例句为原创。'
-      ],'My friend is patient. She listens to me when I feel worried.（我的朋友很有耐心。担心时，她会听我倾诉。）',[
-        q('哪项最能作为“乐于助人”的证据？','She helps me with my schoolwork.|She has long hair.|She is tall.','帮助别人完成学业能体现乐于助人，外貌不能证明品质。'),
-        q('He often tells jokes and makes us ___.','laugh|to laugh|laughing','make sb do sth：主动语态中用不带to的不定式。'),
-        q('介绍好朋友，较合理的段落顺序是？','外貌→品质及事例→感受|感受→无关新闻→姓名|只列身高和年龄','品质需要事例支持，结尾表达友谊的意义。')]),
+      ],'My friend is patient. She listens to me when I feel worried.（我的朋友很有耐心。担心时，她会听我倾诉。）',[]),
       l('forms','语法：形容词比较级与最高级的构成','12–13',[
         '多数短形容词加-er/-est：tall→taller→tallest；以e结尾加-r/-st：nice→nicer→nicest。',
         '辅音字母+y结尾：happy→happier→happiest；重读闭音节末尾为单个辅音字母时常双写：big→bigger→biggest。',
         '多音节通常用more/most：more careful。特殊变化：good/well→better→best；bad/ill→worse→worst。不要叠加more和-er。'
-      ],'This box is bigger, but that one is the biggest.（这个盒子更大，但那个最大。）',[
-        q('happy 的比较级是？','happier|happyer|more happier','辅音字母+y结尾，变y为i再加-er。'),
-        q('big 的最高级是？','biggest|bigest|most bigger','双写g后加-est。'),
-        q('Which is ___, this book or that one?（更有趣）','more interesting|interestinger|most interesting','两者比较用比较级，多音节用more。')]),
+      ],'This box is bigger, but that one is the biggest.（这个盒子更大，但那个最大。）',[]),
       l('comparison','语法：比较范围和句型','12–13',[
         'A + be + 比较级 + than + B 比较两者。用much/a little等修饰比较级，不能用very直接修饰比较级。',
         '在某个范围内比较三者或以上，用the + 最高级，常配in our class或of the three。',
         'one of the + 最高级 + 复数名词表示“最……之一”；同类相比，避免把人的头发与人直接比较。'
-      ],'Her hair is longer than mine. She is one of the kindest students.（她的头发比我的长。她是最善良的学生之一。）',[
-        q('Of the three boys, Ben is ___.','the tallest|taller|tall','三人范围中用最高级，通常加the。'),
-        q('This bag is ___ heavier than that one.','much|very|most','much可以修饰比较级；very不可以直接修饰比较级。'),
-        q('She is one of the most helpful ___.','students|student|a student','one of后接复数名词。')]),
+      ],'Her hair is longer than mine. She is one of the kindest students.（她的头发比我的长。她是最善良的学生之一。）',[]),
       l('suffixes','词汇运用：-ful / -less 与人物描写','14–18',[
         '-ful常表示“充满……的”：careful细心的、helpful有帮助的；-less常表示“缺少……的”：careless粗心的、hopeless无望的。',
         'bored描述人的感受，boring描述令人厌烦的人或事物：I feel bored because the film is boring。',
         'be ready to do sth 乐意做某事；keep secrets 保密；get along with sb 与某人和睦相处。'
-      ],'A helpful friend keeps my secrets and encourages me.（乐于助人的朋友替我保密并鼓励我。）',[
-        q('care 加哪个后缀可以表示“粗心的”？','-less|-ful|-er','careless表示粗心的，careful表示细心的。'),
-        q('The long film is ___, and I feel bored.','boring|bored|bore','事物令人厌烦用boring；人的感受用bored。'),
-        q('She is always ready ___ others.','to help|helping|help','be ready to do sth。')])
+      ],'A helpful friend keeps my secrets and encourages me.（乐于助人的朋友替我保密并鼓励我。）',[])
     ],
     2:[
       l('reading','阅读：比较不同的校园生活','22–25',[
@@ -375,10 +363,13 @@
 };
   for (const lessons of Object.values(window.GrowingEnglishLessons)) for (const lesson of lessons) {
     const pitfall = pitfalls[lesson.id];
-    if (!lesson.title.startsWith("语法：") || !pitfall) continue;
+    if (window.GrowingEnglishLessons[1].includes(lesson) || !lesson.title.startsWith("语法：") || !pitfall) continue;
     lesson.pitfall = pitfall;
     lesson.legacyQuestionCount = lesson.questions.length;
     lesson.questions.push(q("【必考坑】" + pitfall.prompt, pitfall.choices, pitfall.rule));
   }
 
+  // A missing trial asset must leave this unit empty, never revive the old quiz.
+  for(const lesson of window.GrowingEnglishLessons[1]){lesson.questions=[];lesson.bankRevision='jiangnanhui-trial-20261130-v1';delete lesson.legacyQuestionCount;}
+  window.GrowingTrialEnglishBank?.installLessons(window.GrowingEnglishLessons[1]);
 })();

@@ -4,17 +4,63 @@ const id='11111111-1111-4111-8111-111111111111',key='growing-diagnosis-year8-v1:
 async function setup(records={},server=[]){
  const data=new Map(Object.entries(records)),events=new Map(),timers=new Set(),calls=[],navigations=[];let reloads=0,fetcher=async()=>Response.json(server);
  data.set('growing-cloud-session-v1',JSON.stringify({token:'fixture',user:{id,role:'Student',roleSelectionRequired:false}}));data.set('growing-cloud-binding-v1',id);
- const ok=value=>JSON.stringify({ok:true,value}),context={URL,URLSearchParams,Request,Response,Headers,AbortController,TextEncoder,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}},console,
+ const ok=value=>JSON.stringify({ok:true,value}),context={crypto:require('node:crypto').webcrypto,URL,URLSearchParams,Request,Response,Headers,AbortController,TextEncoder,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}},console,
   setTimeout(fn,ms){const timer=setTimeout(fn,ms);timers.add(timer);return timer;},clearTimeout:timer=>{timers.delete(timer);clearTimeout(timer);},setInterval(){},
   location:{pathname:'/assets/web/app-design/math-course.html',href:'https://appassets.androidplatform.net/assets/web/app-design/math-course.html',origin:'https://appassets.androidplatform.net',reload(){reloads++;},replace(url){navigations.push(url);}},
   document:{hidden:false,addEventListener(){}},addEventListener(type,fn){events.set(type,fn);},dispatchEvent(event){events.get(event.type)?.(event);},
   fetch:async(url,options)=>{calls.push({url,options});return fetcher(url,options);},
   GrowingNative:{cloudApiUrl:()=> 'https://learn.test',get:k=>ok(data.get(k)??null),put:(k,v)=>{data.set(k,v);return ok();},remove:k=>{data.delete(k);return ok();},keys:()=>ok([...data.keys()]),identityAccount:()=>id}};
  context.window=context;context.top=context;vm.createContext(context);
- for(const p of ['app/src/main/assets/bootstrap.js','platform-web/sync-core.js','platform-web/cloud-agent.js'])vm.runInContext(source(p),context);
+ for(const p of ['app/src/main/assets/bootstrap.js','platform-web/sync-core.js','platform-web/pomodoro-sync.js','platform-web/cloud-agent.js'])vm.runInContext(source(p),context);
  await new Promise(resolve=>setImmediate(resolve));
  return {context,data,calls,navigations,get reloads(){return reloads;},setServer(fn){fetcher=fn;},close(){for(const timer of timers)clearTimeout(timer);}};
 }
+
+const pomKey='growing-math-lessons-v1',outboxKey='growing-pomodoro-outbox-v1:'+id;
+const pomDoc=JSON.stringify({pomodoro:{'math-8a-01':{rounds:[{id:'round-1',phase:'finished',createdAt:1000,lastAt:2000,elapsedMs:1000,items:[]}]}}});
+test('native independent flush posts rounds and exposes acknowledged status',async()=>{
+ const s=await setup();try{
+  s.context.localStorage.setItem(pomKey,pomDoc);
+  s.setServer(async(url,options)=>{assert.ok(url.endsWith('/student/pomodoros'));assert.equal(options.method,'POST');assert.equal(JSON.parse(options.body).records[0].round.id,'round-1');return Response.json({accepted:['math-8a-01/round-1']});});
+  assert.equal(await s.context.GrowingPomodoroFlush(),true);assert.equal(s.context.GrowingPomodoroSyncStatus.pending,0);assert.ok(s.context.GrowingPomodoroSyncStatus.lastSyncedAt);
+ }finally{s.close();}
+});
+test('native late pomodoro acknowledgement cannot alter an old account queue',async()=>{
+ const s=await setup();try{
+  s.context.localStorage.setItem(pomKey,pomDoc);let finish,started;const ready=new Promise(resolve=>started=resolve);
+  s.setServer(()=>{started();return new Promise(resolve=>finish=resolve);});const pending=s.context.GrowingPomodoroFlush();await ready;
+  const before=s.data.get(outboxKey);s.data.set('growing-cloud-session-v1',JSON.stringify({token:'new',user:{id:'another',role:'Student'}}));
+  finish(Response.json({accepted:['math-8a-01/round-1']}));assert.equal(await pending,false);assert.equal(s.data.get(outboxKey),before);
+ }finally{s.close();}
+});
+test('native deletion and clear retain independently captured rounds',async()=>{
+ const s=await setup();try{
+  s.context.localStorage.setItem(pomKey,pomDoc);
+  assert.equal(JSON.parse(s.data.get(outboxKey)).pending['math-8a-01/round-1'].round.id,'round-1');
+  s.context.localStorage.removeItem(pomKey);assert.equal(Object.keys(JSON.parse(s.data.get(outboxKey)).pending).length,1);
+  s.context.localStorage.clear();assert.equal(s.data.has(outboxKey),true);assert.equal(s.data.has(pomKey),false);
+ }finally{s.close();}
+});
+test('native cloud overwrite captures rounds first and capture failure blocks replacement',async()=>{
+ const s=await setup();try{
+  s.data.set(pomKey,pomDoc);s.setServer(async(url)=>url.endsWith('/student/pomodoros')?Response.json({accepted:[]}):Response.json([{key:pomKey,value:null,revision:2}]));
+  assert.equal(await s.context.GrowingCloudFlush(),true);assert.equal(s.data.has(pomKey),false);assert.equal(Object.keys(JSON.parse(s.data.get(outboxKey)).pending).length,1);
+  s.data.set(pomKey,pomDoc);s.data.set(outboxKey,'{broken');s.setServer(async()=>Response.json([{key:pomKey,value:null,revision:3}]));assert.equal(await s.context.GrowingCloudFlush(),false);assert.equal(s.data.get(pomKey),pomDoc);
+ }finally{s.close();}
+});
+test('native learning and course sync continue while the supplemental upload stalls or fails',async()=>{
+ const s=await setup();try{
+  let release,started;const ready=new Promise(resolve=>started=resolve);
+  s.setServer(async url=>url.endsWith('/student/pomodoros')?(started(),new Promise(resolve=>release=resolve)):Response.json([{key:pomKey,value:pomDoc,revision:1}]));
+  s.context.localStorage.setItem(pomKey,pomDoc);
+  assert.equal(await s.context.GrowingCloudFlush(),true);await ready;
+  assert.doesNotThrow(()=>s.context.localStorage.setItem(key,JSON.stringify({draft:'still learning'})));
+  assert.equal(JSON.parse(s.data.get(key)).draft,'still learning');
+  release(Response.json({error:'Expired'},{status:401}));await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(s.navigations,[]);assert.equal(s.data.has('growing-cloud-session-v1'),true);
+  assert.equal(Object.keys(JSON.parse(s.data.get(outboxKey)).pending).length,1);
+ }finally{s.close();}
+});
 test('native background pulls cloud records, invalidates stale page writes, and keeps device keys',async()=>{
  const local=JSON.stringify({draft:'local'}),cloud=JSON.stringify({draft:'cloud'});
  const s=await setup({[key]:local,'growing-course-ai-v1':'personal-only'},[{key,value:cloud,revision:2}]);

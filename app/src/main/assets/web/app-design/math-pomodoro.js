@@ -19,7 +19,7 @@
   function checkPlanMetadata(value) {
     check(value.reviewQuestions === undefined || object(value.reviewQuestions) &&
       Object.keys(value.reviewQuestions).length <= 200 && Object.entries(value.reviewQuestions).every(function (entry) {
-        return text(entry[0]) && ids(entry[1], 10, true);
+        return text(entry[0]) && ids(entry[1], 10, !String(value.planId || '').includes(':source1:'));
       }), '番茄复习题安排格式错误');
     check(value.skippedLearn === undefined || ids(value.skippedLearn, 200, false), '番茄讲解安排格式错误');
   }

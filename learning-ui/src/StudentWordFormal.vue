@@ -41,6 +41,17 @@ function beforeinput(event){
  if(!['insertLineBreak','insertParagraph'].includes(event.inputType)||event.isComposing||composing)return;
  event.preventDefault();submit();
 }
+async function submitOral(){
+ if(submitting||composing||blocked.value||m.value.busy||m.value.completed||!m.value.run?.draft?.trim())return;
+ submitting=true;requestCancelled.value=false;
+ try{await a.gradeOral();}finally{await nextTick();submitting=false;}
+}
+function oralKeydown(event){
+ if(event.key!=='Enter'||event.shiftKey||event.ctrlKey||event.altKey||event.metaKey)return;
+ if(event.isComposing||composing||event.keyCode===229)return;
+ event.preventDefault();
+ if(!event.repeat)submitOral();
+}
 watch([()=>m.value.stage,()=>m.value.word.id,()=>blocked.value],focusInput,{immediate:true});
 </script>
 <template>
@@ -57,8 +68,8 @@ watch([()=>m.value.stage,()=>m.value.word.id,()=>blocked.value],focusInput,{imme
   </template>
   <template v-else>
    <h2 lang="en">{{ m.word.word }}<EnglishPomodoroMarker :target="wordTarget" :paused="pomodoroPaused"/></h2>
-   <form @submit.prevent="requestCancelled=false;a.gradeOral()">
-    <label for="formal-oral">词义和词类描述</label><textarea id="formal-oral" :value="m.run.draft" rows="4" maxlength="2000" placeholder="先写词类，再写简短词义；多词类分行填写。" required :disabled="m.busy||blocked" :readonly="m.completed" @input="a.oralDraft($event.target.value)"></textarea>
+   <form @submit.prevent="submitOral">
+    <label for="formal-oral">词义和词类描述</label><textarea id="formal-oral" :value="m.run.draft" rows="4" maxlength="2000" enterkeyhint="send" placeholder="先写词类，再写简短词义；Shift+回车换行。" required :disabled="m.busy||blocked" :readonly="m.completed" @input="a.oralDraft($event.target.value)" @keydown="oralKeydown" @compositionstart="composing=true" @compositionend="composing=false"></textarea>
     <div class="formal-actions"><ActionFeedbackButton :cancelled="requestCancelled" class="formal-primary" type="primary" native-type="submit" :disabled="m.busy||m.completed||blocked" :loading="m.busy" :result-key="m.oralSaved?m.run.oral?.at:undefined" :context-key="m.word.id" :failed="blocked" loading-text="正在评阅…" success-text="已评阅" retry-text="重新提交">提交</ActionFeedbackButton><button v-if="m.busy" type="button" @click="requestCancelled=true;a.cancel()">取消等待</button></div>
    </form>
    <section v-if="m.run.oral" aria-label="批改结果"><p>拼写：<span class="mark-ok">✓</span> 词义：<span :class="m.run.oral.meaningStatus==='unconfirmed'?'mark-pending':m.run.oral.meaningPassed?'mark-ok':'mark-bad'">{{ m.run.oral.meaningStatus==='unconfirmed'?'待确认':m.run.oral.meaningPassed?'✓':'✗' }}</span> 词类：<span :class="m.run.oral.posPassed?'mark-ok':'mark-bad'">{{ m.run.oral.posPassed?'✓':'✗' }}</span></p><p v-if="m.run.oral.feedback&&!(m.run.oral.meaningPassed&&m.run.oral.posPassed)" class="mark-bad">{{ m.run.oral.feedback }}</p><ul><li v-for="(error,i) in m.run.oral.errors" :key="i" class="mark-bad">{{ error }}</li></ul><div class="formal-actions"><button v-if="!m.oralSaved||oralPassed&&!m.completed" type="button" @click="a.retryOralSave()">重试保存</button><button type="button" :disabled="m.busy||blocked||!m.oralSaved||oralPassed&&!m.completed" @click="a.nextWord()">{{ nextLabel }}</button><button type="button" :disabled="blocked" @click="a.navigate('word')">返回词条</button></div></section>

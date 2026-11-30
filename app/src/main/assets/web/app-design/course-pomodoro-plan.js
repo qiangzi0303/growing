@@ -20,6 +20,7 @@
   if(!['math','physics'].includes(subject))throw Error('番茄计划暂不支持此学科');
   if(!chapter||!chapter.id?.startsWith(subject+'-')||!Array.isArray(chapter.nodes)||!chapter.nodes.length||typeof questionsForNode!=='function')throw Error('单元内容未完整加载，暂不能安排番茄');
   if(chapter.nodes.some(n=>!n.id||!n.title)||new Set(chapter.nodes.map(n=>n.id)).size!==chapter.nodes.length)throw Error('单元知识点信息不完整');
+  if(!legacy&&(chapter.bankRevision||chapter.nodes.some(n=>questionsForNode(n,subject)?.[0]?.bankRevision)))return sourcePlans(chapter,questionsForNode);
   const nodes=order(chapter),byId=new Map(nodes.map(n=>[n.id,n])),bank=new Map(),allIds=new Set(),work=[];
   const task=(kind,n,title,goal,tab,questionIds,minutes)=>({kind,nodeId:n.id,title,goal,tab,questionIds,minutes});
   const questionMinutes=q=>q.type==='solution'?(q.level==='comprehensive'?(legacy?10:8):(legacy?8:6)):q.level==='improved'?(legacy?3:2):(legacy?2:1);
@@ -96,6 +97,22 @@
    }
    if(tasks.length)push(tasks,true);
   }
+  return plans;
+ }
+ function sourcePlans(chapter,questionsForNode){
+  const nodes=order(chapter),work=[],plans=[];
+  for(const n of nodes){
+   const qs=questionsForNode(n);if(!chapter.variableCount&&qs.length!==10||qs.some(q=>!Number.isFinite(q.minutes)||q.minutes<=0||q.minutes>20))throw Error('原资料题量或预计用时不完整');
+   work.push({nodeId:n.id,kind:'learn',tab:'learn',title:'理解 · '+n.title,goal:'阅读讲解，说明条件与方法。',questionIds:[],minutes:8});
+   work.push({nodeId:n.id,kind:'recall',tab:'recall',title:'复述 · '+n.title,goal:'独立复述并用例子说明，有效评分至少 8 分。',questionIds:[],minutes:3});
+   qs.forEach((q,i)=>work.push({nodeId:n.id,kind:'practice',tab:'practice',title:n.title+' · 第 '+(i+1)+' 题',goal:'完成本题，保留步骤并检查答案。未做完保存后顺延。',questionIds:[q.id],minutes:q.minutes}));
+  }
+  function push(tasks,title,recap=false){const id=chapter.id+':source1:'+(plans.length+1);plans.push({id,title,goal:recap?'20 分钟复习已学知识点，预留 5 分钟订正。':'约 5 分钟复习，再按预计用时推进学习与练习。',minutes:25,recap,tasks:tasks.map((t,i)=>({...t,id:id+':task:'+(i+1),planId:id}))});}
+  const review=(nodeId,minutes)=>({nodeId,kind:'review',tab:'practice',title:'错题优先复习',goal:'独立作答本轮固定题组。未做完保留答案，不记为错题。',questionIds:[],minutes});
+  while(work.length){const first=work[0],tasks=[review(first.nodeId,5)];let used=5;while(work.length&&used+work[0].minutes<=25){const t=work.shift();tasks.push(t);used+=t.minutes;}if(tasks.length===1)throw Error('单题预计用时超出本轮预算');push(tasks,nodes.find(n=>n.id===first.nodeId).title);}
+  // Dedicated 20-minute review rounds prevent longer mistakes from being starved
+  // by five-minute reviews; the final five minutes are reserved for corrections.
+  for(const n of nodes)push([review(n.id,20),{nodeId:n.id,kind:'review',tab:'learn',title:'核对与订正',goal:'核对本轮错误，记录需要重新独立完成的题目。',questionIds:[],minutes:5,correction:true}],'专项复习 · '+n.title,true);
   return plans;
  }
  return {build};

@@ -10,6 +10,11 @@
   window.addEventListener('growing:settings-closed',()=>{if(user)consoleBack();});
   let saveTimer,saveAgain=false,cloudReady=false,restoring=false;
   const courseStores=new Map();
+  let trialServerVersion=null;
+  const trialClient=window.GrowingTrialQuestionClient?.create({reset:window.GrowingTrialQuestionReset,
+    installedVersion:()=>window.GrowingTrialQuestionManifest?.ready?window.GrowingTrialQuestionManifest.version:null,
+    installedManifest:()=>window.GrowingTrialQuestionManifest,activeVersion:()=>trialServerVersion,
+    identity:()=>user?{id:user.id,role:user.role,generation}:null,storage:()=>storage()});
   function queueSave(){
     if(user?.role!=='Student')return;
     clearTimeout(saveTimer);saveTimer=setTimeout(sync,400);
@@ -20,14 +25,14 @@
   const ui=()=>window.GrowingStudentPlatform;
   function paperCanLeave(root){const handle=root?.__studentPapers;if(!handle?.canLeave||handle.canLeave())return true;hint('本次原稿尚未保存，请先在工作台保存后再返回。');return false;}
   function papersCanLeave(){return ['#photo-content','#photo-bank-page','#question-bank-page'].every(selector=>paperCanLeave($(selector)));}
-  function clearAiConfig(){window.GrowingCourseAI?.clear?.();try{$('#course')?.contentWindow?.GrowingCourseAI?.clear?.();}catch{}}
+  function clearAiConfig(){window.GrowingCourseAI?.clear?.();window.GrowingPomodoroSyncStatus=null;window.GrowingPomodoroFlush=null;window.dispatchEvent(new CustomEvent('growing:pomodoro-sync',{detail:null}));try{$('#course')?.contentWindow?.GrowingCourseAI?.clear?.();}catch{}}
   function disposeMain(){ui()?.dispose($('#app'));}
   async function authenticate(values){
     const attempt=++authAttempt,mode=authMode;
     const operation=authPending.catch(()=>{}).then(async()=>{if(attempt!==authAttempt)return;const result=await api('/auth/'+mode,{method:'POST',body:JSON.stringify(values)});if(attempt!==authAttempt){await api('/auth/logout',{method:'POST'});return;}if(isNative)token=result.token;await enter(result.user);});authPending=operation;return operation;
   }
   async function confirmRole(values){const version=generation;if(!['Student','Parent'].includes(values.role))throw Error('请选择学生或家长。');if(!native?.confirmCloudSession)checkNativeBinding({...user,role:values.role});const profile=await api('/auth/role',{method:'POST',body:JSON.stringify({role:values.role})});if(version===generation)await enter(profile);}
-  async function logout(){if(!papersCanLeave())return;authAttempt++;if(user?.role==='Student'&&!await sync())throw Error('暂时无法退出，请检查网络后重试。');await api('/auth/logout',{method:'POST'});generation++;clearAiConfig();clearInterval(timer);clearTimeout(saveTimer);user=null;token='';raw.removeItem(sessionKey);if(native?.logout){native.logout();return;}auth();hint('已退出云账号。');}
+  async function logout(){if(!papersCanLeave())return;authAttempt++;if(user?.role==='Student'&&!await sync())throw Error('暂时无法退出，请检查网络后重试。');await api('/auth/logout',{method:'POST'});management?.dispose();management=null;generation++;clearAiConfig();clearInterval(timer);clearTimeout(saveTimer);user=null;token='';raw.removeItem(sessionKey);if(native?.logout){native.logout();return;}auth();hint('已退出云账号。');}
   function removeStudentNav(){if(studentNav){ui()?.dispose(studentNav);studentNav.remove();studentNav=null;studentNavModel=null;}if(ui())ui().navigationActive=false;const bar=$('.bar');if(bar)bar.style.display='';}
   async function showStudentNav(){
     if(user?.role!=='Student'||needsRole(user)||!ui())return;const version=generation,id=user.id;removeStudentNav();const active=()=>{if(user?.id!==id||generation!==version)throw Error('账号已切换，请重新打开菜单。');};
@@ -95,7 +100,7 @@
     const response=await fetch(base+'/api'+path,{...options,keepalive:!options.body||new TextEncoder().encode(options.body).length<60000,signal:controller.signal,credentials:isNative?'omit':'same-origin',headers:{'Content-Type':'application/json','X-Growing-Client':'1',...(token?{Authorization:'Bearer '+token}:{}),...options.headers}});
     if(response.status===204)return null;
     const text=await response.text();let result;try{result=text?JSON.parse(text):null;}catch{throw Error('服务返回格式不正确，请检查站点地址。');}
-    if(!response.ok){const error=Error(result?.error||(response.status===401?'云登录已失效，请重新登录。':response.status===403?'当前账号没有权限。':'请求未完成（'+response.status+'）'));error.status=response.status;error.current=result?.current;if(response.status===401&&user&&generation===requestGeneration&&user.id===requestUserId&&token===requestToken){generation++;clearAiConfig();clearInterval(timer);clearTimeout(saveTimer);user=null;token='';raw.removeItem(sessionKey);auth();hint(error.message);}throw error;}
+    if(!response.ok){const error=Error(result?.error||(response.status===401?'云登录已失效，请重新登录。':response.status===403?'当前账号没有权限。':'请求未完成（'+response.status+'）'));error.status=response.status;error.current=result?.current;if(response.status===401&&!options.background&&user&&generation===requestGeneration&&user.id===requestUserId&&token===requestToken){generation++;clearAiConfig();clearInterval(timer);clearTimeout(saveTimer);user=null;token='';raw.removeItem(sessionKey);auth();hint(error.message);}throw error;}
     return result;
     })()]);}catch(error){if(error instanceof TypeError)throw Error('无法连接云服务，请检查网络后重试。');throw error;}
     finally{clearTimeout(timeout);options.signal?.removeEventListener('abort',abort);}
@@ -103,12 +108,33 @@
   const prefix=()=>user.role==='Admin'?'growing-admin-preview:'+user.id+':':isNative?'':'growing-user:'+user.id+':';
   const keys=()=>{const result=[];for(let i=0;i<raw.length;i++){const key=raw.key(i);if(key?.startsWith(prefix())){const name=key.slice(prefix().length);if(GrowingSync.allowed(name))result.push(name);}}return result;};
   const get=key=>raw.getItem(prefix()+key);
+  let pomodoroQueue=null,pomodoroSession='';
+  function pomodoros(){
+    if(user?.role!=='Student'||needsRole(user))return null;
+    const id=user.id,version=generation,identity=id+':'+version;
+    if(pomodoroSession===identity)return pomodoroQueue;
+    if(!window.GrowingPomodoroSync)throw Error('番茄同步组件未加载，请刷新页面。');
+    const active=()=>user?.id===id&&generation===version;
+    const publish=status=>{if(active()){window.GrowingPomodoroSyncStatus=status;window.dispatchEvent(new CustomEvent('growing:pomodoro-sync',{detail:status}));}};
+    pomodoroQueue=window.GrowingPomodoroSync.create({storage:raw,accountId:id,active,
+      send:records=>api('/student/pomodoros',{method:'POST',body:JSON.stringify({records}),background:true}),onChange:publish});
+    pomodoroSession=identity;
+    const queue=pomodoroQueue;
+    window.GrowingPomodoroFlush=()=>active()&&queue.scan(keys().map(key=>[key,get(key)]))?queue.flush():Promise.resolve(false);
+    publish(queue.status());return queue;
+  }
+  function capturePomodoro(key,value){
+    try{const queue=pomodoros();return !queue||queue.capture(key,value);}catch{return false;}
+  }
   function put(key,value){
+    if(!restoring&&GrowingSync.allowed(key)&&!capturePomodoro(key,get(key))&&value===null)throw Error('番茄记录尚未安全保存，暂不能清除课程。');
     if(!restoring&&(cloudReady||get(key)===null)&&GrowingSync.allowed(key)){const meta=currentMeta();if(!meta[key]){meta[key]={value:null,revision:0};setMeta(meta);}}
-    if(value===null)raw.removeItem(prefix()+key);else raw.setItem(prefix()+key,value);if(!restoring&&GrowingSync.allowed(key))queueSave();
+    if(value===null)raw.removeItem(prefix()+key);else raw.setItem(prefix()+key,value);
+    if(!restoring&&GrowingSync.allowed(key)){capturePomodoro(key,value);queueSave();}
   }
   function pull(key,value){
     const previous=get(key);
+    if(!capturePomodoro(key,previous))throw Error('番茄记录尚未安全保存，暂停覆盖');
     if(GrowingSync.clean(key,previous)!==value)for(const record of courseStores.values())if(record.keys.has(key))record.stale=true;
     restoring=true;try{put(key,GrowingSync.restore(key,value,previous));}finally{restoring=false;}
   }
@@ -129,6 +155,13 @@
     if(syncing){saveAgain=true;return false;}
     const version=generation,id=user.id;syncing=true;
     try{
+      if(trialClient&&window.GrowingTrialQuestionManifest?.ready){
+        trialServerVersion=(await api('/student/trial-questions')).version;
+        if(version!==generation||user?.id!==id)return false;
+        const prepared=trialClient.prepare();
+        if(prepared.changed)for(const view of courseStores.values())view.stale=true;
+      }
+      try{const queue=pomodoros();if(queue){queue.scan(keys().map(key=>[key,get(key)]));void queue.flush();}}catch{/* Supplementary uploads must not block course saves. */}
       const rows=await api('/student/state');if(version!==generation)return;
       const remote=Object.fromEntries(rows.map(r=>[r.key,r])),local=Object.fromEntries(keys().map(k=>[k,GrowingSync.clean(k,get(k))])),meta=currentMeta();
       for(const action of GrowingSync.plan(local,remote,meta)){
@@ -332,7 +365,7 @@
   window.addEventListener('popstate',questionBankRoute);
   window.addEventListener('hashchange',()=>{if(!isNative&&!user){authMode=location.hash==='#register'?'register':'login';auth();return;}questionBankRoute();if(location.hash==='#my-papers'&&user&&!needsRole(user))enter(user,'my-papers').catch(error=>hint(error.message));});
   function hideRankings(){const root=$('#student-rankings');if(root)ui()?.dispose(root);const heading=$('.ranking-dialog-heading');if(heading)heading.style.display='';$('#my-rankings').hidden=true;$('#rankings-dialog').close();$('#rankings-content').replaceChildren();}
-  function auth(){authAttempt++;disposeMain();removeStudentNav();document.body.classList.remove('admin-console');clearInterval(timer);hideRankings();courseTrail.length=0;$('#console-return').hidden=true;$('#account-menu').hidden=true;$('#account-menu').open=false;$('#photo-dialog').close();$('#download-apk').hidden=isNative;$('#question-bank').hidden=true;$('#logout').hidden=true;$('#settings').hidden=true;$('#learning-reports').hidden=true;$('#admin-navigation').hidden=true;$('#identity').textContent='PC · 手机网页 · Android';
+  function auth(){authAttempt++;management?.dispose();management=null;disposeMain();removeStudentNav();document.body.classList.remove('admin-console');clearInterval(timer);hideRankings();courseTrail.length=0;$('#console-return').hidden=true;$('#account-menu').hidden=true;$('#account-menu').open=false;$('#photo-dialog').close();$('#download-apk').hidden=isNative;$('#question-bank').hidden=true;$('#logout').hidden=true;$('#settings').hidden=true;$('#learning-reports').hidden=true;$('#admin-navigation').hidden=true;$('#identity').textContent='PC · 手机网页 · Android';
     questionBankPage=null;window.GrowingDuckCourse?.reset();
     if(isNative&&!base){$('#app').innerHTML='<section class="panel"><h1>服务尚未配置</h1><p>请配置服务端 HTTPS 地址后登录账号。</p></section>';return;}
     $('#app').innerHTML=`<section class="panel auth"><p class="muted">逆流 · 学习与陪伴</p><h1>${authMode==='login'?'欢迎回来':'创建云账号'}</h1><p>学生继续学习，家长看见进步。</p><form id="auth"><label>用户名<input name="username" autocomplete="username" minlength="2" maxlength="24" required></label><label>密码<input name="password" type="password" autocomplete="${authMode==='login'?'current-password':'new-password'}" minlength="8" maxlength="128" required></label>${authMode==='register'?'<label>称呼<input name="displayName" maxlength="40" required></label><label>身份<select name="role" required><option value="" selected disabled>请选择身份</option><option value="Student">我是学生</option><option value="Parent">我是家长</option></select></label>':''}${isNative&&authMode==='register'?'<label><input name="consent" type="checkbox" style="display:inline;width:auto" required> 同意登录云账号；学生身份将关联本机学习记录（AI 密钥不上传）</label>':''}<button class="primary" type="submit">${authMode==='login'?'登录':'注册并登录'}</button></form><p><button id="switch-auth">${authMode==='login'?'还没有云账号？注册':'已有云账号？登录'}</button></p><p class="muted">使用云账号和密码登录。本机记录和 AI 密钥保留，切换账号后学习记录分别保存。</p></section>`;

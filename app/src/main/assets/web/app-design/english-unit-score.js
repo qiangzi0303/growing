@@ -14,6 +14,7 @@
   return grades.sort((a,b)=>gradeScore(b)-gradeScore(a)||Number(!b.criticalErrors.length)-Number(!a.criticalErrors.length))[0];
  }
  function validQuiz(lesson,record){
+  if(lesson.bankRevision&&(record?.bankRevision!==lesson.bankRevision||JSON.stringify(record.questionIds)!==JSON.stringify(lesson.questionIds||array(lesson.questions).map(q=>q.id))))return false;
   const expected=lesson.answers||array(lesson.questions).map(q=>q.answer);
   return expected.length>0&&['three-correct','three-question-attempt'].includes(record?.protocol)&&Array.isArray(record.answers)&&(record.answers.length===expected.length||record.answers.length===lesson.legacyQuestionCount)&&record.answers.length>0&&record.answers.every(a=>typeof a==='string'&&a.trim().length>0);
  }
@@ -24,7 +25,7 @@
   return record.answers.reduce((n,a,i)=>n+Number(a===expected[i]),0)/record.answers.length*3;
  }
  function bestQuiz(lesson,record,attempt){
-  return [record,record?.bestQuiz,attempt].filter(Boolean).sort((a,b)=>quizCorrect(lesson,b)-quizCorrect(lesson,a))[0];
+  return [record,record?.bestQuiz,attempt].filter(r=>r&&(!lesson.bankRevision||validQuiz(lesson,r))).sort((a,b)=>quizCorrect(lesson,b)-quizCorrect(lesson,a))[0];
  }
  function lessonResult(lesson,state,legacy){
   const r=state.feynman?.[lesson.id]||{},grades=[r.bestFeynman,...array(r.attempts)].filter(validGrade);
@@ -49,6 +50,7 @@
   return lessons.some(l=>Object.entries(state.pointPractice?.[l.id]||{}).some(([point,r])=>
    r?.version===1&&Number.isInteger(r.index)&&r.index>=0&&r.index<10&&r.answers&&typeof r.answers==='object'&&!Array.isArray(r.answers)&&
    Object.entries(r.answers).some(([id,a])=>{
+    if(l.bankRevision){const ids=l.pointQuestionIds?.[point]||[];return r.bankRevision===l.bankRevision&&r.questionSet===l.bankRevision&&JSON.stringify(r.questionIds)===JSON.stringify(ids)&&ids.includes(id)&&a?.checked===true&&(Array.isArray(a.texts)&&a.texts.length>0&&a.texts.every(t=>typeof t==='string'&&t.trim().length>0&&t.length<=160)||Number.isInteger(a.choice)&&a.choice>=0&&a.choice<4);}
     const fill=id.match(/^(.*)-fill-v1-(6|7|8|9|10)$/);
     if(fill)return r.questionSet==='mixed-fill-v1'&&(fill[1]===l.id+'-'+point||fill[1].endsWith('-'+l.id+'-'+point))&&a?.checked===true&&Array.isArray(a.texts)&&a.texts.length>0&&a.texts.every(t=>typeof t==='string'&&t.trim().length>0&&t.length<=160);
     const stem=id.slice(0,-3),suffix=id.slice(-2);

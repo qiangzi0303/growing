@@ -2,6 +2,7 @@
 import {computed,ref,nextTick,onBeforeUnmount,watch} from 'vue';
 import PomodoroStartButton from './PomodoroStartButton.vue';
 import CompletionMark from './CompletionMark.vue';
+import PomodoroSyncState from './PomodoroSyncState.vue';
 const STUDY=25*60000;
 const props=defineProps({model:{type:Object,required:true},actions:{type:Object,required:true},unit:{type:Object,required:true},view:{type:String,default:'words'}});
 const dialog=ref(null),selectedId=ref(null),historyId=ref(null),localError=ref(''),working=ref(false);
@@ -96,6 +97,7 @@ onBeforeUnmount(close);
      <p v-if="error" class="ep-error" role="alert">{{error}} <button @click="act('pomodoroRetry')">重试</button></p>
     </div>
    </template>
+   <PomodoroSyncState/>
   </dialog>
  </section>
 </template>

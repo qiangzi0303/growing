@@ -4,15 +4,37 @@ import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {JSDOM} from 'jsdom';
 const require=createRequire(import.meta.url),folder='../../app/src/main/assets/web/app-design/';
-async function fixture(subject='math',data=new Map()){
+async function fixture(subject='math',data=new Map(),chapterId){
  const dom=new JSDOM('<main></main>',{url:'https://learn.test/',runScripts:'outside-only'}),w=dom.window;let at=1800000000000,alive=true,fail=false;
  for(const [name,file] of Object.entries({GrowingMath:'math-data.js',GrowingPhysics:'physics-data.js',GrowingPracticeProgress:'practice-progress.js',GrowingApplicationPractice:'application-practice.js',GrowingHandwriting:'handwriting-core.js',GrowingCourseTools:'course-tools.js',GrowingMathFeedback:'math-feedback.js'}))w[name]=require(folder+file);
  w.GrowingMathFigure=w.GrowingPhysicsFigure=()=>'<svg></svg>';w.UnitRewards={register(){},update(){}};
  const storage={get length(){return data.size},key:i=>[...data.keys()][i]??null,getItem:k=>data.get(k)??null,setItem(k,v){if(fail)throw Error('quota');data.set(k,v)}};
- for(const file of ['math-pomodoro.js','math-pomodoro-session.js','course-pomodoro-plan.js','student-math-course.js'])w.eval(await readFile(new URL(folder+file,import.meta.url),'utf8'));
- const c=w.GrowingStudentMathCourse.create({subject,params:new URLSearchParams({chapter:subject+'-8a-01'}),storage,active:()=>alive,now:()=>at});
+ for(const [name,file] of Object.entries({GrowingMathSourceBank:'math-source-bank.js',GrowingMathSourceSession:'math-source-session.js',GrowingMathSourceFigures:'math-source-figures.js',GrowingMathSourceAnswer:'math-source-answer.js'}))w[name]=require(folder+file);
+ for(const file of ['math-pomodoro.js','math-pomodoro-session.js','course-pomodoro-plan.js','math-source-practice.js','student-math-course.js'])w.eval(await readFile(new URL(folder+file,import.meta.url),'utf8'));
+ const c=w.GrowingStudentMathCourse.create({subject,params:new URLSearchParams({chapter:chapterId||subject+'-8a-01'}),storage,active:()=>alive,now:()=>at});
  return {w,c,data,fail(v){fail=v},advance(ms){at+=ms},expire(){alive=false},close(){c.destroy();w.close()}};
 }
+test('source reviews use actual question budgets and require two distinct independent rounds',async()=>{
+ const f=await fixture('math',new Map(),'math-8a-04');try{
+  const {c}=f,source=c.sourcePractice;let m=c.snapshot();assert.equal(m.sourceEnabled,true);
+  assert.ok(m.pomodoro.plans.every(p=>p.minutes===25&&p.tasks.reduce((sum,t)=>sum+t.minutes,0)<=25));
+  const practice=m.pomodoro.plans.flatMap(p=>p.tasks).filter(t=>t.kind==='practice');assert.equal(practice.length,40);
+  for(const task of practice)assert.equal(task.minutes,f.w.GrowingMathSourceBank.get(task.questionIds[0]).minutes);
+  c.actions.markRead();c.actions.tab('practice');const q=source.snapshot().questions[0];source.actions.answer(q.id,(q.answer+1)%4);await source.actions.submit();assert.equal(c.snapshot().sourceWrongCount,1);
+  const originalScore=JSON.stringify(c.snapshot().record.practiceRound),plan=c.snapshot().pomodoro.plans.find(p=>p.recap);
+  c.actions.pomodoroSelectPlan(plan.id);
+  for(let i=0;i<2;i++){
+   f.advance(1000);c.actions.pomodoroStart();m=c.snapshot();assert.equal(m.lessonTask.kind,'review');assert.equal(source.snapshot().mode,'review');
+   const selected=source.snapshot().questions;
+   assert.equal(selected[0].id,q.id,'wrong questions precede unused bank questions');
+   assert.ok(selected.slice(1).every(q=>!q.application));
+   assert.ok(selected.reduce((sum,q)=>sum+q.minutes,0)<=m.lessonTask.minutes);
+   source.actions.answer(q.id,q.answer);await source.actions.submit();assert.equal(c.snapshot().sourceWrongCount,i===0?1:0,JSON.stringify({message:source.snapshot().message,row:JSON.parse(f.data.get('growing-math-lessons-v1')).sourcePractice['math-8a-04'].review.questions[q.id],rounds:c.snapshot().pomodoro.rounds.map(r=>({id:r.id,phase:r.phase}))}));c.actions.pomodoroFinish();
+  }
+  assert.equal(JSON.stringify(c.snapshot().record.practiceRound),originalScore);
+ }finally{f.close();}
+});
+
 test('math and physics select concrete plans and navigate tasks inside original classroom',async()=>{
  for(const subject of ['math','physics']){const f=await fixture(subject);try{const {c}=f;let m=c.snapshot();assert.ok(m.pomodoro.plans.length>1);assert.ok(m.pomodoro.selectedPlan.goal);assert.equal(m.pomodoro.rounds.length,0);c.actions.pomodoroStart();m=c.snapshot();assert.equal(m.pomodoro.rounds[0].planId,m.pomodoro.selectedPlanId);assert.equal(m.lessonTask.kind,'review');assert.equal(m.selected,m.lessonTask.nodeId);assert.equal(m.view,'home');
  c.actions.pomodoroReviewDone();m=c.snapshot();assert.equal(m.pomodoro.selectedPlan.tasks[0].done,true);const practice=m.pomodoro.plans.flatMap(p=>p.tasks).find(t=>t.kind==='practice');const p=m.pomodoro.plans.find(p=>p.tasks.some(t=>t.id===practice.id));c.actions.pomodoroSelectPlan(p.id);c.actions.pomodoroGoTask(practice.id);m=c.snapshot();assert.equal(m.selected,practice.nodeId);assert.equal(m.tab,'practice');assert.equal(m.questions.length,10);assert.ok(m.lessonTask.questionIds.length);assert.equal(m.pomodoro.rounds.length,1);

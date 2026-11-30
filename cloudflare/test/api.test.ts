@@ -57,6 +57,22 @@ const env = {
 const context = { waitUntil: (_promise: Promise<unknown>) => {} };
 let counter = 0;
 const password = "Test-Only-1987!";
+
+test('source course replacement atomically retires only its old documents and blocks stale restoration',async()=>{
+ const s=await register(),store=new Store(db),unit='math-8a-04',key='growing-math-lessons-v1';
+ const oldKey='growing-handwriting-v1:'+crypto.randomUUID(),otherKey='growing-handwriting-v1:'+crypto.randomUUID();
+ await store.save(s.user.id,key,JSON.stringify({version:1,topics:{coordinates:{old:true},pythagoras:{draft:'keep'}}}),0);
+ await store.save(s.user.id,oldKey,JSON.stringify({subject:'math',unitId:unit}),0);
+ await store.save(s.user.id,otherKey,JSON.stringify({subject:'math',unitId:'math-8a-03'}),0);
+ await store.save(s.user.id,'growing-diagnosis-v1:'+unit,JSON.stringify({old:true}),0);
+ const next={version:1,topics:{pythagoras:{draft:'keep'}},sourcePractice:{[unit]:{revision:'word-20261130-v1',review:{version:1,questions:{}},scopes:{}}}};
+ const saved=await store.save(s.user.id,key,JSON.stringify(next),1),state=await store.state(s.user.id);
+ assert.equal(state.find(d=>d.key===oldKey)?.value,null);assert.equal(state.find(d=>d.key==='growing-diagnosis-v1:'+unit)?.value,null);
+ assert.ok(state.find(d=>d.key===otherKey)?.value);assert.equal(JSON.parse(saved.value!).topics.pythagoras.draft,'keep');
+ await assert.rejects(store.save(s.user.id,key,JSON.stringify({version:1,topics:{coordinates:{old:true}}}),saved.revision),/旧成绩/);
+ await assert.rejects(store.save(s.user.id,oldKey,JSON.stringify({subject:'math',unitId:unit}),2),/旧版题目/);
+ assert.equal((await store.state(s.user.id)).find(d=>d.key===key)?.revision,saved.revision);
+});
 test('personal knowledge and notes are student-scoped; no client id can select another student',async()=>{
   const a=await register(),b=await register(),p=await register('Parent');
   assert.equal((await call('/api/student/knowledge')).status,401);

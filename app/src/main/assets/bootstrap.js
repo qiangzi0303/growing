@@ -24,6 +24,7 @@
   const owner=window.top||window,cache=owner.GrowingCloudStorageState||(owner.GrowingCloudStorageState={views:new Set(),ready:false});
   const view={window,document:window.document,keys:new Set(),stale:false};cache.views.add(view);
   function write(key,value){
+    if(value===null&&owner.GrowingPomodoroCapture&&!owner.GrowingPomodoroCapture(key,call('get',key)))throw Error('番茄记录尚未安全保存，请稍后重试');
     if(window.GrowingSync?.allowed(key)){
       if(view.stale)return;
       const session=JSON.parse(call('get','growing-cloud-session-v1')||'null');
@@ -38,7 +39,7 @@
     getItem:key=>{key=String(key);view.keys.add(key);return call('get',key);},
     setItem:(key,value)=>write(String(key),String(value)),
     removeItem:key=>write(String(key),null),
-    clear:()=>{if(view.stale)return;call('clear');changed(null);},
+    clear:()=>{if(view.stale)return;const keys=call('keys');for(const key of keys)if(owner.GrowingPomodoroCapture&&!owner.GrowingPomodoroCapture(key,call('get',key)))throw Error('番茄记录尚未安全保存，请稍后重试');for(const key of keys)if(!key.startsWith('growing-pomodoro-outbox-v1:'))call('remove',key);changed(null);},
     key:index=>call('keys')[Number(index)]??null,
   };
   const storage=new Proxy({}, {

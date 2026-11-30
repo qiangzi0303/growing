@@ -37,8 +37,11 @@
       var l=lessonMap.get(lid), group=practice.groups[lid];
       check(l&&Array.isArray(group),'知识点课程不匹配');
       group.forEach(function(p){
-        check(object(p)&&text(p.id)&&text(p.title)&&Array.isArray(p.questions)&&p.questions.length>0,'知识点格式错误');
+        check(object(p)&&text(p.id)&&text(p.title)&&Array.isArray(p.questions),'知识点格式错误');
+        if(!p.questions.length&&p.bankRevision)return;
+        check(p.questions.length>0,'知识点格式错误');
         var record=records&&records[lid]&&records[lid][p.id], mastered=false;
+        if(p.bankRevision&&record?.bankRevision!==p.bankRevision)record=null;
         if(record!==undefined&&record!==null){
           practice.validate(p,record);
           check(record.best===undefined||(Number.isSafeInteger(record.best)&&record.best>=0),'知识点历史成绩错误');
@@ -48,6 +51,7 @@
       });
     });
     lessons.filter(reading).forEach(function(l){
+      if(Array.isArray(l.questions)&&!l.questions.length&&l.bankRevision)return;
       check(Array.isArray(l.questions)&&l.questions.length>0,'阅读检测缺失');
       add('reading',{id:'lesson:'+l.id,eventId:'lesson:'+l.id,kind:'lesson',title:l.title+' · 综合检测',lessonId:l.id},engine.lessonPassed(l,state.lessons[l.id]));
     });

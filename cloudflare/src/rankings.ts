@@ -6,6 +6,7 @@ import practice from '../../app/src/main/assets/web/app-design/practice-progress
 import englishScore from '../../app/src/main/assets/web/app-design/english-score.js';
 import englishData from './english-rules.json';
 import sentenceData from './english-sentence-rules.json';
+import trialManifest from './trial-question-manifest.json';
 import { HttpError, type Database, type Document, type Statement } from './database';
 
 type Data = Record<string, any>;
@@ -13,6 +14,7 @@ const object = (v: unknown): Data => v && typeof v === 'object' && !Array.isArra
 const array = (v: unknown): any[] => Array.isArray(v) ? v : [];
 const catalog = catalogData as Data[];
 const diagnosisGraphs = Object.fromEntries(Object.entries(diagnosisData).map(([subject,data])=>[subject,diagnosis.graph(data)]));
+const trialDiagnosisGraphs = Object.fromEntries(Object.entries(diagnosisData).map(([subject,data])=>[subject,diagnosis.graph({...data,version:trialManifest.version})]));
 export interface Mastery {
   id: string; title: string; subject: string; subjectName: string; term: string; termName: string;
   kind: 'unit' | 'course'; conceptDone: number; conceptTotal: number; testDone: number; testTotal: number;
@@ -36,7 +38,8 @@ export function masteryBoards(docs: Document[]): Mastery[] {
       const session=object(evidence.records)[id];
       if(!session||!Array.isArray(session.targets)||!session.targets.every((target:unknown)=>typeof target==='string'&&diagnosisTopics.includes(target)))continue;
       try{
-        const credit=diagnosis.assessmentCredit(diagnosisGraphs[unit.subject],session);
+        const isTrial=trialManifest.questions.some(q=>q.unit===unit.id);
+        const credit=diagnosis.assessmentCredit(isTrial?trialDiagnosisGraphs[unit.subject]:diagnosisGraphs[unit.subject],session);
         if(credit&&Object.hasOwn(credit,id)){diagnosisDone+=credit[id];started=true;}
       }catch{/* Only complete, valid question paths earn diagnostic credit. */}
     }
@@ -53,7 +56,7 @@ export function masteryBoards(docs: Document[]): Mastery[] {
           testDone += marks.application/100;
         } else {
           conceptDone += practice.mastery({...record,attempts:array(record.attempts).filter(mathFeedback.validGrade)}).feynman/100;
-          const quiz=practice.result(record);testDone += quiz.score/quiz.total;
+          const quiz=practice.result(record);testDone += quiz.total>0?quiz.score/quiz.total:0;
         }
       }
     } else {

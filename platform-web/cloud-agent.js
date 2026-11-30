@@ -13,9 +13,20 @@
   if(!session?.token||session.user?.role!=='Student'||raw.getItem('growing-cloud-binding-v1')!==session.user.id)return;
   const id=session.user.id,metaKey='growing-cloud-meta-v1:'+id;
   let busy=false,again=false,saveTimer,lastAction=Date.now(),lastTick=Date.now(),subject='',refreshing=false;
-  function valid(){const current=JSON.parse(raw.getItem('growing-cloud-session-v1')||'null');return current?.token===session.token&&current?.user?.id===id&&raw.getItem('growing-cloud-binding-v1')===id;}
+  let trialServerVersion=null;
+  const trialClient=window.GrowingTrialQuestionClient?.create({reset:window.GrowingTrialQuestionReset,
+    installedVersion:()=>window.GrowingTrialQuestionManifest?.ready?window.GrowingTrialQuestionManifest.version:null,
+    installedManifest:()=>window.GrowingTrialQuestionManifest,activeVersion:()=>trialServerVersion,
+    identity:()=>valid()?{id,role:'Student',generation:session.token}:null,storage:()=>raw});
+  function valid(){try{const current=JSON.parse(raw.getItem('growing-cloud-session-v1')||'null');return current?.token===session.token&&current?.user?.id===id&&raw.getItem('growing-cloud-binding-v1')===id;}catch{return false;}}
+  const pomodoro=GrowingPomodoroSync.create({storage:raw,accountId:id,active:valid,send:records=>api('/student/pomodoros',{method:'POST',body:JSON.stringify({records})}),onChange:status=>{if(!valid())return;window.GrowingPomodoroSyncStatus=status;window.dispatchEvent(new CustomEvent('growing:pomodoro-sync',{detail:status}));}});
+  function captureAll(){return pomodoro.scan(call('keys').map(key=>[key,raw.getItem(key)]));}
+  window.GrowingPomodoroCapture=(key,value)=>pomodoro.capture(key,value);
+  window.GrowingPomodoroFlush=()=>captureAll()?pomodoro.flush():Promise.resolve(false);
+  window.GrowingPomodoroSyncStatus=pomodoro.status();
   function restore(key,server){
     const previous=raw.getItem(key);
+    if(!pomodoro.capture(key,previous))throw Error('番茄记录尚未安全保存，暂停覆盖');
     if(GrowingSync.clean(key,previous)!==server.value)for(const view of cache?.views||[])if(view.keys.has(key))view.stale=true;
     const value=GrowingSync.restore(key,server.value,previous);
     if(value===null)raw.removeItem(key);else raw.setItem(key,value);
@@ -49,6 +60,12 @@
     if(refreshing)return false;if(busy){again=true;return false;}busy=true;
     try{
       if(!valid())return false;
+      if(trialClient&&window.GrowingTrialQuestionManifest?.ready){
+        trialServerVersion=(await api('/student/trial-questions')).version;if(!valid())return false;
+        const prepared=trialClient.prepare();if(prepared.changed)for(const view of cache?.views||[])view.stale=true;
+      }
+      captureAll();
+      void pomodoro.flush();
       const remote=Object.fromEntries((await api('/student/state')).map(r=>[r.key,r])),local={};
       if(!valid())return false;
       for(let i=0;i<raw.length;i++){const k=raw.key(i);if(GrowingSync.allowed(k))local[k]=GrowingSync.clean(k,raw.getItem(k));}
@@ -67,7 +84,7 @@
     }catch(e){if(e.status===401&&valid()){raw.removeItem('growing-cloud-session-v1');location.replace('/assets/web/cloud/index.html');}console.warn('Background save incomplete:',e.name);return false;}finally{busy=false;if(valid()){refresh();if(again&&!refreshing){again=false;clearTimeout(saveTimer);saveTimer=setTimeout(sync,400);}}}
   }
   window.GrowingCloudFlush=sync;
-  window.addEventListener('growing-storage-change',event=>{if(event.detail?.key===null||GrowingSync.allowed(event.detail?.key||''))queue();});
+  window.addEventListener('growing-storage-change',event=>{const key=event.detail?.key;if(key===null||GrowingSync.allowed(key||'')){if(key===null)captureAll();else pomodoro.capture(key,raw.getItem(key));queue();}});
   window.addEventListener('pagehide',()=>{if(!refreshing){tick();sync();}});
   document.addEventListener('visibilitychange',()=>{if(!refreshing){tick();sync();}});
   setInterval(()=>{try{tick();}catch(e){console.warn('Activity save incomplete:',e.name);}},10000);setInterval(sync,15000);window.addEventListener('online',sync);sync();

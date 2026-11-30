@@ -856,41 +856,63 @@
         "id": "reading",
         "title": "阅读：用事例写出朋友的品质",
         "answers": [
-          "She helps me with my schoolwork.",
-          "laugh",
-          "外貌→品质及事例→感受"
-        ]
+          "Shy."
+        ],
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "questionIds": [
+          "jnh-english-154723-q24"
+        ],
+        "pointQuestionIds": {
+          "evidence": [
+            "jnh-english-167983-q39",
+            "jnh-english-167983-q40",
+            "jnh-english-167983-q41",
+            "jnh-english-154723-q38"
+          ],
+          "portrait": []
+        }
       },
       {
         "id": "forms",
         "title": "语法：形容词比较级与最高级的构成",
-        "legacyQuestionCount": 3,
-        "answers": [
-          "happier",
-          "biggest",
-          "more interesting",
-          "bigger"
-        ]
+        "answers": [],
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "questionIds": [],
+        "pointQuestionIds": {
+          "regular": [
+            "jnh-english-154723-q31"
+          ],
+          "spelling": [],
+          "irregular": [
+            "jnh-english-154723-q7"
+          ]
+        }
       },
       {
         "id": "comparison",
         "title": "语法：比较范围和句型",
-        "legacyQuestionCount": 3,
-        "answers": [
-          "the tallest",
-          "much",
-          "students",
-          "boys is Tom"
-        ]
+        "answers": [],
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "questionIds": [],
+        "pointQuestionIds": {
+          "than": [
+            "jnh-english-154723-q53"
+          ],
+          "range": []
+        }
       },
       {
         "id": "suffixes",
         "title": "词汇运用：-ful / -less 与人物描写",
-        "answers": [
-          "-less",
-          "boring",
-          "to help"
-        ]
+        "answers": [],
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "questionIds": [],
+        "pointQuestionIds": {
+          "word-feelings": [],
+          "friend-phrases": [
+            "jnh-english-167983-q42"
+          ]
+        }
       }
     ]
   },

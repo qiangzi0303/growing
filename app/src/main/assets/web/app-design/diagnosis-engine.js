@@ -23,9 +23,9 @@
       if(qids.has(q.id)||!bank.has(q.topic)||!['standard','basic'].includes(q.difficulty)||!q.prompt||!q.explanation||!Array.isArray(q.options)||q.options.length!==4||new Set(q.options).size!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3)throw Error('诊断题无效');
       qids.add(q.id);bank.get(q.topic).push(q);
     }
-    bank.forEach(list=>{
+    bank.forEach((list,id)=>{
       list.sort((a,b)=>Number(a.difficulty==='basic')-Number(b.difficulty==='basic'));
-      if(list.length!==2||list[0].difficulty!=='standard'||list[1].difficulty!=='basic')throw Error('每点需要一题标准题和一题基础复测题');
+      if(!data.variableQuestionNodes?.includes(id)&&(list.length!==2||list[0].difficulty!=='standard'||list[1].difficulty!=='basic'))throw Error('每点需要一题标准题和一题基础复测题');
     });
     return {data,byId,bank,pre,next,order};
   }
@@ -35,7 +35,9 @@
     return {version:g.data.version,targets:targets.slice(),limit,answers:[],closed:false};
   }
   function createAssessment(g,targets){
-    return {...create(g,targets,targets.length*2),protocol:'complete-assessment-v1'};
+    targets=targets.filter(id=>g.bank.get(id)?.length);
+    if(!targets.length)throw Error('当前知识点暂无已核验的选择题，请先完成课堂练习。');
+    return {...create(g,targets,targets.reduce((n,id)=>n+g.bank.get(id).length,0)),protocol:'complete-assessment-v1'};
   }
   function inspect(g,s){
     if(!s||s.version!==g.data.version)throw Error('诊断版本不匹配');
@@ -43,16 +45,16 @@
     if(!Array.isArray(s.answers)||s.answers.length>s.limit||typeof s.closed!=='boolean')throw Error('作答记录格式错误');
     if(s.protocol!==undefined&&s.protocol!=='complete-assessment-v1')throw Error('诊断协议不匹配');
     const assessment=s.protocol==='complete-assessment-v1';
-    if(assessment&&s.limit!==s.targets.length*2)throw Error('评测题量不匹配');
+    if(assessment&&s.limit!==s.targets.reduce((n,id)=>n+g.bank.get(id).length,0))throw Error('评测题量不匹配');
+    const sequence=[0,1].flatMap(round=>s.targets.filter(id=>g.bank.get(id)[round]).map(id=>({topic:id,question:g.bank.get(id)[round],attempt:round+1,parent:null})));
     const queue=s.targets.slice(), states={}, attempts={}, asked=[], reasons={};
     s.targets.forEach(id=>{reasons[id]=null;});
     function item(){
       if(assessment){
         if(asked.length>=s.limit)return null;
-        const id=s.targets[asked.length%s.targets.length],round=Math.floor(asked.length/s.targets.length);
-        return {topic:id,question:g.bank.get(id)[round],attempt:round+1,parent:null};
+        return sequence[asked.length]||null;
       }
-      while(queue.length&&states[queue[0]]&&states[queue[0]]!=='pending')queue.shift();
+      while(queue.length&&(!g.bank.get(queue[0]).length||states[queue[0]]&&states[queue[0]]!=='pending'))queue.shift();
       if(asked.length>=s.limit||!queue.length)return null;
       const id=queue[0],count=(attempts[id]||[]).length;
       return {topic:id,question:g.bank.get(id)[count],attempt:count+1,parent:reasons[id]};
@@ -65,10 +67,11 @@
       (attempts[id]||(attempts[id]=[])).push(evidence);
       if(assessment){
         const records=attempts[id],count=records.filter(a=>a.correct).length;
-        states[id]=records.length<2?'pending':count===2?'screened':count===1?'shaky':'weak';
+        const total=g.bank.get(id).length;
+        states[id]=records.length<total?'pending':count===total?'screened':count?'shaky':'weak';
       }
       else if(correct){states[id]=current.attempt===1?'screened':'shaky';queue.shift();}
-      else if(current.attempt===1)states[id]='pending';
+      else if(current.attempt===1&&g.bank.get(id).length>1)states[id]='pending';
       else{
         states[id]='weak';queue.shift();
         const hard=g.pre.get(id).filter(e=>e.strength==='hard'&&!states[e.from]).map(e=>e.from);
@@ -100,8 +103,8 @@
   function assessmentCredit(g,s){
     if(!s||s.protocol!=='complete-assessment-v1'||s.closed!==false)return null;
     const result=inspect(g,s);
-    if(result.canContinue||s.answers.length!==s.targets.length*2)return null;
-    return Object.fromEntries(s.targets.map(id=>[id,result.attempts[id].filter(a=>a.correct).length/2]));
+    if(result.canContinue||s.answers.length!==s.limit)return null;
+    return Object.fromEntries(s.targets.filter(id=>g.bank.get(id).length).map(id=>[id,result.attempts[id].filter(a=>a.correct).length/g.bank.get(id).length]));
   }
   return {graph,create,createAssessment,inspect,answer,undo,restore,assessmentCredit};
 });

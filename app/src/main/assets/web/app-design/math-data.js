@@ -18,5 +18,7 @@
   for(const e of edges.values()){
     if(e.reason.includes('所对应的方法'))e.reason=`需要先理解“${byId.get(e.from)?.title||e.from}”，再学习“${byId.get(e.to)?.title||e.to}”。`;
   }
-  return {version:'suke-year8-1',title:'八年级数学知识图谱',chapters,nodes,edges:[...edges.values()],questions:[...questions.values()]};
+  const data={version:'suke-year8-1',title:'八年级数学知识图谱',chapters,nodes,edges:[...edges.values()],questions:[...questions.values()]};
+  const trial=typeof module==='object'&&module.exports?require('./trial-source-adapter.js'):globalThis.GrowingTrialSourceAdapter;
+  return trial?trial.apply(data):data;
 });

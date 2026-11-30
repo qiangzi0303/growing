@@ -1,9 +1,9 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),web=path.join(root,'app/src/main/assets/web/app-design'),context=vm.createContext({window:{}});
 const wordRules=require(path.join(web,'word-mastery-rules.js'));
-for(const file of ['english-vocabulary.js','english-lessons.js','english-unit3-data.js'])vm.runInContext(fs.readFileSync(path.join(web,file),'utf8'),context,{filename:file});
+for(const file of ['english-vocabulary.js','trial-english-bank.js','english-lessons.js','english-unit3-data.js'])vm.runInContext(fs.readFileSync(path.join(web,file),'utf8'),context,{filename:file});
 const rules=Object.fromEntries(Object.entries(context.window.GrowingEnglishVocabulary).map(([number,words])=>['english-8a-'+number.padStart(2,'0'),{
-  wordCount:words.length,allWords:words.map(w=>({...wordRules.describe(w),optional:!!w.optional})),words:words.filter(w=>!w.optional).map(w=>wordRules.describe(w)),lessons:(context.window.GrowingEnglishLessons[number]||[]).map(l=>({id:l.id,title:l.title,legacyQuestionCount:l.legacyQuestionCount,answers:l.questions.map(q=>q.answer)}))
+  wordCount:words.length,allWords:words.map(w=>({...wordRules.describe(w),optional:!!w.optional})),words:words.filter(w=>!w.optional).map(w=>wordRules.describe(w)),lessons:(context.window.GrowingEnglishLessons[number]||[]).map(l=>({id:l.id,title:l.title,legacyQuestionCount:l.legacyQuestionCount,answers:l.questions.map(q=>q.answer),...(l.bankRevision?{bankRevision:l.bankRevision,questionIds:l.questionIds,pointQuestionIds:l.pointQuestionIds}:{})}))
 }]));
 const legacy=vm.createContext({window:{}});
 const wordHtml=fs.readFileSync(path.join(root,'app/src/main/assets/web/word-ops-unit3/index.html'),'utf8');
@@ -22,7 +22,7 @@ rules.__legacy={fractionTopics:[],lessons:summaryLegacy.lessons,words:unit.words
   seenIds:[...unit.words.map(w=>w.id),...unit.lessons.flatMap(l=>l.cards.map(c=>c.id))],tests:[...unit.groups,...unit.lessons].map(l=>l.id)};
 const math=require(path.join(web,'math-data.js')),physics=require(path.join(web,'physics-data.js'));
 const diagnosis=Object.fromEntries(Object.entries({math,physics}).map(([name,data])=>[name,{
-  version:data.version,nodes:data.nodes.map(({id,title,criterion})=>({id,title,criterion})),edges:data.edges,questions:data.questions
+  version:data.version,variableQuestionNodes:data.variableQuestionNodes||[],nodes:data.nodes.map(({id,title,criterion})=>({id,title,criterion})),edges:data.edges,questions:data.questions
 }]));
 const diagnosisTarget=path.join(root,'cloudflare/src/diagnosis-rules.json'),diagnosisOutput=JSON.stringify(diagnosis,null,2)+'\n';
 if(!fs.existsSync(diagnosisTarget)||fs.readFileSync(diagnosisTarget,'utf8')!==diagnosisOutput)fs.writeFileSync(diagnosisTarget,diagnosisOutput);

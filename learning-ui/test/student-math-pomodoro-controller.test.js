@@ -4,6 +4,16 @@ import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {JSDOM} from 'jsdom';
 const require=createRequire(import.meta.url),folder='../../app/src/main/assets/web/app-design/',KEY='growing-math-lessons-v1';
+test('math session checkpoints each 30 seconds and force flushes only in the active account',async()=>{
+ const f=await fixture();try{
+  const s=f.w.GrowingMathPomodoroSession.create({unitId:'math-8a-01',storage:f.storage,active:()=>f.active!==false,now:()=>f.clock.at});
+  s.change('start',{nodeId:'tri-angles',nodeTitle:'三角形'});const count=f.writes;
+  f.clock.at+=29000;s.tick();assert.equal(f.writes,count);
+  f.clock.at+=1000;s.tick();assert.equal(f.writes,count+1);assert.equal(f.saved().pomodoro['math-8a-01'].rounds[0].elapsedMs,30000);
+  f.clock.at+=5000;s.tick(true);assert.equal(f.saved().pomodoro['math-8a-01'].rounds[0].elapsedMs,35000);
+  f.active=false;const raw=f.data.get(KEY);f.clock.at+=1000;s.tick(true);assert.equal(f.data.get(KEY),raw);
+ }finally{f.close();}
+});
 async function fixture({unit='math-8a-01',subject='math',data=new Map(),clock={at:1800000000000},request=async()=>''}={}){
  const dom=new JSDOM('<main></main>',{url:'https://learn.test/math-course.html?chapter='+unit,runScripts:'outside-only'}),w=dom.window;let alive=true,fail=false,writes=0;
  for(const [name,file] of Object.entries({GrowingMath:'math-data.js',GrowingPhysics:'physics-data.js',GrowingPracticeProgress:'practice-progress.js',GrowingApplicationPractice:'application-practice.js',GrowingHandwriting:'handwriting-core.js',GrowingCourseTools:'course-tools.js',GrowingMathFeedback:'math-feedback.js'}))w[name]=require(folder+file);

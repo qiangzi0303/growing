@@ -10,6 +10,8 @@ async function fixture({subject='math',data={},active=()=>true,request=async()=>
  w.GrowingMathFigure=w.GrowingPhysicsFigure=()=>'<svg></svg>';w.GrowingCourseSpeech={create:()=>({stop(){},play(){}})};w.UnitRewards={register(){},update(){}};w.GrowingCourseAI={request};w.GrowingHandwritingAI={request};
  w.eval(await readFile(new URL('../../platform-web/question-drawing.js',import.meta.url),'utf8'));
  w.GrowingMathStudyFocus=require(folder+'math-study-focus.js');
+ for(const [name,file] of Object.entries({GrowingMathSourceBank:'math-source-bank.js',GrowingMathSourceSession:'math-source-session.js',GrowingMathSourceFigures:'math-source-figures.js',GrowingMathSourceAnswer:'math-source-answer.js',GrowingMathSourceMigration:'math-source-migration.js'}))w[name]=require(folder+file);
+ w.eval(await readFile(new URL(folder+'math-source-practice.js',import.meta.url),'utf8'));
  if(photoApi)w.GrowingQuestionAttempts={context:async()=>({studentId:'student',api:photoApi})};
  for(const [key,value] of Object.entries(data))w.localStorage.setItem(key,JSON.stringify(value));
  w.eval(await readFile(new URL(folder+'student-math-course.js',import.meta.url),'utf8'));
@@ -235,6 +237,7 @@ test('all 68 topics retain exam and mistake coverage when photo candidates fill 
     assert.equal(qs.length,10);assert.deepEqual(qs.map(q=>q.id),original.map(q=>q.id));
     for(const segment of F[n.id].segments)assert.ok(f.w.GrowingDuckContext.segments.includes(segment),n.id+' lecture focus');
     f.controller.actions.tab('practice');assert.equal(f.w.GrowingDuckContext.segments.length,0);f.controller.actions.tab('learn');
+    if(qs[0].bankRevision){assert.ok(qs.every(q=>!q.sourcePhoto&&!q.sourceKey));assert.deepEqual(qs.map(q=>q.prompt),original.map(q=>q.prompt));continue;}
     for(const kind of ['exam','mistake'])assert.ok(qs.some(q=>!q.sourcePhoto&&F[n.id][kind].some(i=>q.id===n.id+'-application-'+i)),n.id+' '+kind);
     for(const q of qs){if(F[n.id].required.includes(q.id)){assert.equal(q.sourceKey,undefined);assert.equal(q.prompt,original.find(o=>o.id===q.id).prompt);}else assert.ok(q.sourceKey,q.id);}
    }

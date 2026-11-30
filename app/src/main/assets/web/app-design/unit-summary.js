@@ -40,7 +40,7 @@
   }
   (async()=>{
     try{
-      const files=subject==='english'?['english-engine.js','english-vocabulary.js','english-lessons.js','english-unit3-data.js']:subject==='physics'?['physics-builder.js','physics-sound.js','physics-light.js','physics-lenses.js','physics-thermal.js','physics-motion.js','physics-data.js','diagnosis-engine.js']:['knowledge-data.js','math-builder.js','math-upper.js','math-lower.js','math-data.js','diagnosis-engine.js'];
+      const files=subject==='english'?['english-engine.js','english-vocabulary.js','trial-english-bank.js','english-lessons.js','english-unit3-data.js']:subject==='physics'?['physics-builder.js','physics-sound.js','physics-light.js','physics-lenses.js','physics-thermal.js','physics-motion.js','physics-data.js','diagnosis-engine.js']:['knowledge-data.js','math-builder.js','math-upper.js','math-lower.js','math-data.js','diagnosis-engine.js'];
       if(unit.id==='math-8b-10')files.push('handwriting-core.js','fraction-paper-tasks.js');
       if(subject==='english')for(const asset of ['word-mastery-rules.js','english-sentence-units-13.js','english-sentence-units-2.js','english-sentence-units-45.js','english-sentence-units-678.js','english-sentence-data.js','english-sentence-progress.js','english-unit-score.js','english-score.js'])await load(asset);
    if(subject==='english')await load('word-mastery-rules.js?v=1');

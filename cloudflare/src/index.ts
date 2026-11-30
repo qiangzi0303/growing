@@ -1,6 +1,7 @@
 import { connect, Store, HttpError, profile, requiresRoleSelection, type Database, type User } from "./database";
 import { hash, passwordHash, random, sessionCookie, sessionToken, verifyPassword } from "./auth";
 import { studyReport } from './study-time';
+import { Pomodoros } from './pomodoros';
 import { buildUnitReports } from "./unit-reports";
 import { Administration } from "./administration";
 import { appRelease, type ReleaseEnv } from "./releases";
@@ -17,6 +18,7 @@ import { StudentKnowledge } from './student-knowledge';
 import { connectManagedRealtime, type RealtimeEnv } from './realtime';
 import { consoleAssets } from './console-assets';
 import { ManagedAI, resolveManagedModel, type ManagedAIEnv } from './managed-ai';
+import { TrialQuestionBoundary, activeTrial } from './trial-question-boundary';
 
 export interface Env extends ReleaseEnv, VisionEnv, RealtimeEnv, ManagedAIEnv {
   ASSETS: Fetcher;
@@ -285,12 +287,26 @@ export function createHandler(database: (env: Env) => Database = env => {
         error(404,'未找到题库接口。');
       }
       const admin = new Administration(db);
+      if(path==='/api/admin/trial-questions/plan'&&request.method==='GET')return decorate(json(await new TrialQuestionBoundary(db).plan()),request);
+      if(path==='/api/admin/trial-questions/apply'&&request.method==='POST'){
+        const data=await body(request,2000);
+        return decorate(json(await new TrialQuestionBoundary(db).apply(data.fingerprint,current.id)),request);
+      }
+      if(path==='/api/student/trial-questions'&&request.method==='GET'){
+        const active=await activeTrial(db);return decorate(json({version:active?.version??null}),request);
+      }
       const childState = async (id: string) => {
         if (current.role !== 'Admin') return store.childState(current.id, id);
         await admin.requireStudent(id);
         return store.state(id);
       };
       const days = () => { const n = Number(url.searchParams.get('days') ?? 30); if (![7,30,90].includes(n)) error(400, '请选择 7、30 或 90 天。'); return n; };
+      if(path==='/api/student/pomodoros'&&request.method==='POST') return decorate(json(await new Pomodoros(db).upload(current.id,await body(request,1_000_000))),request);
+      if(/^\/api\/(parent\/children|admin\/students)\/[^/]+\/pomodoros$/.test(path)&&request.method==='GET') {
+        const id=path.split('/')[4];if(!uuid.test(id))error(404,'未找到学生。');
+        await childState(id);
+        return decorate(json(await new Pomodoros(db).daily(id,url.searchParams.get('day'),url.searchParams.get('subject'))),request);
+      }
       const page = () => { const n = Number(url.searchParams.get('page') ?? 1); if (!Number.isSafeInteger(n) || n < 1 || n > 100000) error(400, '页码无效。'); return n; };
       const rankings=new Rankings(db);
       const rankingResponse=async(id:string)=>{
@@ -415,6 +431,7 @@ export function createHandler(database: (env: Env) => Database = env => {
       return decorate(result, request);
     } catch (e) {
       if (e instanceof HttpError) return decorate(json({ error: e.message, ...e.extra }, e.status), request);
+      if(String(e).includes('growing_trial_old_question'))return decorate(json({error:'此单元旧题已退役，请刷新课堂；原稿未被覆盖。'},409),request);
       // Database errors may include SQL/connection details; do not expose or log them.
       const code = (e as { code?: unknown })?.code;
       console.error("Growing request failed", { code: typeof code === "string" && /^[A-Z0-9]{5}$/.test(code) ? code : "INTERNAL" });

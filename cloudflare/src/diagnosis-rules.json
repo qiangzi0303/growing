@@ -1,6 +1,15 @@
 {
   "math": {
     "version": "suke-year8-1",
+    "variableQuestionNodes": [
+      "function-variable",
+      "linear-function",
+      "line-graph",
+      "line-monotone",
+      "line-coefficients",
+      "line-model",
+      "line-system"
+    ],
     "nodes": [
       {
         "id": "number-fraction",
@@ -1820,216 +1829,6 @@
         "origin": "本项目原创，待教师审核"
       },
       {
-        "id": "function-variable-1",
-        "prompt": "每个允许的x值都对应怎样的y值，才构成函数？",
-        "options": [
-          "至少两个",
-          "唯一确定的一个",
-          "没有",
-          "任意多个"
-        ],
-        "answer": 1,
-        "explanation": "函数要求一个x对应唯一一个y。",
-        "topic": "function-variable",
-        "difficulty": "standard",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "function-variable-2",
-        "prompt": "y=5x中不变的数5是？",
-        "options": [
-          "自变量",
-          "因变量",
-          "常量",
-          "坐标轴"
-        ],
-        "answer": 2,
-        "explanation": "在此关系中5保持不变。",
-        "topic": "function-variable",
-        "difficulty": "basic",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "linear-function-1",
-        "prompt": "哪个是一次函数？",
-        "options": [
-          "y=x²",
-          "y=2x−1",
-          "y=1/x",
-          "y=5"
-        ],
-        "answer": 1,
-        "explanation": "y=2x−1符合kx+b且k≠0。",
-        "topic": "linear-function",
-        "difficulty": "standard",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "linear-function-2",
-        "prompt": "正比例函数y=kx中，k需要？",
-        "options": [
-          "等于0",
-          "任意数都行",
-          "不等于0",
-          "只能大于0"
-        ],
-        "answer": 2,
-        "explanation": "正比例函数的比例系数非零。",
-        "topic": "linear-function",
-        "difficulty": "basic",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "line-graph-1",
-        "prompt": "直线y=−2x+3与y轴的交点为？",
-        "options": [
-          "(3,0)",
-          "(0,−2)",
-          "(0,3)",
-          "(−2,3)"
-        ],
-        "answer": 2,
-        "explanation": "y轴上的点x=0，代入得y=3。",
-        "topic": "line-graph",
-        "difficulty": "standard",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "line-graph-2",
-        "prompt": "确定一条直线至少需要几个不同点？",
-        "options": [
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "answer": 1,
-        "explanation": "两点确定一条直线。",
-        "topic": "line-graph",
-        "difficulty": "basic",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "line-monotone-1",
-        "prompt": "哪个函数的y随x增大而减小？",
-        "options": [
-          "y=2x−4",
-          "y=3x",
-          "y=x+8",
-          "y=−x+5"
-        ],
-        "answer": 3,
-        "explanation": "只有y=−x+5的k为负。",
-        "topic": "line-monotone",
-        "difficulty": "standard",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "line-monotone-2",
-        "prompt": "y=4x−7的图象从左向右怎样变化？",
-        "options": [
-          "上升",
-          "下降",
-          "水平",
-          "先升后降"
-        ],
-        "answer": 0,
-        "explanation": "k=4>0，y随x增大而增大。",
-        "topic": "line-monotone",
-        "difficulty": "basic",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "line-coefficients-1",
-        "prompt": "一次函数过(0,2)、(1,5)，其解析式为？",
-        "options": [
-          "y=2x+3",
-          "y=5x+2",
-          "y=3x+2",
-          "y=3x−2"
-        ],
-        "answer": 2,
-        "explanation": "b=2，5=k+2，所以k=3。",
-        "topic": "line-coefficients",
-        "difficulty": "standard",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "line-coefficients-2",
-        "prompt": "已知直线y=kx+b过(0,4)，立即可得？",
-        "options": [
-          "k=4",
-          "b=4",
-          "k=0",
-          "b=0"
-        ],
-        "answer": 1,
-        "explanation": "x=0时y=b=4。",
-        "topic": "line-coefficients",
-        "difficulty": "basic",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "line-model-1",
-        "prompt": "固定收费10元，每件加工费3元，加工x件总费用为？",
-        "options": [
-          "y=10x+3",
-          "y=3x+10",
-          "y=13x",
-          "y=30x"
-        ],
-        "answer": 1,
-        "explanation": "固定费是b=10，每件单价是k=3。",
-        "topic": "line-model",
-        "difficulty": "standard",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "line-model-2",
-        "prompt": "y=2x+6中，x=4时y为？",
-        "options": [
-          "8",
-          "10",
-          "14",
-          "24"
-        ],
-        "answer": 2,
-        "explanation": "代入得2×4+6=14。",
-        "topic": "line-model",
-        "difficulty": "basic",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "line-system-1",
-        "prompt": "y=x+2与y=−x+6的交点为？",
-        "options": [
-          "(4,2)",
-          "(2,4)",
-          "(2,2)",
-          "(0,6)"
-        ],
-        "answer": 1,
-        "explanation": "x+2=−x+6，x=2，y=4。",
-        "topic": "line-system",
-        "difficulty": "standard",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
-        "id": "line-system-2",
-        "prompt": "两条直线的公共交点满足？",
-        "options": [
-          "只满足第一式",
-          "只满足第二式",
-          "同时满足两式",
-          "不满足任何一式"
-        ],
-        "answer": 2,
-        "explanation": "交点属于两条直线，坐标同时满足两个方程。",
-        "topic": "line-system",
-        "difficulty": "basic",
-        "origin": "本项目原创，待教师审核"
-      },
-      {
         "id": "survey-1",
         "prompt": "了解全校学生视力，哪种抽样较合理？",
         "options": [
@@ -3078,11 +2877,379 @@
         "topic": "radical-add",
         "difficulty": "basic",
         "origin": "本项目原创，待教师审核"
+      },
+      {
+        "id": "jnh26-159826-5",
+        "sourceId": "159826-5",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "line-graph",
+        "level": "improved",
+        "prompt": "如图，直线y＝2x+2与直线y＝﹣x+5相交于点A，将直线y＝2x+2绕点A旋转45°后所得直线与x轴的交点坐标为（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "（﹣8，0）",
+          "（3，0）",
+          "（﹣11，0），（\\(\\frac{7}{3}\\)，0）",
+          "（﹣10，0），（2，0）"
+        ],
+        "answer": 2,
+        "explanation": "联立2x+2=−x+5得A=(1,4)。将原直线方向(1,2)旋转±45°，所得斜率为−3或1/3。两条新直线为y=−3x+7和y=x/3+11/3，分别令y=0，得x=7/3或−11。",
+        "source": {
+          "title": "2025-2026学年第一学期初二数学第二十一周滚动练习《一次函数》",
+          "url": "https://szzx100.cn/Item/159826.aspx",
+          "documentId": "159826",
+          "questionNumber": "5",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2025,
+          "originalQuestionYear": null,
+          "note": "原题号：5。旋转/全等综合，非基础图象题。题图按原题关系重新绘制，原图来源水印不进入学生题面。"
+        },
+        "knowledgePoints": [
+          "line-graph",
+          "line-coefficients"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "math-8a-05",
+        "subject": "math",
+        "diagram": "<img src=\"trial-source-assets/trial-redraw-159826-5.png\" width=\"456\" height=\"300\" alt=\"已核对题目几何图\">",
+        "questionImages": [
+          "trial-source-assets/trial-redraw-159826-5.png"
+        ],
+        "questionImage": "trial-source-assets/trial-redraw-159826-5.png",
+        "signature": "f91e5aef577599a818aaa75f045f9bebbd9c98594b047b20b067b5a711ab77a9",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-159826-8",
+        "sourceId": "159826-8",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "line-graph",
+        "level": "basic",
+        "prompt": "将一次函数y＝2x+1的图象向下平移2个单位后，下列对得到的新图象描述正确的是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "y随x的增大而减小",
+          "图象与直线y＝2x平行",
+          "点（﹣1，﹣1）在函数图象上",
+          "图象经过第一、二、三象限。"
+        ],
+        "answer": 1,
+        "explanation": "下移2个单位得y=2x−1，与y=2x斜率相同而截距不同，故平行。新图象递增，点(−1,−1)不在图象上，经过第一、三、四象限。",
+        "source": {
+          "title": "2025-2026学年第一学期初二数学第二十一周滚动练习《一次函数》",
+          "url": "https://szzx100.cn/Item/159826.aspx",
+          "documentId": "159826",
+          "questionNumber": "8",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2025,
+          "originalQuestionYear": null,
+          "note": "原题号：8。与第10题重复，仅选项顺序/干扰项有区别；保留一题。"
+        },
+        "knowledgePoints": [
+          "line-graph"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "math-8a-05",
+        "subject": "math",
+        "signature": "69eb166fe1476446289a3a6f3ee0a0404e7ee32a049a734dab5bc6ece37f9a56",
+        "difficulty": "basic"
+      },
+      {
+        "id": "jnh26-159826-7",
+        "sourceId": "159826-7",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "line-monotone",
+        "level": "basic",
+        "prompt": "直线l₁：y＝kx+b（k，b为常数，k≠0且b＞3）与直线l₂：y＝（m+1）x+m（m为常数，且m≠﹣1）交于点A（1，3）．则下列四个结论：①m＝1；②l₂向左平移2个单位后的表达式为y＝2x+3；③直线l₁中y随着x的增大而减小；④两条直线l₁，l₂分别与y轴交于点B和点C，若△ABC的面积为2，则l₁的表达式为y＝﹣2x+5．正确的结论有（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "1个",
+          "2个",
+          "3个",
+          "4个"
+        ],
+        "answer": 2,
+        "explanation": "由3=(m+1)+m得m=1，l₂:y=2x+1；左移2得y=2(x+2)+1=2x+5，②错。由3=k+b且b>3得k<0，③对。面积=(b−1)×1/2=2得b=5、k=−2，④对。故①③④正确。",
+        "source": {
+          "title": "2025-2026学年第一学期初二数学第二十一周滚动练习《一次函数》",
+          "url": "https://szzx100.cn/Item/159826.aspx",
+          "documentId": "159826",
+          "questionNumber": "7",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2025,
+          "originalQuestionYear": null,
+          "note": "原题号：7。"
+        },
+        "knowledgePoints": [
+          "line-monotone",
+          "line-graph",
+          "line-coefficients"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "math-8a-05",
+        "subject": "math",
+        "signature": "909edf59fd2da7b5f791f581c5e676076d403f352337b906620bc576ee88ae82",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-159826-9",
+        "sourceId": "159826-9",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "line-monotone",
+        "level": "basic",
+        "prompt": "已知将直线y＝﹣x﹣1向上平移2个单位长度后得到直线y＝kx+b，则下列关于直线y＝kx+b的说法错误的是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "经过第一、二、四象限",
+          "与x轴交于（1，0）",
+          "与y轴交于（0，1）",
+          "与直线y＝﹣x平行，y随x的增大而增大。"
+        ],
+        "answer": 3,
+        "explanation": "平移后y=−x+1。斜率为−1，y随x增大而减小；x轴截距和y轴截距均为1，图象经过第一、二、四象限。因此D的后半句错误。",
+        "source": {
+          "title": "2025-2026学年第一学期初二数学第二十一周滚动练习《一次函数》",
+          "url": "https://szzx100.cn/Item/159826.aspx",
+          "documentId": "159826",
+          "questionNumber": "9",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2025,
+          "originalQuestionYear": null,
+          "note": "原题号：9。"
+        },
+        "knowledgePoints": [
+          "line-monotone",
+          "line-graph"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "math-8a-05",
+        "subject": "math",
+        "signature": "d965dc99acfdb7b85de8e89797d221ff69a8383dffdb61c6b55badc4349a2413",
+        "difficulty": "basic"
+      },
+      {
+        "id": "jnh26-159234-c2",
+        "sourceId": "159234-c2",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "line-coefficients",
+        "level": "advanced",
+        "prompt": "在直角坐标系中，等腰直角三角形A₁B₁O、A₂B₂B₁、A₃B₃B₂、…AnBnBn﹣₁按如图所示的方式放置，其中点A₁、A₂、A₃、…、An均在一次函数y＝kx+b的图象上，点B₁、B₂、B₃、…、Bn均在x轴上．若点B₁的坐标为（1，0），点B₂的坐标为（3，0），则点A₂₀₂₅的坐标为（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "（2²⁰²⁴，2²⁰²⁴）",
+          "（2²⁰²⁴，2²⁰²⁴﹣1）",
+          "（2²⁰²⁴，2²⁰²⁴+1）",
+          "（2²⁰²⁴﹣1，2²⁰²⁴）"
+        ],
+        "answer": 3,
+        "explanation": "由等腰直角三角形得A₁=(0,1)、A₂=(1,2)，故直线y=x+1。Bₙ横坐标满足bₙ=2bₙ₋₁+1、b₁=1，得bₙ=2ⁿ−1。A₂₀₂₅的横坐标是B₂₀₂₄的横坐标2²⁰²⁴−1，纵坐标2²⁰²⁴。",
+        "source": {
+          "title": "2025年八上数学第19周《一次函数综合》",
+          "url": "https://szzx100.cn/Item/159234.aspx",
+          "documentId": "159234",
+          "questionNumber": "巩固练习2（答案19）",
+          "page": 5,
+          "pages": [
+            5
+          ],
+          "year": 2025,
+          "originalQuestionYear": 2025,
+          "note": "原题号：巩固练习2（答案19）。指数上标不得降为普通字符；规律归纳难题。原题标注年份2025；按用户最新要求不设年份门槛。"
+        },
+        "knowledgePoints": [
+          "line-coefficients"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "math-8a-05",
+        "subject": "math",
+        "diagram": "<img src=\"trial-source-assets/48f630b64ed04699a515.png\" width=\"182.83\" height=\"127.7\" alt=\"题目公式或图形\">",
+        "questionImages": [
+          "trial-source-assets/48f630b64ed04699a515.png"
+        ],
+        "questionImage": "trial-source-assets/48f630b64ed04699a515.png",
+        "signature": "5d74d43dd6f8e8160155d01e68937d252fcac09f5fda2848ea2a847c2f716a52",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-159234-a5",
+        "sourceId": "159234-a5",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "line-model",
+        "level": "basic",
+        "prompt": "一辆快车和一辆慢车将一批物资从甲地运往乙地，其中快车送达后立即沿原路返回，且往返速度的大小不变，两车离甲地的距离y（单位：km）与慢车行驶时间t（单位：h）的函数关系如图，则两车先后两次相遇的间隔时间是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "\\(\\frac{5}{3}\\)h",
+          "\\(\\frac{3}{2}\\)h",
+          "\\(\\frac{7}{5}\\)h",
+          "\\(\\frac{4}{3}\\)h"
+        ],
+        "answer": 1,
+        "explanation": "由图慢车速度为a/6，快车在t=2出发，单程2h，速度a/2。去程相遇满足at/6=a(t−2)/2，t=3；返程满足at/6=a(6−t)/2，t=4.5。间隔1.5h。",
+        "source": {
+          "title": "2025年八上数学第19周《一次函数综合》",
+          "url": "https://szzx100.cn/Item/159234.aspx",
+          "documentId": "159234",
+          "questionNumber": "首组5",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2025,
+          "originalQuestionYear": 2021,
+          "note": "原题号：首组5。原题标注年份2021；按用户最新要求不设年份门槛。"
+        },
+        "knowledgePoints": [
+          "line-model"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "math-8a-05",
+        "subject": "math",
+        "diagram": "<img src=\"trial-source-assets/9c46d1db1629404cb50a.png\" width=\"181.53\" height=\"143.0\" alt=\"题目公式或图形\">",
+        "questionImages": [
+          "trial-source-assets/9c46d1db1629404cb50a.png"
+        ],
+        "questionImage": "trial-source-assets/9c46d1db1629404cb50a.png",
+        "signature": "c19c7378b27f62ce8eb429937dbcaf9817c1122373b86f3a6dc10081a328a367",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-159826-1",
+        "sourceId": "159826-1",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "line-system",
+        "level": "basic",
+        "prompt": "如图，已知直线y＝ax+2与直线y＝mx+b的交点的横坐标是﹣2．根据图象有下列四个结论：①a＞0；②b＜0；③方程ax+2＝mx+b的解是x＝﹣2；④不等式ax﹣b＞mx﹣2的解集是x＞﹣2．其中正确的结论个数是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 3,
+        "explanation": "图中a>0、b<0。交点横坐标为−2，故方程ax+2=mx+b的解为x=−2。交点右侧ax+2>mx+b，移项即ax−b>mx−2。四项都正确。",
+        "source": {
+          "title": "2025-2026学年第一学期初二数学第二十一周滚动练习《一次函数》",
+          "url": "https://szzx100.cn/Item/159826.aspx",
+          "documentId": "159826",
+          "questionNumber": "1",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2025,
+          "originalQuestionYear": null,
+          "note": "原题号：1。"
+        },
+        "knowledgePoints": [
+          "line-system",
+          "line-graph"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "math-8a-05",
+        "subject": "math",
+        "diagram": "<img src=\"trial-source-assets/ae0c80986f2f705dbfcc.png\" width=\"157.47\" height=\"134.53\" alt=\"题目公式或图形\">",
+        "questionImages": [
+          "trial-source-assets/ae0c80986f2f705dbfcc.png"
+        ],
+        "questionImage": "trial-source-assets/ae0c80986f2f705dbfcc.png",
+        "signature": "bd29b4b1c47956f25393e4aa810d4e1109e581aef74a9d6b18f0d72e403a6162",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-159826-2",
+        "sourceId": "159826-2",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "line-system",
+        "level": "basic",
+        "prompt": "如图，在同一平面直角坐标坐标系中，一次函数y₁＝kx+b与y₂＝mx+n的图象分别为l₁，l₂，下列结论正确的是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "bn＞0",
+          "km＜0",
+          "y₁＞y₂；",
+          "关于x的方程kx+b＝mx+n的解是一个负数。"
+        ],
+        "answer": 3,
+        "explanation": "两直线斜率均正，故km>0；纵截距异号，故bn<0。两直线有交点，y₁与y₂的大小随x变化。交点在y轴左侧，方程的解为负数。",
+        "source": {
+          "title": "2025-2026学年第一学期初二数学第二十一周滚动练习《一次函数》",
+          "url": "https://szzx100.cn/Item/159826.aspx",
+          "documentId": "159826",
+          "questionNumber": "2",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2025,
+          "originalQuestionYear": null,
+          "note": "原题号：2。"
+        },
+        "knowledgePoints": [
+          "line-system"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "math-8a-05",
+        "subject": "math",
+        "diagram": "<img src=\"trial-source-assets/280b5187df926f49ada7.png\" width=\"141.93\" height=\"140.13\" alt=\"题目公式或图形\">",
+        "questionImages": [
+          "trial-source-assets/280b5187df926f49ada7.png"
+        ],
+        "questionImage": "trial-source-assets/280b5187df926f49ada7.png",
+        "signature": "5ffe2c4cec486901a1e079f615669d3b06a9d6a2ebadcb513ee9aea055ee514a",
+        "difficulty": "basic"
       }
     ]
   },
   "physics": {
     "version": "suke-physics8a-2025-1",
+    "variableQuestionNodes": [
+      "phy-source",
+      "phy-medium",
+      "phy-echo",
+      "phy-pitch",
+      "phy-loudness",
+      "phy-timbre",
+      "phy-noise",
+      "phy-ultrasound"
+    ],
     "nodes": [
       {
         "id": "phy-source",
@@ -3546,246 +3713,6 @@
       }
     ],
     "questions": [
-      {
-        "id": "phy-source-diagnosis-0",
-        "prompt": "敲响音叉后小球被弹开，主要说明什么？",
-        "options": [
-          "小球制造了全部声音",
-          "空气不能传声",
-          "音叉没有能量",
-          "发声音叉在振动"
-        ],
-        "answer": 3,
-        "explanation": "小球把不易看清的音叉振动转换为明显运动。",
-        "topic": "phy-source",
-        "difficulty": "standard",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-source-diagnosis-1",
-        "prompt": "下列哪个是正在发声的声源？",
-        "options": [
-          "桌上的空乐谱",
-          "耳朵旁静止的书",
-          "正在振动的琴弦",
-          "未弹奏的吉他外壳"
-        ],
-        "answer": 2,
-        "explanation": "判断声源要抓住正在振动并发声。",
-        "topic": "phy-source",
-        "difficulty": "basic",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-medium-diagnosis-0",
-        "prompt": "航天员在真空中面对面喊话不能直接听到，是因为？",
-        "options": [
-          "真空没有光",
-          "声音只能在液体中传播",
-          "真空缺少传声介质",
-          "声源一定不能振动"
-        ],
-        "answer": 2,
-        "explanation": "声音传播需要介质，真空不能传声。",
-        "topic": "phy-medium",
-        "difficulty": "standard",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-medium-diagnosis-1",
-        "prompt": "潜水者能听到水下的声音，说明？",
-        "options": [
-          "只有空气能传声",
-          "液体能够传声",
-          "液体只能发光",
-          "水中不存在振动"
-        ],
-        "answer": 1,
-        "explanation": "水是液体，也能作为传声介质。",
-        "topic": "phy-medium",
-        "difficulty": "basic",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-echo-diagnosis-0",
-        "prompt": "人在原地发声1 s后收到墙的回声，声速340 m/s，人离墙多远？",
-        "options": [
-          "34 m",
-          "170 m",
-          "340 m",
-          "680 m"
-        ],
-        "answer": 1,
-        "explanation": "回声走往返路程，d=340×1÷2=170 m。",
-        "topic": "phy-echo",
-        "difficulty": "standard",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-echo-diagnosis-1",
-        "prompt": "声波遇到山体返回形成回声，属于？",
-        "options": [
-          "声音的反射",
-          "声音在真空传播",
-          "光的折射",
-          "声源消失"
-        ],
-        "answer": 0,
-        "explanation": "回声来自声音的反射。",
-        "topic": "phy-echo",
-        "difficulty": "basic",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-pitch-diagnosis-0",
-        "prompt": "甲2 s振动1000次，乙2 s振动600次，谁音调较高？",
-        "options": [
-          "甲",
-          "乙",
-          "一定一样",
-          "必须看振幅才能判断"
-        ],
-        "answer": 0,
-        "explanation": "甲500 Hz，乙300 Hz，甲频率大，音调高。",
-        "topic": "phy-pitch",
-        "difficulty": "standard",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-pitch-diagnosis-1",
-        "prompt": "频率的单位是？",
-        "options": [
-          "m",
-          "s",
-          "℃",
-          "Hz"
-        ],
-        "answer": 3,
-        "explanation": "频率单位是赫兹，符号Hz。",
-        "topic": "phy-pitch",
-        "difficulty": "basic",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-loudness-diagnosis-0",
-        "prompt": "同一鼓在相同位置听，重敲通常比轻敲更响，主要关联？",
-        "options": [
-          "频率必为零",
-          "真空变多",
-          "音调必提高",
-          "振幅较大"
-        ],
-        "answer": 3,
-        "explanation": "其他条件相同时，振幅越大，响度通常越大。",
-        "topic": "phy-loudness",
-        "difficulty": "standard",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-loudness-diagnosis-1",
-        "prompt": "“声音很响”主要描述什么？",
-        "options": [
-          "音色",
-          "声速",
-          "响度",
-          "音调"
-        ],
-        "answer": 2,
-        "explanation": "响度描述强弱，音调描述高低。",
-        "topic": "phy-loudness",
-        "difficulty": "basic",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-timbre-diagnosis-0",
-        "prompt": "相同音调、相近响度下仍能分辨钢琴与小提琴，主要依据？",
-        "options": [
-          "音高一定不同",
-          "真空传声能力",
-          "音色",
-          "传播时间一定不同"
-        ],
-        "answer": 2,
-        "explanation": "不同乐器材料结构不同，音色可不同。",
-        "topic": "phy-timbre",
-        "difficulty": "standard",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-timbre-diagnosis-1",
-        "prompt": "下列配对正确的是？",
-        "options": [
-          "声速—好听程度",
-          "音调—高低",
-          "响度—高低",
-          "音色—强弱"
-        ],
-        "answer": 1,
-        "explanation": "高低是音调，强弱是响度，特色是音色。",
-        "topic": "phy-timbre",
-        "difficulty": "basic",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-noise-diagnosis-0",
-        "prompt": "在公路与学校之间建隔声屏障属于？",
-        "options": [
-          "制造真空声源",
-          "传播途中控制",
-          "声源处控制",
-          "接收处控制"
-        ],
-        "answer": 1,
-        "explanation": "屏障在声源到接收者的传播途中减弱噪声。",
-        "topic": "phy-noise",
-        "difficulty": "standard",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-noise-diagnosis-1",
-        "prompt": "工作人员戴耳罩属于？",
-        "options": [
-          "接收处防护",
-          "改变发动机振动",
-          "消除所有空气",
-          "声源处控制"
-        ],
-        "answer": 0,
-        "explanation": "耳罩减弱进入耳朵的声音。",
-        "topic": "phy-noise",
-        "difficulty": "basic",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-ultrasound-diagnosis-0",
-        "prompt": "25 kHz的声波属于？",
-        "options": [
-          "超声",
-          "次声",
-          "通常可听声",
-          "真空中的光波"
-        ],
-        "answer": 0,
-        "explanation": "25 kHz=25000 Hz，大于20000 Hz。",
-        "topic": "phy-ultrasound",
-        "difficulty": "standard",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
-      {
-        "id": "phy-ultrasound-diagnosis-1",
-        "prompt": "10 Hz的声波属于？",
-        "options": [
-          "超声",
-          "通常可听声",
-          "音色",
-          "次声"
-        ],
-        "answer": 3,
-        "explanation": "10 Hz小于20 Hz，属于次声。",
-        "topic": "phy-ultrasound",
-        "difficulty": "basic",
-        "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
-      },
       {
         "id": "phy-spectrum-diagnosis-0",
         "prompt": "下列哪个本身正在发光，是光源？",
@@ -4745,6 +4672,595 @@
         "topic": "phy-reference",
         "difficulty": "basic",
         "origin": "本项目原创；与应用练习共享题目，诊断结果不计课程达标"
+      },
+      {
+        "id": "jnh26-168579-6",
+        "sourceId": "168579-6",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-source",
+        "level": "basic",
+        "prompt": "某校组织开展“弘扬长征精神缅怀革命先烈”主题春日远足拉练活动，在最后5公里路程中，师生们共同高唱《团结就是力量》。下列说法正确的是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "歌声是由声带振动产生的",
+          "不同的人发出声音的音色相同",
+          "歌声可以在真空中传播",
+          "歌声在空气中的传播速度是3×10⁸m/s"
+        ],
+        "answer": 0,
+        "explanation": "人唱歌时声带振动，空气把声音传播给听众。不同人的音色通常不同，真空不能传声，常温空气声速约340m/s。",
+        "source": {
+          "title": "2026-2027学年第一学期八年级物理第一章《声现象》单元测试",
+          "url": "https://szzx100.cn/Item/168579.aspx",
+          "documentId": "168579",
+          "questionNumber": "6",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2026,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-source"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "e7660b437b91702b65468c6f7d9a32aba284589a4cdca13620e85004e00afe8c",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-168579-7",
+        "sourceId": "168579-7",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-source",
+        "level": "basic",
+        "prompt": "以下与声现象有关的几个实验中，能说明声音产生原因的是（　　）实验：①放在钟罩内的闹钟正在响铃，在抽取钟罩内的空气的过程中，铃声逐渐减小；②将正在发声的音叉轻轻插入水里，看到水花飞溅；③吹笛子时，手指按住不同的孔会发出不同的声音；④在吊着的大钟上固定一支细小的笔，把钟敲响后，用纸在笔尖上迅速拖过，可以在纸上画出一条来回弯曲的细线。",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "①②",
+          "②④",
+          "③④",
+          "①③"
+        ],
+        "answer": 1,
+        "explanation": "音叉激起水花、钟上的笔画出弯曲线，都把发声体的振动显示出来，说明声音由振动产生。抽气实验研究传播介质，按笛孔研究音调。",
+        "source": {
+          "title": "2026-2027学年第一学期八年级物理第一章《声现象》单元测试",
+          "url": "https://szzx100.cn/Item/168579.aspx",
+          "documentId": "168579",
+          "questionNumber": "7",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "year": 2026,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-source"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "ddae779cdd57097d58e8ebfae84c732a84a3c338c8fc6f1bda30745a067be6d8",
+        "difficulty": "basic"
+      },
+      {
+        "id": "jnh26-168579-5",
+        "sourceId": "168579-5",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-medium",
+        "level": "basic",
+        "prompt": "小红晚上睡觉时，将机械式手表放在枕头下，她的耳朵在枕头上能比在空气中更清晰地听到手表秒针走动时的“嘀嗒”声，这现象说明（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "只有固体才能传声",
+          "固体传声效果比空气好",
+          "声音在固体中传声时音色比空气中好",
+          "声音在固体中传播时音调比在空气中高"
+        ],
+        "answer": 1,
+        "explanation": "机械表的振动可经枕头等固体传到耳朵，这条途径在本实验中传声效果较好；不能推出只有固体传声，也不改变声源频率。",
+        "source": {
+          "title": "2026-2027学年第一学期八年级物理第一章《声现象》单元测试",
+          "url": "https://szzx100.cn/Item/168579.aspx",
+          "documentId": "168579",
+          "questionNumber": "5",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2026,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-medium"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "c12aa50650f83ff3d14dc6424226fac372d708641fde6d5dda1afdd2f79197fc",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-168579-12",
+        "sourceId": "168579-12",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-medium",
+        "level": "basic",
+        "prompt": "地震预警系统为保护人民生命财产安全赢得了宝贵时间。其原理在于地震产生的地震波与声波性质相近，也称为地声波，系统通过利用地震波中纵波与横波传播速度的差异，实现对震源位置的监测。如图所示的两条直线分别表示这两种波从震源传播的距离与时间的关系，在某次地震中，震源距离最近的监测站为120km。下列说法正确的是（　　）\n①纵波的速度为5km/h；\n②横波比纵波传播速度更快；\n③横波从震源传播到监测站需要40s；\n④某次监测站收到纵波和横波时间差为18s，则震源到该监测站的距离为135km。",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "①②",
+          "②③",
+          "③④",
+          "只有③"
+        ],
+        "answer": 2,
+        "explanation": "由图得纵波速度5km/s、横波3km/s，①的单位km/h错误，②错误。横波走120km需120/3=40s，③对。设距离s，有s/3−s/5=18，得s=135km，④对。",
+        "source": {
+          "title": "2026-2027学年第一学期八年级物理第一章《声现象》单元测试",
+          "url": "https://szzx100.cn/Item/168579.aspx",
+          "documentId": "168579",
+          "questionNumber": "12",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "year": 2026,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-medium"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "diagram": "<img src=\"trial-source-assets/7aab5d069c9113c8e7ac.png\" width=\"191.0\" height=\"134.53\" alt=\"题目公式或图形\">",
+        "questionImages": [
+          "trial-source-assets/7aab5d069c9113c8e7ac.png"
+        ],
+        "questionImage": "trial-source-assets/7aab5d069c9113c8e7ac.png",
+        "signature": "d896e67f8952c02fdf6dc2fb0251fb24ebb0fb74eb2d513c2ad47cfa8abd2d69",
+        "difficulty": "basic"
+      },
+      {
+        "id": "jnh26-168579-2",
+        "sourceId": "168579-2",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-pitch",
+        "level": "basic",
+        "prompt": "律管是古人用于乐器定音的工具（如图所示）。用十二根长度不同的律管可吹出高低不同的标准音。这十二根律管吹出的声音（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "音色不同",
+          "音调不同",
+          "响度不同",
+          "振幅不同"
+        ],
+        "answer": 1,
+        "explanation": "律管长度不同，有效空气柱长度不同，振动频率不同，因此音调不同。",
+        "source": {
+          "title": "2026-2027学年第一学期八年级物理第一章《声现象》单元测试",
+          "url": "https://szzx100.cn/Item/168579.aspx",
+          "documentId": "168579",
+          "questionNumber": "2",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2026,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-pitch"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "diagram": "<img src=\"trial-source-assets/5212c72531d98cfefb76.png\" width=\"139.0\" height=\"109.0\" alt=\"题目公式或图形\">",
+        "questionImages": [
+          "trial-source-assets/5212c72531d98cfefb76.png"
+        ],
+        "questionImage": "trial-source-assets/5212c72531d98cfefb76.png",
+        "signature": "7f70acf18a241d4084f5b2fb7551a07ff8f9b923b856b25a16401bed71ee4fce",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-168579-8",
+        "sourceId": "168579-8",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-pitch",
+        "level": "basic",
+        "prompt": "小明用收音机听广播节目，他按下慢速按键后，广播里主持人的声音由“女声”变成了“男声”，导致声音发生变化的主要原因可能是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "振幅不同",
+          "响度不同",
+          "音色不同",
+          "频率不同"
+        ],
+        "answer": 3,
+        "explanation": "慢速播放使单位时间内的振动次数减少，频率降低、音调降低，听起来较低沉。",
+        "source": {
+          "title": "2026-2027学年第一学期八年级物理第一章《声现象》单元测试",
+          "url": "https://szzx100.cn/Item/168579.aspx",
+          "documentId": "168579",
+          "questionNumber": "8",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "year": 2026,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-pitch"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "51add453a5d2557cfc600e9c1bf21a619b942989910328d81d733dcd51bcfd92",
+        "difficulty": "basic"
+      },
+      {
+        "id": "jnh26-168579-1",
+        "sourceId": "168579-1",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-loudness",
+        "level": "basic",
+        "prompt": "学校举办文艺汇演，同学们合唱《我和我的祖国》，歌声“响彻校园”。“响彻校园”描述的是声音的（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "音调",
+          "响度",
+          "音色",
+          "频率"
+        ],
+        "answer": 1,
+        "explanation": "“响彻校园”强调声音很大，描述响度；音调是高低，音色是声音的特色。",
+        "source": {
+          "title": "2026-2027学年第一学期八年级物理第一章《声现象》单元测试",
+          "url": "https://szzx100.cn/Item/168579.aspx",
+          "documentId": "168579",
+          "questionNumber": "1",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2026,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-loudness"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "b37479236a441ed89b314175fbc12ca56ec9112800ae58f0b37280100736d859",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-154797-10",
+        "sourceId": "154797-10",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-loudness",
+        "level": "basic",
+        "prompt": "2025年7月20日，火遍全网的“苏超”——江苏省城市足球联赛，扬州队主场对阵南京队。陕西榆林腰鼓队跨越千里，献上精彩表演。头扎白羊肚手巾、身背腰鼓，随着节奏跳跃、旋转，动作刚劲有力，红绸飘舞，彩带飞扬……下列说法正确的是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "鼓声是由空气振动产生的",
+          "观众通过音调来判断鼓声和锣声",
+          "锣鼓声如雷贯耳说明鼓声音调高",
+          "敲击鼓面的力越大，鼓声的响度越大"
+        ],
+        "answer": 3,
+        "explanation": "鼓面是声源，鼓面振动发声。敲击力度越大，鼓面振幅通常越大，鼓声响度越大；区分鼓锣靠音色，“如雷贯耳”形容响度。",
+        "source": {
+          "title": "2025-2026学年第一学期八年级物理第一章《声现象》检测卷",
+          "url": "https://szzx100.cn/Item/154797.aspx",
+          "documentId": "154797",
+          "questionNumber": "10",
+          "page": 3,
+          "pages": [
+            3
+          ],
+          "year": 2025,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-loudness"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "diagram": "<img src=\"trial-source-assets/7b9a3b8d7398b292033d.png\" width=\"182.0\" height=\"118.0\" alt=\"题目公式或图形\">",
+        "questionImages": [
+          "trial-source-assets/7b9a3b8d7398b292033d.png"
+        ],
+        "questionImage": "trial-source-assets/7b9a3b8d7398b292033d.png",
+        "signature": "e6d14a1b4deb59fa68cfd2ad115c767361cfd9447ad862309d840ff56f0253e0",
+        "difficulty": "basic"
+      },
+      {
+        "id": "jnh26-154797-2",
+        "sourceId": "154797-2",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-timbre",
+        "level": "basic",
+        "prompt": "“春天到，春意浓。千山万树绿葱葱，布谷鸟儿声声唱，布谷布谷快播种……”，这是《布谷催春》中跨越千年的天籁。下列相关说法正确的是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "布谷鸟不需要振动就能发声",
+          "人们根据音色识别布谷鸟声音的",
+          "布谷布谷快播种，因声传播不需要介质",
+          "人们能听到天籁，是通过固体传播声音的"
+        ],
+        "answer": 1,
+        "explanation": "人辨别布谷鸟的声音主要依靠音色。鸟类发声器官主要是鸣管，其振动产生声音，不能说无需振动；声音需要介质，此情境主要经空气传到人耳。",
+        "source": {
+          "title": "2025-2026学年第一学期八年级物理第一章《声现象》检测卷",
+          "url": "https://szzx100.cn/Item/154797.aspx",
+          "documentId": "154797",
+          "questionNumber": "2",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2025,
+          "originalQuestionYear": null,
+          "note": "正确选项B不变。原解析称布谷鸟声带振动不准确；鸟类主要由鸣管发声，应写发声器官振动。本版本已按复核结论修正空格位置/标准答案/解析，原试卷留存可复核。"
+        },
+        "knowledgePoints": [
+          "phy-timbre"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "304edcfa25fea3a38505dba1d1875c5d5d8af38cb9fddd50c6c23642a4006537",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-154797-3",
+        "sourceId": "154797-3",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-timbre",
+        "level": "basic",
+        "prompt": "具身智能是利用AI与人形机器人结合发展的技术，使得它们拥有像人一样感知、学习和与环境动态交互的能力。语音交互是其中重要的技术，机器人能分辨主人的声音，主要是依据声音的（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "音调",
+          "响度",
+          "音色",
+          "传播速度"
+        ],
+        "answer": 2,
+        "explanation": "音色反映声源的特征，机器人根据人声的不同特征分辨主人；音调和响度相同也可能来自不同的人。",
+        "source": {
+          "title": "2025-2026学年第一学期八年级物理第一章《声现象》检测卷",
+          "url": "https://szzx100.cn/Item/154797.aspx",
+          "documentId": "154797",
+          "questionNumber": "3",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2025,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-timbre"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "50700e0a9c77759008ac3dc95b8c2d657e77704b7595463a2b7c6c8e6ef45b41",
+        "difficulty": "basic"
+      },
+      {
+        "id": "jnh26-168579-11",
+        "sourceId": "168579-11",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-noise",
+        "level": "basic",
+        "prompt": "下列措施是在声音传播过程中减弱噪声的是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "道路两旁种植树木",
+          "阅览室禁止大声喧哗",
+          "机场工作人员佩戴耳罩",
+          "禁止鸣笛"
+        ],
+        "answer": 0,
+        "explanation": "道路树木位于声源和接收者之间，作用在传播过程中；禁止喧哗/鸣笛在声源处，佩戴耳罩在人耳处。",
+        "source": {
+          "title": "2026-2027学年第一学期八年级物理第一章《声现象》单元测试",
+          "url": "https://szzx100.cn/Item/168579.aspx",
+          "documentId": "168579",
+          "questionNumber": "11",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "year": 2026,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-noise"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "a0cb39c362d5a7ef478749b76bf7fc0624902e5a550e5e962cc997c62adf5b7a",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-154797-6",
+        "sourceId": "154797-6",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-noise",
+        "level": "basic",
+        "prompt": "从物理学角度看，乐音和噪声的主要区别在于（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "两者在同一种物质中传播的速度不同",
+          "两者的响度不同",
+          "两者的声源的振动形式不同",
+          "两者的振幅不同"
+        ],
+        "answer": 2,
+        "explanation": "从物理学看，乐音的声源振动较有规则，噪声的振动杂乱无规则。它们可具有相同响度或振幅，在相同介质条件下传播速度也不是主要区别。",
+        "source": {
+          "title": "2025-2026学年第一学期八年级物理第一章《声现象》检测卷",
+          "url": "https://szzx100.cn/Item/154797.aspx",
+          "documentId": "154797",
+          "questionNumber": "6",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "year": 2025,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-noise"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "d25f282f15ebc74e6680950fbded3740e1be860bc58c3f9a97551b57a917cb57",
+        "difficulty": "basic"
+      },
+      {
+        "id": "jnh26-168579-4",
+        "sourceId": "168579-4",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-ultrasound",
+        "level": "basic",
+        "prompt": "安静的午后，小狗竖起耳朵警觉地谛听。这是（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "小狗在谛听无线电波",
+          "小狗在谛听火星发出的声音",
+          "小狗听到人耳所不能觉察的某些频率的声音",
+          "小狗在偷听远处人们手机的对话"
+        ],
+        "answer": 2,
+        "explanation": "狗与人的听觉频率范围不同，狗可能听到人耳听觉范围之外的声音。无线电波不是声波；真空不能把火星声音传到地球。",
+        "source": {
+          "title": "2026-2027学年第一学期八年级物理第一章《声现象》单元测试",
+          "url": "https://szzx100.cn/Item/168579.aspx",
+          "documentId": "168579",
+          "questionNumber": "4",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "year": 2026,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-ultrasound"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "504f3c93b614c67c947691ce854e6d4564c5d33c095000526eba5d8c2487a1a3",
+        "difficulty": "standard"
+      },
+      {
+        "id": "jnh26-168579-10",
+        "sourceId": "168579-10",
+        "bankRevision": "jiangnanhui-trial-20261130-v1",
+        "topic": "phy-ultrasound",
+        "level": "basic",
+        "prompt": "在地震发生前，某些动物能感觉到地震之前发出的声波，而人耳却听不见，这是因为此声波（　　）",
+        "type": "choice",
+        "originalType": "choice",
+        "options": [
+          "具有能量",
+          "在海水中传播速度为340m/s",
+          "振动频率低于20Hz",
+          "为超声波"
+        ],
+        "answer": 2,
+        "explanation": "题设所指地震前声波是频率低于20Hz的次声波，低于人耳通常听觉下限，某些动物可以感知。",
+        "source": {
+          "title": "2026-2027学年第一学期八年级物理第一章《声现象》单元测试",
+          "url": "https://szzx100.cn/Item/168579.aspx",
+          "documentId": "168579",
+          "questionNumber": "10",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "year": 2026,
+          "originalQuestionYear": null,
+          "note": "题文、题图、答案按本地原卷核对；保留原题型及全部小问。"
+        },
+        "knowledgePoints": [
+          "phy-ultrasound"
+        ],
+        "application": true,
+        "reviewStatus": "verified",
+        "minutes": 2,
+        "unitId": "physics-8a-01",
+        "subject": "physics",
+        "signature": "6a9780f41faf7bba16e1edb4837ae8db155983c1bf72bffd9f6bfdeea218fc0d",
+        "difficulty": "basic"
       }
     ]
   }

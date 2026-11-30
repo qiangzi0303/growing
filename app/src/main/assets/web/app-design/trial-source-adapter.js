@@ -1,0 +1,15 @@
+/* Replace only approved trial exercise and diagnosis banks; teaching content is retained. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./trial-source-bank.js'));else root.GrowingTrialSourceAdapter=factory(root.GrowingTrialSourceBank);})(globalThis,B=>{
+ 'use strict';
+ function apply(data){
+  if(!B)throw Error('试点题库尚未加载');
+  const banks=data.chapters.map(c=>B.bank(c.id)).filter(Boolean),nodes=new Set(banks.flatMap(b=>b.nodes));
+  for(const chapter of data.chapters){const bank=B.bank(chapter.id);if(!bank)continue;
+   chapter.bankRevision=bank.revision;chapter.variableCount=true;
+   for(const node of chapter.nodes)node.practice=B.questions(node.id);
+   chapter.questions=bank.nodes.flatMap(topic=>B.questions(topic).filter(q=>q.type==='choice').slice(0,2).map((q,i)=>({...q,difficulty:i?'basic':'standard'})));
+  }
+  return {...data,variableQuestionNodes:[...nodes],questions:[...data.questions.filter(q=>!nodes.has(q.topic)),...data.chapters.filter(c=>B.bank(c.id)).flatMap(c=>c.questions)]};
+ }
+ return {apply};
+});

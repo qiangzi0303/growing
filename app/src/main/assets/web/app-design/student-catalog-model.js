@@ -46,7 +46,7 @@
    const records={};
    for(const n of chapter.nodes){const r=raw?.topics[n.id];if(r&&typeof r==='object'&&typeof r.draft==='string'&&Array.isArray(r.self)&&Array.isArray(r.attempts))records[n.id]=r;}
    const S=root.GrowingMathScore,E=root.GrowingRewards;
-   const score=S.fromRecords(chapter.nodes,records,root.GrowingCourseTools.restore(raw?.tools),root.GrowingMathWrongIndex[id]||[],S.loadWrong(storage),root.GrowingPracticeProgress,root.GrowingMathFeedback.validGrade);
+   const score=S.fromRecords(chapter.nodes,records,root.GrowingCourseTools.restore(raw?.tools),root.GrowingMathWrongIndex[id]||[],S.loadWrong(storage),root.GrowingPracticeProgress,root.GrowingMathFeedback.validGrade,raw?.sourcePractice?.[id]?.review);
    const key='growing-unit-rewards-v1:'+id;
    const ledger=E.accrue(E.restore(read(key),null,{key:'math-score-v1',gameMinutes:100,cashYuan:200}),score.progress.done,score.progress.total);
    active();storage.setItem(key,JSON.stringify(ledger));

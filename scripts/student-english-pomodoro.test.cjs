@@ -14,6 +14,16 @@ function setup(records={},unit=1,extra='',request=async()=>JSON.stringify({meani
  return {w,controller,records,storage,get writes(){return writes;},get at(){return at;},fail(v){fail=v;},elapse(ms){at+=ms;for(const fn of intervals.values())fn();},expire(){alive=false;},close(){controller.destroy();},saved(){return JSON.parse(records[controller.model.storageKey]);}};
 }
 async function master(s,w=s.controller.model.word){const c=s.controller;c.actions.word(w.id);c.actions.recall();for(let i=0;i<7;i++){c.actions.recallInput(w.word);c.actions.submitRecall();}if(c.model.stage==='plural'){c.actions.recallInput(c.model.description.plurals[0]);c.actions.submitRecall();}c.actions.oralDraft((c.model.description.pos==='短语'?'短语，':'')+w.meaning);await c.actions.gradeOral();}
+test('timer checkpoints every 30 seconds, flushes on leave and destroy, and ignores event objects as force',()=>{
+ const s=setup();try{
+  s.w.document.hidden=true;s.controller.actions.pomodoroStart();const writes=s.writes;
+  s.elapse(29000);s.w.dispatchEvent(new s.w.CustomEvent('english:sentence-saved'));assert.equal(s.writes,writes);
+  s.elapse(1000);assert.equal(s.saved().pomodoro.rounds[0].elapsedMs,30000);
+  s.elapse(5000);s.controller.beforeLeave();assert.equal(s.saved().pomodoro.rounds[0].elapsedMs,35000);
+  s.elapse(5000);s.close();assert.equal(s.saved().pomodoro.rounds[0].elapsedMs,40000);
+ }finally{s.close();}
+ const expired=setup();expired.controller.actions.pomodoroStart();expired.elapse(5000);expired.expire();const raw=JSON.stringify(expired.records);expired.controller.beforeLeave();expired.close();assert.equal(JSON.stringify(expired.records),raw);
+});
 test('all eight units persist independent timer and only successful complete mastery enters its round',async()=>{
  const records={other:'keep'};
  for(let unit=1;unit<=8;unit++){const s=setup(records,unit);try{const c=s.controller;assert.equal(c.model.kind,'english');assert.deepEqual(Array.from(c.model.pomodoro.rounds),[]);c.actions.startLearning();assert.equal(c.model.view,'word');assert.equal(c.model.pomodoro.rounds[0].items.length,0);await master(s);assert.equal(c.model.completed,true);const r=s.saved().pomodoro.rounds[0];assert.equal(r.goal,10);assert.equal(r.items.length,1);assert.equal(r.items[0].newWord,true);c.actions.nextWord();assert.equal(s.saved().pomodoro.rounds[0].items.length,1);}finally{s.close();}}

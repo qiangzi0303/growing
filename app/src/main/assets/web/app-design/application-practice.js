@@ -4,17 +4,23 @@
   else root.GrowingApplicationPractice=factory(root.GrowingPracticeMathUpper,root.GrowingPracticeMathLower,root.GrowingPracticePhysics,root.GrowingHandwriting,()=>root.GrowingWeek13);
 })(globalThis,(upper,lower,physics,C,week13)=>{
   'use strict';
+  const sourceBank=()=>typeof module==='object'&&module.exports?require('./math-source-bank.js'):globalThis.GrowingMathSourceBank;
+  const trialBank=()=>typeof module==='object'&&module.exports?require('./trial-source-bank.js'):globalThis.GrowingTrialSourceBank;
   const labels={basic:'基础题',improved:'提高题',hard:'难题',comprehensive:'综合应用题'};
   const levels=['basic','basic','basic','basic','basic','basic','improved','improved','hard','comprehensive'];
   const bank=subject=>subject==='physics'?physics:{...upper,...lower};
   const item=(q,id,i)=>({...q,id:id+'-application-'+(i+1),topic:id,level:levels[i],type:q.type==='solution'?'solution':'choice'});
   function questions(node,subject){
+    const trial=trialBank(),selected=trial?.bank(subject==='physics'?'physics-8a-01':'math-8a-05');
+    if(selected?.nodes.includes(node.id))return trial.questions(node.id);
+    const native=subject==='math'&&sourceBank()?.questions(node.id);if(native?.length)return native;
     const extra=bank(subject)?.[node.id];
     if(!extra||extra.length!==7||node.practice?.length!==3)throw Error('当前知识点的十题练习尚未完整加载，请刷新后重试。');
     return [...node.practice,...extra].map((q,i)=>item(q,node.id,i));
   }
   function tasks(subject,unit){
     if(!['math','physics'].includes(subject)||!unit.startsWith(subject+'-'))return [];
+    const native=trialBank()?.bank(unit)||(subject==='math'&&sourceBank()?.bank(unit));if(native)return native.questions.filter(q=>q.type==='solution').map(q=>({id:q.id,title:C.knowledgeNodes[q.topic],prompt:q.prompt,nodes:[q.topic],nodeId:q.topic,question:q,reference:'参考答案：'+q.answer+'\n解析：'+q.explanation}));
     return [...Object.keys(C.knowledgeUnits[unit]||{}).flatMap(id=>(bank(subject)?.[id]||[]).map((q,i)=>item(q,id,i+3)).filter(q=>q.type==='solution').map(q=>({id:q.id,title:labels[q.level]+' · '+C.knowledgeNodes[id],prompt:q.prompt,nodes:[id],nodeId:id,question:q}))),...(subject==='math'?week13()?.tasks(unit)||[]:[])];
   }
   function link(q,subject,unit,key){

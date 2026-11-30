@@ -14,7 +14,8 @@
   }
   function course(r){
     const c=concept(r),quiz=practice.result(r);
-    if(c.passed&&quiz.passed)return result('passed',`课程达标 · AI解释与${quiz.total===100?'照片作答':quiz.legacy?'旧版3题':'10题'}应用均通过`);
+    if(c.passed&&quiz.passed)return result('passed',`课程达标 · AI解释与${quiz.total===100?'照片作答':quiz.legacy?'旧版3题':quiz.total+'题'}应用均通过`);
+    if(quiz.total===0)return result(c.passed?'shaky':'untested',c.passed?'AI解释通过 · 暂无适配练习题':'暂无适配练习题');
     if(c.passed||quiz.score>0)return result('shaky',`尚需巩固 · ${c.passed?'AI解释通过':'AI解释未通过'}，${quiz.legacy?'旧版':''}应用${quiz.score}/${quiz.total}`);
     if(c.attempts.length)return result('weak','AI解释尚未达标，需回看讲解');
     return result();

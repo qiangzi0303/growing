@@ -37,6 +37,9 @@ function reviseHtml(path,names){
  const before=readFileSync(path,'utf8'),after=before.replace(/<(?:script|link)\b[^>]*>/gi,tag=>tag.replace(/\b(src|href)=(['"])([^'"<>]+)\2/g,(all,attr,quote,value)=>{
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
+  if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-data.js','physics-data.js','diagnosis-engine.js'].includes(name))params.set('trial','20261130-v1');
+  if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-chapter-score.js','course-pomodoro-plan.js'].includes(name))params.set('mathSource','20261130-native-1');
+  if(['student-pages.js','student-english-course.js','student-math-course.js','math-pomodoro-session.js','app.js','pomodoro-sync.js'].includes(name))params.set('pomodoro','20261129-sync-1');
   if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261129-daily-quote-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if((name==='student-pages.js'&&path.endsWith('units.html'))||name==='student-catalog-model.js'){params.set('rewards','20261129-cache-fix-2');}
   if(name==='student-pages.js'&&path.endsWith('math-course.html')){params.set('studentUi','20261128-math-study-focus-2');return attr+'='+quote+base+'?'+params+fragment+quote;}
@@ -57,6 +60,8 @@ newModels.push('student-duck-controls.js','physics-story-readings.js');
 newModels.push('application-practice.js','handwriting-ai.js','handwriting-core.js','practice-progress.js','math-figures.js','practice-figures.js','geometry-guidance.js');
 newModels.push('paper-photo-uploads.js');
 newModels.push('math-study-focus.js','math-lab-models.js');
+newModels.push('math-source-bank.js','math-source-figures.js','math-source-review.js','math-source-answer.js','math-source-session.js','math-source-migration.js','math-source-practice.js');
+newModels.push('trial-source-bank.js','trial-source-adapter.js','trial-english-bank.js','diagnosis-engine.js','math-data.js','physics-data.js');
 newModels.push('math-week13-data.js','math-week13.js','math-week13-page.js','math-week13-graph.js');
 newModels.push('question-attempts.js','course-navigation.js','home-settings.js');
 newModels.push('english-engine.js','english-word-pilot-data.js','english-word-pilot-core.js','student-word-pilot.js');
@@ -71,6 +76,14 @@ migratedAssets.push('math-week13.html','math-week13.css','math-week13-graph.html
 migratedAssets.push('physics-explore-lab.html','physics-sound-lab.html','triangle-centers.html','triangle-centers-legacy.js','math-exam-midterm.html','math-exam-midterm-graph.html','math-exam-midterm-answers.js','math-exam-midterm-graph.js','paper-knowledge-graph.js','math-geometry-links.js');
 migratedAssets.push('course-duck.js','companion-duck/index.html','companion-duck/bootstrap.js','companion-duck/classroom.js','companion-duck/companion.js','companion-duck/duck.js');
 const revisedNames=new Set([...newModels,...migratedAssets,'vant-home.js','course-duck.js','student-duck-controls.js','course-ai.js','api-settings.js','home-settings.js','ai-client.js','realtime-client.js'].map(name=>name.split('/').pop()));
+// Static and explicit legacy entry points must see the same reviewed trial data.
+for(const target of targets)for(const name of readdirSync(target).filter(n=>n.endsWith('.html'))){
+ const path=join(target,name),before=readFileSync(path,'utf8');
+ if(!/src=["'](?:math|physics)-data\.js/.test(before))continue;
+ let after=before;
+ if(!after.includes('src="trial-source-adapter.js'))after=after.replace(/<script\b[^>]*src=["'](?:math|physics)-data\.js[^>]*>/,'<script src="trial-source-bank.js?v=20261130-trial-1" defer></script><script src="trial-source-adapter.js?v=20261130-trial-1" defer></script>$&');
+ if(after!==before)writeFileSync(path,after);
+}
 for(const target of [course,join(project,'app-design')])for(const name of migratedAssets.filter(name=>name.endsWith('.html')))reviseHtml(join(target,name),revisedNames);
 for(const target of [join(repo,'app/src/main/assets/web'),project])for(const name of ['word-ops-unit3/index.html'])reviseHtml(join(target,name),revisedNames);
 reviseHtml(join(repo,'platform-web/index.html'),new Set(['student-platform.js','student-photo-review.js','student-paper-pages.js','student-paper-ai.js','paper-ai.js','paper-cache.js','question-attempts.js','vant-home.js','app.js','photo-review.js','my-papers.js','grading-progress.js','question-bank.js','course-ai.js','api-settings.js']));
@@ -82,7 +95,7 @@ for(const target of targets){
   if(target!==course)copyFileSync(join(course,'vant-home.js'),join(target,'vant-home.js'));
   if(target!==course)for(const name of newModels)copyFileSync(join(course,name),join(target,name));
   if(target!==course){
-   for(const folder of ['word-pilot-scenes','word-study-scenes','grammar-scenes','math-week13','math-proof-audio']){
+   for(const folder of ['word-pilot-scenes','word-study-scenes','grammar-scenes','math-week13','math-proof-audio','trial-source-assets']){
     copySceneAssets(join(course,folder),join(target,folder));
    }
   }
@@ -100,7 +113,8 @@ for(const name of ['word-ops-unit3/index.html']){
  copyFileSync(join(repo,'app/src/main/assets/web',name),destination);
 }
 for(const target of ['app/src/main/assets/web/cloud','cloudflare/public','cloudflare/public/learn/cloud','../cloud']){
-  for(const name of ['student-platform.js','student-photo-review.js','student-paper-pages.js','photo-review.js','my-papers.js','grading-progress.js','question-bank.js','question-figures.js','question-drawing.js','paper-cache.js','paper-ai.js','question-attempts.js','app.js','index.html','cloud-storage.js','api-settings.js'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
+  for(const name of ['management.js','pomodoro-report.js','pomodoro-report.css'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
+  for(const name of ['student-platform.js','student-photo-review.js','student-paper-pages.js','photo-review.js','my-papers.js','grading-progress.js','question-bank.js','question-figures.js','question-drawing.js','paper-cache.js','paper-ai.js','question-attempts.js','app.js','index.html','cloud-storage.js','api-settings.js','pomodoro-sync.js','trial-question-manifest.js','trial-question-reset.js','trial-question-client.js','cloud-agent.js'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
 }
 for(const target of [course,join(project,'app-design'),join(repo,'cloudflare/public/learn/app-design')])copyFileSync(join(repo,'platform-web/student-photo-review.js'),join(target,'student-photo-review.js'));
 for(const target of ['platform-web','app/src/main/assets/web/cloud','cloudflare/public','cloudflare/public/learn/cloud','../cloud']){

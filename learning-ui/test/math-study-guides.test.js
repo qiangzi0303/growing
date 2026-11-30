@@ -8,6 +8,8 @@ test('all 68 maths topics have real ten-question coverage for both teaching focu
  const nodes=data.chapters.flatMap(c=>c.nodes);assert.equal(nodes.length,68);assert.equal(Object.keys(mathStudyGuides).length,68);
  for(const n of nodes){
   const g=mathStudyGuides[n.id],questions=practice.questions(n,'math');assert.ok(g,n.id);assert.ok(n.review);assert.equal(questions.length,10);
+  // The two reviewed source units no longer expose positional focus/jump labels.
+  if(questions[0].bankRevision){assert.deepEqual(questions.map(q=>q.level),['basic','basic','basic','basic','basic','basic','improved','improved','improved','advanced']);assert.ok(questions.every(q=>q.topic===n.id&&q.reviewStatus==='verified'));continue;}
   assert.deepEqual(questions.map(q=>q.level),['basic','basic','basic','basic','basic','basic','improved','improved','hard','comprehensive']);
   for(const kind of ['exam','mistake']){
    assert.ok(g[kind].text.length>10);assert.ok(g[kind].questions.length);

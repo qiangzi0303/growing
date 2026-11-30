@@ -1,6 +1,8 @@
 import { snapshotStatements } from "./analytics";
 import { rankingStatements } from "./rankings";
 import { studyTimeStatements } from './study-time';
+import sourceMigration from '../../app/src/main/assets/web/app-design/math-source-migration.js';
+import { activeTrial, validateTrialDocument,trialManifest,cleanTrialDocumentSummaries } from './trial-question-boundary';
 
 export interface Statement { sql: string; params?: unknown[] }
 export const nowSql = "strftime('%Y-%m-%dT%H:%M:%fZ','now')";
@@ -97,14 +99,23 @@ export class Store {
       ]);
       if (!users.length) throw new HttpError(404, '未找到学生。');
       const state = documents(rows as Document[]), current = state.find(d => d.key === key);
+      try{const boundary=await activeTrial(this.db);
+        if(!boundary&&trialManifest.ready&&value?.includes(trialManifest.version))throw new HttpError(409,'试点题库尚未启用，当前作答未同步。');
+        validateTrialDocument(key,value,boundary);value=cleanTrialDocumentSummaries(key,value,boundary);}
+      catch(error){if(error instanceof HttpError)error.extra={...error.extra,current:current??null};throw error;}
       if ((current?.revision ?? 0) !== revision)
         throw new HttpError(409, "记录已更新，请采用云端记录。", { current: current ?? null });
+      const lesson = sourceMigration.parse(state.find(d => d.key === sourceMigration.KEY)?.value);
+      const replacement = key === sourceMigration.KEY ? sourceMigration.parse(value) : lesson;
+      const stale = key === sourceMigration.KEY ? sourceMigration.validate(lesson, replacement) : sourceMigration.obsolete(key, value, lesson) ? '旧版题目或成绩不能恢复到新版课程，请刷新课堂。' : null;
+      if (stale) throw new HttpError(409, stale, { current: current ?? null });
+      const removed = key === sourceMigration.KEY ? state.filter(d => sourceMigration.obsolete(d.key, d.value, replacement)) : [];
       if (!current && state.length >= 256) throw new HttpError(413, "本账号的云存档份数已达上限，请联系管理员。");
       const bytes = (v: string | null) => v === null ? 0 : new TextEncoder().encode(v).byteLength;
       if (bytes(value) > 1_900_000) throw new HttpError(413, '单份云存档不能超过 1.9 MB。');
       if (state.filter(d => d.key !== key).reduce((sum, d) => sum + bytes(d.value), 0) + bytes(value) > 16_000_000)
         throw new HttpError(413, "本账号的云存档容量已达 16 MB，请联系管理员。");
-      const next = [...state.filter(d => d.key !== key), { key, value, revision: revision + 1, updatedAt: new Date().toISOString() }];
+      const next = [...state.filter(d => d.key !== key).map(d => removed.some(r => r.key === d.key) ? {...d,value:null,revision:d.revision+1} : d), { key, value, revision: revision + 1, updatedAt: new Date().toISOString() }];
       try {
         const result = await this.db.batch([
           // A failed student-wide CAS violates a named CHECK, rolling back the whole batch.
@@ -112,6 +123,7 @@ export class Store {
           { sql: 'UPDATE "GrowingUsers" SET "SyncRevision"=CASE WHEN "SyncRevision"=?2 THEN "SyncRevision"+1 ELSE -1 END WHERE "Id"=?1', params: [student, users[0].version] },
           { sql: `INSERT INTO "GrowingDocuments" ("StudentId","Key","Value","Revision","UpdatedAt") VALUES (?1,?2,?3,?4,${nowSql})
             ON CONFLICT ("StudentId","Key") DO UPDATE SET "Value"=excluded."Value","Revision"=excluded."Revision","UpdatedAt"=excluded."UpdatedAt" RETURNING ${documentFields}`, params: [student, key, value, revision + 1] },
+          ...removed.map(d => ({sql:`UPDATE "GrowingDocuments" SET "Value"=NULL,"Revision"="Revision"+1,"UpdatedAt"=${nowSql} WHERE "StudentId"=?1 AND "Key"=?2`,params:[student,d.key]})),
           ...(!key.startsWith('growing-handwriting-')?snapshotStatements(student, next):[]),
           ...(!key.startsWith('growing-handwriting-')?studyTimeStatements(student,next,state):[]),
           ...(!key.startsWith('growing-activity-')&&!key.startsWith('growing-unit-rewards-')&&!key.startsWith('growing-handwriting-')?rankingStatements(student,next):[]),

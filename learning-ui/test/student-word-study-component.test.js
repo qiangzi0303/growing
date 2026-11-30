@@ -91,6 +91,30 @@ test('local description results show an unconfirmed meaning without marking it w
  }finally{s.close();}
 });
 
+test('description Enter submits once, Shift+Enter edits lines, and IME or blocked states never submit',async()=>{
+ const s=await setup('StudentWordFormal');try{
+  s.model.view='recall';s.model.stage='oral';s.model.run={answers:Array(7).fill('friendship'),draft:'名词，友谊'};await s.flush();
+  const field=s.w.document.querySelector('#formal-oral');
+  const press=(extra={})=>{const e=new s.w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true,...extra});field.dispatchEvent(e);return e;};
+  const count=()=>s.calls.filter(c=>c[0]==='gradeOral').length;
+  assert.equal(press({shiftKey:true}).defaultPrevented,false);assert.equal(count(),0);
+  assert.equal(press({isComposing:true}).defaultPrevented,false);assert.equal(count(),0);
+  assert.equal(press({keyCode:229}).defaultPrevented,false);assert.equal(count(),0);
+  field.dispatchEvent(new s.w.CompositionEvent('compositionstart',{bubbles:true}));press();assert.equal(count(),0);
+  field.dispatchEvent(new s.w.CompositionEvent('compositionend',{bubbles:true}));
+  assert.equal(press().defaultPrevented,true);press();field.form.dispatchEvent(new s.w.Event('submit',{bubbles:true,cancelable:true}));
+  await s.flush();assert.equal(count(),1,'Enter and form submission cannot duplicate a pending grade');
+  press({repeat:true});await s.flush();assert.equal(count(),1);
+  for(const state of [{busy:true},{completed:true},{reviewUnsaved:true},{reviewError:'未保存'}]){
+   Object.assign(s.model,state);await s.flush();press();field.form.dispatchEvent(new s.w.Event('submit',{bubbles:true,cancelable:true}));await s.flush();assert.equal(count(),1);
+   Object.assign(s.model,{busy:false,completed:false,reviewUnsaved:false,reviewError:''});
+  }
+  s.model.run.draft=' \n ';await s.flush();press();await s.flush();assert.equal(count(),1);
+  s.model.run.draft='名词，友谊';await s.flush();
+  field.form.dispatchEvent(new s.w.Event('submit',{bubbles:true,cancelable:true}));await s.flush();assert.equal(count(),2,'the submit button retains the same grading path');
+ }finally{s.close();}
+});
+
 test('mobile Enter229 and line-break actions submit once without submitting IME candidates',async()=>{
  const s=await setup('StudentWordFormal');try{
   s.model.view='recall';s.model.stage='recall';s.model.run={answers:[],draft:''};s.model.recallDraft='friendship';await s.flush();

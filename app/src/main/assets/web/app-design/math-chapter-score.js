@@ -9,7 +9,7 @@
  const day=(at=Date.now())=>{const d=new Date(at);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
  const isDay=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
  // A wrong question is conquered after an AI error analysis and a correct redo on a later day.
- const conquered=w=>!!w&&isDay(w.analyzed)&&isDay(w.redo)&&w.redo>w.analyzed&&w.correct===true;
+ const conquered=w=>w?.source===true?w.independentRounds.length>=2:!!w&&isDay(w.analyzed)&&isDay(w.redo)&&w.redo>w.analyzed&&w.correct===true;
  function restoreWrong(raw){const out={};if(raw&&typeof raw==='object'&&!Array.isArray(raw))for(const [id,w] of Object.entries(raw))if(w&&typeof w==='object'&&id.length<=80)out[id]={analyzed:isDay(w.analyzed)?w.analyzed:null,redo:isDay(w.redo)?w.redo:null,correct:w.correct===true};return out;}
  function loadWrong(storage){const raw=JSON.parse(storage.getItem(KEY)||'null');if(raw&&(typeof raw!=='object'||Array.isArray(raw)))throw Error('错题攻克记录格式无效，原记录保留');return restoreWrong(raw);}
  function saveWrong(storage,data){storage.setItem(KEY,JSON.stringify(data));}
@@ -38,7 +38,7 @@
   const weak=s.items.filter(i=>!i.mastered).slice(0,3).map(i=>`${i.title}（${round1(i.score)}/${round1(i.max)}${i.feynman<8?'，费曼'+i.feynman+'分':''}${i.practiceRatio<1?'，练习'+Math.round(i.practiceRatio*10)+'/10':''}）`);
   return `章节得分 ${s.score}/100：知识点 ${s.pointScore}/80（已掌握 ${s.mastered}/${s.items.length}）＋错题 ${s.wrongScore}/20（已攻克 ${s.wrong.conquered}/${s.wrong.total}）。`+
    `奖励按“章节得分×80%”实时累积，全部知识点掌握后再解锁20%通关大礼包${s.cleared?'（已解锁 🎉）':''}。`+(weak.length?`下一步可提分：${weak.join('、')}。`:'')+
-   `每个知识点：AI费曼复述40%（取最高分）、应用练习50%（取最好一轮）、有效学习时间10%（满${CONFIG.targetMinutes}分钟即满分）。错题需AI错因分析＋隔天重做做对才算攻克。`;
+   `每个知识点：AI费曼复述40%（取最高分）、应用练习50%（取最好一轮）、有效学习时间10%（满${CONFIG.targetMinutes}分钟即满分）。${s.sourceReview?'错题需跨两个复习轮独立答对才算掌握。':'错题需AI错因分析＋隔天重做做对才算攻克。'}`;
  }
  // Retain validated evidence, not a bare cached score; new question sets stay separate.
  function keepBest(record,change,P,validGrade){
@@ -50,14 +50,17 @@
   }
   return out;
  }
- function fromRecords(nodes,records,learning,wrongIds,wrong,P,validGrade){
-  return compute(nodes,id=>{
+ function fromRecords(nodes,records,learning,wrongIds,wrong,P,validGrade,sourceReview){
+  if(sourceReview){wrongIds=Object.keys(sourceReview.questions).filter(id=>sourceReview.questions[id].wrongCount>0);wrong=Object.fromEntries(wrongIds.map(id=>[id,{source:true,independentRounds:sourceReview.questions[id].independentRounds}]));}
+  const result=compute(nodes,id=>{
    const r=records[id]||{},grades=[r.bestFeynman,...(r.attempts||[])].filter(validGrade),current=P.result(r);
-   const best=P.round(r.practiceBestRound)&&r.practiceBestRound.items[0].id===id+'-application-1'?P.result({...r,practiceRound:r.practiceBestRound}):current;
+   const best=P.round(r.practiceBestRound)&&(r.practiceBestRound.version===2?r.practiceBestRound.topic===id:r.practiceBestRound.items[0].id===id+'-application-1')?P.result({...r,practiceRound:r.practiceBestRound}):current;
    const practice=best.score/best.total>current.score/current.total?best:current;
    const ms=Object.values(learning.days||{}).reduce((sum,rows)=>sum+(rows[id]?.ms||0),0);
    return {feynman:Math.max(0,...grades.map(g=>g.score)),practice,ms,mastered:grades.some(g=>g.score>=8&&!g.criticalErrors.length)&&current.passed};
   },wrongIds,wrong);
+  if(sourceReview)result.sourceReview=true;
+  return result;
  }
  return {CONFIG,KEY,day,conquered,restoreWrong,loadWrong,analyzed,redo,compute,describe,keepBest,fromRecords};
 });

@@ -7,6 +7,7 @@ import type { StudentIdentity } from '../api';
 import { createStudentSelection } from '../model';
 import StudentPicker from './student-picker.vue';
 import ReportPanel from '@/features/reports/components/report-panel.vue';
+import PomodoroDaily from '@/features/reports/components/pomodoro-daily.vue';
 import HistoryPanel from '@/features/history/components/history-panel.vue';
 import RewardLedger from '@/features/rewards/components/reward-ledger.vue';
 import { legacy } from '@/features/legacy/links';
@@ -63,6 +64,7 @@ onUnmounted(() => { generation++; controller?.abort(); selection.dispose(); });
     <template v-else-if="data">
       <header><h2>{{ data.student.displayName }}的学习概况</h2><p class="muted">孩子的学习与奖励记录，以云端已同步数据为准。</p></header>
       <nav class="overview-links" aria-label="题库与试卷"><NButton tag="a" :href="legacy.link('question-bank', `/console/students/${data.student.id}`, data.student.id)">拍照题库</NButton><NButton tag="a" :href="legacy.link('my-papers', `/console/students/${data.student.id}`, data.student.id)">我的试卷</NButton></nav>
+      <PomodoroDaily :key="`pomodoro-${data.student.id}`" :student="data.student" />
       <NCard v-if="auth.profile?.role === 'Parent'" title="待确认奖励" size="small"><p><strong>{{ pendingRewards }}</strong> 条待确认记录</p><RouterLink v-slot="{ href, navigate }" :to="{ path: '/rewards', query: { student: data.student.id } }" custom><NButton tag="a" :href="href" @click="navigate">查看奖励记录</NButton></RouterLink></NCard>
       <ReportPanel v-if="studentId || showReports" :key="data.student.id" :student="data.student" :report="data.report" :growth="data.growth" />
       <HistoryPanel v-if="studentId || showReports" :key="`history-${data.student.id}`" :student="data.student" />

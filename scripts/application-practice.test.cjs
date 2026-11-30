@@ -12,9 +12,9 @@ for(const subject of ['math','physics'])test(subject+': every supported micro-le
   const d=require(base+subject+'-data.js');
   for(const c of d.chapters.filter(c=>c.number!==10))for(const n of c.nodes){
     const qs=A.questions(n,subject);assert.equal(qs.length,10,n.id);
-    assert.deepEqual(qs.map(q=>q.level),['basic','basic','basic','basic','basic','basic','improved','improved','hard','comprehensive']);
+    assert.deepEqual(qs.map(q=>q.level),qs[0].bankRevision?['basic','basic','basic','basic','basic','basic','improved','improved','improved','advanced']:['basic','basic','basic','basic','basic','basic','improved','improved','hard','comprehensive']);
     assert.equal(new Set(qs.map(q=>q.id)).size,10);assert.equal(new Set(qs.map(q=>q.prompt)).size,10,n.id);
-    for(const q of qs){assert(q.prompt&&q.explanation);if(q.type==='solution')assert.equal(typeof q.answer,'string');else {assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);}}
+    for(const q of qs){assert(q.prompt&&q.explanation);if(q.type!=='choice')assert.equal(typeof q.answer,'string');else {assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);}}
     for(const q of qs.filter(q=>q.type==='solution')){
       const task=A.tasks(subject,c.id).find(t=>t.id===q.id);assert(task);assert.equal(task.prompt,q.prompt);assert.deepEqual(task.nodes,[n.id]);
       const link=new URL(A.link(q,subject,c.id),'https://test/');assert.equal(link.searchParams.get('practice'),q.id);

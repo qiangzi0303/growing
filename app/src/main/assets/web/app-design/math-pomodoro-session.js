@@ -63,11 +63,13 @@
    try{guard();}catch{return;}
    pending.push({item,roundId,at});commitItems();
   }
-  function tick(){
+  function tick(force=false){
    try{
     guard();if(pending.length&&!commitItems())return;
     const data=read(),raw=data.pomodoro?.[unitId],before=P.restore(raw,unitId),after=P.advance(raw,unitId,now());
-    if(stamp(before)!==stamp(after)){data.pomodoro={...data.pomodoro,[unitId]:after};write(data);}
+    const previous=last(before),current=last(after),progressed=current&&(current.elapsedMs!==previous?.elapsedMs||current.restMs!==previous?.restMs);
+    const checkpoint=progressed&&(force===true||current.lastAt-previous.lastAt>=30000);
+    if(stamp(before)!==stamp(after)||checkpoint){data.pomodoro={...data.pomodoro,[unitId]:after};write(data);}
     cached=after;if(!retryAction)error='';
    }catch(e){error='番茄记录未保存：'+e.message;}
   }

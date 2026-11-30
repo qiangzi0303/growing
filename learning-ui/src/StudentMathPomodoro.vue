@@ -2,6 +2,7 @@
 import {computed,ref,nextTick,onBeforeUnmount,watch} from 'vue';
 import PomodoroStartButton from './PomodoroStartButton.vue';
 import CompletionMark from './CompletionMark.vue';
+import PomodoroSyncState from './PomodoroSyncState.vue';
 const props=defineProps({model:{type:Object,required:true},actions:{type:Object,required:true},chapter:{type:Object,required:true},taskId:{type:String,default:''}});
 const dialog=ref(null),selectedId=ref(null),planView=ref(false),localError=ref(''),confirmFinish=ref(false),working=ref(false);
 let opener=null,oldOverflow=null;
@@ -115,6 +116,7 @@ onBeforeUnmount(close);
      </section>
     </div><p v-if="error" class="mp-error" role="alert">{{error}} <button :disabled="working" @click="act('pomodoroRetry')">重试</button></p></div>
    </template>
+   <PomodoroSyncState/>
   </dialog>
  </section>
 </template>

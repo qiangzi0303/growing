@@ -7,6 +7,7 @@
   const unit=units.find(u=>u.id===id),words=window.GrowingEnglishVocabulary[unit?.number],lessons=window.GrowingEnglishLessons[unit?.number];
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const key='growing-english-course-v1:'+id;
+  if(id==='english-8a-01'){const url=new URL(location.href);url.searchParams.delete('ui');root.replaceChildren();const message=document.createElement('p'),link=document.createElement('a');message.textContent='本单元试点题库使用新版课堂。';link.href=url.href;link.textContent='重新打开新版课堂';root.append(message,link);return;}
   if(!unit||!words||!lessons){root.innerHTML='<section class="panel"><h1>请从英语目录选择单元</h1><p>请检查单元入口；下册内容待教材核对。</p><a href="units.html?subject=english&term=upper">返回英语目录</a></section>';return;}
   const read=()=>{const raw=localStorage.getItem(key);return E.restore(raw?JSON.parse(raw):null);};
   let state;
