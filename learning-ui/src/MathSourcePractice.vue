@@ -17,7 +17,7 @@ const verdict=r=>r?.unanswered?'未作答':r?.needsReview||r?.type==='solution'&
 </script>
 <template>
  <section class="source-practice" aria-label="原资料练习">
-  <div class="source-tabs"><Button :aria-pressed="m.view==='application'" @click="a.open('application')">应用练习</Button><Button :aria-pressed="m.view==='bank'" @click="a.open('bank')">真题题库</Button><Button :aria-pressed="m.view==='wrong'" @click="a.open('wrong')">错题库 · <span :key="m.wrongCount" :class="{'new-wrong-count':addedWrong}">{{m.wrongCount}}</span></Button></div>
+  <div v-if="m.view!=='application'" class="source-tabs"><Button :aria-pressed="m.view==='application'" @click="a.open('application')">应用练习</Button><Button :aria-pressed="m.view==='bank'" @click="a.open('bank')">真题题库</Button><Button :aria-pressed="m.view==='wrong'" @click="a.open('wrong')">错题库 · <span :key="m.wrongCount" :class="{'new-wrong-count':addedWrong}">{{m.wrongCount}}</span></Button></div>
   <div v-if="m.view!=='application'" class="source-filters">
    <label>知识点<select :value="m.filterTopic" :disabled="m.busy" @change="a.filter($event.target.value,m.filterLevel)"><option value="">全部</option><option v-for="n in m.nodes" :key="n.id" :value="n.id">{{n.title}}</option></select></label>
    <label>难度<select :value="m.filterLevel" :disabled="m.busy" @change="a.filter(m.filterTopic,$event.target.value)"><option value="">全部</option><option value="basic">基础</option><option value="improved">提高</option><option value="advanced">拔尖</option></select></label>
