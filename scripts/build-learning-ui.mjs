@@ -77,7 +77,7 @@ migratedAssets.push('physics-explore-lab.html','physics-sound-lab.html','triangl
 migratedAssets.push('course-duck.js','companion-duck/index.html','companion-duck/bootstrap.js','companion-duck/classroom.js','companion-duck/companion.js','companion-duck/duck.js');
 const revisedNames=new Set([...newModels,...migratedAssets,'vant-home.js','course-duck.js','student-duck-controls.js','course-ai.js','api-settings.js','home-settings.js','ai-client.js','realtime-client.js'].map(name=>name.split('/').pop()));
 // Static and explicit legacy entry points must see the same reviewed trial data.
-for(const target of targets)for(const name of readdirSync(target).filter(n=>n.endsWith('.html'))){
+for(const target of targets.filter(existsSync))for(const name of readdirSync(target).filter(n=>n.endsWith('.html'))){
  const path=join(target,name),before=readFileSync(path,'utf8');
  if(!/src=["'](?:math|physics)-data\.js/.test(before))continue;
  let after=before;
