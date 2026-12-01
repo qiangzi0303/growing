@@ -1,8 +1,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const source=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const id='11111111-1111-4111-8111-111111111111',key='growing-diagnosis-year8-v1:math-8a-02',metaKey='growing-cloud-meta-v1:'+id;
-async function setup(records={},server=[]){
- const data=new Map(Object.entries(records)),events=new Map(),timers=new Set(),calls=[],navigations=[];let reloads=0,fetcher=async()=>Response.json(server);
+async function setup(records={},server=[],trial=false){
+ const data=new Map(Object.entries(records)),events=new Map(),timers=new Set(),calls=[],navigations=[];let reloads=0,fetcher=async url=>Response.json(trial&&url.endsWith('/student/trial-questions')?{version:null}:server);
  data.set('growing-cloud-session-v1',JSON.stringify({token:'fixture',user:{id,role:'Student',roleSelectionRequired:false}}));data.set('growing-cloud-binding-v1',id);
  const ok=value=>JSON.stringify({ok:true,value}),context={crypto:require('node:crypto').webcrypto,URL,URLSearchParams,Request,Response,Headers,AbortController,TextEncoder,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}},console,
   setTimeout(fn,ms){const timer=setTimeout(fn,ms);timers.add(timer);return timer;},clearTimeout:timer=>{timers.delete(timer);clearTimeout(timer);},setInterval(){},
@@ -11,7 +11,7 @@ async function setup(records={},server=[]){
   fetch:async(url,options)=>{calls.push({url,options});return fetcher(url,options);},
   GrowingNative:{cloudApiUrl:()=> 'https://learn.test',get:k=>ok(data.get(k)??null),put:(k,v)=>{data.set(k,v);return ok();},remove:k=>{data.delete(k);return ok();},keys:()=>ok([...data.keys()]),identityAccount:()=>id}};
  context.window=context;context.top=context;vm.createContext(context);
- for(const p of ['app/src/main/assets/bootstrap.js','platform-web/sync-core.js','platform-web/pomodoro-sync.js','platform-web/cloud-agent.js'])vm.runInContext(source(p),context);
+ for(const p of ['app/src/main/assets/bootstrap.js','platform-web/sync-core.js','platform-web/pomodoro-sync.js',...(trial?['platform-web/trial-question-manifest.js','platform-web/trial-question-reset.js','platform-web/trial-question-client.js']:[]),'platform-web/cloud-agent.js'])vm.runInContext(source(p),context);
  await new Promise(resolve=>setImmediate(resolve));
  return {context,data,calls,navigations,get reloads(){return reloads;},setServer(fn){fetcher=fn;},close(){for(const timer of timers)clearTimeout(timer);}};
 }
@@ -24,6 +24,42 @@ test('native independent flush posts rounds and exposes acknowledged status',asy
   s.setServer(async(url,options)=>{assert.ok(url.endsWith('/student/pomodoros'));assert.equal(options.method,'POST');assert.equal(JSON.parse(options.body).records[0].round.id,'round-1');return Response.json({accepted:['math-8a-01/round-1']});});
   assert.equal(await s.context.GrowingPomodoroFlush(),true);assert.equal(s.context.GrowingPomodoroSyncStatus.pending,0);assert.ok(s.context.GrowingPomodoroSyncStatus.lastSyncedAt);
  }finally{s.close();}
+});
+
+test('unactivated trial work survives repeated native sync without rollback or reload; other records still upload',async()=>{
+ const s=await setup({},[],true),trialKey='growing-physics-lessons-v1';
+ try{
+  const version=s.context.GrowingTrialQuestionManifest.version;
+  const draft=JSON.stringify({version:1,questionBankVersion:version,topics:{},sourcePractice:{'physics-8a-01':{revision:version,scopes:{},review:{questions:{}}}}});
+  s.context.localStorage.getItem(trialKey);s.context.localStorage.setItem(trialKey,draft);
+  s.context.localStorage.setItem(key,JSON.stringify({draft:'unrelated'}));
+  const remote=new Map();let rejected=0,active=null;
+  s.setServer(async(url,options)=>{
+   if(url.endsWith('/student/trial-questions'))return Response.json({version:active});
+   if(options.method==='PUT'){
+    const k=decodeURIComponent(url.split('/').at(-1)),body=JSON.parse(options.body);
+    if(k===trialKey&&!active){rejected++;return Response.json({error:'试点题库尚未启用，当前作答未同步。',current:null},{status:409});}
+    const row={key:k,value:body.value,revision:body.revision+1};remote.set(k,row);return Response.json(row);
+   }
+   return Response.json([...remote.values()]);
+  });
+  for(let i=0;i<3;i++){
+   await s.context.GrowingCloudFlush();
+   assert.equal(s.data.get(trialKey),draft,'pending trial draft must not be rolled back');
+   assert.equal(s.reloads,0);
+  }
+  assert.equal(rejected,0,'do not repeatedly send a known unsupported bank');assert.ok(remote.has(key));
+  assert.equal(JSON.parse(s.data.get(metaKey))[trialKey].revision,0,'deferred work is not acknowledged');
+  active=version;assert.equal(await s.context.GrowingCloudFlush(),true);
+  assert.equal(remote.get(trialKey).value,draft);assert.equal(s.reloads,0);
+ }finally{s.close();}
+});
+
+test('untracked trial drafts are protected from the initial cloud pull before activation',async()=>{
+ const version=require('../platform-web/trial-question-reset.js').VERSION,trialKey='growing-physics-lessons-v1';
+ const draft=JSON.stringify({version:1,questionBankVersion:version,topics:{}});
+ const s=await setup({[trialKey]:draft},[{key:trialKey,value:JSON.stringify({version:1,topics:{}}),revision:7}],true);
+ try{assert.equal(s.data.get(trialKey),draft);assert.equal(await s.context.GrowingCloudFlush(),false);assert.equal(s.data.get(trialKey),draft);}finally{s.close();}
 });
 test('native late pomodoro acknowledgement cannot alter an old account queue',async()=>{
  const s=await setup();try{

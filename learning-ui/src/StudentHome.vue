@@ -16,7 +16,7 @@ defineProps({model:{type:Object,required:true}});
     </template>
    </Cell>
   </CellGroup>
-  <DailyQuote />
+  <DailyQuote :storage="model.dailyQuoteStorage" />
  </section>
 </template>
 <style scoped>

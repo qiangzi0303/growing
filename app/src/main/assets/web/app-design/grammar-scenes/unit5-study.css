@@ -10,4 +10,10 @@
 #animation{margin:18px 0}#animation .playback{margin-bottom:8px}#animation .stage stick-scene{height:220px!important}
 .point-practice{border-top:1px solid #dce3d8;padding-top:20px}.practice-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.practice-heading h3{margin:0 0 12px;font-size:18px}#score{font-size:13px;color:#42684a}#question{font-size:17px;line-height:1.8}#options{display:grid;gap:8px}#options label{align-items:baseline;padding:10px 13px;font-size:15px}#options input{flex:none}#options label.correct{border-color:#70956c;background:#eff6e8}#options label.wrong{border-color:#c37770;background:#fff2ef}
 #feedback{font-size:14px;line-height:1.8;margin-top:12px;white-space:pre-line}.question-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}#question-position{color:#68766a;font-size:13px}#save-status{font-size:12px;color:#68766a;margin:14px 0 0}#save-status.bad{color:#b91c1c}.embedded #point-panel{padding:0}.embedded .page-heading,.embedded .lesson-tabs,.embedded footer{display:none}
+#practice-form[data-feedback=incorrect]{padding:16px 12px;border:1px solid #e7a09a;border-left:4px solid #c62828;border-radius:8px;background:#fff1f0;color:#b42318}
+#practice-form[data-feedback=incorrect] #question,#practice-form[data-feedback=incorrect] #options label{color:#b42318}
+#practice-form[data-feedback=incorrect] #options label{background:#fff8f7;border-color:#e7a09a}
+#feedback.good{color:#16803c;font-weight:700}#feedback.bad{color:#b42318;font-weight:700}
+.practice-only .page-heading,.practice-only .lesson-tabs,.practice-only #point-tabs,.practice-only .point-focus,.practice-only .point-example,.practice-only .point-pitfall,.practice-only #animation,.practice-only main>footer{display:none}
+.practice-only .point-practice{border-top:0;padding-top:0}
 @media(max-width:600px){.point-focus{padding:13px 15px}.point-focus h2{font-size:17px}.point-example #sentence{font-size:20px}.point-example{padding-top:16px}#point-tabs{gap:5px}#point-tabs button{font-size:13px;padding-inline:10px}.question-nav button{padding:8px 12px}#question{font-size:16px}}

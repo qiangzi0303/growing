@@ -4,7 +4,7 @@ const answer=(id,i)=>{const q=g.byId.get('phy-'+id).practice[i];return q.options
 test('upper volume has five chapters, all 22 sections and original lessons',()=>{
   assert.deepEqual(D.chapters.map(c=>c.title),['声现象','光现象','光的折射 透镜','物态变化','物体的运动']);
   assert.deepEqual(D.chapters.map(c=>c.sections.length),[4,4,5,5,4]);
-  assert.equal(D.nodes.length,40);assert.equal(D.questions.length,80);
+  assert.equal(D.nodes.length,40);assert.equal(D.questions.length,78);
   const math=require('../app/src/main/assets/web/app-design/math-data.js'),mathIDs=new Set(math.nodes.map(n=>n.id));
   for(const c of D.chapters){
     assert.equal(c.id,'physics-8'+(c.number<=5?'a':'b')+'-'+String(c.number).padStart(2,'0'));assert.equal(c.term,c.number<=5?'upper':'lower');
@@ -13,16 +13,19 @@ test('upper volume has five chapters, all 22 sections and original lessons',()=>
       assert.equal(n.chapter,c.id);assert(!mathIDs.has(n.id));assert.equal(n.steps.length,3);
       for(const k of ['review','criterion','recall','example','pitfall','source'])assert(n[k].length>10,n.id+': '+k);
       assert(n.source.includes(c.term==='upper'?'2025年7月第4版':'2012年11月第3版（2015年10月印刷）')&&n.source.includes('原创教学补充'));
-      assert.equal(n.practice.length,3);
-      for(const q of n.practice){assert(q.prompt&&q.explanation);assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);}
+      if(c.id==='physics-8a-01'){
+        const bank=require('../app/src/main/assets/web/app-design/trial-source-bank.js');
+        assert.equal(c.bankRevision,bank.revision);assert.equal(c.variableCount,true);
+        assert.deepEqual(n.practice,bank.questions(n.id));
+      }else assert.equal(n.practice.length,3);
+      for(const q of n.practice){assert(q.prompt&&q.explanation);if(q.type&&q.type!=='choice'){assert.equal(q.options.length,0);assert.equal(typeof q.answer,'string');assert(q.answer.length);continue;}assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);}
     }
   }
-  assert.equal(new Set(D.nodes.flatMap(n=>n.practice).map(q=>q.id)).size,120);
-  assert.deepEqual([...new Set(D.nodes.flatMap(n=>n.practice).map(q=>q.answer))].sort(),[0,1,2,3]);
+  assert.equal(new Set(D.nodes.flatMap(n=>n.practice).map(q=>q.id)).size,146);
+  assert.deepEqual([...new Set(D.nodes.flatMap(n=>n.practice).filter(q=>!q.type||q.type==='choice').map(q=>q.answer))].sort(),[0,1,2,3]);
 });
 test('independent numerical checks for sound, optics, temperature and motion',()=>{
   for(const [id,i,value] of [
-    ['echo',0,340*1/2+' m'],['echo',2,1500*.4/2+' m'],['pitch',2,10/2+' Hz'],
     ['mirror',0,2*2+' m'],['reflection',0,90-30+'°'],['focus',0,20/2+' cm'],
     ['cooling',0,80-63+' ℃'],['length',0,(5.35-2).toFixed(2)+' cm'],['length',1,1/1000+' m'],
     ['error',0,((3.41+3.43+3.42)/3).toFixed(2)+' cm'],['time',0,(32/20).toFixed(2)+' s'],
@@ -45,8 +48,9 @@ for(const c of D.chapters){
   test(c.title+': all-correct diagnostic covers only targets, archive restores',()=>{
     let s=E.create(g,c.nodes.map(n=>n.id),32),state;
     while((state=E.inspect(g,s)).next){const q=state.next.question;s=E.restore(g,JSON.stringify(E.answer(g,s,q.id,q.answer)));}
-    state=E.inspect(g,s);assert.equal(state.asked.length,c.nodes.length);
-    c.nodes.forEach(n=>assert.equal(state.states[n.id],'screened'));
+    const testable=c.nodes.filter(n=>g.bank.get(n.id).length);
+    state=E.inspect(g,s);assert.equal(state.asked.length,testable.length);
+    c.nodes.forEach(n=>assert.equal(state.states[n.id],g.bank.get(n.id).length?'screened':undefined));
     for(const id of state.order.filter(id=>!s.targets.includes(id)))assert.equal(state.states[id],undefined);
   });
   test(c.title+': uncertainty triggers basic retest and prerequisite tracing within budget',()=>{

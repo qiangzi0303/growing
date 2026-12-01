@@ -4,6 +4,8 @@
  if(!P||!L)throw Error('当前单元的要点课程未加载');
  let lesson=Object.hasOwn(P.groups,params.get('lesson'))?params.get('lesson'):Object.keys(P.groups)[0],pointIndex=0,bridge=null,ready=!embedded,pending=false,blocked=false,raf=0,elapsed=0,last=0,end=0;
  const cache={},bases={};let demoView=null;
+ const practiceOnly=params.get('practice')==='1';
+ if(practiceOnly)document.body.classList.add('practice-only');
  const helpPilot=unit==='english-8a-01';
  let helpDialog=null,helpTrigger=null,helpQuestionId=null;
  let clearHelpViewport=()=>{};
@@ -89,7 +91,10 @@
   $('previous').disabled=locked||r.index===0;$('next').disabled=locked||r.index===p.questions.length-1;
   const right=a?.checked&&(q.type==='fill'?P.correct(q,a):a.choice===q.answer),answer=q.type==='fill'?q.answers.map((forms,i)=>(i+1)+'. '+forms.join(' / ')).join('；'):q.options[q.answer];
   $('feedback').textContent=a?.checked?(helpPilot?(right?'✓ 答对了。':'✗ 答错了。'):(right?'✓ 答对了。':'✗ 易错点：正确答案是 '+answer+'。')+'\n'+q.explanation)+(checked===p.questions.length?'\n本轮 '+correct+'/'+p.questions.length+'；全部正确后本要点通过。':''):'';
-  $('feedback').className=a?.checked?(right?'good':'bad'):'';
+  const lastCorrect=a?.checked?!!right:a?.lastCorrect;
+  $('practice-form').dataset.feedback=typeof lastCorrect==='boolean'?(lastCorrect?'correct':'incorrect'):'';
+  if(!a?.checked&&typeof lastCorrect==='boolean')$('feedback').textContent=lastCorrect?'✓ 上次答对':'✕ 上次答错，请订正后检查答案。';
+  $('feedback').className=typeof lastCorrect==='boolean'?(lastCorrect?'good':'bad'):'';
   $('point-tabs').querySelectorAll('button').forEach(b=>b.disabled=pending);
   document.querySelectorAll('[data-lesson]').forEach(b=>b.disabled=pending);
  }
@@ -108,9 +113,10 @@
   lesson=id;$('back').href='english-course.html?unit='+encodeURIComponent(unit)+'&node=lesson:'+encodeURIComponent(id);
   document.querySelectorAll('[data-lesson]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lesson===id)));
   $('point-tabs').innerHTML=P.groups[id].map((p,i)=>`<button id="point-tab-${p.id}" role="tab" type="button" data-point="${i}" aria-controls="point-panel" aria-selected="false" tabindex="-1">${p.title}</button>`).join('');
-  showPoint(0);
+  showPoint(practiceOnly?Math.max(0,P.groups[id].findIndex(p=>p.id===params.get('point'))):0);
  }
  function ensureScene(){
+  if(practiceOnly)return;
   const demo=window.GrowingEnglishPointDemos?.get(unit,lesson,point().id),interactive=demo&&demo.type!=='motion';
   $('animation').setAttribute('aria-label','知识点演示');
   $('animation').querySelector('.playback').hidden=!!interactive;
@@ -130,10 +136,10 @@
  $('point-tabs').addEventListener('keydown',e=>{if(pending)return;const count=P.groups[lesson].length,target=e.key==='ArrowRight'?(pointIndex+1)%count:e.key==='ArrowLeft'?(pointIndex+count-1)%count:e.key==='Home'?0:e.key==='End'?count-1:null;if(target!==null){e.preventDefault();showPoint(target,true);}});
  document.querySelector('.lesson-tabs').innerHTML=Object.entries(L).map(([id,l])=>`<button type="button" data-lesson="${id}">${l.tab}</button>`).join('');
  document.querySelector('.lesson-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(b)showLesson(b.dataset.lesson);});
- $('options').addEventListener('change',e=>{if(pending||blocked||!ready)return;const q=point().questions[record().index];if(q.type==='fill'||record().answers[q.id]?.checked)return;record().answers[q.id]={choice:Number(e.target.value),checked:false};save();renderQuestion();});
+ $('options').addEventListener('change',e=>{if(pending||blocked||!ready)return;const q=point().questions[record().index];if(q.type==='fill'||record().answers[q.id]?.checked)return;record().answers[q.id]={...record().answers[q.id],choice:Number(e.target.value),checked:false};save();renderQuestion();});
  $('options').addEventListener('input',e=>{if(pending||blocked||!ready)return;const q=point().questions[record().index];if(q.type!=='fill'||record().answers[q.id]?.checked||e.target.dataset.blank===undefined)return;const a=record().answers[q.id]||{texts:q.answers.map(()=>''),checked:false};a.texts[Number(e.target.dataset.blank)]=e.target.value;record().answers[q.id]=a;if(!save())renderQuestion();});
  $('practice-form').addEventListener('submit',e=>{e.preventDefault();if(pending||blocked||!ready||!point().questions.length)return;const q=point().questions[record().index],a=record().answers[q.id];if(!a||q.type==='fill'&&a.texts.some(t=>!t.trim())){$('feedback').textContent=q.type==='fill'?'请填写所有空格后再检查。':'请先选择答案。';return;}if(a.checked)return;a.checked=true;save();renderQuestion();});
- $('retry-question').addEventListener('click',()=>{if(pending||blocked||!ready||!point().questions.length)return;delete record().answers[point().questions[record().index].id];save();renderQuestion();});
+ $('retry-question').addEventListener('click',()=>{if(pending||blocked||!ready||!point().questions.length)return;const q=point().questions[record().index],a=record().answers[q.id];if(!a?.checked)return;a.lastCorrect=q.type==='fill'?P.correct(q,a):a.choice===q.answer;a.checked=false;save();renderQuestion();});
  for(const [id,delta] of [['previous',-1],['next',1]])$(id).addEventListener('click',()=>{if(pending||blocked||!ready||record().index+delta<0||record().index+delta>=point().questions.length)return;record().index+=delta;save();renderQuestion();});
  $('retry-save').addEventListener('click',()=>{save();renderQuestion();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});

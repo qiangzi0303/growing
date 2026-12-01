@@ -12,7 +12,9 @@ const good={score:8,feedback:'解释正确',criticalErrors:[],at:Date.UTC(2026,9
 test('English reports exclude empty drafts but include submitted point practice with the shared score',()=>{
  const key='growing-english-course-v1:english-8a-01';
  assert.equal(buildUnitReports([doc(key,{words:{friendship:{practice:{answers:[],recallDraft:'draft'}}},lessons:{},feynman:{reading:{draft:'draft'}}})]).units.length,0);
- const [unit]=buildUnitReports([doc(key,{pointPractice:{reading:{evidence:{version:1,index:0,best:0,answers:{'english-8a-01-reading-evidence-01':{choice:1,checked:true}}}}}})]).units;
+ const lesson=english['english-8a-01'].lessons.find(l=>l.id==='reading')!,ids=lesson.pointQuestionIds.evidence;
+ assert.ok(ids?.length);
+ const [unit]=buildUnitReports([doc(key,{pointPractice:{reading:{evidence:{version:1,index:0,best:0,bankRevision:lesson.bankRevision,questionSet:lesson.bankRevision,questionIds:ids,answers:{[ids[0]]:{texts:['honest'],checked:true}}}}}})]).units;
  assert.equal(unit.id,'english-8a-01');assert.equal(unit.masteryPercent,10);
 });
 test('only studied units appear; rewards and subject-wide time cannot manufacture unit time',()=>{

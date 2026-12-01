@@ -70,8 +70,10 @@
       if(!valid())return false;
       for(let i=0;i<raw.length;i++){const k=raw.key(i);if(GrowingSync.allowed(k))local[k]=GrowingSync.clean(k,raw.getItem(k));}
       const meta=JSON.parse(raw.getItem(metaKey)||'{}');
+      let deferred=false;
       for(const a of GrowingSync.plan(local,remote,meta)){
         if(!valid())return false;
+        if(trialClient?.deferSync(raw.getItem(a.key))){deferred=true;continue;}
         if(a.type==='push'){
           try{const saved=await api('/student/state/'+encodeURIComponent(a.key),{method:'PUT',body:JSON.stringify({value:a.value,revision:a.server.revision})});if(!valid())return false;meta[a.key]={value:saved.value,revision:saved.revision};}
           catch(error){if(error.status!==409)throw error;if(!valid())return false;const current=error.current||{value:null,revision:0};restore(a.key,current);meta[a.key]={value:current.value,revision:current.revision};}
@@ -80,7 +82,7 @@
         else{restore(a.key,a.server);meta[a.key]={value:a.server.value,revision:a.server.revision};}
       }
       if(!valid())return false;
-      raw.setItem(metaKey,JSON.stringify({...JSON.parse(raw.getItem(metaKey)||'{}'),...meta}));if(cache)cache.ready=true;return true;
+      raw.setItem(metaKey,JSON.stringify({...JSON.parse(raw.getItem(metaKey)||'{}'),...meta}));if(cache)cache.ready=true;return !deferred;
     }catch(e){if(e.status===401&&valid()){raw.removeItem('growing-cloud-session-v1');location.replace('/assets/web/cloud/index.html');}console.warn('Background save incomplete:',e.name);return false;}finally{busy=false;if(valid()){refresh();if(again&&!refreshing){again=false;clearTimeout(saveTimer);saveTimer=setTimeout(sync,400);}}}
   }
   window.GrowingCloudFlush=sync;

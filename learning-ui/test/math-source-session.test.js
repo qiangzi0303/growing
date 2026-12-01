@@ -7,6 +7,27 @@ const require=createRequire(import.meta.url),dir='../../app/src/main/assets/web/
 const B=require(dir+'math-source-bank.js'),S=require(dir+'math-source-session.js'),T=require(dir+'course-tools.js'),P=require(dir+'practice-progress.js'),R=require(dir+'math-source-review.js');
 function storage(){const map=new Map();return {get length(){return map.size;},key(i){return [...map.keys()][i];},getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};}
 const q=B.questions('coordinates');
+test('source feedback follows the last graded outcome across drafts, pending grades and review scopes',async()=>{
+ const dom=new JSDOM('<body/>',{url:'https://course.test/',runScripts:'outside-only'}),w=dom.window,st=storage(),bank=B.bank('math-8a-04');
+ for(const [name,file] of Object.entries({GrowingHandwriting:'handwriting-core.js',GrowingApplicationPractice:'application-practice.js',GrowingMathSourceFigures:'math-source-figures.js',GrowingMathSourceAnswer:'math-source-answer.js'}))w[name]=require(dir+file);
+ w.eval(await readFile(new URL(dir+'math-source-practice.js',import.meta.url),'utf8'));
+ const session=S.create({storage:st,unit:bank.unit||'math-8a-04',bank,tools:T});
+ const c=w.GrowingMathSourcePractice.create({storage:st,unit:'math-8a-04',session,bank,currentNode:()=> 'coordinates',onNavigate(){}});
+ try{
+  const id=q[0].id;
+  c.actions.answer(id,(q[0].answer+1)%q[0].options.length);await c.actions.submit();
+  assert.equal(c.snapshot().questions[0].feedback,'incorrect');
+  assert.equal(c.snapshot().questions[1].feedback,undefined);
+  c.actions.answer(id,q[0].answer);assert.equal(c.snapshot().questions[0].result,null);
+  assert.equal(c.snapshot().questions[0].feedback,'incorrect');
+  session.scope('review-mark',[q[0]]);
+  session.submit('review-mark',[q[0]],[{id,type:'choice',needsReview:true,passed:false}],{mode:'review',roundId:'one'});
+  assert.equal(c.snapshot().questions[0].feedback,'incorrect');
+  session.submit('review-mark',[q[0]],[{id,type:'choice',choice:q[0].answer,passed:true}],{mode:'review',roundId:'one'});
+  assert.equal(c.snapshot().questions[0].feedback,'correct');
+  assert.ok(c.snapshot().wrongCount,'correct icon does not bypass independent mastery rules');
+ }finally{c.destroy();w.close();}
+});
 test('migration and review scopes are isolated; assistance and unfinished work never establish mastery',()=>{
  const st=storage();st.setItem(S.KEY,JSON.stringify({version:1,topics:{coordinates:{draft:'old',self:[],attempts:[],bestQuiz:3},other:{draft:'keep',self:[],attempts:[]}},pomodoro:{'math-8a-04':{old:1},other:{keep:1}}}));
  const s=S.create({storage:st,unit:'math-8a-04',bank:B.bank('math-8a-04'),tools:T,now:()=>1000});

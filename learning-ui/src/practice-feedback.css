@@ -1,0 +1,11 @@
+/* Last graded outcome stays visible while the student edits the next answer. */
+.source-question[data-feedback=incorrect],.practice-question[data-feedback=incorrect]{background:#fff1f0;border:1px solid #e7a09a;border-left:4px solid #c62828;border-radius:8px;padding:20px 14px;color:#b42318}
+[data-feedback]>.practice-feedback-mark{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 0 12px}
+[data-feedback=correct]>.practice-feedback-mark{color:#16803c}
+[data-feedback=incorrect]>.practice-feedback-mark{color:#b42318}
+.practice-feedback-mark>span{font-family:Arial,sans-serif;font-size:24px;line-height:1}
+.source-question[data-feedback=incorrect] .source-heading h3,.practice-question[data-feedback=incorrect] .question-prompt,.source-question[data-feedback=incorrect] .van-radio__label,.practice-question[data-feedback=incorrect] .van-radio__label{color:#b42318}
+.source-question[data-feedback=incorrect] .van-radio,.practice-question[data-feedback=incorrect] .van-radio{border-color:#e7a09a;background:#fff8f7}
+.student-math-course .practice-question[data-feedback=incorrect] h3.question-prompt{color:#b42318}
+.student-math-course .source-question[data-feedback=incorrect] .van-radio[aria-checked=true],.student-math-course .practice-question[data-feedback=incorrect] .van-radio[aria-checked=true]{border-color:#c62828;background:#ffe6e3}
+.source-question[data-feedback=incorrect] .van-radio__icon--checked .van-icon,.practice-question[data-feedback=incorrect] .van-radio__icon--checked .van-icon{border-color:#c62828;background-color:#c62828}

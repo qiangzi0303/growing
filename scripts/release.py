@@ -200,7 +200,8 @@ class Release:
         for script in ('sync-platform.py', 'build-worker-assets.py', 'verify-assets.py'):
             self.run(script, [sys.executable, REPO / 'scripts' / script])
         tests = ['test-platform', 'realtime.test', 'handwriting.test', 'unit-summary.test', 'rewards.test', 'year8.test', 'math-lab.test', 'math-format.test', 'fraction-grading.test', 'panorama.test',
-                 'english.test', 'english-visual.test', 'english-motion.test', 'physics.test', 'course-tools.test', 'course-ai.test']
+                 'english.test', 'english-visual.test', 'english-motion.test', 'physics.test', 'course-tools.test', 'course-ai.test',
+                 'trial-source-bank.test', 'trial-english-bank.test']
         self.run('Web, handwriting and curriculum tests',
                  [self.node, '--test', *[REPO / 'scripts' / (name + '.cjs') for name in tests]])
         for script in ('test-speech.cjs', 'test-ai.cjs'):

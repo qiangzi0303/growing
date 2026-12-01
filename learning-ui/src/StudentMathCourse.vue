@@ -2,6 +2,7 @@
 import StudyChoiceGroup from './StudyChoiceGroup.vue';
 import QuestionHelp from './QuestionHelp.vue';
 import MathSourcePractice from './MathSourcePractice.vue';
+import './practice-feedback.css';
 import SearchablePicker from './SearchablePicker.vue';
 import {usePopupFocus} from './popup-focus.js';
 const popupFocus=usePopupFocus();
@@ -88,7 +89,8 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
      <div class="course-actions"><Button @click="a.openPhotoBank(false)">本知识点拍照题库（{{m.photoCount||0}}）</Button><Button @click="a.openPhotoBank(true)">本知识点错题</Button></div>
      <p v-if="m.photoLoading" role="status">正在读取已核对的拍照题…</p><p v-if="m.photoLoadError" role="alert">{{m.photoLoadError}} <Button @click="a.loadPhotoPractice">重试</Button></p>
      <p v-if="m.practiceError" role="alert">{{m.practiceError}}</p><p v-if="uploadMessage" role="alert">{{uploadMessage}}</p>
-     <article v-for="(q,i) in m.questions" v-show="!taskQuestions.length||showAllPractice||taskQuestions.includes(q.id)" :key="q.id" :id="'question-'+q.id" tabindex="-1" class="practice-question" :data-level="q.level" :data-question-id="q.id">
+     <article v-for="(q,i) in m.questions" v-show="!taskQuestions.length||showAllPractice||taskQuestions.includes(q.id)" :key="q.id" :id="'question-'+q.id" tabindex="-1" class="practice-question" :data-level="q.level" :data-question-id="q.id" :data-feedback="m.practice.feedback?.[q.id]?(m.practice.feedback?.[q.id].passed?'correct':'incorrect'):undefined">
+      <p v-if="m.practice.feedback?.[q.id]" class="practice-feedback-mark" role="status"><span aria-hidden="true">{{m.practice.feedback?.[q.id].passed?'✓':'✕'}}</span> {{m.practice.feedback?.[q.id].passed?'答对':'答错'}}</p>
       <div class="practice-question-heading"><h3 v-if="q.promptHtml" class="question-prompt preserve"><span>{{i+1}}. </span><span v-html="q.promptHtml"/></h3><h3 v-else class="question-prompt preserve">{{i+1}}. <span v-html="mathHtml(q.prompt)"/></h3><QuestionHelp v-if="questionHelpPilot" :question="q" :knowledge="m.node.title" math/></div>
       <p v-if="q.sourcePhoto&&!questionHelpPilot">{{q.sourcePhoto.paperTitle}} · 原卷第 {{q.sourcePhoto.number}} 题</p>
       <div v-if="studyGuide&&!questionHelpPilot" class="math-question-focus"><span v-for="kind in questionFocus(m.selected,q)" :key="kind" :class="kind">{{kind==='exam'?'易考应用':'易错辨析'}}</span></div>

@@ -7,7 +7,7 @@
       const set=record.practiceSet,items=record.practiceRound?.items;
       if(!Array.isArray(set)||set.length!==10||set.some(s=>typeof s!=='string')||items&&set.some((s,i)=>s!==(items[i]?.sourceKey||''))||!items&&set.some(Boolean))return {score:0,total:10,passed:false,legacy:false};
     }
-    if(record?.practiceRound!==undefined){const p=record.practiceRound,items=round(p)?p.items:[],score=items.filter(q=>q.passed).length,total=p.version===2&&Number.isInteger(p.total)&&p.total>0?p.total:10;return {score,total,passed:items.length===total&&score===total,legacy:false};}
+    if(record?.practiceRound!==undefined){const p=record.practiceRound,items=round(p)?p.items:[],score=items.filter(q=>q.passed).length,total=p?.version===2&&Number.isInteger(p.total)&&p.total>0?p.total:10;return {score,total,passed:items.length===total&&score===total,legacy:false};}
     if(record?.sourceRevision==='jiangnanhui-trial-20261130-v1')return {score:0,total:0,passed:false,legacy:false};
     if(record?.practicePhoto!==undefined){
       const p=record.practicePhoto,items=photo(p)?p.items:[],score=items.length?items.reduce((n,q)=>n+(q.score??0),0)/items.length:0;

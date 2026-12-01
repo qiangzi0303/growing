@@ -23,19 +23,20 @@ test('empty archives do not cause repeated whole-account ranking rebuilds',async
 });
 
 test('unstarted English units add no base points to the semester; submitted zero-score work is real study',()=>{
- const unit=catalog.find(u=>u.id==='english-8a-01')!,lesson=unit.rules!.lessons[0];
- const rows=masteryBoards([doc('growing-english-course-v1:'+unit.id,{lessons:{[lesson.id]:{protocol:'three-question-attempt',answers:lesson.answers.map(()=> 'wrong')}}})]);
+ const unit=catalog.find(u=>u.id==='english-8a-01')!,lesson=englishRules['english-8a-01'].lessons[0];
+ const rows=masteryBoards([doc('growing-english-course-v1:'+unit.id,{lessons:{[lesson.id]:{protocol:'three-question-attempt',bankRevision:lesson.bankRevision,questionIds:lesson.questionIds,answers:lesson.answers.map(()=> 'wrong')}}})]);
  assert.equal(rows.find(r=>r.id===unit.id)!.score,1000);
  assert.equal(rows.find(r=>r.id==='english:upper')!.score,125);
  assert.deepEqual(masteryBoards([doc('growing-english-course-v1:'+unit.id,{words:{[unit.rules!.words[0].id]:{practice:{answers:[]}}},learningTime:{days:{'2026-11-25':0}}})]),[]);
 });
 test('all eight units agree across browser vocabulary, rankings and reports including optional wrong words',()=>{
  const context=vm.createContext({window:{}}) as any;
- for(const file of ['english-vocabulary.js','english-lessons.js','english-unit3-data.js'])vm.runInContext(readFileSync(new URL('../../app/src/main/assets/web/app-design/'+file,import.meta.url),'utf8'),context);
+ for(const file of ['english-vocabulary.js','trial-english-bank.js','english-lessons.js','english-unit3-data.js'])vm.runInContext(readFileSync(new URL('../../app/src/main/assets/web/app-design/'+file,import.meta.url),'utf8'),context);
  for(const u of catalog.filter(u=>u.subject==='english')){
   const legacy=u.kind==='legacy-english',number=Number(u.id.slice(-2)),vocabulary=legacy?context.window.GrowingSummaryLegacy.words:context.window.GrowingEnglishVocabulary[number],lessons=legacy?context.window.GrowingSummaryLegacy.lessons:context.window.GrowingEnglishLessons[number],l=lessons[0];
   const wrong=vocabulary.find((w:any)=>w.optional)||vocabulary[0];
   const state:any={feynman:{[l.id]:{bestFeynman:good}},lessons:{[l.id]:{protocol:'three-question-attempt',answers:legacy?[]:l.questions.map((q:any,i:number)=>i===2?'incorrect':q.answer)}},best:{[l.id]:80},learningTime:{days:{'2026-11-25':600000}},wordReview:{[wrong.id]:{failedDay:'2026-11-24'}}};
+  if(l.bankRevision)Object.assign(state.lessons[l.id],{bankRevision:l.bankRevision,questionIds:l.questions.map((q:any)=>q.id)});
   const records=Object.fromEntries(vocabulary.filter((w:any)=>!w.optional).map((w:any)=>[w.id,{protocol:'seven-recalls',answers:Array(7).fill(w.word||w.en)}]));state[legacy?'mastered':'words']=records;
   const sentences=(sentenceRules as any)[u.id],saved={version:1,sentences:{[sentences[0].id]:{protocol:'sentence-typing-v1',answer:sentences[0].en,wrong:0,hints:0,revealed:false,at:1}}};
   const browser=englishScore.summary(vocabulary,records,sentences,saved,legacy,{state,lessons});
@@ -71,8 +72,8 @@ test('invalid scores, unknown topics, browsing, rewards and clocks cannot award 
   assert.deepEqual(masteryBoards([doc('growing-math-lessons-v1',{topics:{unknown:{seen:true}}})]),[]);
 });
 test('English awards required words, Feynman, quiz and no-wrong-word credit',()=>{
-  const u=catalog.find(u=>u.id==='english-8a-01')!,word=u.rules!.words[0],lesson=u.rules!.lessons[0];
-  const value={words:{[word.id]:{protocol:'seven-recalls',answers:Array(7).fill(word.word)}},lessons:{[lesson.id]:{protocol:'three-correct',answers:lesson.answers}},feynman:{[lesson.id]:{attempts:[good]}}};
+  const u=catalog.find(u=>u.id==='english-8a-01')!,word=u.rules!.words[0],lesson=englishRules['english-8a-01'].lessons[0];
+  const value={words:{[word.id]:{protocol:'seven-recalls',answers:Array(7).fill(word.word)}},lessons:{[lesson.id]:{protocol:'three-correct',bankRevision:lesson.bankRevision,questionIds:lesson.questionIds,answers:lesson.answers}},feynman:{[lesson.id]:{attempts:[good]}}};
   const r=masteryBoards([doc('growing-english-course-v1:'+u.id,value)])[0];
   assert.equal(r.conceptDone,1);assert.equal(r.conceptTotal,u.rules!.words.length);assert.equal(r.testDone,0);
   assert.equal(r.testTotal,sentenceRules['english-8a-01'].length);

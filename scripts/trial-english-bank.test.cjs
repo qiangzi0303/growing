@@ -46,6 +46,29 @@ test('real classroom saves versioned point and quiz evidence, refuses empty subm
  c.actions.lesson('forms');assert.throws(()=>c.actions.pointSave('forms','spelling',P.empty(),null),/暂无已核验/);
  }finally{s.c.destroy();}
 });
+
+test('application entry exposes every downloaded English question and shares the existing point and quiz records',()=>{
+ const {c,w,records}=controllerSetup(),key='growing-english-course-v1:english-8a-01';
+ try{
+  const groups=c.model.practiceGroups;
+  assert.equal(groups.reduce((n,g)=>n+g.count,0),9);
+  assert.equal(groups.length,6,'empty knowledge points must not hide the available questions');
+  c.actions.practice('point:reading:evidence');
+  assert.equal(c.model.view,'lesson');assert.equal(c.model.practiceGroup.id,'point:reading:evidence');
+  assert.equal(c.model.pointTarget.pointId,'evidence');
+  const P=w.GrowingEnglishPointCourses.get('english-8a-01').practice,p=P.point('reading','evidence'),r=P.empty();
+  r.answers[p.questions[0].id]={texts:['honest'],checked:true};c.actions.pointSave('reading','evidence',r,null);
+  c.actions.practice('point:forms:regular');c.actions.practice('point:reading:evidence');
+  assert.equal(c.actions.pointRead('reading','evidence').answers[p.questions[0].id].texts[0],'honest');
+  c.actions.practice('lesson:reading');assert.equal(c.model.view,'quiz');
+  c.actions.submitQuiz(['Shy.']);assert.equal(c.model.attempt.result.saved,true);
+  c.actions.quiz();assert.equal(c.model.practiceGroup.id,'lesson:reading');
+  assert.equal(JSON.parse(records[key]).lessons.reading.questionIds[0],'jnh-english-154723-q24');
+  c.actions.navigate('lessons');assert.equal(c.model.practiceGroup,null);
+  c.actions.lesson('reading');assert.equal(c.actions.pointRead('reading','evidence').best,1);
+  c.actions.practice('point:forms:spelling');assert.equal(c.model.practiceGroup,null,'unknown or empty groups cannot be opened');
+ }finally{c.destroy();}
+});
 test('real point page handles empty points and actual question totals without leaking answers or legacy best',()=>{
  const {JSDOM}=require('../learning-ui/node_modules/jsdom');const html=fs.readFileSync(path.join(root,'english-point-scenes.html'),'utf8');const dom=new JSDOM(html,{runScripts:'outside-only',pretendToBeVisual:true,url:'https://test.invalid/english-point-scenes.html?unit=english-8a-01&lesson=forms'}),w=dom.window;
  w.matchMedia=()=>({matches:false,addEventListener(){}});w.HTMLElement.prototype.scrollIntoView=()=>{};w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};

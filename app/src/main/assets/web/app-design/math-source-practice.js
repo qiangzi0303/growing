@@ -28,7 +28,7 @@
   const hasAnswer=doc=>!!doc?.pages.some((p,i)=>doc.photos?.[i]||p.some(s=>s.tool==='pen'&&s.points.length));
   function snapshot(){
    const ctx=ensure(),state=session.snapshot(ctx.key),drafts=state.scope?.drafts||{};
-   const qs=ctx.qs.map(q=>{const d=drafts[q.id]||{},saved=unsaved.get(q.id)||docFor(q,ctx);return {...q,diagram:W.GrowingMathSourceFigures.render(q),choice:d.choice,text:typeof d.choice==='string'?d.choice:'',assisted:!!d.assisted,result:d.result,photos:saved?.doc.photos?.filter(Boolean)||[],unsaved:unsaved.has(q.id),hasAnswer:hasAnswer(saved?.doc),key:saved?.key};});
+   const qs=ctx.qs.map(q=>{const d=drafts[q.id]||{},saved=unsaved.get(q.id)||docFor(q,ctx);return {...q,diagram:W.GrowingMathSourceFigures.render(q),choice:d.choice,text:typeof d.choice==='string'?d.choice:'',assisted:!!d.assisted,result:d.result,feedback:state.review.questions[q.id]?.lastVerdict,photos:saved?.doc.photos?.filter(Boolean)||[],unsaved:unsaved.has(q.id),hasAnswer:hasAnswer(saved?.doc),key:saved?.key};});
    const completed=qs.filter(q=>q.type==='choice'?Number.isInteger(q.choice):q.type==='fill'?q.text.trim():q.hasAnswer&&!q.unsaved).length;
    const t=task(),targetIds=ctx.mode==='application'&&t?.tab==='practice'&&t.nodeId===currentNode()?t.questionIds:[];
    return {mode:ctx.mode,view:mode,questions:qs,targetIds,completed,total:qs.length,busy,message,filterTopic,filterLevel,wrongCount:state.wrongIds.length,enabled:ctx.enabled,score:qs.filter(q=>q.result?.passed).length,submitted:qs.some(q=>q.result),nodes:bank.nodes.map(id=>({id,title:C.knowledgeNodes[id]}))};

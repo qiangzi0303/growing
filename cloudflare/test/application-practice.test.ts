@@ -24,7 +24,10 @@ test('submitted mixed rounds override photo and legacy scores consistently in re
   const doc=record({bestQuiz:3,practice10:{version:1,total:10,best:10},practicePhoto:{broken:true},practiceRound:{version:1,total:10,at:'2026-11-12T00:00:00Z',items}});
   assert.equal(buildReport([doc]).subjects[0].mastered,Number(score===10));assert.equal(buildUnitReports([doc]).units.find(u=>u.id==='math-8a-03')?.mastered,Number(score===10));assert.equal(masteryBoards([doc]).find(u=>u.id==='math-8a-03')?.testDone,score/10);assert.equal(buildKnowledge([doc]).topics.find(t=>t.id==='pythagoras')?.courseMastered,score===10);
  }
- for(const practiceRound of [{},null,{version:1,total:10,at:'2026-11-12',items:[{}]}])assert.equal(buildReport([record({bestQuiz:3,practiceRound})]).subjects[0].mastered,0);
+ for(const practiceRound of [{},null,{version:1,total:10,at:'2026-11-12',items:[{}]}]){
+  assert.deepEqual(practiceProgress.result({bestQuiz:3,practiceRound}),{score:0,total:10,passed:false,legacy:false});
+  assert.equal(buildReport([record({bestQuiz:3,practiceRound})]).subjects[0].mastered,0);
+ }
 });
 test('new ten-question grades drive reports and rankings without granting historical three-question credit twice',()=>{
   for(const [best,passed] of [[8,false],[10,true]] as const){

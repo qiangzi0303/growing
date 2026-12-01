@@ -166,6 +166,13 @@
   function guidance(q){const source=W.GrowingGeometryGuidance;if(q.sourceKey||subject!=='math'||!source?.get)return null;const key=JSON.stringify([q.id,q.question,q.prompt]);let entry=guidanceCache.get(key);if(!entry||entry.source!==source){entry={source,value:source.get(q)||null};guidanceCache.set(key,entry);}return entry.value;}
   function syncPhoto(id){if(sourceBank||!valid()||record(id).practiceMode==='round'||record(id).practiceRound!==undefined)return;try{const n=chapter.nodes.find(n=>n.id===id);if(!n)return;const qs=questions(n),found=results(qs),next=A.snapshot(qs,found);if((Object.keys(found).length||record(id).practicePhoto)&&JSON.stringify(record(id).practicePhoto)!==JSON.stringify(next))store({practicePhoto:next},id);}catch(error){storageError='批改成绩尚未保存：'+error.message;}}
   function sameRound(round,qs,choices,found){return P.round(round)&&qs.every((q,i)=>{const item=round.items[i],r=found[q.id];return item.id===q.id&&(item.sourceKey||'')===(q.sourceKey||'')&&(q.type==='choice'?item.choice===(choices[q.id]??null)&&(!q.sourceKey||item.unanswered||item.gradeId===q.sourcePhoto.latestGrade?.id):item.unanswered===true?!hasAnswer(r?.doc):r?.key===item.key&&r.doc.revision===item.revision&&r.grade?.at===item.at);});}
+  function practiceFeedback(qs,r=record(),candidate){
+   const feedback={...r.practiceFeedback};
+   for(const round of [r.practiceRound,candidate])if(P.round(round))for(const item of round.items){
+    if(!item.unanswered&&!item.needsReview&&!(item.type==='solution'&&item.score===null))feedback[item.id]={passed:item.passed,sourceKey:item.sourceKey||''};
+   }
+   return Object.fromEntries(qs.filter(q=>feedback[q.id]&&(feedback[q.id].sourceKey||'')===(q.sourceKey||'')).map(q=>[q.id,feedback[q.id]]));
+  }
   function practiceState(qs){
    const found=results(qs),choices=Object.fromEntries(Object.entries(P.choices(record().practiceChoices)).filter(([id])=>{const q=qs.find(q=>q.id===id);return q&&(record().practiceChoiceSources?.[id]||'')===(q.sourceKey||'');})),candidate=roundDrafts.get(selected),saved=record().practiceRound;
    const round=sameRound(candidate,qs,choices,found)?candidate:sameRound(saved,qs,choices,found)?saved:null;
@@ -175,7 +182,7 @@
    const displayChoices={...choices};
    if(review)for(const id of task.questionIds){const q=qs.find(q=>q.id===id);if(!q||current?.planId!==pm.selectedPlanId||!current.items.some(i=>i.id===pomoQuestion(q,0,'','').id))delete displayChoices[id];}
    const reviewGraded=!review||task.questionIds.every(id=>{const q=qs.find(q=>q.id===id);return q&&current?.planId===pm.selectedPlanId&&current.items.some(i=>i.id===pomoQuestion(q,0,'','').id&&['correct','corrected','incorrect','pending'].includes(i.status));});
-   return {choices:displayChoices,storedChoices:choices,completed,total:qs.length,busy:!!practiceJob,uploading:photoLoading||photoJobs.size>0,message:practiceMessage,result:round&&reviewGraded?{...P.result({practiceRound:round}),pending:round.items.filter(q=>q.needsReview||q.type==='solution'&&!q.unanswered&&q.score===null).length,items:round.items,saved:round===saved}:null};
+   return {choices:displayChoices,storedChoices:choices,feedback:practiceFeedback(qs,record(),candidate),completed,total:qs.length,busy:!!practiceJob,uploading:photoLoading||photoJobs.size>0,message:practiceMessage,result:round&&reviewGraded?{...P.result({practiceRound:round}),pending:round.items.filter(q=>q.needsReview||q.type==='solution'&&!q.unanswered&&q.score===null).length,items:round.items,saved:round===saved}:null};
   }
   function metrics(n){
    const r=record(n.id),rows=Object.values(learning.days).map(topics=>topics[n.id]).filter(Boolean),ms=rows.reduce((sum,row)=>sum+row.ms,0)+(n.id===timeTopic?pendingTime:0),quiz=P.result(r),practiced=quiz.score>0||rows.some(row=>row.practice>0),doubt=learning.doubts[n.id];
@@ -326,7 +333,7 @@
      if(!P.round(round))throw Error('本轮评分格式不完整，请重新提交');roundDrafts.set(id,round);roundPomoTargets.set(id,pomoTargets);
     }
     if(!current())return;const score=P.result({practiceRound:round}).score;
-    const saved=store({practiceRound:round},id,{kind:'practice',correct:score,total:10});
+    const saved=store({practiceRound:round,practiceFeedback:practiceFeedback(qs,record(id),round)},id,{kind:'practice',correct:score,total:10});
     if(saved)round.items.forEach((item,i)=>{if(item.unanswered)return;const pending=item.needsReview||item.type==='solution'&&item.score===null;pomoRecord(pomoQuestion(qs[i],i,pending?'pending':item.passed?'correct':'incorrect',pending?'已提交，批改结果待复核。':item.passed?'本次作答已通过批改。':'本次作答未通过，请订正。'),pomoTargets[item.id]);});
     if(saved)roundDrafts.delete(id);practiceMessage=saved?(round.items.some(q=>q.needsReview||q.type==='solution'&&!q.unanswered&&q.score===null)?'统一评分已保存，待复核题暂不计分，请补充清晰照片后提交。':'统一评分已保存。'):'本轮评分未保存，答案保留；恢复存储后再次提交即可保存。';
    }catch(error){if(valid()&&practiceJob===controller)practiceMessage=(error.name==='AbortError'?'提交已取消或批改超时':error.message)+'；本轮未完成评分，答案和已保存原稿保留，请重新提交。';}
@@ -362,7 +369,7 @@
    try{const raw=storeApi.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed.version!==1||!parsed.topics||typeof parsed.topics!=='object'||Array.isArray(parsed.topics))throw Error('格式不匹配');
     // A whole-archive save must never discard a damaged topic, including one in another chapter.
     if(Object.values(parsed.topics).some(r=>r!==null&&(typeof r!=='object'||Array.isArray(r)||typeof r.draft!=='string'||!Array.isArray(r.self)||!Array.isArray(r.attempts))))throw Error('知识点记录格式不匹配');
-    learning=T.restore(parsed.tools);for(const n of D.nodes){const r=parsed.topics[n.id];if(r&&typeof r==='object'&&typeof r.draft==='string'&&Array.isArray(r.self)&&Array.isArray(r.attempts))records[n.id]={sourceRevision:r.sourceRevision,draft:r.draft,seen:r.seen===true,self:r.self.filter(Number.isInteger),bestQuiz:Number.isInteger(r.bestQuiz)?Math.max(0,Math.min(3,r.bestQuiz)):0,practiceChoiceSources:r.practiceChoiceSources,photoChoiceRequests:r.photoChoiceRequests,bestFeynman:r.bestFeynman,practiceBestRound:r.practiceBestRound,practiceSet:r.practiceSet,practice10:r.practice10,practicePhoto:r.practicePhoto,practiceRound:r.practiceRound,practiceMode:r.practiceMode,practiceChoices:P.choices(r.practiceChoices),attempts:r.attempts.filter(validGrade).slice(-20)};}if(!parsed.tools)for(const n of D.nodes)for(const attempt of records[n.id]?.attempts||[])if(attempt.at&&Number.isFinite(new Date(attempt.at).getTime()))T.log(learning,n.id,{kind:'grade',score:attempt.score},attempt.at);}}
+    learning=T.restore(parsed.tools);for(const n of D.nodes){const r=parsed.topics[n.id];if(r&&typeof r==='object'&&typeof r.draft==='string'&&Array.isArray(r.self)&&Array.isArray(r.attempts))records[n.id]={sourceRevision:r.sourceRevision,draft:r.draft,seen:r.seen===true,self:r.self.filter(Number.isInteger),bestQuiz:Number.isInteger(r.bestQuiz)?Math.max(0,Math.min(3,r.bestQuiz)):0,practiceChoiceSources:r.practiceChoiceSources,photoChoiceRequests:r.photoChoiceRequests,bestFeynman:r.bestFeynman,practiceBestRound:r.practiceBestRound,practiceSet:r.practiceSet,practice10:r.practice10,practicePhoto:r.practicePhoto,practiceRound:r.practiceRound,practiceFeedback:r.practiceFeedback,practiceMode:r.practiceMode,practiceChoices:P.choices(r.practiceChoices),attempts:r.attempts.filter(validGrade).slice(-20)};}if(!parsed.tools)for(const n of D.nodes)for(const attempt of records[n.id]?.attempts||[])if(attempt.at&&Number.isFinite(new Date(attempt.at).getTime()))T.log(learning,n.id,{kind:'grade',score:attempt.score},attempt.at);}}
    catch{unreadable=true;storageError='本机微课记录暂时无法读取。旧记录未删除；请先备份并修复记录后再保存。';}
    if(sourceBank?.variableCount)for(const id of sourceBank.nodes)if(records[id]){for(const key of ['bestQuiz','practiceChoices','practiceChoiceSources','photoChoiceRequests','practiceSet','practice10','practicePhoto','exams'])delete records[id][key];records[id].sourceRevision=sourceBank.revision;}
    for(const n of D.nodes)if(concept(record(n.id))&&P.result(record(n.id)).passed&&!Object.hasOwn(learning.mastery,n.id))learning.mastery[n.id]=null;

@@ -1,7 +1,7 @@
 /* Only load the explicitly registered course requested by the URL. */
 (()=>{
  const base=new URL('./',document.currentScript.src),unit=new URLSearchParams(location.search).get('unit'),files=window.GrowingEnglishPointCourses.assets[unit];
- const load=name=>new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=new URL(name+'?v=20261130-jnh-trial-1',base);el.onload=resolve;el.onerror=()=>reject(Error('课程资源暂时无法加载，请刷新重试'));document.head.append(el);});
+ const load=name=>new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=new URL(name+'?v=20261130-practice-entry-1',base);el.onload=resolve;el.onerror=()=>reject(Error('课程资源暂时无法加载，请刷新重试'));document.head.append(el);});
  (async()=>{
   if(!files)throw Error('这个单元尚未录入要点课程，请返回英语目录。');
   for(const file of files)await load(file);

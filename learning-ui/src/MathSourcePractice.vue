@@ -3,6 +3,7 @@ import {computed,nextTick,onMounted,onBeforeUnmount,ref,shallowRef,watch} from '
 import {Button,Field,Radio,RadioGroup,Uploader,showImagePreview} from 'vant';
 import QuestionHelp from './QuestionHelp.vue';
 import {courseMathHtml} from './course-math.js';
+import './practice-feedback.css';
 const props=defineProps({controller:{type:Object,required:true},contextKey:String}),a=props.controller.actions,m=shallowRef(props.controller.snapshot());
 const showAll=ref(false),addedWrong=ref(false);
 watch(()=>props.contextKey,()=>{showAll.value=false;m.value=props.controller.snapshot();});
@@ -26,13 +27,14 @@ const verdict=r=>r?.unanswered?'未作答':r?.needsReview||r?.type==='solution'&
   <Button v-if="m.targetIds?.length" @click="showAll=!showAll">{{showAll?'只看本轮题目':'查看本知识点全部练习'}}</Button>
   <p v-if="!m.enabled" role="status">开始本轮番茄计时后作答。</p>
   <p v-if="!m.total">{{m.view==='wrong'?'暂时没有未掌握的错题。':'当前筛选没有题目。'}}</p>
-  <article v-for="(q,i) in displayed" :key="q.id" :id="'question-'+q.id" class="source-question" :data-question-id="q.id" :data-level="q.level">
+  <article v-for="(q,i) in displayed" :key="q.id" :id="'question-'+q.id" class="source-question" :data-question-id="q.id" :data-level="q.level" :data-feedback="q.feedback">
+   <p v-if="q.feedback" class="practice-feedback-mark" role="status"><span aria-hidden="true">{{q.feedback==='correct'?'✓':'✕'}}</span> {{q.feedback==='correct'?'答对':'答错'}}</p>
    <div class="source-heading"><QuestionHelp :question="q" :knowledge="m.nodes.find(n=>n.id===q.topic)?.title" :before-open="()=>a.help(q.id)" math/><h3><span>{{q.number}}. </span><span v-html="html(q.prompt)"/></h3></div>
    <div v-if="q.diagram" class="source-figure" v-html="q.diagram"/>
    <RadioGroup v-if="q.type==='choice'" :model-value="q.choice" :disabled="m.busy||!m.enabled" :aria-label="'第 '+q.number+' 题答案'" @update:model-value="value=>a.answer(q.id,value)"><Radio v-for="(o,j) in q.options" :key="j" :name="j"><b>{{'ABCD'[j]}}.</b> <span v-html="html(o)"/></Radio></RadioGroup>
    <template v-else-if="q.type==='fill'"><Field :model-value="q.text" :disabled="m.busy||!m.enabled" label="填写答案" type="textarea" autosize rows="1" maxlength="300" :aria-label="'第 '+q.number+' 题填写答案'" @update:model-value="value=>a.answer(q.id,value)"/><div v-if="q.text" class="answer-preview" aria-label="答案排版预览" v-html="html(q.text)"/></template>
    <template v-else><div class="source-actions"><Uploader :disabled="m.busy||!m.enabled" accept="image/jpeg,image/png,image/webp" capture="environment" result-type="file" :after-read="file=>a.upload(q.id,file.file)"><Button :disabled="m.busy||!m.enabled">拍照 / 上传答案</Button></Uploader><Button :disabled="m.busy||!m.enabled" @click="a.handwriting(q.id)">手写解答</Button><Button v-if="q.unsaved" :disabled="m.busy" @click="a.upload(q.id)">重试保存</Button></div><div class="source-photos"><button v-for="(image,j) in q.photos" :key="j" aria-label="查看我的作答原稿" @click="showImagePreview({images:q.photos,startPosition:j})"><img :src="image" alt="我的作答原稿"/></button></div></template>
-   <p v-if="q.result" class="source-verdict" role="status">{{verdict(q.result)}}<span v-if="q.result.assisted"> · 辅助完成</span></p>
+   <p v-if="q.result&&(q.result.unanswered||q.result.needsReview||q.result.type==='solution'&&q.result.score===null)" class="source-verdict" role="status">{{verdict(q.result)}}</p><p v-if="q.result?.assisted" class="source-verdict">辅助完成</p>
   </article>
   <div v-if="m.total" class="source-submit"><p>已作答 {{m.completed}} / {{m.total}} 题</p><Button type="primary" :loading="m.busy" :disabled="!m.enabled||m.busy||!m.completed" @click="a.submit">提交已作答题目</Button><Button v-if="m.busy" @click="a.cancel">取消提交</Button><p v-if="m.submitted">本轮得分 {{m.score}} / {{m.total}}</p></div>
   <p v-if="m.message" role="status">{{m.message}}</p>

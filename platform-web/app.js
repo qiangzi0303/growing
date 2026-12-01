@@ -164,9 +164,11 @@
       try{const queue=pomodoros();if(queue){queue.scan(keys().map(key=>[key,get(key)]));void queue.flush();}}catch{/* Supplementary uploads must not block course saves. */}
       const rows=await api('/student/state');if(version!==generation)return;
       const remote=Object.fromEntries(rows.map(r=>[r.key,r])),local=Object.fromEntries(keys().map(k=>[k,GrowingSync.clean(k,get(k))])),meta=currentMeta();
+      let deferred=false;
       for(const action of GrowingSync.plan(local,remote,meta)){
         if(version!==generation)return;
         const {key,server}=action;
+        if(trialClient?.deferSync(get(key))){deferred=true;continue;}
         if(action.type==='same'){meta[key]={value:server.value,revision:server.revision};continue;}
         if(action.type==='pull'){
           pull(key,server.value);meta[key]={value:server.value,revision:server.revision};continue;
@@ -184,7 +186,9 @@
       }
       if(version!==generation||user.id!==id)return;setMeta({...currentMeta(),...meta});
       cloudReady=true;
-      return cloudReady;
+      const pendingMessage='作答已存本机，暂未同步到云端。';
+      if(deferred)hint(pendingMessage);else if($('#message').textContent===pendingMessage)hint('');
+      return !deferred;
     }catch(e){if(version===generation)console.warn('Background save incomplete:',e.name);return false;}
     finally{syncing=false;if(version===generation){refreshCourses();if(saveAgain){saveAgain=false;clearTimeout(saveTimer);saveTimer=setTimeout(sync,400);}}}
   }

@@ -27,6 +27,9 @@
   }
   return {
    prepare,
+   // The server rejects this bank until activation. Keep its local drafts out
+   // of BOTH push and pull reconciliation, including an untracked first sync.
+   deferSync:value=>!!reset?.VERSION&&installedVersion()===reset.VERSION&&activeVersion()!==reset.VERSION&&typeof value==='string'&&value.includes(reset.VERSION),
    headers:()=>ready()?{[reset.HEADER||'X-Growing-Question-Bank']:reset.VERSION}:{},
    invalidate:()=>{prepared=null;}
   };

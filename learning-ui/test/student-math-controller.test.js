@@ -4,6 +4,31 @@ import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {JSDOM} from 'jsdom';
 const require=createRequire(import.meta.url),folder='../../app/src/main/assets/web/app-design/';
+test('practice feedback survives edits and reloads, only a new graded answer changes it',async()=>{
+ for(const subject of ['math','physics']){
+  const chapterId=subject==='physics'?'physics-8a-02':'math-8a-01';
+  const f=await fixture({subject,chapterId}),c=f.controller,key='growing-'+subject+'-lessons-v1';
+  let restored;
+  try{
+   const q=c.snapshot().questions.find(q=>q.type==='choice');
+   c.actions.practiceChoice(q.id,(q.answer+1)%q.options.length);await c.actions.submitPractice();
+   assert.equal(c.snapshot().practice.feedback[q.id].passed,false);
+   assert.equal(Object.keys(c.snapshot().practice.feedback).length,1,'unanswered is not incorrect');
+   c.actions.practiceChoice(q.id,q.answer);
+   assert.equal(c.snapshot().practice.result,null,'editing invalidates current score');
+   assert.equal(c.snapshot().practice.feedback[q.id].passed,false,'editing retains last verdict');
+   restored=await fixture({subject,chapterId,data:{[key]:JSON.parse(f.w.localStorage.getItem(key))}});
+   assert.equal(restored.controller.snapshot().practice.feedback[q.id].passed,false);
+   await restored.controller.actions.submitPractice();
+   assert.equal(restored.controller.snapshot().practice.feedback[q.id].passed,true);
+   const saved=JSON.parse(restored.w.localStorage.getItem(key)),node=restored.controller.snapshot().selected;
+   saved.topics[node].practiceRound.items.find(i=>i.id===q.id).needsReview=true;
+   restored.controller.destroy();restored.w.close();
+   restored=await fixture({subject,chapterId,data:{[key]:saved}});
+   assert.equal(restored.controller.snapshot().practice.feedback[q.id].passed,true,'pending preserves last known verdict');
+  }finally{c.destroy();f.w.close();restored?.controller.destroy();restored?.w.close();}
+ }
+});
 async function fixture({subject='math',data={},active=()=>true,request=async()=>'',photoApi,chapterId}={}){
  const dom=new JSDOM('<main></main>',{url:'https://learn.test/math-course.html?chapter=math-8a-01',runScripts:'outside-only'}),w=dom.window;
  for(const [name,file] of Object.entries({GrowingMath:'math-data.js',GrowingPhysics:'physics-data.js',GrowingPracticeProgress:'practice-progress.js',GrowingApplicationPractice:'application-practice.js',GrowingHandwriting:'handwriting-core.js',GrowingCourseTools:'course-tools.js',GrowingMathFeedback:'math-feedback.js'}))w[name]=require(folder+file);
