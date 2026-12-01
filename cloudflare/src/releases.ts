@@ -5,7 +5,8 @@ export interface ReleaseEnv { APK_FILES?: KVNamespace; APK_PUBLISH_TOKEN?: strin
 interface StoredRelease { VersionCode: number; Filename: string; Sha256: string; SizeBytes: number; Manifest: string }
 interface FilePart { sha256: string; sizeBytes: number }
 interface FileMetadata extends FilePart { parts?: FilePart[] }
-const maxApk = 100 * 1024 * 1024;
+// Eight parts keep the descriptor below KV's 1024-byte metadata limit.
+const maxApk = 160 * 1024 * 1024;
 const maxSingle = 25 * 1024 * 1024, partSize = 20 * 1024 * 1024;
 const key = (sha: string) => 'apk:' + sha;
 const partKey = (sha: string) => 'apk-part:' + sha;
@@ -43,28 +44,37 @@ export async function appRelease(request: Request, path: string, db: Database, e
   if (publishing) await authorized(request, env.APK_PUBLISH_TOKEN);
   if (!env.APK_FILES) fail(publishing ? 503 : 404, '安装包尚未发布。');
   const files = env.APK_FILES!;
-  // Open all parts before advertising or starting a download: KV propagation
-  // can make the descriptor visible at a location before one of its parts.
+  // Check every part before advertising, but never hold all KV streams open:
+  // Workers allow only six simultaneous outgoing connections.
   async function openFile(sha: string) {
     const file = await files.getWithMetadata<FileMetadata>(key(sha), { type: 'stream' });
     if (!file.value || !file.metadata?.parts) return file;
     await file.value.cancel();
-    const streams: ReadableStream<Uint8Array>[] = [];
-    for (const part of file.metadata.parts) {
+    const parts = file.metadata.parts;
+    async function openPart(part: FilePart) {
       const stored = await files.getWithMetadata<FilePart>(partKey(part.sha256), { type: 'stream' });
       if (!stored.value || stored.metadata?.sha256 !== part.sha256 || stored.metadata?.sizeBytes !== part.sizeBytes) {
         if (stored.value) await stored.value.cancel();
-        await Promise.all(streams.map(s => s.cancel()));
-        return { value: null, metadata: file.metadata };
+        return null;
       }
-      streams.push(stored.value);
+      return stored.value;
+    }
+    for (const part of parts) {
+      const stream = await openPart(part);
+      if (!stream) return { value: null, metadata: file.metadata };
+      await stream.cancel();
     }
     let index = 0, reader: ReadableStreamDefaultReader<Uint8Array> | undefined, cancelled = false;
     const value = new ReadableStream<Uint8Array>({
       async pull(controller) {
         try {
-          while (index < streams.length) {
-            reader ??= streams[index].getReader();
+          while (index < parts.length) {
+            if (!reader) {
+              const stream = await openPart(parts[index]);
+              if (cancelled) { await stream?.cancel(); return; }
+              if (!stream) throw new Error('APK part unavailable during download');
+              reader = stream.getReader();
+            }
             const next = await reader.read();
             if (cancelled) return;
             if (!next.done) { controller.enqueue(next.value); return; }
@@ -74,16 +84,16 @@ export async function appRelease(request: Request, path: string, db: Database, e
         } catch (error) {
           if (cancelled) return;
           controller.error(error);
-          reader?.releaseLock(); reader = undefined;
-          await Promise.allSettled(streams.slice(index + 1).map(s => s.cancel()));
+          if (reader) {
+            try { await reader.cancel(); } finally { reader.releaseLock(); reader = undefined; }
+          }
         }
       },
       async cancel() {
         cancelled = true;
         if (reader) { const active = reader; await active.cancel(); active.releaseLock(); reader = undefined; index++; }
-        await Promise.all(streams.slice(index).map(s => s.cancel()));
       },
-    });
+    }, { highWaterMark: 0 });
     return { value, metadata: file.metadata };
   }
   const partUpload = /^\/api\/releases\/parts\/([a-f0-9]{64})$/.exec(path);
@@ -100,7 +110,7 @@ export async function appRelease(request: Request, path: string, db: Database, e
     let input: any;
     try { input = JSON.parse(new TextDecoder().decode(await limitedBody(request, 4096))); }
     catch (e) { if (e instanceof HttpError) throw e; fail(400, '分块信息格式无效。'); }
-    if (!Array.isArray(input?.parts) || !input.parts.length || input.parts.length > 5 ||
+    if (!Array.isArray(input?.parts) || !input.parts.length || input.parts.length > maxApk / partSize ||
         input.parts.some((p: any) => !p || typeof p.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(p.sha256) ||
           !Number.isSafeInteger(p.sizeBytes) || p.sizeBytes < 1 || p.sizeBytes > partSize)) fail(400, '分块信息无效。');
     const parts: FilePart[] = input.parts.map((p: FilePart) => ({ sha256: p.sha256, sizeBytes: p.sizeBytes }));
@@ -156,15 +166,15 @@ export async function appRelease(request: Request, path: string, db: Database, e
     await file.value.cancel();
     if (file.metadata?.sha256 !== input.sha256 || file.metadata?.sizeBytes !== input.sizeBytes) fail(400, '版本信息与安装包不匹配。');
     const manifest = JSON.stringify({ schemaVersion: 1, packageName: input.packageName, versionCode: input.versionCode, versionName: input.versionName, apkUrl: filename, notes: input.notes, sha256: input.sha256, sizeBytes: input.sizeBytes });
-    await db.query('INSERT INTO "GrowingAppReleasesV2" ("VersionCode","VersionName","Filename","Sha256","SizeBytes","Manifest") VALUES (?1,?2,?3,?4,?5,?6) ON CONFLICT DO NOTHING', [input.versionCode,input.versionName,filename,input.sha256,input.sizeBytes,manifest]);
-    const [saved] = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV2" WHERE "VersionCode"=?1', [input.versionCode]);
+    await db.query('INSERT INTO "GrowingAppReleasesV3" ("VersionCode","VersionName","Filename","Sha256","SizeBytes","Manifest") VALUES (?1,?2,?3,?4,?5,?6) ON CONFLICT DO NOTHING', [input.versionCode,input.versionName,filename,input.sha256,input.sizeBytes,manifest]);
+    const [saved] = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV3" WHERE "VersionCode"=?1', [input.versionCode]);
     if (!saved || saved.Filename !== filename || saved.Sha256 !== input.sha256 || saved.Manifest !== manifest) fail(409, '此版本已发布，不能替换为其他内容；请增加版本号。');
     return Response.json({ published: true, versionCode: saved.VersionCode, apkUrl: '/downloads/' + filename });
   }
   if (publishing) fail(405, '发布请求方法或路径无效。');
   if (!['GET', 'HEAD'].includes(request.method)) fail(405, '不支持的请求方法。');
   if (path === '/downloads/update.json') {
-    const releases = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV2" ORDER BY "VersionCode" DESC LIMIT 5');
+    const releases = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV3" ORDER BY "VersionCode" DESC LIMIT 5');
     // KV propagates across locations eventually. Advertise only a locally available APK.
     for (const release of releases) {
       const file = await openFile(release.Sha256);
@@ -176,7 +186,7 @@ export async function appRelease(request: Request, path: string, db: Database, e
   }
   const download = /^\/downloads\/(growing-[A-Za-z0-9][A-Za-z0-9._-]{0,79}\.apk)$/.exec(path);
   if (download) {
-    const [release] = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV2" WHERE "Filename"=?1', [download[1]]);
+    const [release] = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV3" WHERE "Filename"=?1', [download[1]]);
     if (!release) fail(404, '未找到安装包。');
     const etag = '"' + release.Sha256 + '"';
     if (request.headers.get('If-None-Match') === etag) return new Response(null, { status: 304, headers: { ETag: etag } });

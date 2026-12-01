@@ -7,6 +7,7 @@ import { createHandler, type Env } from '../src/index';
 
 const mf = new Miniflare(convertV4MiniflareOptions({ modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2026-10-22',d1Databases:['DB'],kvNamespaces:['APK_FILES'] }));
 let db:Database,files:KVNamespace,env:Env;
+let openStreams=0,peakStreams=0;
 const handler=createHandler(()=>db),ctx={waitUntil:(_p:Promise<unknown>)=>{}},token='test-only-independent-publisher';
 const data=new Uint8Array([80,75,3,4,...new TextEncoder().encode('APK test fixture')]);
 const sha=()=>crypto.subtle.digest('SHA-256',data).then(a=>Array.from(new Uint8Array(a)).map(v=>v.toString(16).padStart(2,'0')).join(''));
@@ -23,10 +24,12 @@ before(async()=>{
   const realFiles=files;
   const drainOnCancel=(stream:ReadableStream|null)=>{
     if(!stream)return null;
+    peakStreams=Math.max(peakStreams,++openStreams);
+    let finished=false;const finish=()=>{if(!finished){finished=true;openStreams--;}};
     const reader=stream.getReader();let cancelled=false;
     return new ReadableStream({
-      async pull(controller){const next=await reader.read();if(cancelled)return;if(next.done){reader.releaseLock();controller.close();}else controller.enqueue(next.value);},
-      async cancel(){cancelled=true;try{while(!(await reader.read()).done){/* Drain Node RPC bytes without its early-cancel bug. */}}finally{reader.releaseLock();}},
+      async pull(controller){const next=await reader.read();if(cancelled)return;if(next.done){reader.releaseLock();finish();controller.close();}else controller.enqueue(next.value);},
+      async cancel(){cancelled=true;try{while(!(await reader.read()).done){/* Drain Node RPC bytes without its early-cancel bug. */}}finally{reader.releaseLock();finish();}},
     });
   };
   files=new Proxy(realFiles,{get(target,property){
@@ -38,6 +41,8 @@ before(async()=>{
   await db.query(sql);
   const upgrade=await readFile(new URL('../migrations/0006_chunked_releases.sql',import.meta.url),'utf8');
   await db.batch(upgrade.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql})));
+  const larger=await readFile(new URL('../migrations/0026_larger_releases.sql',import.meta.url),'utf8');
+  await db.batch(larger.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql})));
   env={APK_FILES:files,APK_PUBLISH_TOKEN:token,ASSETS:{fetch:async()=>new Response('asset')},AUTH_LIMITER:{limit:async()=>({success:true})}} as unknown as Env;
 });
 after(async()=>{await mf.dispose();});
@@ -106,7 +111,7 @@ test('chunk completion verifies order, actual bytes, sizes and APK signature bef
   const path='/api/releases/files/'+await sha()+'.apk/complete';
   const complete=(parts:unknown)=>request(path,'POST',JSON.stringify({parts}),true);
   assert.equal((await request(path,'POST',JSON.stringify({parts:[first,last]}))).status,401);
-  for(const parts of [[],[first,...Array(5).fill(last)],[{...first,sizeBytes:0}],[{...first,sha256:'invalid'}]])assert.equal((await complete(parts)).status,400);
+  for(const parts of [[],[first,...Array(8).fill(last)],[{...first,sizeBytes:0}],[{...first,sha256:'invalid'}]])assert.equal((await complete(parts)).status,400);
   assert.equal((await complete([{sha256:'0'.repeat(64),sizeBytes:4}])).status,503);
   assert.equal((await complete([{...first,sizeBytes:3},last])).status,400);
   assert.equal((await complete([last,first])).status,400);
@@ -122,18 +127,20 @@ test('chunk completion verifies order, actual bytes, sizes and APK signature bef
   assert.equal((await request('/downloads/update.json')).status,503);
   assert.equal((await request('/downloads/growing-1.0.9.apk')).status,503);
 });
-test('an APK larger than one KV value uploads in parts and downloads with the same hash',async()=>{
-  const bytes=new Uint8Array(26*1024*1024+7).fill(7);bytes.set([80,75,3,4]);
+test('a 160 MiB APK uploads in eight bounded parts and downloads with the same hash',async()=>{
+  const bytes=new Uint8Array(160*1024*1024).fill(7);bytes.set([80,75,3,4]);
   const sha256=await checksum(bytes),parts=[];
   for(let i=0;i<bytes.length;i+=20*1024*1024)parts.push(await uploadPart(bytes.slice(i,i+20*1024*1024)));
+  assert.ok(Buffer.byteLength(JSON.stringify({sha256,sizeBytes:bytes.length,parts}))<=1024);
   assert.equal((await request('/api/releases/files/'+sha256+'.apk/complete','POST',JSON.stringify({parts}),true)).status,201);
   const input={...await manifest(10),sha256,sizeBytes:bytes.length};
-  assert.equal((await request('/api/releases/publish','POST',JSON.stringify({...input,sizeBytes:100*1024*1024+1}),true)).status,400);
+  assert.equal((await request('/api/releases/publish','POST',JSON.stringify({...input,sizeBytes:160*1024*1024+1}),true)).status,400);
   assert.equal((await request('/api/releases/publish','POST',JSON.stringify(input),true)).status,200);
   assert.deepEqual(await (await request('/downloads/update.json')).json(),input);
   const response=await request('/downloads/'+input.apkUrl);
   assert.equal(response.status,200);assert.equal(response.headers.get('Content-Length'),String(bytes.length));
   assert.equal(await checksum(new Uint8Array(await response.arrayBuffer())),sha256);
+  assert.ok(peakStreams<=1,'APK reads must not keep multiple KV connections open: '+peakStreams);
   // A location missing a newer build's chunk can still advertise an available older build.
   await uploadPart(data.slice(4));await files.delete('apk-part:'+parts[1].sha256);
   assert.equal((await (await request('/downloads/update.json')).json() as any).versionCode,9);
@@ -145,5 +152,8 @@ test('catalog upgrade preserves legacy release records and is safe to apply agai
   await db.batch(statements);await db.batch(statements);
   const old=await db.query('SELECT * FROM "GrowingAppReleases" WHERE "VersionCode"=1');
   assert.deepEqual(await db.query('SELECT * FROM "GrowingAppReleasesV2" WHERE "VersionCode"=1'),old);
-  assert.equal((await db.query('SELECT * FROM "GrowingAppReleasesV2" WHERE "VersionCode"=10')).length,1);
+  const larger=(await readFile(new URL('../migrations/0026_larger_releases.sql',import.meta.url),'utf8')).replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql}));
+  await db.batch(larger);await db.batch(larger);
+  assert.deepEqual(await db.query('SELECT * FROM "GrowingAppReleasesV3" WHERE "VersionCode"=1'),old);
+  assert.equal((await db.query('SELECT * FROM "GrowingAppReleasesV3" WHERE "VersionCode"=10')).length,1);
 });
