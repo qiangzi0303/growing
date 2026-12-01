@@ -61,7 +61,8 @@ let counter = 0;
 const password = "Test-Only-1987!";
 
 test('thermal originals persist through the real state API and reject invalid version or source ID',async()=>{
- const student=await register(),bank=thermalSource.bank('physics-8a-04'),q=bank.questions.find((q:any)=>q.type==='solution');
+ const student=await register(),bank=thermalSource.bank('physics-8a-04');
+ assert.ok(bank);const q=bank.questions.find(q=>q.type==='solution');assert.ok(q);
  const doc={...handwritingCore.create('physics',bank.unit,q.prompt),bankRevision:bank.revision,sourceQuestionId:q.id,practiceAttempt:'application:'+q.topic};
  const key='growing-handwriting-v1:'+crypto.randomUUID();
  const saved=await call('/api/student/state/'+key,'PUT',{revision:0,value:JSON.stringify(doc)},student.token);assert.equal(saved.status,200,await saved.text());
