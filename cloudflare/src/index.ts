@@ -19,6 +19,7 @@ import { connectManagedRealtime, type RealtimeEnv } from './realtime';
 import { consoleAssets } from './console-assets';
 import { ManagedAI, resolveManagedModel, type ManagedAIEnv } from './managed-ai';
 import { TrialQuestionBoundary, activeTrial } from './trial-question-boundary';
+import { DailyQuotes } from './daily-quotes';
 
 export interface Env extends ReleaseEnv, VisionEnv, RealtimeEnv, ManagedAIEnv {
   ASSETS: Fetcher;
@@ -99,6 +100,8 @@ export function createHandler(database: (env: Env) => Database = env => {
       }
       db = database(env);
       const store = new Store(db);
+      // These plain-text learning messages are public; editing remains administrator-only.
+      if (path === '/api/daily-quotes' && request.method === 'GET') return decorate(json(await new DailyQuotes(db).published()),request);
       if (path === "/api/ready" && request.method === "GET") { await store.ready(); return decorate(json({ ready: true }), request); }
       const limited = (path === "/api/auth/register" || path === "/api/auth/login" || path === "/api/student/invitations" || path === "/api/parent/children" || path === "/api/parent/children/account") && request.method === "POST";
       if (limited) {
@@ -154,6 +157,8 @@ export function createHandler(database: (env: Env) => Database = env => {
         return decorate(json(await new ManagedAI(db,env).usage(current.id,await body(request,8000))),request);
       }
       if (path === '/api/admin/ai/models' && request.method === 'GET') return decorate(json(await new ManagedAI(db,env).list()),request);
+      if (path === '/api/admin/daily-quotes' && request.method === 'GET') return decorate(json(await new DailyQuotes(db).list()),request);
+      if (path === '/api/admin/daily-quotes' && request.method === 'PUT') return decorate(json(await new DailyQuotes(db).save(await body(request,1_500_000))),request);
       if (/^\/api\/admin\/ai\/models\/[^/]+$/.test(path) && request.method === 'PUT') return decorate(json(await new ManagedAI(db,env).save(path.split('/').at(-1)!,await body(request,12000))),request);
       if (path === '/api/admin/ai/usage' && request.method === 'GET') return decorate(json(await new ManagedAI(db,env).stats(url.searchParams)),request);
       if (path==='/api/realtime/connect'&&request.method==='POST') {

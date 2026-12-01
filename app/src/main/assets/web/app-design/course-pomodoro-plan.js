@@ -115,5 +115,51 @@
   for(const n of nodes)push([review(n.id,20),{nodeId:n.id,kind:'review',tab:'learn',title:'核对与订正',goal:'核对本轮错误，记录需要重新独立完成的题目。',questionIds:[],minutes:5,correction:true}],'专项复习 · '+n.title,true);
   return plans;
  }
- return {build};
+ // One recommendation at a time. The controller persists this plan when a round starts.
+ function recommend(chapter,bank,{review={questions:{}},scopes={},recallPassed={},nodeId,sequence=1,now=Date.now()}={}){
+  const nodes=order(chapter),size=10;
+  function needs(n){
+   const qs=bank.questions.filter(q=>q.application&&q.topic===n.id),drafts=scopes['application:'+n.id]?.drafts||{};
+   const fresh=[],retry=[];
+   for(const q of qs){
+    const row=review.questions[q.id],last=row?.attempts.at(-1),result=drafts[q.id]?.result;
+    if((result?.needsReview||result?.type==='solution'&&result.score===null&&!result.unanswered)&&last?.mode!=='review'){fresh.push(q);continue;}
+    if(!last){fresh.push(q);continue;}
+    if(last.verdict==='incorrect'||last.assisted||row.wrongCount>0&&row.independentRounds.length<2&&row.nextReviewAt<=now)retry.push(q);
+   }
+   return {n,qs,fresh,retry,recall:!recallPassed[n.id]};
+  }
+  const all=nodes.map(needs),focus=all.find(x=>x.n.id===nodeId)||all.find(x=>x.recall||x.fresh.length||x.retry.length);
+  if(!focus)return null;
+  const {n,fresh,retry}=focus,id=chapter.id+':adaptive1:'+sequence,tasks=[];
+  const add=(kind,title,questionIds=[],goal='')=>tasks.push({id:id+':task:'+(tasks.length+1),planId:id,nodeId:n.id,kind,tab:kind==='recall'?'recall':'practice',title,goal,questionIds});
+  if(focus.recall)add('recall','费曼复述 · '+n.title,[],'用自己的话讲清概念并举例；有效评分至少 8 分且无核心错误。');
+  const revisions=retry.slice(0,fresh.length?Math.min(2,size):size),practice=fresh.slice(0,size-revisions.length);
+  if(revisions.length)add('review','独立重做 · '+revisions.length+' 题',revisions.map(q=>q.id),'针对实际错题或曾借助答案的题目，重新独立作答。');
+  if(practice.length)add('practice','应用练习 · '+practice.length+' 题',practice.map(q=>q.id),'继续尚未完成的题目；待批改结果不视为答错。');
+  if(!tasks.length&&focus.qs.length)add('review','巩固练习 · '+Math.min(size,focus.qs.length)+' 题',focus.qs.slice(0,size).map(q=>q.id),'独立检验已学知识。');
+  if(!tasks.length)return null;
+  const questionCount=tasks.reduce((sum,t)=>sum+t.questionIds.length,0);
+  const goal=focus.recall?'讲清“'+n.title+'”'+(questionCount?'，并用 '+questionCount+' 道练习检验。':'，补充尚未讲清的概念。'):'继续运用“'+n.title+'”，完成 '+questionCount+' 道练习与必要订正。';
+  return {id,adaptive:true,title:n.title,goal,minutes:25,tasks};
+ }
+ function outcomes(plan,round){
+  const items=round?.items||[],summary=[];
+  const tasks=plan.tasks.map(t=>{
+   if(t.kind==='recall'){
+    const item=items.find(i=>i.id==='recall:'+t.nodeId&&i.status==='graded'),done=!!item,passed=done&&item.score>=8&&item.passed===true;
+    const outcome=done?'已复述 '+item.score+'/10 · '+(passed?'达标':'需补充'):'待复述';
+    if(done)summary.push(outcome);
+    return {...t,done,passed,outcome};
+   }
+   const results=t.questionIds.map(id=>items.find(i=>i.questionId===id)),answered=results.filter(Boolean).length,pending=results.filter(i=>i&&['submitted','pending'].includes(i.status)).length,correct=results.filter(i=>i&&['correct','corrected'].includes(i.status)&&!i.assisted).length;
+   const done=answered===t.questionIds.length&&!pending,passed=correct===t.questionIds.length;
+   const outcome='已作答 '+answered+'/'+t.questionIds.length+' · 独立答对 '+(answered?correct+'/'+answered:'0 题')+(pending?' · 待批改 '+pending:'');
+   if(answered)summary.push(t.title+'：'+outcome);
+   return {...t,done,passed,outcome};
+  });
+  const done=tasks.filter(t=>t.done).length;
+  return {...plan,tasks,done,total:tasks.length,status:done===tasks.length?'completed':round?'learning':'pending',canStart:!round,attempts:round?1:0,summary,continuation:false};
+ }
+ return {build,recommend,outcomes};
 });

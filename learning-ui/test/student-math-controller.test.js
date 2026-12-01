@@ -270,6 +270,25 @@ test('all 68 topics retain exam and mistake coverage when photo candidates fill 
  }
 });
 
+test('source fill submission updates parent and child snapshots and survives reload with the first choice unanswered',async()=>{
+ const f=await fixture({chapterId:'math-8a-04'}),c=f.controller;let restored;
+ try{
+  c.actions.choose('coordinates');const sp=c.sourcePractice,qs=sp.snapshot().questions;
+  assert.equal(qs[0].type,'choice');assert.equal(qs[1].type,'fill');
+  let displayed=sp.snapshot();const unsubscribe=sp.subscribe(s=>{displayed=s;});
+  sp.actions.answer(qs[1].id,'2');await assert.doesNotReject(sp.actions.submit());
+  assert.doesNotThrow(()=>c.snapshot());assert.equal(displayed.busy,false);
+  assert.equal(displayed.questions[0].result.unanswered,true);
+  assert.equal(displayed.questions[1].result.passed,true);assert.equal(displayed.questions[1].text,'2');
+  assert.match(displayed.message,/评分已保存/);unsubscribe();
+  const data=Object.fromEntries(Object.keys(f.w.localStorage).map(key=>[key,JSON.parse(f.w.localStorage.getItem(key))]));
+  restored=await fixture({chapterId:'math-8a-04',data});restored.controller.actions.choose('coordinates');
+  assert.doesNotThrow(()=>restored.controller.snapshot());
+  const saved=restored.controller.sourcePractice.snapshot();assert.equal(saved.busy,false);
+  assert.equal(saved.questions[0].result.unanswered,true);assert.equal(saved.questions[1].result.passed,true);assert.equal(saved.questions[1].text,'2');
+ }finally{c.destroy();f.w.close();restored?.controller.destroy();restored?.w.close();}
+});
+
 test('photo choices use independent grading, retain exactly ten and never reuse a static answer',async t=>{
  const source={id:'12345678-1234-1234-1234-123456789abc',revision:1,figureVersion:1,questionType:'choice',practice:{nodeId:'tri-angles',level:'basic'},text:'Choose: A. 30 B. 40 C. 50 D. 60',latestGrade:null};
  let posts=0;

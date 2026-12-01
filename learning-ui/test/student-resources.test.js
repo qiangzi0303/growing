@@ -12,7 +12,7 @@ test('resources retain subject, semester, Unit 3 and original maths destinations
  const factory=await models(),opened=[];
  const math=factory.create({subject:'math',params:new URLSearchParams('term=lower'),openPapers:subject=>opened.push(subject)});
  assert.equal(math.backHref,'units.html?subject=math&term=lower');
- assert.deepEqual(Array.from(math.groups.flatMap(g=>g.links.map(l=>l.href))),['paper-downloads/coordinate-exam-20261130.docx','paper-downloads/coordinate-answers-20261130.docx','math-week13.html','math-week13.html?wrong=1','math-week13-graph.html','math-exam-midterm.html','math-exam-practice.html','math-exam-midterm-graph.html']);
+ assert.deepEqual(Array.from(math.groups.flatMap(g=>g.links.map(l=>l.href))),['paper-downloads/coordinate-exam-20261130.docx','paper-downloads/coordinate-answers-20261130.docx','paper-downloads/radical-exam-20261201.docx','paper-downloads/radical-answers-20261201.docx','math-week13.html','math-week13.html?wrong=1','math-week13-graph.html','math-exam-midterm.html','math-exam-practice.html','math-exam-midterm-graph.html']);
  for(const subject of ['english','physics'])assert.equal(factory.create({subject}).groups.length,0);
  await math.openPapers();assert.deepEqual(opened,['math']);
  assert.equal(factory.create({subject:'english',params:new URLSearchParams('unit=english-8a-03')}).backHref,'../word-ops-unit3/index.html');
@@ -28,8 +28,10 @@ test('production resources render Vant links and report actual paper-opening fai
  dom.window.ResourcesTest.mount(dom.window.document.querySelector('#root'),model);
  const button=dom.window.document.querySelector('[data-open-papers]');assert.ok(button.classList.contains('van-button'));button.click();
  await new Promise(r=>setTimeout(r,30));assert.match(dom.window.document.querySelector('[role=status]').textContent,/service unavailable/);assert.ok(dom.window.document.querySelector('a.van-cell[href="math-exam-practice.html"]'));
- const downloads=dom.window.document.querySelectorAll('a[download]');assert.equal(downloads.length,2);
+ const downloads=dom.window.document.querySelectorAll('a[download]');assert.equal(downloads.length,4);
  assert.equal(downloads[0].getAttribute('download'),'平面直角坐标系_45分钟100分_试卷.docx');
  assert.equal(downloads[1].getAttribute('download'),'平面直角坐标系_45分钟100分_参考答案与评分标准.docx');
+ assert.equal(downloads[2].getAttribute('download'),'二次根式_45分钟100分_试卷.docx');
+ assert.equal(downloads[3].getAttribute('download'),'二次根式_45分钟100分_参考答案与评分标准.docx');
  dom.window.close();
 });

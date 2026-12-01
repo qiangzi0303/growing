@@ -6,7 +6,7 @@ const frame=ref(null),height=ref(850);
 const src=computed(()=>{
  const loader=document.querySelector('script[src*="student-pages.js"]');
  const base=loader?new URL('./',loader.src):new URL(location.pathname.includes('/word-ops-unit3/')?'../app-design/':'./',location.href);
- return new URL('english-point-scenes.html?'+new URLSearchParams({embed:'1',unit:props.unit,lesson:props.lesson,v:'20261130-practice-entry-1',...(props.practiceOnly?{practice:'1',point:props.target?.pointId||''}:{})}),base).href;
+ return new URL('english-point-scenes.html?'+new URLSearchParams({embed:'1',unit:props.unit,lesson:props.lesson,v:'20261201-inline-blanks-1',...(props.practiceOnly?{practice:'1',point:props.target?.pointId||''}:{})}),base).href;
 });
 let observer,connected=null,lastRequest=null,removeReady;
 function syncMarkers(){

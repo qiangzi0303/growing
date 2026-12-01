@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {build} from 'vite';
 import vue from '@vitejs/plugin-vue';
 import {JSDOM} from 'jsdom';
-test('compiled mathematics classroom uses Vant tabs, fields and uploader with controller events',async()=>{
+test('compiled mathematics and physics classrooms preserve shared practice feedback, details and controller events',async()=>{
  const component=fileURLToPath(new URL('../src/StudentMathCourse.vue',import.meta.url));
  const result=await build({configFile:false,logLevel:'silent',plugins:[vue(),{name:'math-class-test-entry',enforce:'pre',resolveId:id=>id.endsWith('math-class-test-entry')?'\0math-class-test-entry':null,load:id=>id==='\0math-class-test-entry'?`import {createApp} from 'vue';import Component from ${JSON.stringify(component)};export function mount(el,controller){return createApp(Component,{controller});}`:null}],build:{write:false,lib:{entry:'math-class-test-entry',name:'MathClassTest',formats:['iife']},minify:false},define:{'process.env.NODE_ENV':JSON.stringify('production')}});
  const code=(Array.isArray(result)?result:[result]).flatMap(item=>item.output).find(item=>item.type==='chunk').code;
@@ -36,6 +36,21 @@ test('compiled mathematics classroom uses Vant tabs, fields and uploader with co
  actions.tab('practice');await new Promise(r=>setTimeout(r,30));assert.equal(w.document.querySelectorAll('input[type=file]').length,1);assert.equal(w.document.querySelectorAll('[role=radio]').length,4);assert.equal(w.document.querySelectorAll('[aria-checked=true]').length,0);assert.doesNotMatch(w.document.body.textContent,/基础题|难题|手写作答|重新批改/);w.document.querySelectorAll('[role=radio]')[2].click();await new Promise(r=>setTimeout(r,30));assert.deepEqual(choice,{id:'q0',value:2});assert.equal(w.document.querySelectorAll('[role=radio]')[2].getAttribute('aria-checked'),'true');
  const submit=[...w.document.querySelectorAll('button')].find(el=>el.textContent.includes('统一提交答案'));assert.equal(submit.disabled,true);state.practice.completed=1;listener({...state});await new Promise(r=>setTimeout(r,30));assert.equal(submit.disabled,false);submit.click();assert.equal(submissions,1);
  const input=w.document.querySelector('input[type=file]');const file=new w.File(['photo'],'answer.png',{type:'image/png'});Object.defineProperty(input,'files',{value:[file]});input.dispatchEvent(new w.Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,30));assert.equal(upload.id,'q1');assert.equal(upload.file,file);
+ assert.equal(w.document.querySelector('.application-round>h2'),null,'math has no duplicate practice title');
+ assert.equal(w.document.querySelectorAll('.question-help-trigger').length,0,'no answers before submission');
+ state.practice.result={score:1,saved:true,items:[{id:'q0',type:'choice',passed:true,choice:2},{id:'q1',type:'solution',unanswered:true,passed:false}]};state.practice.feedback={q0:{passed:true}};
+ listener({...state});await new Promise(r=>setTimeout(r,30));
+ assert.equal(w.document.querySelectorAll('.question-help-trigger').length,1);
+ assert.match(w.document.querySelector('[aria-checked=true] .inline-feedback-mark').textContent,/答对/);
+ assert.equal(w.document.querySelector('[data-question-id=q0]>.practice-feedback-mark'),null);
+ assert.equal(w.document.querySelectorAll('.math-submit-summary>p').length,2);
+ w.document.querySelector('.question-help-trigger').click();await new Promise(r=>setTimeout(r,30));
+ assert.deepEqual([...w.document.querySelectorAll('.question-help-dialog>section h3')].map(e=>e.textContent),['考核知识点','答案','解析','题目来源']);
+ state.practice.result=null;listener({...state});await new Promise(r=>setTimeout(r,30));
+ assert.equal(w.document.querySelector('.question-help-trigger'),null,'edited drafts hide answer help');assert.equal(w.document.querySelector('[aria-label="题目详情"]'),null);
+ state.questions[1].history=[{score:60,feedback:'需补充对应边相等的依据',corrections:[{location:'第二步',issue:'缺少条件',correction:'写出对应边相等'}]}];listener({...state});await new Promise(r=>setTimeout(r,30));
+ assert.match(w.document.querySelector('[data-question-id=q1] details').textContent,/查看批改记录.*需补充对应边相等的依据.*写出对应边相等/s,'math retains actual grading feedback after help layout expansion');
+ state.practice.feedback={};
  state.view='calendar';state.metrics=[];state.calendar={day:'2026-11-12',days:['2026-11-12'],totals:{newCount:2,grades:3,practice:4,special:5,ms:65000},rows:[{id:'n1',title:'全等',reads:1,grades:3,best:9,practice:4,special:5,correct:6,total:7,ms:65000}],points:[],baseline:0,total:2,maximum:3};listener({...state});await new Promise(r=>setTimeout(r,40));const text=w.document.body.textContent;assert.match(text,/新增掌握 2 项/);assert.match(text,/应用练习 4 轮/);assert.match(text,/专项 5 题/);assert.match(text,/最高 9\/10/);assert.match(text,/答对 6\/7 题/);assert.match(text,/有效学习 1分5秒/);
  state.selected='phy-source';state.chapter.nodes[0].id='phy-source';
  state.subject='physics';state.subjectName='物理';state.view='home';state.tab='practice';state.lessonTask={id:'task1',kind:'practice',nodeId:'phy-source',tab:'practice',title:'指定应用',goal:'完成证明',questionIds:['q1'],done:false};
@@ -43,6 +58,49 @@ test('compiled mathematics classroom uses Vant tabs, fields and uploader with co
  assert.equal(w.document.querySelectorAll('[data-plan]').length,1);assert.match(w.document.querySelector('.classroom-task').textContent,/完成证明/);
  assert.equal(w.document.querySelector('[data-question-id=q0]').style.display,'none');assert.notEqual(w.document.querySelector('[data-question-id=q1]').style.display,'none');assert.match(w.document.querySelector('[data-question-id=q1] h3').textContent,/2\./);
  w.document.querySelector('[data-action=practice-scope]').click();await new Promise(r=>setTimeout(r,30));assert.notEqual(w.document.querySelector('[data-question-id=q0]').style.display,'none');assert.equal(w.document.querySelectorAll('[role=radio]')[2].getAttribute('aria-checked'),'true');
+ // Every physics chapter uses the same submitted-answer contract, not just the sound pilot.
+ const viewed=[];actions.practiceHelp=id=>{viewed.push(id);return true;};
+ state.questions[1].photos=['https://example.test/saved-physics-answer.png'];
+ state.questions[1].uploads=[{key:'physics-original',updatedAt:'2026-12-01T07:00:00Z',status:'graded',photos:['https://example.test/saved-physics-answer.png'],grades:[{score:60,at:'2026-12-01T07:01:00Z',feedback:'原稿批改保留',historical:true}]}];
+ for(const chapterId of ['physics-8a-01','physics-8a-02','physics-8a-03','physics-8a-04','physics-8a-05']){
+  state.chapter.id=chapterId;state.practice.result=null;state.practice.busy=false;listener({...state});await new Promise(r=>setTimeout(r,20));
+  assert.equal(w.document.querySelector('.application-round>h2'),null,chapterId+' has no duplicate practice heading');
+  assert.equal(w.document.querySelector('.question-help-trigger'),null,chapterId+' must not reveal answers before submission');
+  state.practice.result={score:6,saved:true,items:[{id:'q0',type:'choice',passed:false,choice:2},{id:'q1',type:'solution',unanswered:true,passed:false}]};
+  state.practice.feedback={q0:{passed:false}};listener({...state});await new Promise(r=>setTimeout(r,20));
+  assert.equal(w.document.querySelectorAll('.question-help-trigger').length,1,chapterId+' must only expose submitted question details');
+  assert.match(w.document.querySelector('[aria-checked=true] .inline-feedback-mark').textContent,/答错/);
+  assert.equal(w.document.querySelector('[data-question-id=q0]>.practice-feedback-mark'),null);
+  assert.equal(w.document.querySelector('[data-question-id=q0]').getAttribute('data-feedback'),'incorrect');
+  assert.equal(w.document.querySelectorAll('.math-submit-summary>p').length,2);
+  assert.ok(w.document.querySelector('.math-submit-summary .score-low'));
+  w.document.querySelector('.question-help-trigger').click();await new Promise(r=>setTimeout(r,20));
+  assert.equal(viewed.at(-1),'q0','physics must persist assisted-answer intent through the controller');
+  assert.deepEqual([...w.document.querySelectorAll('.question-help-dialog>section h3')].map(e=>e.textContent),['考核知识点','答案','解析','题目来源']);
+  state.practice.busy=true;listener({...state});await new Promise(r=>setTimeout(r,20));
+  assert.equal(w.document.querySelector('.question-help-trigger'),null,'submitting must hide details');
+  assert.equal(w.document.querySelector('[aria-label="题目详情"]'),null);
+  state.practice.busy=false;state.practice.result=null;listener({...state});await new Promise(r=>setTimeout(r,20));
+  assert.equal(w.document.querySelector('.question-help-trigger'),null,'new physics draft must hide old answer details');
+  assert.equal(w.document.querySelector('[data-question-id=q0]').getAttribute('data-feedback'),'incorrect','historical wrong feedback may remain without exposing current-draft details');
+  assert.equal(w.document.querySelector('[data-question-id=q1] .photo-list img').getAttribute('src'),'https://example.test/saved-physics-answer.png');
+  assert.match(w.document.querySelector('[data-question-id=q1] .upload-history').textContent,/原稿批改保留/);
+  assert.match(w.document.querySelector('[data-question-id=q1] .grade-history').textContent,/需补充对应边相等的依据/);
+ }
+ for(const [path,native,base] of [['/app-design/physics-course.html',false,'/cloud/index.html'],['/learn/app-design/physics-course.html',false,'/'],['/assets/web/app-design/physics-course.html',true,'/assets/web/cloud/index.html']]){
+  w.history.replaceState(null,'',path);w.GrowingNative=native;listener({...state});await new Promise(r=>setTimeout(r,20));
+  const link=[...w.document.querySelectorAll('.course-tools-nav a')].find(el=>el.textContent==='真题题库'),url=new URL(link.href);
+  assert.equal(url.pathname,base);assert.equal(url.searchParams.get('unit'),state.chapter.id);assert.equal(url.searchParams.get('subject'),'physics');assert.equal(url.hash,'#question-bank');
+  state.view='wrong';listener({...state});await new Promise(r=>setTimeout(r,20));
+  const wrongUrl=new URL(w.document.querySelector('.physics-wrong-bank a').href);assert.equal(wrongUrl.pathname,base);assert.equal(wrongUrl.searchParams.get('wrong'),'1');
+  state.view='home';
+ }
+ w.GrowingNative=false;w.history.replaceState(null,'','/');
+ for(const score of [7,8]){
+  state.practice.result={score,saved:true,items:[{id:'q0',type:'choice',passed:true,choice:2},{id:'q1',type:'solution',unanswered:true,passed:false}]};listener({...state});await new Promise(r=>setTimeout(r,20));
+  const scoreEl=w.document.querySelector('.math-submit-summary .round-score');assert.equal(scoreEl.classList.contains('score-low'),false);assert.equal(scoreEl.classList.contains('score-high'),score>7);
+ }
+ state.practice.result=null;state.practice.feedback={};
  state.lessonTask={id:'review1',kind:'review',nodeId:'phy-source',tab:'learn',title:'前置回忆',goal:'回忆并对照检查',questionIds:[],done:false};state.tab='learn';listener({...state});await new Promise(r=>setTimeout(r,30));assert.equal(w.document.querySelector('[data-action=review-check]').disabled,true);
  assert.ok(w.document.querySelector('[data-chapter-story="phy-source"] svg'));
  let checked=0;actions.pomodoroReviewDone=()=>checked++;state.pomodoro.activePlanId='plan1';state.pomodoro.rounds=[{id:'r1',planId:'plan1',phase:'learning',pausedAt:null,items:[]}];listener({...state});await new Promise(r=>setTimeout(r,30));w.document.querySelector('[data-action=review-check]').click();assert.equal(checked,1);

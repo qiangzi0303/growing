@@ -17,6 +17,11 @@
       Array.from(value).every(text) && new Set(value).size === value.length;
   }
   function checkPlanMetadata(value) {
+    if(value.goalPlan!==undefined){
+      var p=value.goalPlan;
+      check(object(p)&&p.adaptive===true&&p.id===value.planId&&text(p.title)&&text(p.goal)&&p.minutes===25&&Array.isArray(p.tasks)&&p.tasks.length>0&&p.tasks.length<=3&&
+        p.tasks.every(function(t){return object(t)&&text(t.id)&&text(t.nodeId)&&text(t.title)&&t.planId===p.id&&['recall','practice','review'].includes(t.kind)&&t.tab===(t.kind==='recall'?'recall':'practice')&&ids(t.questionIds,10,t.kind!=='recall');}), '番茄任务快照格式错误');
+    }
     check(value.reviewQuestions === undefined || object(value.reviewQuestions) &&
       Object.keys(value.reviewQuestions).length <= 200 && Object.entries(value.reviewQuestions).every(function (entry) {
         return text(entry[0]) && ids(entry[1], 10, !String(value.planId || '').includes(':source1:'));
@@ -103,6 +108,7 @@
     if (options.planId !== undefined) s.rounds[s.rounds.length - 1].planId = options.planId;
     if (options.reviewQuestions !== undefined) s.rounds[s.rounds.length - 1].reviewQuestions = copy(options.reviewQuestions);
     if (options.skippedLearn !== undefined) s.rounds[s.rounds.length - 1].skippedLearn = copy(options.skippedLearn);
+    if (options.goalPlan !== undefined) s.rounds[s.rounds.length - 1].goalPlan = copy(options.goalPlan);
     return s;
   }
   function pause(raw, unitId, at) {

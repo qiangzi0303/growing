@@ -1,0 +1,29 @@
+{
+  "reviewDate": "2026-12-01",
+  "scope": "Cross-document duplicate review and sampled content audit of papers/questions.json and topics/questions.json; files changed concurrently by their owners during review.",
+  "method": ["Normalized prompt pair similarity, threshold 0.78; manually compared options and subquestions", "Inspected original figure montage for absorption/release examples and melting graphs", "Compared complete melting-point tables", "Checked all referenced question/explanation image names against .nmai/tmp/thermal-import/assets"],
+  "confirmedDuplicates": [
+    {"keep":"jnhthermal-169813-6","merge":"jnhthermal-171018-focus4-example3","evidence":"Same prompt, options, answer D and visually identical four illustrated conditions."},
+    {"keep":"jnhthermal-169813-10","merge":"jnhthermal-171018-advanced-2","evidence":"Same prompt, all four options, answer B and all melting-point table entries."},
+    {"keep":"jnhthermal-169813-11","merge":"jnhthermal-171018-focus3-variant2-1","evidence":"Same intelligent bathroom mirror scenario, all options and answer A; picture is illustrative, not a variable condition."},
+    {"keep":"jnhthermal-169813-12","merge":"jnhthermal-171018-focus2-example1","evidence":"Same prompt/options/answer C; both figures visually show identical 48 C melting plateau from 4 to 8 minutes."},
+    {"keep":"jnhthermal-156940-13","merge":"jnhthermal-170698-common-22","evidence":"Identical alloy 34 C hand and 60 C water question, options and answer 47 C."},
+    {"keep":"jnhthermal-169816-6","merge":"jnhthermal-171018-focus4-variant3-1","evidence":"Same four conditions: frost on frozen waxberries increasing, ice decreasing, liquid ether increasing, iodine vapor increasing. One representation carries conditions in image, the other in prompt. Same options and answer A."}
+  ],
+  "keepDistinct": [
+    {"ids":["jnhthermal-169816-6","jnhthermal-171018-advanced-5"],"reason":"Images differ: frost on waxberries versus condensation on metal tray. Same answer does not make them identical."},
+    {"ids":["jnhthermal-169813-6","jnhthermal-171018-advanced-5"],"reason":"One asks heat absorption, the other heat release; preserve both."},
+    {"ids":["jnhthermal-169813-9","jnhthermal-171018-focus4-variant2-1"],"reason":"Options and state labels differ; answers A and C are not evidence of conflict."},
+    {"ids":["jnhthermal-169816-5","jnhthermal-169813-12"],"reason":"One asks correct statement, other incorrect; options differ."},
+    {"ids":["jnhthermal-170697-5","jnhthermal-156940-1","jnhthermal-171018-focus1-variant1-1"],"reason":"Generic identical question stem but completely different options; preserve all."}
+  ],
+  "contentFindings": [
+    {"id":"jnhthermal-171018-advanced-12","severity":"suggestion","finding":"Four initial subquestions address boiling and paper-pot experiment; only final subquestion includes melting.","recommendation":"Prefer primary topic phy-boiling with phy-melting in knowledgePoints; communicated to topics owner."},
+    {"id":"phy-cooling","severity":"informational","finding":"Project node explicitly teaches temperature-time graph reading, not only cooling. Melting/boiling graph questions may reasonably be assigned here as integrated graph-reading practice."}
+  ],
+  "answerReview": {"result":"No additional definite wrong standard answer found in the inspected text/option samples.","limit":"Not a claim of independent re-solving and visual verification of all 184-186 candidate questions; source owners performed primary extraction and figure review."},
+  "mediaReview": {"missingInTemporaryAssetSource":0,"note":"195 references were initially not yet copied into final app assets, but every referenced image existed in temporary source assets; parent owns final copying. QuestionImages is absent on many records, while valid diagram HTML carries images."},
+  "evidence": ["contracts/candidates.json","contracts/duplicate-media.png","contracts/pair-jnhthermal-169813-10.txt"],
+  "buildIntegration": {"file":"growing/scripts/build-learning-ui.mjs","addedModels":["thermal-source-bank.js"],"addedFolders":["thermal-source-assets","thermal-source-documents"],"addedStaticLoadOrder":true},
+  "status":"Findings delivered to parent and both content agents; parent confirmed six duplicate pairs integrated into duplicate-map.json. No content-agent JSON was edited."
+}

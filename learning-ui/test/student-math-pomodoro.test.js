@@ -20,6 +20,15 @@ async function setup(rounds=[],extra={}){
 const round=(extra={})=>({id:'r1',index:0,nodeId:'radical-simplify',nodeTitle:'二次根式的性质与化简',phase:'learning',elapsedMs:745000,pauseMs:0,pausedAt:null,restMs:300000,restTotalMs:300000,createdAt:1800000000000,lastAt:1800000745000,endedAt:null,items:[],...extra});
 const click=async(s,selector)=>{s.w.document.querySelector(selector).click();await s.flush();};
 
+test('adaptive plan offers only knowledge selection and displays its ten-question goal',async()=>{
+ const plan={id:'adaptive1',adaptive:true,canStart:true,title:'二次根式',goal:'用 10 道练习检验',done:0,total:1,tasks:[{id:'practice1',kind:'practice',nodeId:'n1',title:'应用练习 · 10 题',tab:'practice',questionIds:Array.from({length:10},(_,i)=>'q'+i)}]};
+ const s=await setup([],{adaptive:true,plans:[plan],selectedPlan:plan,selectedPlanId:plan.id,adaptiveNodeId:'n1',adaptiveNodes:[{id:'n1',title:'有意义条件'}]});try{
+  await click(s,'[data-plan]');const config=s.w.document.querySelector('.mp-adaptive-config');
+  assert.equal(config.querySelectorAll('select').length,1);assert.match(config.textContent,/知识点/);assert.doesNotMatch(config.textContent,/练习量|最多/);
+  assert.match(s.w.document.querySelector('.mp-tasks').textContent,/应用练习 · 10 题/);
+ }finally{s.close();}
+});
+
 test('only tomato entries, 25-minute countdown, ready does not open dialog or start rest automatically',async()=>{
  const s=await setup();try{
  await click(s,'[data-action="start"]');assert.deepEqual(s.calls,['Start']);assert.equal(s.w.document.querySelector('dialog[open]'),null);

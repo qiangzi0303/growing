@@ -18,7 +18,9 @@
   // enabled only after all ten questions per topic pass bank validation.
   let data=read();
   if(data.sourcePractice?.[unit]?.revision!==bank.revision){
-   if(bank.variableCount){
+   if(bank.preserveHistory){
+    // Additive packs keep legacy evidence and other units intact.
+   }else if(bank.variableCount){
     if(!Reset||bank.revision!==Reset.VERSION||!Reset.UNITS.includes(unit))throw Error('试点清理规则尚未加载');
     data=JSON.parse(Reset.sanitize(KEY,JSON.stringify(data)).value);
    }else{
@@ -26,7 +28,8 @@
     if(data.tools)data.tools=tools.reset(tools.restore(data.tools),bank.nodes);
     if(data.pomodoro)delete data.pomodoro[unit];
    }
-   data.sourcePractice={...data.sourcePractice,[unit]:{revision:bank.revision,review:R.empty(),scopes:{}}};
+   const legacy=bank.preserveHistory?{legacyTopics:Object.fromEntries(bank.nodes.filter(id=>data.topics[id]).map(id=>[id,JSON.parse(JSON.stringify(data.topics[id]))])),...(data.sourcePractice?.[unit]?{previousSourcePractice:data.sourcePractice[unit]}:{})}:{};
+   data.sourcePractice={...data.sourcePractice,[unit]:{revision:bank.revision,review:R.empty(),scopes:{},...legacy}};
    write(data);
   }
   function state(){const data=read(),value=data.sourcePractice?.[unit];if(value?.revision!==bank.revision)throw Error('题库版本已变更，请刷新课堂');return {data,value};}

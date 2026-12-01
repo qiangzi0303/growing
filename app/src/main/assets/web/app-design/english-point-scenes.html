@@ -4,11 +4,11 @@
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>英语 · 要点讲练</title>
  <link rel="stylesheet" href="grammar-scenes/demo.css?v=unit5-1">
- <link rel="stylesheet" href="grammar-scenes/unit5-study.css?v=20261130-practice-entry-1">
+ <link rel="stylesheet" href="grammar-scenes/unit5-study.css?v=20261201-inline-blanks-1">
  <link rel="stylesheet" href="grammar-scenes/point-demo.css?v=20261128-patient-1">
  <script src="grammar-scenes/stick.js" defer></script>
  <script src="grammar-scenes/course-registry.js?v=20261130-jnh-trial-1" defer></script>
- <script src="grammar-scenes/course-load.js?v=20261130-practice-entry-1" defer></script>
+ <script src="grammar-scenes/course-load.js?v=20261201-inline-blanks-1" defer></script>
 </head>
 <body>
  <main>
@@ -22,9 +22,7 @@
    <section id="animation" aria-label="要点动画"><div id="stage" class="stage"></div><div class="playback"><button id="play" type="button">播放本要点</button><button id="pause" type="button" disabled>暂停</button><span id="play-status" role="status"></span></div></section>
    <section class="point-practice" aria-labelledby="practice-title">
     <div class="practice-heading"><h3 id="practice-title">练一练</h3><span id="score"></span></div>
-    <form id="practice-form"><fieldset><legend id="question"></legend><div id="options"></div></fieldset><button id="check" class="primary" type="submit">检查答案</button><button id="retry-question" type="button" hidden>重做本题</button></form>
-    <div id="feedback" role="status" aria-live="polite"></div>
-    <div class="question-nav"><button id="previous" type="button">上一题</button><span id="question-position"></span><button id="next" type="button">下一题</button></div>
+    <div id="question-list"></div>
     <p id="save-status" role="status">正在加载课程…</p><button id="retry-save" type="button" hidden>重试保存</button>
    </section>
   </section>

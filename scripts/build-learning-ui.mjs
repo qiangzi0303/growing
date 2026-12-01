@@ -37,15 +37,16 @@ function reviseHtml(path,names){
  const before=readFileSync(path,'utf8'),after=before.replace(/<(?:script|link)\b[^>]*>/gi,tag=>tag.replace(/\b(src|href)=(['"])([^'"<>]+)\2/g,(all,attr,quote,value)=>{
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
+  if(['student-pages.js','trial-source-bank.js','trial-source-adapter.js','math-source-session.js','math-source-review.js','math-source-practice.js','student-math-course.js','practice-progress.js','application-practice.js'].includes(name))params.set('thermalPack','20261201-1');
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-data.js','physics-data.js','diagnosis-engine.js'].includes(name))params.set('trial','20261130-v1');
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-chapter-score.js','course-pomodoro-plan.js'].includes(name))params.set('mathSource','20261130-native-1');
   if(['student-pages.js','student-english-course.js','student-math-course.js','math-pomodoro-session.js','app.js','pomodoro-sync.js'].includes(name))params.set('pomodoro','20261129-sync-1');
   if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if((name==='student-pages.js'&&path.endsWith('units.html'))||name==='student-catalog-model.js'){params.set('rewards','20261129-cache-fix-2');}
-  if(name==='student-pages.js'&&path.endsWith('math-course.html')){params.set('studentUi','20261128-math-study-focus-2');return attr+'='+quote+base+'?'+params+fragment+quote;}
+  if(name==='student-pages.js'&&path.endsWith('math-course.html')){params.set('studentUi','20261201-practice-details-12');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(name==='student-pages.js'&&path.endsWith('english-course.html')){params.set('studentUi','20261130-practice-entry-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
-  if(name==='student-pages.js'&&path.endsWith('physics-course.html')){params.set('studentUi','20261128-physics-fork-sound-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
-  if(name==='student-pages.js'&&path.endsWith('math-resources.html')){params.set('studentUi','20261201-coordinate-paper-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
+  if(name==='student-pages.js'&&path.endsWith('physics-course.html')){params.set('studentUi','20261201-physics-experience-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
+  if(name==='student-pages.js'&&path.endsWith('math-resources.html')){params.set('studentUi','20261201-radical-paper-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(['student-pages.js','application-practice.js','student-resources-model.js','student-handwriting.js'].includes(name)){params.set('studentUi','20261127-week13-graph-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(['student-platform.js','student-paper-pages.js','vant-home.js'].includes(name)){params.set('studentUi','20261127-polish-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(['student-pages.js','student-catalog-model.js','student-resources-model.js','student-math-labs.js','vant-home.js'].includes(name)){params.set('studentUi','20261125-catalog-labels-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
@@ -57,12 +58,13 @@ function reviseHtml(path,names){
  }));if(after!==before)writeFileSync(path,after);
 }
 const newModels=['math-feedback.js','student-pages.js','student-catalog-model.js','student-summary-model.js','student-resources-model.js','student-math-course.js','student-english-course.js','student-knowledge.js','student-handwriting.js','student-english-labs.js','student-math-resources.js','student-math-labs.js','student-physics-labs.js','student-triangle-centers.js','student-midterm.js','student-unit3-course.js','student-paper-ai.js','student-figure-editor.js'];
-newModels.push('student-duck-controls.js','physics-story-readings.js');
+newModels.push('student-duck-controls.js','physics-story-readings.js','physics-wrong-bank.js');
 newModels.push('application-practice.js','handwriting-ai.js','handwriting-core.js','practice-progress.js','math-figures.js','practice-figures.js','geometry-guidance.js');
 newModels.push('paper-photo-uploads.js');
 newModels.push('math-study-focus.js','math-lab-models.js');
 newModels.push('math-source-bank.js','math-source-figures.js','math-source-review.js','math-source-answer.js','math-source-session.js','math-source-migration.js','math-source-practice.js');
 newModels.push('trial-source-bank.js','trial-source-adapter.js','trial-english-bank.js','diagnosis-engine.js','math-data.js','physics-data.js');
+newModels.push('thermal-source-bank.js');
 newModels.push('math-week13-data.js','math-week13.js','math-week13-page.js','math-week13-graph.js');
 newModels.push('question-attempts.js','course-navigation.js','home-settings.js');
 newModels.push('english-engine.js','english-word-pilot-data.js','english-word-pilot-core.js','student-word-pilot.js');
@@ -82,6 +84,7 @@ for(const target of targets.filter(existsSync))for(const name of readdirSync(tar
  const path=join(target,name),before=readFileSync(path,'utf8');
  if(!/src=["'](?:math|physics)-data\.js/.test(before))continue;
  let after=before;
+ if(!after.includes('src="thermal-source-bank.js'))after=after.replace(/<script\b[^>]*src=["'](?:trial-source-bank|math-data|physics-data)\.js[^>]*>/,'<script src="thermal-source-bank.js?v=20261201-thermal-1" defer></script>$&');
  if(!after.includes('src="trial-source-adapter.js'))after=after.replace(/<script\b[^>]*src=["'](?:math|physics)-data\.js[^>]*>/,'<script src="trial-source-bank.js?v=20261130-trial-1" defer></script><script src="trial-source-adapter.js?v=20261130-trial-1" defer></script>$&');
  if(after!==before)writeFileSync(path,after);
 }
@@ -96,7 +99,7 @@ for(const target of targets){
   if(target!==course)copyFileSync(join(course,'vant-home.js'),join(target,'vant-home.js'));
   if(target!==course)for(const name of newModels)copyFileSync(join(course,name),join(target,name));
   if(target!==course){
-   for(const folder of ['word-pilot-scenes','word-study-scenes','grammar-scenes','math-week13','math-proof-audio','trial-source-assets','paper-downloads']){
+   for(const folder of ['word-pilot-scenes','word-study-scenes','grammar-scenes','math-week13','math-proof-audio','trial-source-assets','thermal-source-assets','thermal-source-documents','paper-downloads']){
     copySceneAssets(join(course,folder),join(target,folder));
    }
   }

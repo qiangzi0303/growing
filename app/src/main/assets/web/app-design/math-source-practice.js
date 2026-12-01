@@ -1,7 +1,7 @@
 /* Source-bank practice uses the same saved vector originals and grading service as lessons. */
 (()=>{
  'use strict';const W=window;
- W.GrowingMathSourcePractice={create({storage,unit,session,bank,currentNode,task=()=>null,round=()=>null,active=()=>true,onSaved=()=>{},onViewChange=()=>{},onNavigate,recordPomodoro=()=>{},now=()=>Date.now()}){
+ W.GrowingMathSourcePractice={create({storage,unit,session,bank,currentNode,task=()=>null,round=()=>null,active=()=>true,onSaved=()=>{},onViewChange=()=>{},onNavigate,recordPomodoro=()=>{},now=()=>Date.now(),outcomePlanning=false}){
   const C=W.GrowingHandwriting,A=W.GrowingApplicationPractice,listeners=new Set();
   const subject=bank.subject||'math';
   let mode='application',filterTopic='',filterLevel='',group=null,busy=false,message='',job=null,alive=true;
@@ -29,13 +29,13 @@
   function snapshot(){
    const ctx=ensure(),state=session.snapshot(ctx.key),drafts=state.scope?.drafts||{};
    const qs=ctx.qs.map(q=>{const d=drafts[q.id]||{},saved=unsaved.get(q.id)||docFor(q,ctx);return {...q,diagram:W.GrowingMathSourceFigures.render(q),choice:d.choice,text:typeof d.choice==='string'?d.choice:'',assisted:!!d.assisted,result:d.result,feedback:state.review.questions[q.id]?.lastVerdict,photos:saved?.doc.photos?.filter(Boolean)||[],unsaved:unsaved.has(q.id),hasAnswer:hasAnswer(saved?.doc),key:saved?.key};});
-   const completed=qs.filter(q=>q.type==='choice'?Number.isInteger(q.choice):q.type==='fill'?q.text.trim():q.hasAnswer&&!q.unsaved).length;
+   const completed=qs.filter(q=>q.type==='choice'?Number.isInteger(q.choice):q.type==='multiple'?Array.isArray(q.choice)&&q.choice.length>0:q.type==='fill'?q.text.trim():q.hasAnswer&&!q.unsaved).length;
    const t=task(),targetIds=ctx.mode==='application'&&t?.tab==='practice'&&t.nodeId===currentNode()?t.questionIds:[];
-   return {mode:ctx.mode,view:mode,questions:qs,targetIds,completed,total:qs.length,busy,message,filterTopic,filterLevel,wrongCount:state.wrongIds.length,enabled:ctx.enabled,score:qs.filter(q=>q.result?.passed).length,submitted:qs.some(q=>q.result),nodes:bank.nodes.map(id=>({id,title:C.knowledgeNodes[id]}))};
+   return {resources:bank.resources||[],mode:ctx.mode,view:mode,questions:qs,targetIds,completed,total:qs.length,busy,message,filterTopic,filterLevel,wrongCount:state.wrongIds.length,enabled:ctx.enabled,score:qs.filter(q=>q.result?.passed).length,submitted:qs.some(q=>q.result),nodes:bank.nodes.map(id=>({id,title:C.knowledgeNodes[id]}))};
   }
   function emit(){if(!valid())return;onSaved(session.read());for(const fn of listeners)fn(snapshot());}
   function change(fn){let saved=false;try{guard();fn();message='';saved=true;}catch(e){message=e.message+'；尚未保存，请重试。';}emit();return saved;}
-  function answer(id,value){if(busy)return;change(()=>{const ctx=ensure(),q=ctx.qs.find(q=>q.id===id);if(!q||!ctx.enabled)return;if(q.type==='choice'&&(!Number.isInteger(value)||value<0||value>=q.options.length))return;if(q.type==='fill'&&(typeof value!=='string'||value.length>300))return;session.draft(ctx.key,id,value);});}
+  function answer(id,value){if(busy)return;change(()=>{const ctx=ensure(),q=ctx.qs.find(q=>q.id===id);if(!q||!ctx.enabled)return;if(q.type==='choice'&&(!Number.isInteger(value)||value<0||value>=q.options.length))return;if(q.type==='multiple'){if(!Array.isArray(value)||new Set(value).size!==value.length||value.some(i=>!Number.isInteger(i)||i<0||i>=q.options.length))return;value=[...value].sort((a,b)=>a-b);}if(q.type==='fill'&&(typeof value!=='string'||value.length>300))return;session.draft(ctx.key,id,value);});}
   function help(id){return change(()=>{const ctx=ensure();session.help(ctx.key,id);});}
   function open(next='application'){if(busy)return;mode=next;filterTopic='';filterLevel='';group=null;message='';onViewChange();emit();}
   function filter(topic,level){if(busy)return;filterTopic=topic;filterLevel=level;group=null;message='';onViewChange();emit();}
@@ -66,12 +66,14 @@
   });}
   async function submit(){
    if(busy)return;const ctx=ensure(),s=snapshot();if(!ctx.enabled){message='请开始本轮复习计时，再作答提交。';emit();return;}if(!s.completed)return;
+   const origin=ctx.roundId||round()?.id||null,previous=outcomePlanning?session.snapshot(ctx.key).scope.drafts:null;
    busy=true;job=new AbortController();const controller=job,timer=setTimeout(()=>controller.abort(),235000);message='正在批改已作答题目…';emit();
    try{
     const items=[];
     for(const q of ctx.qs){
      guard();if(controller.signal.aborted||job!==controller)throw Error('提交已取消');const draft=session.snapshot(ctx.key).scope.drafts[q.id]||{};
      if(q.type==='choice'){const choice=Number.isInteger(draft.choice)?draft.choice:null;items.push({id:q.id,type:q.type,choice,passed:choice===q.answer,unanswered:choice===null});continue;}
+     if(q.type==='multiple'){const choice=Array.isArray(draft.choice)?draft.choice:[];items.push({id:q.id,type:q.type,choice,passed:choice.length===q.answer.length&&new Set(choice).size===choice.length&&choice.every(i=>q.answer.includes(i)),unanswered:choice.length===0});continue;}
      if(q.type==='fill'){const text=typeof draft.choice==='string'?draft.choice:'',result=W.GrowingMathSourceAnswer.check(q,text);items.push({id:q.id,type:q.type,text,passed:result.passed,unanswered:result.verdict==='unanswered',needsReview:result.verdict==='pending'});continue;}
      const saved=docFor(q,ctx);if(!hasAnswer(saved?.doc)||unsaved.has(q.id)){items.push({id:q.id,type:q.type,unanswered:true,choice:null,score:null,passed:false});continue;}
      const doc=saved.doc,revision=doc.revision;let grade=doc.grades.filter(g=>g.revision===revision&&g.source==='handwriting').at(-1);
@@ -88,8 +90,9 @@
      items.push({id:q.id,type:q.type,key:saved.key,revision,at:grade.at,score:evaluated?grade.score:null,needsReview:!evaluated,passed:!!(evaluated&&grade.score>=80&&grade.knowledge.every(k=>k.score>=80))});
     }
     guard();if(controller.signal.aborted)throw Error('提交已取消');
-    session.submit(ctx.key,ctx.qs,items,{mode:ctx.mode,roundId:ctx.roundId});
-    for(const item of items)if(!item.unanswered)recordPomodoro(ctx.qs.find(q=>q.id===item.id),item,ctx.roundId);
+    const saved=session.submit(ctx.key,ctx.qs,items,{mode:ctx.mode,roundId:outcomePlanning?origin:ctx.roundId});
+    const drafts=outcomePlanning?session.snapshot(ctx.key).scope.drafts:null;
+    for(const item of saved.items)if(!item.unanswered&&(!outcomePlanning||drafts[item.id].submittedSignature!==previous[item.id]?.submittedSignature))recordPomodoro(ctx.qs.find(q=>q.id===item.id),item,outcomePlanning?origin:ctx.roundId);
     message=items.some(i=>i.needsReview)?'已保存；待复核题暂不计分。':'评分已保存。';
    }catch(e){message=e.message+'；本轮评分未完成，草稿和已保存原稿保留。';}
    finally{clearTimeout(timer);if(job===controller){busy=false;job=null;emit();}}

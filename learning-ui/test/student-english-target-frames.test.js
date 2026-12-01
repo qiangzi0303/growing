@@ -36,9 +36,9 @@ test('real point classroom reloads the same point and refuses navigation with un
  for(const file of ['grammar-scenes/unit5-lessons.js','grammar-scenes/unit5-practice.js','grammar-scenes/unit5-study.js'])w.eval(readFileSync(new URL(file,base),'utf8'));
  try{let saved=null,fail=false;const P=w.GrowingUnit5Practice,api=w.GrowingEnglishPointStudy;
  api.connect({read:()=>saved,write:(lesson,id,value)=>{if(fail)throw Error('quota');saved=value;return value;}});
- assert.equal(api.selectPoint('growth'),true);const radio=w.document.querySelector('#options input');radio.checked=true;radio.dispatchEvent(new w.Event('change',{bubbles:true}));assert.ok(saved.answers);
- saved=P.empty();assert.equal(api.selectPoint('growth'),true);assert.equal(w.document.querySelector('#options input:checked'),null,'fresh review record replaces old checked choice');
- assert.equal(api.selectPoint('missing'),false);fail=true;const choice=w.document.querySelector('#options input');choice.checked=true;choice.dispatchEvent(new w.Event('change',{bubbles:true}));assert.equal(api.selectPoint('habitat'),false);assert.equal(w.document.querySelector('#point-tabs [aria-selected=true]').id,'point-tab-growth');
+ assert.equal(api.selectPoint('growth'),true);const radio=w.document.querySelector('.question-options input');radio.checked=true;radio.dispatchEvent(new w.Event('change',{bubbles:true}));assert.ok(saved.answers);
+ saved=P.empty();assert.equal(api.selectPoint('growth'),true);assert.equal(w.document.querySelector('.question-options input:checked'),null,'fresh review record replaces old checked choice');
+ assert.equal(api.selectPoint('missing'),false);fail=true;const choice=w.document.querySelector('.question-options input');choice.checked=true;choice.dispatchEvent(new w.Event('change',{bubbles:true}));assert.equal(api.selectPoint('habitat'),false);assert.equal(w.document.querySelector('#point-tabs [aria-selected=true]').id,'point-tab-growth');
  }finally{w.close();}
 });
 

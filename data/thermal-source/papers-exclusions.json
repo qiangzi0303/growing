@@ -1,0 +1,58 @@
+[
+  {
+    "id": "jnhthermal-170697-24",
+    "documentId": "170697",
+    "questionNumber": "24",
+    "reason": "第(2)问凭高温蒸气通入后升温不能单独证明液化放热，缺少排除降温放热的对照；原答案“能”论证不足。与169816第17题注射器小问相近，后者含有效对照实验，可用于本考点。",
+    "retainedInOriginal": true
+  },
+  {
+    "id": "jnhthermal-170697-25",
+    "documentId": "170697",
+    "questionNumber": "25",
+    "reason": "包含超声波前置知识，完整原题保留原卷；本单元应用练习隔离。",
+    "retainedInOriginal": true
+  },
+  {
+    "id": "jnhthermal-169813-5",
+    "documentId": "169813",
+    "questionNumber": "5",
+    "reason": "金汞齐形成不可直接视为黄金熔化、凝固，原题科学性待核。",
+    "retainedInOriginal": true
+  },
+  {
+    "id": "jnhthermal-169813-20",
+    "documentId": "169813",
+    "questionNumber": "20",
+    "reason": "要求压强、膨胀做功和内能转化，超出本单元现有知识点范围。",
+    "retainedInOriginal": true
+  },
+  {
+    "id": "jnhthermal-169813-24",
+    "documentId": "169813",
+    "questionNumber": "24",
+    "reason": "含光学虚像前置知识；与156940第27题主干重复（本题多气压小问），整题保留原卷，应用练习隔离。",
+    "retainedInOriginal": true
+  },
+  {
+    "id": "jnhthermal-156940-14",
+    "documentId": "156940",
+    "questionNumber": "14",
+    "reason": "将实际泼水成冰一概归因于水蒸气直接凝华，未排除液滴凝固等机制；给定情景不能保证②的断言，暂不用于自动评分。",
+    "retainedInOriginal": true
+  },
+  {
+    "id": "jnhthermal-156940-22",
+    "documentId": "156940",
+    "questionNumber": "22",
+    "reason": "原标准答案“不会”不符合选填项，胶未明确已达热平衡，不能无条件把温度判为不变。",
+    "retainedInOriginal": true
+  },
+  {
+    "id": "jnhthermal-156940-27",
+    "documentId": "156940",
+    "questionNumber": "27",
+    "reason": "含光学虚像前置知识，且与169813第24题主干重复；整题保留原卷，应用练习隔离。",
+    "retainedInOriginal": true
+  }
+]

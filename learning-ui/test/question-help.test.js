@@ -47,7 +47,7 @@ test('pilot math and physics hide source and solution behind a question help dia
  }finally{app.unmount();w.close();}
 });
 
-test('English pilot preserves drafts and only exposes source, knowledge and solution from the help dialog',async()=>{
+test('English question list exposes details only after submission and keeps the dialog in the parent viewport',async()=>{
  const base=new URL('../../app/src/main/assets/web/app-design/',import.meta.url);
  const html=await readFile(new URL('english-point-scenes.html',base),'utf8');
  const dom=new JSDOM(html,{runScripts:'outside-only',pretendToBeVisual:true,url:'https://test.invalid/english-point-scenes.html?unit=english-8a-01&lesson=reading'}),w=dom.window;
@@ -61,22 +61,29 @@ test('English pilot preserves drafts and only exposes source, knowledge and solu
  q.source={title:'2025 Friendship 单元卷',year:2025,url:'https://szzx100.cn/Item/test.aspx',questionNumber:8};q.knowledgePoints=[{id:point.id,title:'人物品质与文本证据'}];
  w.eval(await readFile(new URL('grammar-scenes/unit5-study.js',base),'utf8'));
  try{
-  const help=w.document.querySelector('[aria-label="查看题目来源、知识点与解析"]');assert.ok(help);
-  const answer=w.document.querySelector('#options input');answer.checked=true;answer.dispatchEvent(new w.Event('change',{bubbles:true}));
+  const card=()=>w.document.querySelector('[data-question="'+q.id+'"].practice-question');
+  const group=point.questions.filter(item=>item.passageId===q.passageId);
+  assert.equal(w.document.querySelectorAll('.practice-question').length,2);
+  assert.equal(card().querySelector('.question-help-trigger'),null);
+  for(const item of group)item.answers.forEach((forms,i)=>{const input=card().querySelector('input[data-question="'+item.id+'"][data-blank="'+i+'"]');input.value=forms[0];input.dispatchEvent(new w.Event('input',{bubbles:true}));});
+  assert.equal(card().querySelector('.question-help-trigger'),null);
+  card().dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+  const help=card().querySelector('.question-help-trigger');assert.ok(help);
   help.click();const dialog=w.document.querySelector('dialog[open]');assert.ok(dialog);assert.match(dialog.textContent,/2025 Friendship 单元卷/);assert.match(dialog.textContent,/人物品质与文本证据/);assert.ok(dialog.textContent.includes(q.explanation));
   assert.ok(parseFloat(dialog.style.top)+frameTop>=0,'dialog header stays in the visible parent viewport');assert.ok(parseFloat(dialog.style.maxHeight)<=parentViewport.innerHeight,'dialog height fits the parent viewport');
   parentViewport.innerHeight=390;frameTop=-1400;parentViewport.dispatchEvent(new w.Event('resize'));
   assert.ok(parseFloat(dialog.style.top)+frameTop>=0);assert.ok(parseFloat(dialog.style.maxHeight)<=390);
-  dialog.querySelector('[aria-label="关闭题目详情"]').click();assert.equal(w.document.querySelector('#options input').checked,true);
-  w.document.querySelector('#practice-form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
-  assert.ok(!w.document.querySelector('#feedback').textContent.includes(q.explanation));
-  assert.ok(!w.document.querySelector('#feedback').textContent.includes('正确答案是'));
-  help.click();w.document.querySelector('#next').click();assert.equal(w.document.querySelector('dialog[open]'),null);
+  assert.deepEqual([...dialog.querySelectorAll('section h3')].map(el=>el.textContent),['考核知识点','答案','解析','题目来源']);
+  dialog.querySelector('[aria-label="关闭题目详情"]').click();assert.equal(w.document.activeElement,help);
+  assert.ok(!card().querySelector('.question-feedback').textContent.includes(q.explanation));
+  assert.ok(!card().querySelector('.question-feedback').textContent.includes('正确答案是'));
+  card().querySelector('[data-action="retry-question"]').click();assert.equal(card().querySelector('.question-help-trigger'),null);
+  assert.equal(w.document.querySelector('#next'),null);
   assert.ok(!w.document.querySelector('main').textContent.includes('原创易错题'));
  }finally{w.close();}
 });
 
-test('pilot English comprehensive quiz and knowledge diagnosis use the same hidden answer contract',async()=>{
+test('English quizzes reveal details only after submission while diagnosis keeps its existing help entry',async()=>{
  const english=fileURLToPath(new URL('../src/StudentEnglishCourse.vue',import.meta.url)),knowledge=fileURLToPath(new URL('../src/StudentKnowledge.vue',import.meta.url));
  const result=await build({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,logLevel:'silent',plugins:[vue(),{name:'help-other',enforce:'pre',resolveId:id=>id.endsWith('help-other')?'\0help-other':null,load:id=>id==='\0help-other'?`import {createApp} from 'vue';import English from ${JSON.stringify(english)};import Knowledge from ${JSON.stringify(knowledge)};export const mount=(kind,controller)=>createApp(kind==='english'?English:Knowledge,{controller});`:null}],build:{write:false,lib:{entry:'help-other',name:'OtherHelpTest',cssFileName:'question-other-test',formats:['iife']},minify:false},define:{'process.env.NODE_ENV':JSON.stringify('production')}});
  const dom=new JSDOM('<div id="english"></div><div id="knowledge"></div>',{runScripts:'outside-only',pretendToBeVisual:true,url:'https://test.invalid'}),w=dom.window;
@@ -88,12 +95,18 @@ test('pilot English comprehensive quiz and knowledge diagnosis use the same hidd
  const base=new URL('../../app/src/main/assets/web/app-design/',import.meta.url),require=createRequire(import.meta.url);
  let knowledgeApp,controller;
  try{
-  const root=w.document.querySelector('#english');assert.ok(root.querySelector('[aria-label="查看题目来源、知识点与解析"]'));
-  root.querySelector('[role=radio]').click();await tick();root.querySelector('[aria-label="查看题目来源、知识点与解析"]').click();await tick();
-  assert.match(w.document.querySelector('[aria-label="题目详情"]').textContent,/未提供题目来源/);
-  w.document.querySelector('[aria-label="关闭题目详情"]').click();await tick();assert.equal(root.querySelector('[role=radio]').getAttribute('aria-checked'),'true');
-  model.attempt={...model.attempt,result:{answers:['Sam'],correct:0,saved:false}};update({...model});await tick();
-  assert.doesNotMatch(root.textContent,/正确答案：|本文明确介绍/);root.querySelector('[aria-label="查看题目来源、知识点与解析"]').click();await tick();assert.match(w.document.querySelector('[aria-label="题目详情"]').textContent,/本文明确介绍/);w.document.querySelector('[aria-label="关闭题目详情"]').click();await tick();
+  const root=w.document.querySelector('#english');
+  for(const unit of [1,6]){
+   model.unit={id:'english-8a-0'+unit,number:unit,title:'Test'};model.attempt={options:[q.options],result:null};update({...model});await tick();
+   assert.equal(root.querySelector('[aria-label="查看题目来源、知识点与解析"]'),null);
+   root.querySelector('[role=radio]').click();await tick();assert.equal(root.querySelector('[aria-label="查看题目来源、知识点与解析"]'),null);
+   assert.equal(root.querySelector('[role=radio]').getAttribute('aria-checked'),'true');
+   model.attempt={...model.attempt,result:{answers:['Sam'],correct:0,saved:false}};update({...model});await tick();
+   assert.doesNotMatch(root.textContent,/正确答案：|本文明确介绍/);root.querySelector('[aria-label="查看题目来源、知识点与解析"]').click();await tick();
+   const dialog=w.document.querySelector('[aria-label="题目详情"]');assert.match(dialog.textContent,/本文明确介绍/);
+   assert.deepEqual([...dialog.querySelectorAll('section h3')].map(el=>el.textContent),['考核知识点','答案','解析','题目来源']);
+   w.document.querySelector('[aria-label="关闭题目详情"]').click();await tick();
+  }
   w.GrowingKnowledge=require(fileURLToPath(new URL('math-data.js',base)));w.GrowingTrialSourceBank=require(fileURLToPath(new URL('trial-source-bank.js',base)));w.GrowingDiagnosis=require(fileURLToPath(new URL('diagnosis-engine.js',base)));w.GrowingPanoramaLayout=require(fileURLToPath(new URL('panorama-layout.js',base)));
   w.eval(await readFile(new URL('student-knowledge.js',base),'utf8'));
   const records=new Map();controller=w.GrowingStudentKnowledge.create({params:new w.URLSearchParams({chapter:'math-8a-05'}),storage:{getItem:k=>records.get(k)??null,setItem:(k,v)=>records.set(k,v)},active(){}});

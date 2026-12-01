@@ -32,7 +32,7 @@ public class CourseTest {
             js(s,"location.href='https://appassets.androidplatform.net/assets/web/app-design/study.html?subject=math&term=upper&unit=math-8a-03'");
             ready(s,"location.pathname.endsWith('/math-course.html') && !!document.querySelector('.student-math-course .lesson-tabs') && !!window.GrowingCourseAccount");
             js(s,"GrowingCourseAccount.open('settings')");
-            ready(s,"!!document.querySelector('.student-course-settings')");
+            ready(s,"Array.from(document.querySelectorAll('.course-panel button')).some(b=>b.textContent.trim()==='重置本章进度')");
             // Keep the legacy reward-dialog contract covered alongside the current Vue route.
             js(s,"location.href='https://appassets.androidplatform.net/assets/web/app-design/math-course.html?chapter=math-8a-03&ui=legacy'");
             ready(s,"!!document.querySelector('#mark-read') && !!window.GrowingCourseAccount");
@@ -54,23 +54,25 @@ public class CourseTest {
             ready(s,"location.pathname.endsWith('/physics-course.html') && !!(window.GrowingCourseAI && document.querySelector('.course-tools-nav'))");
             assertEquals("true",js(s,"GrowingCourseAI.info().native"));
             js(s,"Array.from(document.querySelectorAll('.lesson-tabs button')).find(b=>b.textContent.trim()==='应用练习').click()");
-            ready(s,"document.querySelectorAll('.application-round [data-question-id]').length===10");
-            assertEquals("true",js(s,"!!document.querySelector('.application-round input[type=file]')"));
-            assertEquals("true",js(s,"document.querySelector('.practice-submit button').disabled"));
-            js(s,"document.querySelector('.application-round [role=radio]').click()");
-            ready(s,"!document.querySelector('.practice-submit button').disabled");
-            js(s,"document.querySelector('.practice-submit button').click()");
-            ready(s,"!!document.querySelector('.round-score') && Array.from(document.querySelectorAll('.question-result')).some(e=>e.textContent.includes('未作答'))");
+            ready(s,"!!document.querySelector('.source-practice [data-question-id]')");
+            assertEquals("true",js(s,"JSON.stringify(Array.from(document.querySelectorAll('.source-practice [data-question-id]')).map(e=>e.dataset.questionId))===JSON.stringify(GrowingTrialSourceBank.questions('phy-source').map(q=>q.id))"));
+            assertEquals("true",js(s,"!!document.querySelector('.source-practice input[type=file]')"));
+            assertEquals("true",js(s,"document.querySelector('.source-submit button').disabled"));
+            js(s,"document.querySelector('.source-practice [role=radio]').click()");
+            ready(s,"!document.querySelector('.source-submit button').disabled");
+            js(s,"document.querySelector('.source-submit button').click()");
+            ready(s,"document.querySelector('.source-submit').textContent.includes('本轮得分') && Array.from(document.querySelectorAll('.source-verdict')).some(e=>e.textContent.includes('未作答'))");
             assertEquals("\"native-bridge-ok\"",js(s,"localStorage.getItem('course.route')"));
             js(s,"location.href='https://appassets.androidplatform.net/assets/web/app-design/study.html?subject=english&term=upper&unit=english-8a-01'");
-            ready(s,"location.pathname.endsWith('/english-course.html') && !!(window.GrowingCourseAI && document.querySelector('.word-card'))");
+            ready(s,"location.pathname.endsWith('/english-course.html') && !!(window.GrowingCourseAI && document.querySelector('.study-word-row,.word-card'))");
             assertEquals("true",js(s,"GrowingCourseAI.info().native"));
             assertEquals("0",js(s,"document.querySelectorAll('#word-detail,.tabs [data-view=settings]').length"));
             assertEquals("\"native-bridge-ok\"",js(s,"localStorage.getItem('course.route')"));
-            js(s,"document.querySelector('.word-card-link').click()");
-            ready(s,"!!document.querySelector('.student-english-panel h2[lang=en]')");
-            js(s,"GrowingCourseAccount.open('settings')");
-            ready(s,"!!document.querySelector('.student-course-settings input[readonly]')");
+            js(s,"document.querySelector('.study-word-row,.word-card-link').click()");
+            ready(s,"!!document.querySelector('.study-headword,.student-english-panel h2[lang=en]')");
+            js(s,"Array.from(document.querySelectorAll('.student-english-links button')).find(b=>b.textContent.trim()==='应用练习').click()");
+            ready(s,"document.querySelectorAll('.practice-groups button').length===6 && !!document.querySelector('iframe[data-grammar-scene-frame]')?.contentDocument?.querySelector('#options input')");
+            assertEquals("\"native-bridge-ok\"",js(s,"localStorage.getItem('course.route')"));
         }
     }
 }

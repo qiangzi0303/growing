@@ -1,0 +1,3542 @@
+[
+  {
+    "id": "jnhthermal-170697-1",
+    "sourceId": "170697-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图甲所示，将质量相等的冰和石蜡分别装在两个相同的试管中，放入装有水的烧杯中加热，图乙是根据实验数据绘制的温度随时间变化的图像。下列说法不正确的是（　　）",
+    "options": [
+      "图甲中的实验装置，安装时应按照“由下到上”的顺序",
+      "图甲中两试管放在烧杯中加热，可以使冰和石蜡受热均匀",
+      "由图乙可知，A图线对应的物质在2~6min内没有吸收热量",
+      "由图乙可知，A图线对应的物质是晶体"
+    ],
+    "answer": 2,
+    "explanation": "【详解】A．为了保证实验中使用酒精灯的外焰加热，组装实验装置时应按照“由下到上”的顺序，故A正确，不符合题意；\nB．图甲中使用水浴加热法，可以使被加热物质受热更均匀，故B正确，不符合题意；\nCD．由图乙可知，A图线对应的物质在2~6min内吸热，但温度保持不变，而B图线对应的物质在整个过程中吸热、温度持续升高，故A图线对应的物质是晶体，故C错误，符合题意，D正确，不符合题意。\n故选C。",
+    "diagram": "<img alt=\"原题图\" height=\"175.0\" src=\"thermal-source-assets/a09a4dc99cf08d39ae51.png\" style=\"max-width:100%;height:auto\" width=\"304.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "1",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "7310a98f9b72ff283f86d71d39f88c3362cc994f7e2d99f4da3e86d20a2db793"
+  },
+  {
+    "id": "jnhthermal-170697-2",
+    "sourceId": "170697-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-cooling",
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "小红在煎中药时将中药放入砂锅中，先在砂锅中加入少量水，当药液第一次沸腾后，她倒出少部分药液，再添加适量的温水（水量比砂锅里的水少），再次煮沸，下图中可以反映整个过程中砂锅内药液的温度随时间变化的图像的是（    ）",
+    "options": [
+      "（见图A）",
+      "（见图B）",
+      "（见图C）",
+      "（见图D）"
+    ],
+    "answer": 3,
+    "explanation": "【详解】A．降温后没有升温过程直接到达沸点，故A不符合题意；\nB．第二次沸腾温度低于原沸点，不符合沸点不变的规律，故B不符合题意；\nC．第一次沸腾温度低于第二次，故C不符合题意；\nD．初始阶段，药液从初始温度吸热升温，达到沸点后沸腾，温度保持不变；加入温度较低的温水后，锅内药液温度会快速下降；继续加热，药液温度再次升高，重新升高到原沸点后，再次沸腾，温度保持和第一次沸腾相同的温度，故D符合题意。\n故选 D。",
+    "diagram": "<img src=\"thermal-source-assets/layout-030c1da159a5b2cd9ab4.png\" width=\"197\" height=\"708\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "2",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "735a58fd54eaf978f8387606938927387f3651bb2a31b3d3395f0c40803f6244"
+  },
+  {
+    "id": "jnhthermal-170697-3",
+    "sourceId": "170697-3",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "严寒的冬天，小明起床后发现窗户的玻璃上结上了美丽的冰花（如图）。下列有关该现象的说法正确的是（     ）",
+    "options": [
+      "冰花是室内的小水滴凝固形成的",
+      "冰花是室外的水蒸气凝华形成的",
+      "冰花形成在玻璃窗的室内一侧",
+      "冰花的形成需要吸热"
+    ],
+    "answer": 2,
+    "explanation": "【详解】A．冰花是室内水蒸气遇冷凝华形成的小冰晶，并非小水滴凝固，故A错误；\nB．冰花是室内水蒸气凝华形成的，并非室外水蒸气，故B错误；\nC．室内温度较高的水蒸气遇到冰冷的玻璃，在玻璃窗的室内一侧凝华成冰花，故C正确；\nD．冰花的形成属于凝华现象，凝华过程需要放热，故D错误。\n故选C。",
+    "diagram": "<img alt=\"原题图\" height=\"120.0\" src=\"thermal-source-assets/4c0769b26a2199131592.png\" style=\"max-width:100%;height:auto\" width=\"118.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "3",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "0523da3dd1e030ce4be8fcd58c7d7e352cad8ddb1cdf30c03120e3a8eb5c6528"
+  },
+  {
+    "id": "jnhthermal-170697-4",
+    "sourceId": "170697-4",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "小丽想测量一杯水的温度，她得到的是一支没有刻度的温度计，于是她想了一个办法：先把温度计的玻璃泡浸在冰水混合物中一段时间后，在对应的液柱上端处做了一个记号A，然后在1标准大气压下，把温度计的玻璃泡浸在沸水中一段时间后，也在对应的液柱上端做好记号B，用刻度尺测得两标记间的距离是40cm。然后她用此温度计来测量一杯水的温度，发现液柱上端位于A、B两点之间，距离B点10cm，则这杯水的温度是（　　）",
+    "options": [
+      "75℃",
+      "55℃",
+      "35℃",
+      "25℃"
+    ],
+    "answer": 0,
+    "explanation": "【分析】先确定A、B两点间的温度范围，求出单位长度温度，即每厘米对应的温度值，再确定液柱与A点的距离，最后用单位长度温度乘以液柱与A点的距离，即可求出这杯水的温度。\n【详解】在标准大气压下，冰水混合物的温度是0℃，对应标记A，沸水的温度是100℃，对应标记B；A、B之间的距离是40cm，所以每1cm 对应的温度是\\(\\frac { 100℃ } { 40cm }=2.5℃/cm\\)\n现在液柱距离B点10cm，那么液柱距离A点的距离是\\(40cm-10cm=30cm\\)\n则对应的温度为\\(30cm×2.5℃/cm=75℃\\)\n故选A。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "4",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。补明液柱上端位于两标记间，排除距离B点10cm却在B点上方的歧义。"
+    },
+    "signature": "56e9af418fd350f6b741db922680b69d07402d276b240967dd084834537682de"
+  },
+  {
+    "id": "jnhthermal-170697-5",
+    "sourceId": "170697-5",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "下列说法正确的是（     ）",
+    "options": [
+      "-6℃读作“零下6摄氏度”",
+      "温度计都是根据液体热胀冷缩的原理制成的",
+      "正常情况下，人的体温约为32℃",
+      "0℃的冰比0℃的水冷"
+    ],
+    "answer": 0,
+    "explanation": "【详解】A．-6℃的规范读法为“零下6摄氏度”，故A正确；\nB．只有液体温度计依据液体热胀冷缩原理制成，存在其他工作原理的温度计，如红外线温度计、固体温度计等，故B错误；\nC．正常情况下人的体温约为37℃，故C错误；\nD．温度表示物体的冷热程度，0℃的冰与0℃的水温度相同，冷热程度一致，故D错误。\n故选A。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "5",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "f56b51aa7b44c99bc21d02a411bc1ff97abf936f312fbe015c80d65d73cfae41"
+  },
+  {
+    "id": "jnhthermal-170697-6",
+    "sourceId": "170697-6",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示，“兽面纹铜方鼎”是洛阳博物馆的十大镇馆之宝之一。制作青铜器时，先用泥土制成“内范”，在其外部涂适当厚度的蜡，将蜡雕刻成所需形状，称之为“模”，然后在“模”的外面用泥土制成“外范”。通过加热使蜡液流出形成空腔（模具），在空腔中倒入青铜液，待青铜液冷却后，打碎“外范”和“内范”，就得到与“模”一样的青铜器。关于制作过程的分析正确的是（　　）",
+    "options": [
+      "蜡液冷却为固态的过程中，温度不变",
+      "青铜和蜡熔化过程中，温度均保持不变",
+      "将蜡加热到液态是熔化过程，会放出热量",
+      "青铜液冷却到固态是凝固过程，会放出热量"
+    ],
+    "answer": 3,
+    "explanation": "【详解】A．蜡是非晶体，凝固的过程中释放热量，温度降低，故A错误；\nB．青铜是晶体，熔化的过程中温度不变，蜡是非晶体，熔化的过程温度不断升高，故B错误；\nC．将蜡加热到液态是熔化过程，熔化吸热，故C错误；\nD．物质由液态变为固态的过程叫做凝固，凝固过程放热，故D正确。\n故选D。",
+    "diagram": "<img alt=\"原题图\" height=\"212.0\" src=\"thermal-source-assets/92558ed5cc4ecacd79c0.png\" style=\"max-width:100%;height:auto\" width=\"161.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "6",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "66d8b3928bb527cf0fd915dbd1dfbfd216c15c9a0fe05545a83f0665caf4eb7e"
+  },
+  {
+    "id": "jnhthermal-170697-7",
+    "sourceId": "170697-7",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-evaporation",
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "植物也遵循“适者生存”规律。如图所示，这是人们为了改善沙漠环境而在沙漠中种植的仙人掌，仙人掌能生存于沙漠中的主要原因是（　　）",
+    "options": [
+      "体表面积较大，能减慢水分的蒸发",
+      "叶子呈细刺状，能减慢水分的蒸发",
+      "体表面积较大，能加快水分的蒸发",
+      "表面有层蜡质，能加快水分的蒸发"
+    ],
+    "answer": 1,
+    "explanation": "【详解】仙人掌呈细刺状的叶子及表面的蜡质，可减小蒸发面积，使仙人掌适合干旱的生长环境，故B符合题意，ACD不符合题意。\n故选B。",
+    "diagram": "<img alt=\"原题图\" height=\"168.0\" src=\"thermal-source-assets/33e69723d4f85e44c16c.png\" style=\"max-width:100%;height:auto\" width=\"120.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "7",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "f6815c23f9ed3487e02593595774b8c4478ba83da68dd56efa79da5f7755cdce"
+  },
+  {
+    "id": "jnhthermal-170697-8",
+    "sourceId": "170697-8",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示，甲、乙分别是某物质的熔化和凝固图像。下列说法不正确的是（     ）",
+    "options": [
+      "该物质是晶体",
+      "该物质的凝固点是\\(114°{ \\rm{ C } }\\)",
+      "该物质在AD段处于熔化过程，温度上升",
+      "该物质在常温下是固态"
+    ],
+    "answer": 2,
+    "explanation": "【详解】A． 甲图BC段和乙图FG段温度保持\\(114°C\\)不变，存在固定熔点和凝固点，该物质是晶体，故A正确；\nB． 乙图FG段为凝固过程，对应温度\\(114°C\\)为凝固点，故B正确；\nC． 甲图中BC段温度保持\\(114°C\\)不变，为熔化过程；AB段和CD段温度上升，分别为固态和液态升温过程。AD段并非全程熔化，且熔化过程温度不变，故C错误；\nD． 熔点\\(114°C\\)高于常温（约\\(20°{ \\rm{ C } }\\)），常温下物质处于固态，故D正确。\n本题选择描述错误的，故选C。",
+    "diagram": "<img alt=\"原题图\" height=\"166.0\" src=\"thermal-source-assets/b0087496814a6dd79a1b.png\" style=\"max-width:100%;height:auto\" width=\"332.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "8",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "c6475a490d8a3475a5b8def8ef637b293bd66acfa303b9b228985103ed862040"
+  },
+  {
+    "id": "jnhthermal-170697-9",
+    "sourceId": "170697-9",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-evaporation",
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示的实例中，为了加快蒸发的是（　　）",
+    "options": [
+      "农田采用滴灌（见图A）",
+      "仙人掌的叶子为针状（见图B）",
+      "吹风机吹头发（见图C）",
+      "蔬菜用保鲜膜套包好（见图D）"
+    ],
+    "answer": 2,
+    "explanation": "【详解】A．农田采用滴灌，用管道输水，减小了表面积，且减小表面空气流动速度，减慢蒸发，故A不符合题意；\nB．沙漠里的仙人掌叶子呈针状，减小了表面积，可减慢水分的蒸发，故B不符合题意；\nC．吹风机吹头发，吹的是热风，加快空气流动的同时，提高了温度，加快了蒸发，故C符合题意；\nD．蔬菜都用保鲜膜包装好，减小了表面空气流动速度和液体的表面积，可有效减慢蒸发，故D不符合题意。\n故选C。",
+    "diagram": "<img src=\"thermal-source-assets/layout-a4ad6f79a396c943455f.png\" width=\"273\" height=\"865\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "9",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "d47dbb3fd2b56c2ec2579e1bfc47784dc09c6bde74ae8f06afbc89691f004dd3"
+  },
+  {
+    "id": "jnhthermal-170697-10",
+    "sourceId": "170697-10",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "下列关于熔化和凝固的理解说法正确的是（　　）",
+    "options": [
+      "海波和石蜡在熔化时都需要吸热",
+      "海波和石蜡在熔化时温度都保持不变",
+      "海波和石蜡都有凝固点",
+      "吃冰棍时，舌头容易被粘住是因为唾液具有粘性"
+    ],
+    "answer": 0,
+    "explanation": "【详解】A．海波（晶体）和石蜡（非晶体）熔化时都需要吸热。晶体和非晶体熔化过程均需持续吸热，故A正确；\nB．海波熔化时温度保持不变，但石蜡（非晶体）熔化时温度持续上升，故B错误；\nC．海波有固定凝固点，而石蜡作为非晶体没有固定凝固点，故C错误；\nD．舌头被冰棍粘住是因唾液中的水分凝固成冰，属于凝固现象，而非唾液本身的粘性，故D错误。\n故选A。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "10",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "522661bc7d18e8b11313b4ce32361cc6929d669b0962d779d5ec32e8eef99a90"
+  },
+  {
+    "id": "jnhthermal-170697-11",
+    "sourceId": "170697-11",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "水是生命之源，其存在的方式与状态随环境和气候经常发生变化，且循环往复，如图所示。下列解释正确的是（   ）",
+    "options": [
+      "水蒸气在高空吸收热量变成雨、雪，落回海洋、陆地",
+      "水循环总是按照固态、液态、气态的固定顺序循环进行",
+      "海洋、陆地上的各种“水”放热都会蒸发变成水蒸气",
+      "高空中的水蒸气，有的液化成小水滴，有的凝华成小冰晶"
+    ],
+    "answer": 3,
+    "explanation": "【详解】A．水蒸气是气态，雨是液态，雪是固态。水蒸气变成雨是液化过程，水蒸气变成雪是凝华过程。液化和凝华都是放热过程，故A错误； \nB．水循环没有固定的顺序。例如，海洋中的水蒸发成水蒸气，水蒸气在高空遇冷液化成小水滴或凝华成小冰晶，然后降落。这个过程是“液态→气态→液态/固态”，故B错误； \nC．蒸发是物质从液态变为气态的物态变化过程，蒸发需要吸收热量，故C错误； \nD．高空中的温度较低，水蒸气遇到冷空气，当温度高于0℃时，会放热液化成小水滴；当温度低于0℃时，会放热直接凝华成小冰晶。这些小水滴和小冰晶组成了云，并可能形成降水或降雪。故D正确。 \n故选D。",
+    "diagram": "<img alt=\"原题图\" height=\"151.0\" src=\"thermal-source-assets/167b30797345415008fa.png\" style=\"max-width:100%;height:auto\" width=\"390.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "11",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "1199f7a85ec2dad110a33ae59e4c33e7509827d7356c43048587b154a8461277"
+  },
+  {
+    "id": "jnhthermal-170697-12",
+    "sourceId": "170697-12",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-evaporation",
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "炎热的夏天，开放式的环境无法使用空调设备降温，而喷雾风扇却能发挥较好的降温作用，如图所示，下列说法正确的是（　　）",
+    "options": [
+      "喷出的白雾是水蒸气",
+      "白雾是水蒸气液化形成的，需要吸热",
+      "喷雾风扇能够降温，主要是因为喷出的水温度低",
+      "喷雾风扇的降温原理和在中暑病人身上擦拭酒精的降温原理相同"
+    ],
+    "answer": 3,
+    "explanation": "【详解】A．喷出的白雾是小水珠，不是水蒸气，故A错误；\nB．喷出的白雾是风扇转动时把水滴击打成为非常小的雾滴形成的，故B错误；\nCD．喷雾风扇能够降温，是喷出的水雾汽化后，吸收热量，达到降温效果，中暑病人身上擦拭酒精，酒精蒸发吸热，可以降温，故D正确，C错误。\n故选D。",
+    "diagram": "<img alt=\"原题图\" height=\"147.0\" src=\"thermal-source-assets/dd549c6594dc5a505b81.png\" style=\"max-width:100%;height:auto\" width=\"260.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "12",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "a42d64cbb533e0c929f370d6f64acc774629a0a96ccbcd4fc94be6a3fa3363b4"
+  },
+  {
+    "id": "jnhthermal-170697-13",
+    "sourceId": "170697-13",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "“糖画”是我国一种传统民间手工艺，以糖为材料来造型。如图所示，先把糖加热成糖汁，在绘制造型时，用汤勺舀起糖汁，在石板上飞快地来回浇铸，画出各种造型后，用小铲刀将糖画铲起，粘在竹签上即可。与“糖画”制作过程中糖冷却后发生的物态变化相同的现象是（     ）",
+    "options": [
+      "初春，湖面上冰化成“水”（见图A）",
+      "盛夏，草叶上形成“露珠”（见图B）",
+      "深秋，枫叶上形成“霜”（见图C）",
+      "严冬，湖面结了一层厚厚的冰（见图D）"
+    ],
+    "answer": 3,
+    "explanation": "【详解】“糖画”制作过程中，糖汁冷却变成糖画，物质由液态变为固态，属于凝固现象。\nA．冰化成水，物质由固态变为液态，属于熔化现象，故A不符合题意；\nB．露珠，物质由气态变为液态，属于液化现象，故B不符合题意；\nC．霜，物质由气态变为固态，属于凝华现象，故C不符合题意；\nD．结冰，物质由液态变为固态，属于凝固现象，故D符合题意。\n故选D。",
+    "diagram": "<img src=\"thermal-source-assets/layout-a7423a8e4b027dffa9b3.png\" width=\"219\" height=\"637\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "13",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "13573b13c5c9a78fb04efd88e33c24390f476707b9c19cd4198224adb2546004"
+  },
+  {
+    "id": "jnhthermal-170697-14",
+    "sourceId": "170697-14",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "水是人类生存环境的重要组成部分，通过水的三态变化，地球上的水在不停地循环。海水变成水蒸气上升到高空；水蒸气与冷空气接触后变成了小水滴；冬天，水蒸气在寒冷的高空急剧降温，从而变成微小的冰晶。这三个过程中所对应的物态变化依次是（　　）",
+    "options": [
+      "汽化、液化、升华",
+      "汽化、液化、凝华",
+      "液化、汽化、凝华",
+      "液化、凝固、凝华"
+    ],
+    "answer": 1,
+    "explanation": "【详解】海水在阳光下，发生汽化变成水蒸气，水蒸气在高空中遇冷液化成小水滴，降落下来变成雨；雨在下落过程中，如果遇到更加寒冷的气流，就会凝固成小冰珠，变成冰雹；冬天，水蒸气在高空中温度急剧下降，水蒸气凝华成小冰晶，下落下来就是雪花，故B符合题意，ACD不符合题意。\n故选B。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "14",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "7f4f5ff632ea4869e51fe08732937be3717d2137e5f0188eb048a1b8b189644c"
+  },
+  {
+    "id": "jnhthermal-170697-15",
+    "sourceId": "170697-15",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示，将冰块放入易拉罐中并加入适量的盐。用筷子搅拌大约半分钟，用温度计测量罐中冰与盐水的混合物温度，可以看到混合物的温度低于0℃。这时会观察到易拉罐的底部出现白霜。针对以上现象说法正确的是（     ）",
+    "options": [
+      "白霜是空气遇冷凝华形成的",
+      "混合物温度低于0℃，说明含盐的冰在熔化过程中会放热",
+      "混合物温度低于0℃，说明此时的大气压低于标准大气压",
+      "易拉罐底部出现的白霜是凝华现象"
+    ],
+    "answer": 3,
+    "explanation": "【详解】A．白霜是空气中的水蒸气遇冷直接凝华形成的小冰晶，而不是空气本身发生凝华，故A错误；\nB．冰在熔化过程中需要吸收热量，往冰块中加盐会降低冰的熔点，使冰在更低的温度下熔化并吸收热量，从而使混合物的温度低于0℃，故B错误；\nC．混合物温度低于0℃是因为冰中加盐降低了冰的熔点，与此时的大气压高低无关，故C错误；\nD．易拉罐底部出现的白霜是空气中的水蒸气遇到温度低于0℃的易拉罐底部，直接由气态变为固态的小冰晶，属于凝华现象，故D正确。\n故选D。",
+    "diagram": "<img alt=\"原题图\" height=\"155.0\" src=\"thermal-source-assets/a0046899b1c3ba797535.png\" style=\"max-width:100%;height:auto\" width=\"256.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "15",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "7118b4c6aa9ad39f5e5158cd6ea21609295b030fb1766b73d6268f22e1c87a71"
+  },
+  {
+    "id": "jnhthermal-170697-16",
+    "sourceId": "170697-16",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "basic",
+    "type": "multiple",
+    "originalType": "multiple",
+    "prompt": "沈阳地区气温适宜，四季分明，物态变化万千。下列物态变化说法正确的是（　　）",
+    "options": [
+      "如图甲所示，初春冰雪消融，是冰吸热熔化成水",
+      "如图甲所示，初春冰雪消融，是水放热凝固成冰",
+      "如图乙所示，冬天的“冰溜子”，是冰吸热熔化形成的",
+      "如图乙所示，冬天的“冰溜子”，是水放热凝固形成的"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "【详解】AB．冰雪从固态变成液态，这是熔化，熔化需要吸热，故A正确，B错误；\nCD．“冰溜子”（冬天屋檐下的冰柱）是液态水（如雪融化后滴下又冻结）变成固态冰，这是凝固，凝固需要放热，故C错误，D正确。\n故选AD。",
+    "diagram": "<img alt=\"原题图\" height=\"121.0\" src=\"thermal-source-assets/2498bf46a0da3ae00100.png\" style=\"max-width:100%;height:auto\" width=\"261.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "16",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "458c225bb6bbf16d144664bbdf2f8443333e95c4bfb4bc48ee4b0f1103deea16"
+  },
+  {
+    "id": "jnhthermal-170697-17",
+    "sourceId": "170697-17",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-cooling",
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "level": "improved",
+    "type": "multiple",
+    "originalType": "multiple",
+    "prompt": "如图所示，是生活物理小组的同学在“探究冰熔化时温度变化规律”实验时，绘制的温度随时间的变化图像（　　）",
+    "options": [
+      "刚开始计时时，冰的温度为3℃",
+      "冰在熔化过程中共花了4min",
+      "CD段表示当前物体的状态仍是固体",
+      "冰在熔化的过程，温度不变，但是要持续吸热"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "【详解】由图知冰在熔化过程中吸热，温度保持0\\(℃\\)不变，所以冰是晶体，其熔点是0\\(℃\\)；\nA．从图中可知，刚开始计时时，冰的温度为\\(-3℃\\)，故A错误；\nB．从第2min末开始熔化，到6min末结束，熔化过程用了4min，故B正确；\nC．BC段表示冰的熔化过程，处于固液共存状态，CD段熔化完成，处于液态，故C错误；\nD．冰是晶体，在熔化过程中虽然温度不变，但要不断吸热，熔化结束后，如果持续加热，液体的温度开始上升，故D正确。\n故选BD。",
+    "diagram": "<img alt=\"原题图\" height=\"157.0\" src=\"thermal-source-assets/076b7c3471083a712b2f.png\" style=\"max-width:100%;height:auto\" width=\"260.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "17",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "d936fbec9bd4b161b011859d26424f50e1056e0d98db9500f0ce022e0a6b1cac"
+  },
+  {
+    "id": "jnhthermal-170697-18",
+    "sourceId": "170697-18",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "improved",
+    "type": "multiple",
+    "originalType": "multiple",
+    "prompt": "如图甲所示，在“探究冰和石蜡的熔化特点”实验中，下列说法正确的是（　　）",
+    "options": [
+      "实验中使用的测量温度的实验仪器是温度计",
+      "冰熔化实验没有用酒精灯加热，说明冰熔化不需要吸收热量",
+      "由图乙所示冰和石蜡熔化温度—时间图像可知冰是晶体",
+      "加热冰用的是“水浴法”，加热石蜡用的是酒精灯外焰"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "【详解】A．从图甲实验装置可看出使用的测量温度的仪器是温度计，故A正确；\nB．物质熔化需要吸热，实验中没有用酒精灯加热，是因为冰在熔化时可以从烧杯的温水中吸收热量，故B错误；\nC．从图乙冰的熔化温度-时间图像可知，冰在熔化过程中有一段温度保持不变的阶段，这是晶体熔化的特点，所以冰是晶体，故C正确；\nD．由图甲可知，加热冰用的是“水浴法”，加热石蜡用的也是“水浴法”，而不是酒精灯外焰直接加热石蜡，故D错误。\n故选AC。",
+    "diagram": "<img alt=\"原题图\" height=\"163.32\" src=\"thermal-source-assets/570eb1dcb3b08b2975a2.png\" style=\"max-width:100%;height:auto\" width=\"642.37\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "18",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "2fdc9b88378f82c9a34127efd5503fc0598ca1a7e41b11c8b86a7acd9c8cfecb"
+  },
+  {
+    "id": "jnhthermal-170697-19",
+    "sourceId": "170697-19",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "improved",
+    "type": "multiple",
+    "originalType": "multiple",
+    "prompt": "生活处处有物理，留心观察皆学问。小张同学在厨房中观察到很多与物态变化相关的现象，下列说法不正确的有（　　）",
+    "options": [
+      "从冰箱里取出的冻虾上有一层白色的粉末，这是凝固形成的",
+      "放在笼屉里的馒头被蒸熟，是因为水蒸气液化要吸热",
+      "在蔬菜架上放置很久的胡萝卜变蔫了，属于汽化现象",
+      "做菜时，揭开锅盖，锅盖内表面有很多小水珠，这是汽化形成的"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "【详解】A．从冰箱里取出的冻虾上有一层白色的粉末，这是空气中的水蒸气遇冷形成的小冰晶，属于凝华现象，故A错误，符合题意；\nB．放在笼屉里的馒头被蒸熟是因为水蒸气液化要放热，故B错误，符合题意；\nC．在蔬菜架上放置很久的胡萝卜变蔫了，是胡萝卜内部的水分变成水蒸气，发生汽化现象，故C正确，不符合题意；\nD．做菜时，揭开锅盖，锅盖内表面有很多小水珠，是水蒸气遇冷液化形成的，故D错误，符合题意。\n故选ABD。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "19",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "f6f0f547f6b44d6990f99f30642033d81240054a8c054ef245e77a9092a0b232"
+  },
+  {
+    "id": "jnhthermal-170697-20",
+    "sourceId": "170697-20",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-cooling",
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "level": "improved",
+    "type": "multiple",
+    "originalType": "multiple",
+    "prompt": "如图是某物质熔化时温度随加热时间变化的图像，由图可知（　　）",
+    "options": [
+      "该物质是晶体",
+      "该物质的熔点为60℃",
+      "该物质熔化过程经历了10min",
+      "物质在B点时处于固态"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "【详解】AB．由图可知，从3min到6min，温度保持不变，该温度即熔点，约为48℃，故该物质为晶体，故A符合题意，B不符合题意。\nCD．从3min到6min是熔化过程，经历时间\n\\(6{ \\rm{ m } }{ \\rm{ i } }{ \\rm{ n } }-3{ \\rm{ m } }{ \\rm{ i } }{ \\rm{ n } }=3{ \\rm{ m } }{ \\rm{ i } }{ \\rm{ n } }\\)\n物质在B点即将开始熔化，还处于固态，故C不符合题意，D符合题意。\n故选AD。",
+    "diagram": "<img alt=\"原题图\" height=\"130.0\" src=\"thermal-source-assets/7fabe8f0daacba2439ac.png\" style=\"max-width:100%;height:auto\" width=\"191.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "20",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "ef4311e4c3fea7581676bfc483168b553d5e0fd75354b117716922f20ebaab5e"
+  },
+  {
+    "id": "jnhthermal-170697-21",
+    "sourceId": "170697-21",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-evaporation",
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "level": "basic",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "烈日下狗伸出舌头快速喘气，加快了舌面水分上方的______，使水分蒸发加快，蒸发是______过程，使狗感到凉快。",
+    "options": [],
+    "answer": "空气流速；吸热",
+    "explanation": "快速喘气加快舌面水分上方的空气流动，使蒸发加快；水分蒸发吸热，能帮助散热。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "21",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。原题“狗的汗腺在舌头上”不准确，改为舌面水分蒸发；物理考点及答案不变。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "空气流速；吸热",
+        "空气流速 吸热",
+        "空气流速，吸热",
+        "空气流速;吸热",
+        "空气流动速度；吸热"
+      ]
+    },
+    "signature": "b550bd3a377ba3343bda45aab975aeb20c92f14960a20c658151a7e805ad3685"
+  },
+  {
+    "id": "jnhthermal-170697-22",
+    "sourceId": "170697-22",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-liquid",
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "level": "basic",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "夏天的早晨，青草尖端露水珠晶莹透明，太阳出来后，露水珠慢慢消失。青草尖端露水珠的形成属于________过程（填物态变化名称），露水珠慢慢消失的过程需要________（选填“吸热”或“放热”）。",
+    "options": [],
+    "answer": "液化；吸热",
+    "explanation": "【详解】[1]夏天的早晨，由于青草等物体表面的温度较低，而空气中的水蒸气温度相对较高，当这些水蒸气遇到温度较低的青草表面时，会放出热量并液化成小水珠，附着在青草尖端，形成我们看到的露水珠。因此，露水珠的形成属于液化过程。\n[2]露水珠慢慢消失的过程露水珠汽化变成水蒸气散发到空气中，汽化是一个吸热过程。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "22",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "液化；吸热",
+        "液化 吸热",
+        "液化，吸热",
+        "液化;吸热"
+      ]
+    },
+    "signature": "c102bc591b97c571a8c7171694d8c9bcb5018517edd08caabf8f56898c304690"
+  },
+  {
+    "id": "jnhthermal-170697-23",
+    "sourceId": "170697-23",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "basic",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "造雪原理是：造雪机将液态的水粉碎成雾状的小液滴并喷入寒冷的外部空气中，这些小液滴在落到地面前会_______________（填物态变化名称）变成小冰晶，也就是我们看到的雪。",
+    "options": [],
+    "answer": "凝固",
+    "explanation": "【详解】造雪机喷出的雾状小液滴是液态水，在寒冷的空气中遇冷，由液态直接变成固态的小冰晶，这个物态变化过程叫做凝固。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "23",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "凝固"
+      ]
+    },
+    "signature": "4987f71c59ec68b77cc0eb721d3504d5e161fd11c0cfc9634c664c815f4bb465"
+  },
+  {
+    "id": "jnhthermal-170697-26",
+    "sourceId": "170697-26",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "advanced",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "学习凝华知识后，小花同学想利用身边的废旧物品做一个实验展示霜是怎样形成的？现提供一个易拉罐和一支温度计请你为小花提供实验的设计方案，并说明形成霜的条件；\n\n(1)添加器材：_______________；\n(2)主要步骤：_________________；\n(3)现象：______________；\n(4)形成霜的条件：__________________。",
+    "options": [],
+    "answer": "(1)适量的冰、适量的盐、筷子\n(2)主要步骤：A．将冰块放于易拉罐中并加入适量的盐，B．用筷子搅拌大约半分钟，C．用温度计测量罐中冰与盐水混合物的温度，并记录其温度。\n(3)易拉罐的下部和底部，就会发现白霜\n(4)充足的水蒸气，温度降至0℃以下",
+    "explanation": "【详解】（1）要形成霜，是水蒸气遇冷凝华形成的，故需要适量的冰，还可以加适量的盐，降低水的凝固点。\n（2）在易拉罐中加入适量的冰和盐，搅拌后，测量温度，主要步骤：\nA．将冰块放于易拉罐中并加入适量的盐，\nB．用筷子搅拌大约半分钟，\nC．用温度计测量罐中冰与盐水混合物的温度，并记录其温度。\n（3）我们会看到的实验现象：易拉罐的下部和底部，就会发现白霜。\n（4）易拉罐的下部和底部，就会发现白霜是因为空气中的水蒸气遇到低温的易拉罐凝华而成的。故形成霜的条件是：充足的水蒸气，温度降至0℃以下。",
+    "diagram": "<img alt=\"原题图\" height=\"135.0\" src=\"thermal-source-assets/82c9a60395c71bee318d.png\" style=\"max-width:100%;height:auto\" width=\"96.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "26",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。原解析“提高水的凝固点”修正为“降低水的凝固点”；补齐步骤实际使用的筷子。"
+    },
+    "signature": "15346c54a8d445a685e3699e3903f079c58800e78198f20aa75ab90acc904fcc"
+  },
+  {
+    "id": "jnhthermal-170697-27",
+    "sourceId": "170697-27",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "improved",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "小阳将装有少量碘颗粒的封闭玻璃容器，按如图甲所示的方式放入热水中。\n\n(1)小阳观察到，容器中固态的碘逐渐消失，直接变为紫色的气态碘，此过程发生的物态变化是_____。\n(2)实验后，小阳进行反思时，提出了“用酒精灯直接加热容器（如图乙所示），会出现与（1）相同的现象吗？”的问题。他查阅了一些资料，经过分析，解决了问题。\n资料：常压下，碘的熔点为114℃，酒精灯火焰的温度在500℃左右。\n解释：用酒精灯直接加热容器时，碘会从固态变成液态的原因是_____。",
+    "options": [],
+    "answer": "(1)升华\n(2)酒精灯火焰的温度超过了碘的熔点（或碘的温度达到了熔点并且能继续吸热等）",
+    "explanation": "【详解】（1）容器中固态的碘逐渐消失，直接变为紫色的气态碘。物质由固态直接变为气态，发生的物态变化为升华。\n（2）由资料可知酒精灯火焰的温度超过了碘的熔点，用酒精灯直接加热容器时，碘会从固态变成液态。",
+    "diagram": "<img alt=\"原题图\" height=\"129.0\" src=\"thermal-source-assets/d7fb7f803ff430c768a7.png\" style=\"max-width:100%;height:auto\" width=\"186.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "27",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "13cf954d7cbaff6f6657f362f7bb3538c17810a41ad4e63ca6efcec31f9b03ae"
+  },
+  {
+    "id": "jnhthermal-170697-28",
+    "sourceId": "170697-28",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "improved",
+    "type": "solution",
+    "originalType": "solution",
+    "prompt": "实验室有一支读数不准确的温度计，在1标准大气压时，测冰水混合物的温度其读数为20℃，测沸水的温度其读数为80℃。\n(1)若该温度计每小格为示数1℃，1小格表示的实际温度是多少℃？\n(2)该温度计示数为41℃时，对应的实际温度是多少℃？\n(3)实际温度为60℃时，温度计的示数是多少℃？",
+    "options": [],
+    "answer": "（1）若每小格为示数1℃，实际温差为5/3℃，约1.7℃；（2）35℃；（3）56℃。",
+    "explanation": "【详解】（1）1标准大气压下，冰水混合物实际温度为0℃，沸水实际温度为100℃，因为玻璃管的内径和刻度都是均匀的，这个温度计在20℃～80℃之间一共是\\(80-20=60\\)个小格，对应实际的温度间隔是100℃。因此1小格代表的实际温度为\\(\\frac { 100°{ \\rm{ C } } } { 60 }=\\frac { 5 } { 3 }°{ \\rm{ C } }≈1.7°{ \\rm{ C } }\\)\n（2）温度计示数为41℃时，它相对于“20℃（对应实际0℃）”的刻度线，多出的小格数\\(41-20=21\\)\n实际温度为\\(21×\\frac { 5 } { 3 }°{ \\rm{ C } }=35°{ \\rm{ C } }\\)\n（3）实际温度60℃时，相对于实际0℃的温差是60℃，对应不准温度计的小格数 \\(\\frac { 60℃ } { \\frac { 5 } { 3 }℃ }=36\\)格。 再加上基准的20格刻度，最终温度计示数为\\(20°{ \\rm{ C } }+36°{ \\rm{ C } }=56°{ \\rm{ C } }\\)",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "28",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。明确每格示数1℃的隐含条件；独立核算5/3℃、35℃、56℃。"
+    },
+    "signature": "bdd38ccc9640c50119e06888a2ba943f2a7c3142c26724cc9503f67ace2c407c"
+  },
+  {
+    "id": "jnhthermal-170697-29",
+    "sourceId": "170697-29",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "improved",
+    "type": "solution",
+    "originalType": "drawing",
+    "prompt": "图是一支温度计的局部示意图（玻璃泡在下方未画出）。请在图中画出温度为-2℃时，温度计液面的位置，并将有液体的部分涂黑。",
+    "options": [],
+    "answer": "【详解】由图可知，温度计0~10℃之间有10个小格，所以温度计的分度值是1℃，-2℃时液柱上表面在0℃下方第2格处，如下图所示：",
+    "explanation": "【详解】由图可知，温度计0~10℃之间有10个小格，所以温度计的分度值是1℃，-2℃时液柱上表面在0℃下方第2格处，如下图所示：",
+    "diagram": "<img alt=\"原题图\" height=\"136.0\" src=\"thermal-source-assets/77fde89216ff1c63568c.png\" style=\"max-width:100%;height:auto\" width=\"71.0\"/>",
+    "explanationDiagram": "<img src=\"thermal-source-assets/layout-e6d135bbf1ce521819af.png\" width=\"133\" height=\"456\" alt=\"原题表格与配图\">",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "第四章 物态变化（单元练习卷）",
+      "url": "https://www.szzx100.cn/Item/170697.aspx",
+      "documentId": "170697",
+      "questionNumber": "29",
+      "documentUrl": "thermal-source-documents/170697.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "e8eded1700b21b45f0821de6af8176689c76ecf94a47254d827bf53f30c52186"
+  },
+  {
+    "id": "jnhthermal-169816-1",
+    "sourceId": "169816-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "以下估测符合实际的是（     ）",
+    "options": [
+      "人体感觉舒适的室内温度约为\\({ \\rm{ 6 } }{ \\rm{ 5 } }℃\\)",
+      "人的正常体温约为\\({ \\rm{ 3 } }{ \\rm{ 6 } }{ \\rm{ . } }{ \\rm{ 5 } }℃\\)",
+      "淋浴用的热水温度约\\({ \\rm{ 7 } }{ \\rm{ 0 } }℃\\)",
+      "绿色蔬菜保鲜的适宜温度约为\\(-{ \\rm{ 4 } }℃\\)"
+    ],
+    "answer": 1,
+    "explanation": "【详解】A．人体感觉舒适的室内温度约为25℃，故A不符合题意；\nB．人的正常体温范围为36℃~37℃，故B符合题意；\nC． 淋浴用热水温度约为40℃，70℃易造成烫伤，故C不符合题意；\nD．绿色蔬菜保鲜适宜温度约为0℃~5℃，-4℃会冻坏蔬菜，故D不符合题意。\n故选 B。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "1",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "e390beb6afdc3aa3a5b924d8f63897ea9e06e2874384df4de83bd321b6219bfb"
+  },
+  {
+    "id": "jnhthermal-169816-2",
+    "sourceId": "169816-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "北京冬奥会以“二十四节气”作为开幕式的倒计时，彰显了中华民族悠久的文化内涵和历史积淀。下列与节气有关的物态变化，属于凝华的是（　　）",
+    "options": [
+      "雨水，冰雪消融",
+      "立夏，雾绕山峦",
+      "霜降，霜满枝头",
+      "大寒，滴水成冰"
+    ],
+    "answer": 2,
+    "explanation": "【详解】A．冰雪消融，水从固态变为液态，属于熔化，故A不符合题意；\nB．雾是小液滴，气态水蒸气变为液态的雾，属于液化，故B不符合题意；\nC．霜的形成，是由气态的水蒸气变为固态冰晶，属于凝华，故C符合题意；\nD．滴水成冰，由液态变为固态，属于凝固，故D不符合题意。\n故选C。",
+    "diagram": "<img alt=\"原题图\" height=\"92.93\" src=\"thermal-source-assets/8717109ffca6cf80b844.png\" style=\"max-width:100%;height:auto\" width=\"587.47\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "2",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "b899bc34f38ad220eb994462a3e941bb7dfa4e2cee8dfba01f82d73aa82bb3cd"
+  },
+  {
+    "id": "jnhthermal-169816-3",
+    "sourceId": "169816-3",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "以下使用温度计测温度的方法正确的是（    ）",
+    "options": [
+      "①⑥",
+      "③⑤",
+      "③⑥",
+      "④⑥"
+    ],
+    "answer": 3,
+    "explanation": "【详解】温度计在使用时，感温泡要完全浸入待测液体中，且不能触碰到容器壁或容器底，故④正确；温度计在读数时，视线应与液面相平，俯视读数偏大，仰视读数偏小，故⑥正确，综上分析，D正确，ABC错误。\n故选D。",
+    "diagram": "<img alt=\"原题图\" height=\"161.0\" src=\"thermal-source-assets/7efbfb861dc0818852b0.png\" style=\"max-width:100%;height:auto\" width=\"371.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "3",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "52350f48a2c3b9cc3baa29d70175d265a004fa87ef05ce9ad9c8bcc8661dad1b"
+  },
+  {
+    "id": "jnhthermal-169816-4",
+    "sourceId": "169816-4",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示的温度计，关于它的说法正确的是（　　）",
+    "options": [
+      "该温度计是根据固体热胀冷缩的原理制成的",
+      "在使用该温度计测量物体温度时，不可以离开被测物体读数",
+      "该温度计的量程是35～42℃",
+      "该温度计分度值为1℃"
+    ],
+    "answer": 2,
+    "explanation": "【详解】A．该温度计是根据液体热胀冷缩的原理制成的，故A错误；\nB．该温度计是体温计，在使用该温度计测量物体温度时，可以离开被测物体读数，故B错误；\nC．该温度计是用于测量人的体温，它的量程是35～42℃，故C正确；\nD．该温度计分度值为0.1℃，故D错误。\n故选C。",
+    "diagram": "<img alt=\"原题图\" height=\"33.0\" src=\"thermal-source-assets/8b3528200960cd6c6209.png\" style=\"max-width:100%;height:auto\" width=\"393.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "4",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "bab906f366159e3e1225be0c3f883430507b9a6a4a34f5ab9b2172e0d8cb0134"
+  },
+  {
+    "id": "jnhthermal-169816-5",
+    "sourceId": "169816-5",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图是甲、乙两种物质熔化时温度随时间变化的图像，下列说法中正确的是（　　）",
+    "options": [
+      "甲物质在ab段温度不变是因为没有吸热",
+      "点c处，甲、乙两物质的状态一定相同",
+      "甲物质属于非晶体",
+      "甲物质的熔点和凝固点都是48℃"
+    ],
+    "answer": 3,
+    "explanation": "【详解】A．甲物质在ab段温度不变，是因为甲是晶体，处于熔化过程，熔化时持续吸热但温度不变，故A错误；\nB．点c处，甲物质已完成熔化（处于液态）；乙物质是非晶体，熔化过程中温度持续升高，无法确定其是否完全熔化，因此两者状态不一定相同，故B错误；\nC．甲物质在熔化过程中（ab段）温度保持不变，说明甲是晶体，故C错误；\nD．晶体的熔点和凝固点相同，甲物质熔化时保持48℃不变，其熔点为48℃，因此其凝固点也为48℃，故D正确。\n故选D。",
+    "diagram": "<img alt=\"原题图\" height=\"154.0\" src=\"thermal-source-assets/ee7d228862b2fcbb7702.png\" style=\"max-width:100%;height:auto\" width=\"187.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "5",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "5af9910b757d0bffe335294948878b32aaa5678907350b71ac0ca130b19e0745"
+  },
+  {
+    "id": "jnhthermal-169816-6",
+    "sourceId": "169816-6",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "对于下列现象的描述，“变多”“变少”的过程中放热的是（     ）",
+    "options": [
+      "①③",
+      "①④",
+      "②③",
+      "②④"
+    ],
+    "answer": 0,
+    "explanation": "【详解】冰冻杨梅上的白霜是水蒸气遇冷凝华形成的，凝华放热，白霜“变多”的过程中放热，故①符合题意；烧杯中的冰变少是固态冰变成液态水，是熔化过程，熔化吸热，冰“变少”的过程中吸热，故②不符合题意；液态乙醚变多是气态变液态，是液化过程，液化放热，液态乙醚“变多”的过程中放热，故③符合题意；碘锤中的紫色气体变多是固态变气态，是升华现象，升华吸热，紫色气体“变多”的过程中吸热，故④加热后紫色碘蒸气变多，总过程吸热；直接火焰加热不能排除先熔化再汽化。\n故选A。",
+    "diagram": "<img alt=\"原题图\" height=\"173.0\" src=\"thermal-source-assets/594e7d10dcdbfd4ee56b.png\" style=\"max-width:100%;height:auto\" width=\"437.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "6",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。对直接火焰加热碘补充机制限制；不改变放热选项结论。"
+    },
+    "signature": "7ea65bcb62aa085570977d1d35f13b04f69c38ab73241a9991011437499882fb"
+  },
+  {
+    "id": "jnhthermal-169816-7",
+    "sourceId": "169816-7",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "我国西汉著作《淮南子》中记载的“二十四节气”科学揭示了天文气候的变化规律，是中华民族的智慧结晶。下列节气涉及的物态变化分析，正确的是（　　）",
+    "options": [
+      "“霜降”时节，霜华满地，霜的形成是凝华现象，放热",
+      "“谷雨”时节，春雨绵绵，雨的形成是汽化现象，吸热",
+      "“寒露”时节，露水盈盈，露的形成是液化现象，吸热",
+      "“大雪”时节，雪花飞舞，雪的形成是升华现象，放热"
+    ],
+    "answer": 0,
+    "explanation": "【详解】A．“霜降”时节，霜华满地，霜的形成是空气中的水蒸气凝华，放热，故A正确；\nB．“谷雨”时节，春雨绵绵，雨的形成是水蒸气遇冷液化，放热，故B错误；\nC．“寒露”时节，露水盈盈，露的形成是水蒸气遇冷液化，放热，故C错误；\nD．“大雪”时节，雪花飞舞，雪的形成是水蒸气凝华，放热，故D错误。\n故选A。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "7",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "4f91acf07a5a330f4c3e6f1ff24fc9300183afbeaf02edb77a322e602f3ffe41"
+  },
+  {
+    "id": "jnhthermal-169816-8",
+    "sourceId": "169816-8",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-cooling",
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示为海波凝固图像，下列分析正确的是（     ）",
+    "options": [
+      "ad段表示海波的凝固过程",
+      "海波凝固共用了5分钟",
+      "bc段海波温度不变，持续放热",
+      "海波属于非晶体，其凝固点为48℃"
+    ],
+    "answer": 2,
+    "explanation": "【详解】ABC．ad段包含液态降温过程（ab段）、凝固过程（bc段）、固态降温过程（cd段），海波凝固（bc段）从2min～5min共用了3min,凝固过程中物质放出热量，温度不变，故A、B错误，C正确；\nD．由图可知，海波有固定的凝固点为 48℃，故其固态属于晶体，故D错误。\n故选C。",
+    "diagram": "<img alt=\"原题图\" height=\"189.0\" src=\"thermal-source-assets/79469a1f98e184632345.png\" style=\"max-width:100%;height:auto\" width=\"277.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "8",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "94b16f7ec8ef4860614fa0d1e25aca85d2cbbf20deca0bc4eaae0d5258644ce6"
+  },
+  {
+    "id": "jnhthermal-169816-9",
+    "sourceId": "169816-9",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-liquid",
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "家用电冰箱内的制冷系统主要由蒸发器、压缩机和冷凝器三部分组成，如图所示。压缩机用压缩体积的方法将蒸发器内的气态制冷物质压入冷凝器使其变成液体，液态的制冷物质通过冷凝器将热散发到外界空气中。液态制冷物质经节流阀进入蒸发器，在蒸发器里迅速变成气体而吸热。通过这样的循环，使电冰箱达到制冷的效果。下列说法正确的是（     ）",
+    "options": [
+      "制冷物质从冷凝器进入蒸发器后发生汽化现象，蒸发器应放置在电冰箱内部",
+      "制冷物质从冷凝器进入蒸发器后发生液化现象，蒸发器应放置在电冰箱外壁",
+      "制冷物质从蒸发器进入冷凝器后发生液化现象，冷凝器应放置在电冰箱内部",
+      "制冷物质从蒸发器进入冷凝器后发生汽化现象，冷凝器应放置在电冰箱外壁"
+    ],
+    "answer": 0,
+    "explanation": "【详解】液态制冷物质从冷凝器进入蒸发器后，由液态变为气态，属于汽化现象，汽化过程吸热，需要吸收冰箱内部的热量，因此蒸发器放置在电冰箱内部。之后压缩机将气态制冷物质压入冷凝器，气态制冷物质变为液态，属于液化现象，液化过程放热，需要将热量散发到外界空气中，因此冷凝器放置在电冰箱外壁。\n故选A。",
+    "diagram": "<img alt=\"原题图\" height=\"199.0\" src=\"thermal-source-assets/b89b7b02440da8257757.png\" style=\"max-width:100%;height:auto\" width=\"175.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "9",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "fb6b71da3b564d7b2b2b0c2b351727fde1ab7ca05da63629af6f7ad1a53d3c5e"
+  },
+  {
+    "id": "jnhthermal-169816-10",
+    "sourceId": "169816-10",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "如图所示，甲温度计的示数为_______，乙温度计的示数为_______。",
+    "options": [],
+    "answer": "-4℃；74℃",
+    "explanation": "【详解】[1]甲温度计：液柱在0℃以下，分度值 1℃，示数为 -4℃。\n[2]乙温度计：液柱在0℃以上，分度值 2℃，示数为74℃。",
+    "diagram": "<img alt=\"原题图\" height=\"159.0\" src=\"thermal-source-assets/3464e75196f4678e5b33.png\" style=\"max-width:100%;height:auto\" width=\"205.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "10",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "-4℃；74℃",
+        "-4℃ 74℃",
+        "-4℃，74℃",
+        "-4℃;74℃"
+      ]
+    },
+    "signature": "21711747adcf3b280282bd862fef4c96e839d46756269e622a894c602f81d4ec"
+  },
+  {
+    "id": "jnhthermal-169816-11",
+    "sourceId": "169816-11",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "basic",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "如图所示是研究碘升华现象的实验操作。选择用吹风机加热碘锤而不用酒精灯，是因为热风温度低于碘的_________。热风加热不久可观察到碘锤内固态碘减少且出现紫色的碘蒸气；撤去吹风机，过一会儿观察到玻璃侧壁上出现细小的碘晶体，这是_________现象（填物态变化）。",
+    "options": [],
+    "answer": "熔点；凝华",
+    "explanation": "【详解】[1]用电吹风机向玻璃容器吹热风，由于热风的温度低于碘的熔点，固态碘吸收热量，不会熔化，而是直接变成紫色的碘蒸气，是升华现象。\n[2]碘蒸气上升时，撤去吹风机，热的碘蒸气遇到冷的容器侧壁直接变成固态碘晶体，是凝华现象。",
+    "diagram": "<img alt=\"原题图\" height=\"114.0\" src=\"thermal-source-assets/5eb3883bb29e57c5365e.png\" style=\"max-width:100%;height:auto\" width=\"124.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "11",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "熔点；凝华",
+        "熔点 凝华",
+        "熔点，凝华",
+        "熔点;凝华"
+      ]
+    },
+    "signature": "a6308e973c5ce0cc3bd60a1e9999195cd51734ee44da0c6c9632a8c02bbdc8ba"
+  },
+  {
+    "id": "jnhthermal-169816-12",
+    "sourceId": "169816-12",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "某物体通过吸，放热出现三种不同的状态，如图所示，根据图中的信息可以判断甲是______（填固态，液态或气态）；从乙物态转变成丙物态发生的物态变化为________。",
+    "options": [],
+    "answer": "固态；液化",
+    "explanation": "【详解】[1]甲吸热既能变成乙状态也能变成丙状态，根据物态变化的特点，只有固体既能通过熔化吸热变成液体，也能通过升华吸热变成气态，因此甲是固态。\n[2]如果乙是液态，液态放热会变成固态而不是气态，所以乙是气态，丙是液态，从乙物态也就是气态液化放热变成丙状态（液态）。",
+    "diagram": "<img alt=\"原题图\" height=\"81.0\" src=\"thermal-source-assets/fa0c6619524a6cabd25f.png\" style=\"max-width:100%;height:auto\" width=\"352.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "12",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "固态；液化",
+        "固态 液化",
+        "固态，液化",
+        "固态;液化"
+      ]
+    },
+    "signature": "842c05c77b9089e5271fb0b89733e0436993ea5b420b041222f5c9c4e28e56f9"
+  },
+  {
+    "id": "jnhthermal-169816-13",
+    "sourceId": "169816-13",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-liquid",
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "level": "basic",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "初秋的清晨，路边的草叶和昆虫上常会结满露珠，如图所示，这是空气中的水蒸气遇冷______（填物态变化名称）形成的；随着气温升高，露珠会慢慢消失，这个过程需要______（选填“吸收”或“放出”）热量。",
+    "options": [],
+    "answer": "液化；吸收",
+    "explanation": "【详解】初秋清晨温度较低，空气中的气态水蒸气遇冷变为液态小水珠，形成露珠，属于液化现象； 当气温升高后，液态露珠会蒸发（汽化）变为气态水蒸气，所以露珠慢慢消失，汽化过程需要吸收热量。",
+    "diagram": "<img alt=\"原题图\" height=\"110.0\" src=\"thermal-source-assets/e1edcbcb10fd9b89795f.png\" style=\"max-width:100%;height:auto\" width=\"126.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "13",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "液化；吸收",
+        "液化 吸收",
+        "液化，吸收",
+        "液化;吸收"
+      ]
+    },
+    "signature": "1fb19a980e1839cf8dd2f49bb7d591a9aa8b64a83789da2fee162e5e0da9f078"
+  },
+  {
+    "id": "jnhthermal-169816-14",
+    "sourceId": "169816-14",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "如图所示，某地夏季干旱，气象部门实施人工降雨。工程师用飞机在高空喷洒干冰，干冰进入云层后迅速________（物态变化名）成为二氧化碳气体，该过程属________（吸/放）热过程，导致空气温度急剧下降，使空气中水蒸气________（物态变化名）成小冰晶，这些冰晶逐渐变大而下降，遇暖气后吸收热量________（物态变化名）成雨滴落到地面。",
+    "options": [],
+    "answer": "升华；吸；凝华；熔化",
+    "explanation": "【解析】\n【详解】[1][2][3][4]干冰即固态的二氧化碳，用飞机在高空喷洒出的干冰很易升华为二氧化碳气体，此过程中需要吸热，导致空气温度急剧下降，使空气中水蒸气遇冷，凝华为小冰晶，小冰晶逐渐变大而下降，遇到暖气流会熔化为水滴，即形成雨。",
+    "diagram": "<img alt=\"原题图\" height=\"100.0\" src=\"thermal-source-assets/f8b3777a57d3fe445849.png\" style=\"max-width:100%;height:auto\" width=\"153.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "14",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "升华；吸；凝华；熔化",
+        "升华 吸 凝华 熔化",
+        "升华，吸，凝华，熔化",
+        "升华;吸;凝华;熔化"
+      ]
+    },
+    "signature": "7004c86b0d05db75d12ed20ea619c9d3a3540268d8e6f21f553ebd991f38b2e7"
+  },
+  {
+    "id": "jnhthermal-169816-15",
+    "sourceId": "169816-15",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "如图所示，是运载火箭发射神舟十号升空时的情景。（填物态变化名称）\n\n(1)火箭点火后，发射台附近产生了大量的“白气”，这是台下导流槽内的水在高温火焰下发生物态变化，先______________变成水蒸气，然后______________形成小水珠。\n(2)为保证飞船返回时的安全，船体上涂有一层特殊固体物质，在高温下，这种物质主要发生的物态变化是，先______再_______，这两个物态变化过程都要______热（选填“吸”或“放”），以防船体温度过高。",
+    "options": [],
+    "answer": "汽化；液化；熔化；汽化；吸",
+    "explanation": "【详解】（1）高温火焰给导流槽的水加热，液态的水吸热变为气态水蒸气，这个物态变化是汽化；\n高温水蒸气上升后遇到周围温度较低的空气，放热变成肉眼可见的小水珠，也就是我们看到的“白气”，这个过程是液化。\n（2）飞船返回时和大气摩擦产生极高温度，船体的特殊固体物质首先在高温下由固态变为液态，发生熔化；之后液态的物质继续吸热变为气态，发生汽化。这两个过程持续吸收船体的热量，就能避免船体温度过高，保护飞船安全。",
+    "diagram": "<img alt=\"原题图\" height=\"163.0\" src=\"thermal-source-assets/aed8f2f539c38ac4b770.png\" style=\"max-width:100%;height:auto\" width=\"114.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "15",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "汽化；液化；熔化；汽化；吸",
+        "汽化 液化 熔化 汽化 吸",
+        "汽化，液化，熔化，汽化，吸",
+        "汽化;液化;熔化;汽化;吸"
+      ]
+    },
+    "signature": "7a0bb0cb785d933b5f48d30e5d087aa2df731794a99768000b9358c23f983d92"
+  },
+  {
+    "id": "jnhthermal-169816-16",
+    "sourceId": "169816-16",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-evaporation",
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "level": "advanced",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "近几年夏天，西安气温最高可达到38℃左右。开空调、往室内地面上洒水、打开窗户通风、尽量穿短衣短裤等避暑措施纷纷登场。这些措施为什么可以使人感觉到凉爽？小林查阅资料后得知，这些措施与蒸发现象有关，于是小林同学准备了滴管、水、玻璃片和酒精灯等器材，探究蒸发快慢与哪些因素有关。\n\n(1)如图1中甲、乙，小林用滴管把质量相等的两滴水分别滴在两块玻璃片上，并将其中一滴水摊开，把它们放在室内同一位置，观察蒸发情况，这是探究蒸发的快慢与________的关系。\n(2)通过图1中________和________的对比，可以探究蒸发的快慢与液体的温度的关系。以上探究过程采用了________法。\n(3)通过图1中丙、丁的对比，________（选填“可以”或“不可以”）探究蒸发快慢与液体表面上方的空气流动的速度是否有关，原因是________。\n(4)在一些洗手间装有热风干手器，洗手后用它可以很快把伸开的手烘干，如图2所示，利用了下列哪几种方法加快水的蒸发________（选填序号）。\n①提高液体的温度\n②增大液体的表面积\n③加快液体表面空气流动速度",
+    "options": [],
+    "answer": "(1)液体表面积\n(2)     甲     丙     控制变量\n(3)     不可以     没有控制液体的温度相同\n(4)①②③",
+    "explanation": "【详解】（1）把质量相等的两滴水分别滴在两块玻璃片上，并将其中一滴水摊开，把它们放在室内同一位置，保证了温度和空气流速相同，只有液体表面积不同，所以这是探究蒸发快慢与液体表面积的关系；\n（2）通过图1中甲、丙两图的对比，控制液体的表面积、液体表面空气流速相同，可以探究蒸发的快慢与液体的温度的关系；影响蒸发快慢的因素有液体的温度、液体的表面积、液体表面空气流速等，在进行探究时，要运用控制变量法，每次只控制与其中一个量的关系；\n（3）根据丙、丁两图的对比，不可以探究蒸发快慢与液体表面上方的空气流动的速度是否有关，不符合控制变量法，因为没有控制液体的温度相同；\n（4）热风干手器吹出的空气温度高，提高了水的温度，可使手上水蒸发加快；②把手伸开，吹出的风也会使液体在空气中的表面积增大，可使手上水分蒸发加快；③吹出的风使手表面空气流动速度加快，可使手上水蒸发加快。故选①②③。",
+    "diagram": "<img alt=\"原题图\" height=\"143.0\" src=\"thermal-source-assets/bf71d368c3cb8912bfa9.png\" style=\"max-width:100%;height:auto\" width=\"531.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "16",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "36b43f8188c3a5f0a80b9613483bc778b3238976ae8ae044af141ca1a61bbcc8"
+  },
+  {
+    "id": "jnhthermal-169816-17",
+    "sourceId": "169816-17",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-liquid",
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "level": "improved",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "(1)如图在注射器中吸入少量的液态乙醚，用橡皮帽把注射器的小孔堵住，__________（选填“拉动活塞”或“推动活塞”），液态乙醚会消失，接下来活塞向相反的方向运动，会看到注射器中又出现了液态乙醚，这表明用__________的方法可以使气体液化。\n\n(2)小明为了验证液化放热设计了如图所示实验装置，在烧瓶中倒入适量的水，在两个相同的试管中装入水，且水量_____，水的初温_____。加热烧瓶，将瓶中沸腾时产生的水蒸气直接通入甲试管中，水蒸气在其中几乎全部液化，待甲试管中的水面上升一段高度后，停止通入水蒸气，测出此时甲试管中水的温度为\\(t_{ 1 }\\)，将烧瓶内的开水直接通入乙试管中直至与甲试管中水面_____，摇匀后测出乙试管中水温为\\(t_{ 2 }\\)，若\\(t_{ 1 }\\)_____\\(t_{ 2 }\\)（选填“>”、“<”或“=”），则说明水蒸气液化放热。",
+    "options": [],
+    "answer": "(1)     拉动活塞     压缩体积    (2)     相等     相同     相平     >",
+    "explanation": "【详解】（1）[1]拉动活塞时，注射器内部空间变大、气压减小，液态乙醚会汽化成气态，所以“液态乙醚消失”。\n[2]活塞反向推动时，注射器内空间变小、气压增大，气态乙醚通过压缩体积的方法液化，重新变成液态，所以注射器中又出现液态乙醚。\n（2）[1][2]两个试管中装入的水量相等、水的初温相同，是为了控制“初始水量、初始温度”这两个变量，避免其影响最终的温度对比结果。\n[3]将烧瓶内的开水通入乙试管，直到乙试管的水面与甲试管的水面相平，目的是保证最终甲、乙试管内的水量相同。甲试管的水量增加是因为水蒸气液化成水，乙试管通入开水补充水量，确保水量一致。\n[4]甲试管中，水蒸气液化时会放出热量，这些热量被试管内的水吸收，所以甲试管的水温\\(t_{ 1 }\\)会高于乙试管的水温\\(t_{ 2 }\\)，以此证明“液化放热”，所以选填“>”。",
+    "diagram": "<img alt=\"原题图\" height=\"72.0\" src=\"thermal-source-assets/61b84447774bb9acda08.png\" style=\"max-width:100%;height:auto\" width=\"138.0\"/><img alt=\"原题图\" height=\"177.0\" src=\"thermal-source-assets/247862c7cae26d941757.png\" style=\"max-width:100%;height:auto\" width=\"176.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "17",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "b40a12f42d4b836d4eef11e120b6e1ff0ddca4ec2a7b5c1e6bf40a9ae8408a9f"
+  },
+  {
+    "id": "jnhthermal-169816-18",
+    "sourceId": "169816-18",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-boiling",
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "level": "advanced",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "小李用图甲所示装置探究“水在沸腾前后温度变化的特点”，正确实验并采集数据后，绘制出如图乙所示的图像。\n\n（1）实验中除了图甲中器材，还需要的测量工具是______。分析图乙可知：水在沸腾过程中，温度______；\n（2）上表所示是水银和酒精在一个标准大气压下的熔点和沸点信息，则本实验中可选用的是______（选填“水银”或“酒精”）温度计；\n（3）图甲实验，水沸腾时壶口附近会出现“白气”；夏天，打开冰箱时箱门附近也会出现“白气”。关于上述两种情境中“白气”的形成过程，下列说法正确的是______；\nA. “白气”都是小水滴\nB. 壶口附近的“白气”是壶内冒出的水蒸气液化形成\nC. 冰箱门附近的“白气”是冰箱内出来的水蒸气液化形成\nD. 壶口附近a位置处出现的“白气”比稍远处b位置的浓\n（4）实验发现玻璃片下表面出现水珠且玻璃片非常烫，小李据此现象得出“水蒸气液化会放热”这一结论．你认为小李的分析推理过程是否合理并简述理由：______；\n（5）对水加热一段时间后，为了缩短加热时间，小李将水壶中的水倒掉一部分后继续加热，直至水沸腾。关于整个实验过程中水的温度随时间的变化情况，下列描述合理的是______。\nA. 　B. \nC. 　D.",
+    "options": [],
+    "answer": "（1）    ①. 停表    ②. 不变    \n（2）水银    （3）AB    \n（4）不合理，因为还有热传递现象    \n（5）D",
+    "explanation": "【解析】\n【小问1详解】\n[1]探究“水在沸腾前后温度变化的特点”需要的测量工具是温度计和停表，图中已有温度计，故还需要停表。\n[2]由图乙可知，水在沸腾过程中，吸收热量，温度保持不变。\n【小问2详解】\n一个标准大气压下，水的沸点是100℃，而酒精的沸点低于100℃，所以本实验应该用水银温度计。\n【小问3详解】\nA. “白气”是水蒸气遇冷液化成的小水滴，故A正确；\nB. 壶口附近的“白气”是壶内冒出的水蒸气遇冷液化形成的小水滴，故B正确；\nC. 冰箱门附近的“白气”是空气中的水蒸气遇冷液化成的小水滴，故C错误；\nD. 水蒸气和周围温差越大越容易发生液化，壶口附近a位置处出现的“白气”比稍远处b位置的淡，因为a点的温度高，与水蒸气温差小，不易液化，故D错误。\n故选AB。\n【小问4详解】\n实验发现玻璃片下表面出现水珠且玻璃片非常烫，除了水蒸气液化放热的原因之外，还有可能是高温水蒸气把热量传给玻璃片引起的温度升高，所以小李据此现象得出“水蒸气液化会放热”这一结论不合理。\n【小问5详解】\n对水加热一段时间后，水还没有沸腾，为了缩短加热时间，小李将水壶中的水倒掉一部分，倒水过程中水的温度会下降一点，继续加热，直至水沸腾，这时水的质量减少，所以水的温度比之前升高的快。故D符合题意，ABC不符合题意。\n故选D。",
+    "diagram": "<img src=\"thermal-source-assets/layout-891b8c425bad53c101b0.png\" width=\"437\" height=\"999\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "18",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "dfe9e3e9c8e276bc7f93c7fa3e31d6232eaccbb8d882fb5ff71c0f4d16f3a6b1"
+  },
+  {
+    "id": "jnhthermal-169816-19",
+    "sourceId": "169816-19",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-cooling",
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "level": "advanced",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "小红采用图甲实验装置探究冰的熔化特点\n\n(1)图乙中温度计示数为________℃，它对应甲图中的温度计________（①/②）。\n(2)在图丙中________时间内，试管中的冰处于熔化状态，由________可知此过程中试管内物质在吸热。\n(3)曲线A逐渐趋于平缓，是由于试管内、外物质的温度差________所致。\n(4)分析表明，冰属于________（晶体/非晶体）。",
+    "options": [],
+    "answer": "(1)     -4     ①\n(2)     \\(t_{ 1 }  ～t_{ 2 }\\)     保温杯中的水温一直降低/图线A持续下降\n(3)变小\n(4)晶体",
+    "explanation": "【详解】（1）图乙温度计分度值为1℃，液柱在 0℃下方第4格，示数为-4℃；\n①是测试管内碎冰温度，②测温水温度，此低温对应试管内温度计①。\n（2）冰熔化时温度保持0℃不变，对应图像\\(t_{ 1 }  ～t_{ 2 }\\)；\n判断吸热依据：保温杯中的水温一直降低，说明试管中的冰在吸收热量。\n（3）温水不断放热降温，试管内物质不断吸热升温，内外温度差变小，热传递速度变慢，温水降温速度放缓，曲线趋于平缓。\n（4）冰熔化过程中温度保持不变，有固定熔点，属于晶体。",
+    "diagram": "<img alt=\"原题图\" height=\"175.0\" src=\"thermal-source-assets/8d14caf552dd4aa0a325.png\" style=\"max-width:100%;height:auto\" width=\"448.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "八上物理第四章《物态变化》综合测试卷",
+      "url": "https://www.szzx100.cn/Item/169816.aspx",
+      "documentId": "169816",
+      "questionNumber": "19",
+      "documentUrl": "thermal-source-documents/169816.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "b3eaeaf71ac393de9a18c4dc25fe97b0a3dddfce275ac3b4a2cf473d902bc6f9"
+  },
+  {
+    "id": "jnhthermal-169813-1",
+    "sourceId": "169813-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "下列估测符合实际的是（　　）",
+    "options": [
+      "洗澡水的温度约70℃",
+      "沸水的温度一定是100℃",
+      "正常人的体温约37℃",
+      "尤溪夏季的最高温度约50℃"
+    ],
+    "answer": 2,
+    "explanation": "【解答】解：A、洗澡水的温度约40℃，故A错误；\nB、液体的沸点与气压有关，标准大气压下沸水的温度为100℃，并非一定是100℃，故B错误；\nC、正常人的体温约37℃，变化幅度不大，故C正确；\nD、尤溪位于我国福建省，属于东南沿海地区，夏季的最高气温一般远低于50℃，故D错误。\n故选：C。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "1",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "1895c762e344c3b76a787ffe05234e777ed6d6c10dba4bd28d019071a7c4e038"
+  },
+  {
+    "id": "jnhthermal-169813-2",
+    "sourceId": "169813-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "物理课上，同学们练习用温度计测量某种液体的温度，以下是四位同学的操作示意图，其中正确的是（　　）",
+    "options": [
+      "（见图A）",
+      "（见图B）",
+      "（见图C）",
+      "（见图D）"
+    ],
+    "answer": 2,
+    "explanation": "【解答】解：A、温度计的玻璃泡触及容器壁，故A错误；\nB、读数时视线没有温度计的液柱上表面持平，故B错误；\nC、温度计的玻璃泡浸入被测液体且读数时视线温度计的液柱上表面持平，故C正确；\nD、温度计的玻璃泡没有浸入被测液体，故D错误；\n故选：C。",
+    "diagram": "<img src=\"thermal-source-assets/layout-0c8063622b994e9e8503.png\" width=\"141\" height=\"671\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "2",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "d38a81fe76f78ff054541d9d2503ddd7e70069b87160cfb73dceacc2e9ef8f74"
+  },
+  {
+    "id": "jnhthermal-169813-3",
+    "sourceId": "169813-3",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "生活中给物体消毒的方法很多，如高温消毒，酒精消毒等。体温计使用后也要进行消毒，下列给体温计消毒的方法可行的是（　　）",
+    "options": [
+      "放入沸水中煮",
+      "放入温水中泡",
+      "用酒精棉花擦洗",
+      "在酒精灯上烧"
+    ],
+    "answer": 2,
+    "explanation": "【解答】解：A、体温计的量程为35℃～42℃，故体温计所能测量的最高温度低于沸水温度，故A错误。\nB、温水没有消毒作用，故B错误。\nC、酒精有消毒作用，故C正确。\nD、体温计所能测量的最高温度低于酒精灯火焰的温度，故D错误。\n故选：C。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "3",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。移除“病毒细胞脱水”错误生物学表述，保留原消毒方法选择。"
+    },
+    "signature": "fb9872a79d7e525a66d422cab56c411309a5b187cb2cbcf0028c4b5ef93e00d1"
+  },
+  {
+    "id": "jnhthermal-169813-4",
+    "sourceId": "169813-4",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "小明观察了妈妈在厨房烹饪的过程，对下列现象解释搭配错误的是（　　）",
+    "options": [
+      "冰箱冷冻室形成“白霜”——凝固——放热",
+      "冻肉解冻过程——熔化——吸热",
+      "煮肉时锅上方产生“白气”——液化——放热",
+      "水盆里残留的水变干——汽化——吸热"
+    ],
+    "answer": 0,
+    "explanation": "【解答】解：A．冰箱冷冻室的“白霜”是气态水蒸气直接变为固态小冰晶形成的，该物态变化是凝华，凝华放热，故A错误；\nB．冻肉解冻是固态冰变为液态水的过程，属于熔化，熔化过程吸热，故B正确；\nC．煮肉时锅上方的“白气”是气态水蒸气遇冷液化形成的液态小水滴，液化过程放热，故C正确；\nD．水盆里残留的水变干是液态水变为气态水蒸气的过程，属于汽化，汽化过程吸热，故D正确。\n故选：A。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "4",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "2946e852af0c112a6b905e2c18468f8fa000119bdf08beadec5c5b9e50005075"
+  },
+  {
+    "id": "jnhthermal-169813-6",
+    "sourceId": "169813-6",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "以下描述中“变多”“变少”的过程，吸热的是（　　）",
+    "options": [
+      "①③",
+      "①④",
+      "②③",
+      "②④"
+    ],
+    "answer": 3,
+    "explanation": "【解答】解：①塑料片下的水是水蒸气的液化现象，液化放热；\n②烧杯内的冰变小，是冰的熔化现象，熔化过程吸热；\n③推动活塞乙醚变多，是气体乙醚的液化现象，液化放热；\n④碘经加热变为气态，总过程吸热。直接用火焰加热不能排除先熔化再汽化，不能仅凭紫色气体认定只发生升华。\n吸热的是②④，故ABC错误，D正确。\n故选：D。",
+    "diagram": "<img alt=\"原题图\" height=\"219.07\" src=\"thermal-source-assets/682a1345ec30a657ebf2.png\" style=\"max-width:100%;height:auto\" width=\"567.2\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "6",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。直接火焰加热碘不能作为只发生升华的证据；不改变吸热选项结论，修订解析。"
+    },
+    "signature": "2fd4d787c0c3ecd35bd07451179cc072dba2bbeedae55ab6b624ca73002d5872"
+  },
+  {
+    "id": "jnhthermal-169813-7",
+    "sourceId": "169813-7",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-liquid",
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "水的物态变化使自然界有了雨、露、雾、霜、雪等千姿百态的奇观。关于图中水的物态变化，下列说法正确的是（　　）",
+    "options": [
+      "图甲中，小草上露的形成是熔化现象",
+      "图乙中，树叶上霜的形成是凝固现象",
+      "图丙中，河面上冰的形成是凝华现象",
+      "图丁中，群山间雾的形成是液化现象"
+    ],
+    "answer": 3,
+    "explanation": "【解答】解：A、图甲中，小草上露是空气中水蒸气遇冷形成的小水珠，属于液化现象，故A错误；\nB、图乙中，树叶上霜是空气中水蒸气遇冷形成的小冰晶，属于凝华现象，故B错误；\nC、图丙中，河面上冰的形成是凝固现象，故C错误；\nD、图丁中，群山间雾的形成是水蒸气液化的结果，属于液化现象，故D正确。\n故选：D。",
+    "diagram": "<img alt=\"原题图\" height=\"120.73\" src=\"thermal-source-assets/953032d0cd8295427f0a.png\" style=\"max-width:100%;height:auto\" width=\"445.93\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "7",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "85431e04084ed1b3945d5df89cf18aa601a79ad8ae09c3ba2ceaec92afd6a791"
+  },
+  {
+    "id": "jnhthermal-169813-8",
+    "sourceId": "169813-8",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "辽宁冬季特色美食“冻梨”在食用前，需放入冷水中解冻（俗称“缓”）。过一会儿，冻梨表面会结出一层硬邦邦的薄冰，如图。这层薄冰形成所发生的物态变化是（　　）",
+    "options": [
+      "熔化",
+      "凝固",
+      "液化",
+      "凝华"
+    ],
+    "answer": 1,
+    "explanation": "【解答】解：在冷水中解冻时冻梨表面会结一层冰，水结冰是由液态变成固态，属于凝固现象，故B符合题意，ACD不符合题意。",
+    "diagram": "<img alt=\"原题图\" height=\"100.0\" src=\"thermal-source-assets/4181c8dc7e41847da16e.png\" style=\"max-width:100%;height:auto\" width=\"105.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "8",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "fd1de1d94e1cb8a6a57b85173749f434704d98fe56dd378dee19b60c8436d8a9"
+  },
+  {
+    "id": "jnhthermal-169813-9",
+    "sourceId": "169813-9",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "自然界中的水通过吸热、放热在固态、液态、气态之间转化，形成了雾、雨、雪、露、霜、雾凇等自然现象，如图所示是水的三态变化图，下列说法中正确的是（　　）",
+    "options": [
+      "冰雪消融是丙到乙的过程",
+      "露珠消失是丙到甲的过程",
+      "雾的形成是丙到甲的过程",
+      "霜的形成是乙到丙的过程"
+    ],
+    "answer": 0,
+    "explanation": "【解答】解：由题图可知，物质由甲—乙—丙，都是放热，则甲是气态、乙是液态、丙是固态。\nA．冰雪消融是固态熔化为液态的过程，熔化吸热，是丙到乙的过程，故A正确；\nB．露珠消失是液态露珠汽化为水蒸气，汽化吸热，是乙到甲的过程，故B错误；\nC．雾是由水蒸气遇冷液化成的小水滴，液化放热，是甲到乙的过程，故C错误；\nD．雾凇是水蒸气直接凝华成小冰晶，凝华放热，是甲到丙的过程，故D错误。\n故选：A。",
+    "diagram": "<img alt=\"原题图\" height=\"101.4\" src=\"thermal-source-assets/a4d0940927fb9bd7bbcc.png\" style=\"max-width:100%;height:auto\" width=\"147.2\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "9",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "ff074ae5321ec844fa8e0aac9162b522fa4c3e2004f1a75e8e1e08b96f8f0c30"
+  },
+  {
+    "id": "jnhthermal-169813-10",
+    "sourceId": "169813-10",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如下表中列出了标准大气压下部分物质的熔点，据此分析得出下列结论，其中正确的是（　　）",
+    "options": [
+      "水银温度计可以测量零下50℃的低温",
+      "在1083℃下，铜可能为液态，也可能为固态",
+      "金块掉进铁水中不会熔化",
+      "﹣260℃的氢是液态"
+    ],
+    "answer": 1,
+    "explanation": "【解答】解：（1）熔点为晶体从固态变为液态时候的温度，温度低于熔点为固态，高于熔点为液态，等于熔点可能为固态、液态或者固液共存态；\n（2）A、温度计的工作原理为液体的热胀冷缩，零下40℃的低温下水银为固态，水银温度计不能使用，故A错误；\nB、在1083℃下，铜可能为液态，也可能为固态，故B正确；\nC、铁水的温度高于金块的熔点，所以掉进会熔化，故C错误；\nD、﹣260℃低于固态氢的熔点，此时氢为固态，故D错误；\n故选：B。",
+    "diagram": "<img src=\"thermal-source-assets/layout-c00d8c4656f8e44276d8.png\" width=\"490\" height=\"137\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "10",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "c3bd1eb9e9f973154416652c21d2c4e70192a04268b94585cb1af5b626a5a692"
+  },
+  {
+    "id": "jnhthermal-169813-11",
+    "sourceId": "169813-11",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-liquid",
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示为一款智能浴室镜。除雾功能打开，当传感器检测到空气的温度和湿度上升较快时，控制单元会自动打开镜面内的加热装置，防止镜面生雾或进行除雾。下列说法中正确的是（　　）",
+    "options": [
+      "镜面温度若始终高于室温，就不易生雾",
+      "镜面上的雾，是空气中的水蒸气汽化形成的",
+      "加热镜面除雾时，镜面上的雾滴发生液化现象",
+      "除雾功能关闭时，用干冷毛巾擦去雾滴可以持续防止镜面上雾的再生"
+    ],
+    "answer": 0,
+    "explanation": "【解答】解：A、镜面温度始终高于室温时，空气中的水蒸气遇到温度较高的镜面，不易达到露点温度，从而不易凝结成小水滴，也就不易生雾，故A正确。\nB、镜面上的雾是空气中的水蒸气遇冷液化形成的小水滴，而不是汽化形成的，汽化是液态变为气态的过程，故B错误。\nC、加热镜面除雾时，镜面上的雾滴会吸收热量，由液态变为气态，发生汽化现象，而不是液化现象，故C错误。\nD、除雾功能关闭时，用干冷毛巾擦去雾滴，由于毛巾是冷的，且擦完后镜面温度仍然较低，周围空气中的水蒸气还是会在镜面上遇冷液化形成雾，不能持续防止镜面上雾的再生，故D错误。\n故选：A。",
+    "diagram": "<img alt=\"原题图\" height=\"139.47\" src=\"thermal-source-assets/54d0c6da5e931e08bd38.png\" style=\"max-width:100%;height:auto\" width=\"144.93\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "11",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "2935d1ed933ebe02a32195514595817d8d486d95894074d9591769cbfb63c8c7"
+  },
+  {
+    "id": "jnhthermal-169813-12",
+    "sourceId": "169813-12",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-cooling",
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示的是甲、乙两物质熔化时温度随时间变化的图像，下列说法中错误的是（　　）",
+    "options": [
+      "甲是晶体，乙是非晶体",
+      "甲在第6min时处于固液共存的状态",
+      "在第4min到第8min内，甲没有吸热，乙继续吸热",
+      "甲的熔点是48℃，乙没有固定的熔点"
+    ],
+    "answer": 2,
+    "explanation": "【解答】解：A．晶体有一定的熔点，非晶体没有，由图象可知，甲物质熔化过程中，吸收热量，温度不变，是晶体，乙物质熔化过程中，吸收热量，温度升高，是非晶体，故A正确；\nB．甲物质从第4分钟开始熔化，第8分钟熔化结束，第6min时甲物质处于固液共存状态，故B正确；\nC．在第4min到第8min内，甲乙物质都吸收热量，故C错误；\nD．甲物质从第4分钟开始熔化，第8分钟熔化结束，对应的熔化温度是48℃，熔点是48℃，乙物质是非晶体，没有固定的熔点，故D正确。\n故选：C。",
+    "diagram": "<img alt=\"原题图\" height=\"148.73\" src=\"thermal-source-assets/cf2c331a9abd4cc5fda9.png\" style=\"max-width:100%;height:auto\" width=\"141.4\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "12",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "47d8194345046eb99e1a6f5ccde3273a599e26e20336d60c3583f540ef2060a6"
+  },
+  {
+    "id": "jnhthermal-169813-13",
+    "sourceId": "169813-13",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "如图所示的体温计是根据液体的_________ 规律制成的；在“探究水在沸腾前后温度变化的特点”实验中_______ （选“能”或“不能”）用该体温计测量温度。",
+    "options": [],
+    "answer": "热胀冷缩；不能",
+    "explanation": "【解答】解：液体温度计是利用液体的热胀冷缩规律制成的；因体温计量程为35℃～42℃，水沸腾时温度约为100℃，远超出该测量范围，故不能用该体温计测量。\n故答案为：热胀冷缩；不能。",
+    "diagram": "<img alt=\"原题图\" height=\"23.0\" src=\"thermal-source-assets/b7466ec0c97635c874b3.png\" style=\"max-width:100%;height:auto\" width=\"331.2\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "13",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "热胀冷缩；不能",
+        "热胀冷缩 不能",
+        "热胀冷缩，不能",
+        "热胀冷缩;不能"
+      ]
+    },
+    "signature": "e50c59ef8846a27c04c8ed58c9fe5fdd54d4ce2ba550ef43ecdc253e74b26c45"
+  },
+  {
+    "id": "jnhthermal-169813-14",
+    "sourceId": "169813-14",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-liquid",
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "level": "basic",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "发生火灾时，使用如图所示的液态二氧化碳灭火器。这种灭火器是在常温下用 _________ 的办法使二氧化碳气体液化装入钢瓶里的。使用时需要注意手先放到钢瓶的木柄上，然后再打开螺帽，否则会因液态二氧化碳在 _______ （填物态变化名称）时要 _______ （选填“吸收”或“放出”）大量的热而对使用者造成伤害。",
+    "options": [],
+    "answer": "压缩体积；汽化；吸收",
+    "explanation": "【解答】灭火器是在常温下用压缩体积的办法使二氧化碳气体液化装入钢瓶里的；液态二氧化碳在常温下会迅速汽化，因此使用时需要注意手先放到钢瓶的木柄上，然后再打开螺帽，否则会因液态二氧化碳汽化时要吸收大量的热而对使用者造成伤害.\n故答案为：压缩体积；汽化；吸收。",
+    "diagram": "<img alt=\"原题图\" height=\"124.0\" src=\"thermal-source-assets/8cec44cb8dbddede3bfa.png\" style=\"max-width:100%;height:auto\" width=\"144.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "14",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "压缩体积；汽化；吸收",
+        "压缩体积 汽化 吸收",
+        "压缩体积，汽化，吸收",
+        "压缩体积;汽化;吸收"
+      ]
+    },
+    "signature": "55041ca4ea47cfc2fc41765fcf19b3d7185085cff661f06f3a060a4d0ed035f3"
+  },
+  {
+    "id": "jnhthermal-169813-15",
+    "sourceId": "169813-15",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "如图所示，在甲、乙两个相同杯子中分别放入适量的冰块和干冰块。放置一段时间后，发现杯内物块均变小。甲杯内有液体出现，外壁有小水珠生成；乙杯内仍然是干燥的，外壁有一层薄霜生成。甲杯内物态变化需要 _______ （选填“吸收”或“放出”）热量，乙杯外发生的物态变化是 _______ 。",
+    "options": [],
+    "answer": "吸收；凝华",
+    "explanation": "【解答】解：甲杯内冰块熔化为水，此过程中需要吸收热量；乙杯外壁的薄霜是水蒸气遇冷凝华形成的小冰晶，此过程放出热量。\n故答案为：吸收；凝华。",
+    "diagram": "<img alt=\"原题图\" height=\"109.73\" src=\"thermal-source-assets/1be7efa8ec73a562305a.png\" style=\"max-width:100%;height:auto\" width=\"145.6\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "15",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "吸收；凝华",
+        "吸收 凝华",
+        "吸收，凝华",
+        "吸收;凝华"
+      ]
+    },
+    "signature": "3854d4fceb1d3f82440a054c1c1c15f45019059a6bfe8b314f7dfbe7e396360b"
+  },
+  {
+    "id": "jnhthermal-169813-16",
+    "sourceId": "169813-16",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "“冻干草莓”是工人把含有大量水分的新鲜草莓温度降到﹣18℃以下，使草莓的水分_______ （填物态变化名称），再将其放置在温度低于0℃的环境中实现脱水，此时，发生的物态变化是_______ ，使新鲜草莓变成了几乎不含水分的草莓干。",
+    "options": [],
+    "answer": "凝固；升华",
+    "explanation": "【解答】解：把含有大量水分的新鲜草莓温度降到﹣18℃以下，使草莓的水分由液态变为固态的小冰晶，这是凝固现象。再将其放置在温度低于0℃的环境中实现脱水，是冰直接变成水蒸气，发生的物态变化是升华。\n故答案为：凝固；升华。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "16",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "凝固；升华",
+        "凝固 升华",
+        "凝固，升华",
+        "凝固;升华"
+      ]
+    },
+    "signature": "0bd9cb03acf20f2ead9ba5bd534663c71b626f6e408547428bf5f8ed4c3be14c"
+  },
+  {
+    "id": "jnhthermal-169813-17",
+    "sourceId": "169813-17",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "北方寒冷的冬天，居民楼的玻璃窗上会结“冰花”，“冰花”是水蒸气 _______ （填物态变化的名称）生成的，出现在玻璃窗的 _____ 表面（选填“内”或“外”），此时小芳拿起湿抹布去擦时，抹布却粘在了玻璃上，这是因为发生了 _______ （填物态变化的名称）现象。",
+    "options": [],
+    "answer": "凝华；内；凝固",
+    "explanation": "【解答】解：冰花是室内较温暖的水蒸气遇到温度很低的玻璃，发生了凝华现象，从而形成固态的冰花；且出现在玻璃的内表面，因为室内气温较高，水蒸气才会遇冷凝华；湿抹布上有较多的水，当水遇到温度很低的玻璃时，水遇冷发生了凝固现象，使抹布与玻璃粘在一起。\n故答案为：凝华、内、凝固。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "17",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "凝华；内；凝固",
+        "凝华 内 凝固",
+        "凝华，内，凝固",
+        "凝华;内;凝固"
+      ]
+    },
+    "signature": "d92f7c4e91d5da208897b507b782a2c0e216efb285b03c710649b29f85f62002"
+  },
+  {
+    "id": "jnhthermal-169813-18",
+    "sourceId": "169813-18",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "有一支刻度均匀，但实际测量不准确的温度计，把它放在冰水混合物中，示数是4℃，把它放在1个标准大气压下的沸水中，示数是94℃，把它放在某液体中，示数是22℃。则该液体的实际温度是_______ ℃，当把该温度计放在某一温度下，发现它的示数准确，则此时温度计的示数为_______ ℃。",
+    "options": [],
+    "answer": "20；40",
+    "explanation": "【解答】解：温度计一个小格表示的温度等于：\\(\\frac{100℃}{94-4}=\\frac{10}{9}\\)℃；\n用它测得某液体的温度为22℃时，液体的实际温度：\\(\\frac{10}{9}\\)℃×（22﹣4）+0℃＝20℃；\n当把该温度计放入某一温度下时，设温度计的示数为t℃（示数＝实际温度），则有t\\(=\\frac{10}{9}\\)℃×（t﹣4），解得t＝40℃。\n故答案为：20；40。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "18",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "20；40",
+        "20 40",
+        "20，40",
+        "20;40"
+      ]
+    },
+    "signature": "3e74401dee4e8e7479f2b894856460a4f5632a5d1cb59f16e1fe670eb83b9b4b"
+  },
+  {
+    "id": "jnhthermal-169813-19",
+    "sourceId": "169813-19",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-liquid",
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "小明洗澡时，发现浴室里充满“白气”，洗完澡后发现A、B两根水管，水管A上布满水珠，水管B上完全见不到水珠，如图所示。通过小明的发现，请你判断A、B两根水管中 _____ 是热水管；你的理由是：____________________ 。",
+    "options": [],
+    "answer": "B；水蒸气遇到冷的水管液化成小水珠附在水管上",
+    "explanation": "【解答】解：从图示可知，A水管上有很多水珠，是因为空气中热的水蒸气遇到冷的水管A，液化成小水珠附着在A管上，故A是冷水管；而水蒸气遇到热的水管不会液化，故完全见不到水珠的水管B是热水管。\n故答案为：B；水蒸气遇到冷的水管液化成小水珠附在水管上。",
+    "diagram": "<img alt=\"原题图\" height=\"102.0\" src=\"thermal-source-assets/83263f9a5c679334d741.png\" style=\"max-width:100%;height:auto\" width=\"160.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "19",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "B；水蒸气遇到冷的水管液化成小水珠附在水管上",
+        "B 水蒸气遇到冷的水管液化成小水珠附在水管上",
+        "B，水蒸气遇到冷的水管液化成小水珠附在水管上",
+        "B;水蒸气遇到冷的水管液化成小水珠附在水管上"
+      ]
+    },
+    "signature": "0c4d707580c4b3a9a6bef10b4192042c8891dd66cec67251465f30cfd3fe63b2"
+  },
+  {
+    "id": "jnhthermal-169813-21",
+    "sourceId": "169813-21",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "improved",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "在科技创新节期间，同学们展示自制简易温度计。\n\n（1）如图甲是甲组同学自制的简易温度计，在玻璃瓶内装满煤油，煤油里滴几滴红墨水这是为了 ____________________ ，用打孔的橡皮塞封住瓶口后插入透明细吸管并密封完好。按摄氏温标的方法标注刻度，就制成了一个简易温度计。\n①图乙、丙是小组同学标刻度的过程：在充分接触足够长时间后，液面a处应标注 _____ ℃，液面b处应标注 _______ ℃；\n②对于这样的温度计，为了让其测温更加准确，你的改进措施是 ____________________ 。\n（2）图丁是乙组同学设计的温度计：A为玻璃瓶，B为吸管，且穿过软木塞与A相连，装置不漏气，管下端插入水槽C中，使管内外水面有一高度差h。此温度计的测温物质是 _____________ ；当外界环境温度升高时，此温度计的h将 _______ 。",
+    "options": [],
+    "answer": "（1）增加可视度便于观察液柱的高度的变化（或便于观察）；①0；50；②换内径更细的吸管（或换容积更大的玻璃瓶）；（2）玻璃瓶A内的空气；下降。",
+    "explanation": "【解答】解：（1）有色液体便于观察液面位置，因此煤油里滴几滴红墨水是为了增加可视度便于观察液柱的高度的变化（或便于观察）；\n①已知在标准大气压下，冰水混合物的温度规定为0℃，放在50℃的恒温水中，此时显示的温度是50℃，可以判断出a处煤油液面所处的位置为0℃，b处为50℃；\n②对于这样的温度计，要提高准确程度，要热胀冷缩体积明显，瓶子要大，液体多，同时液面升降明显，吸管直径小，相同体积的变化，高度变化明显，因而须换内径更细的吸管或换容积更大的玻璃瓶；\n（2）此温度计的测温物质是：玻璃瓶A内的空气；此温度是伽利略气体温度计，当外界气温升高的时候，烧瓶内的气体膨胀，由于密闭，所以压强增大，管内的水柱下降，所以当外界环境温度升高时，此温度计的h将下降。\n故答案为：（1）增加可视度便于观察液柱的高度的变化（或便于观察）；①0；50；②换内径更细的吸管（或换容积更大的玻璃瓶）；（2）玻璃瓶A内的空气；下降。",
+    "diagram": "<img alt=\"原题图\" height=\"176.27\" src=\"thermal-source-assets/5e92b814e36044a5c5e8.png\" style=\"max-width:100%;height:auto\" width=\"355.47\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "21",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "e395ae3107782c7ec3a4a7a4c8f8cd574247fb9930f1e733fbb18b6de70f787f"
+  },
+  {
+    "id": "jnhthermal-169813-22",
+    "sourceId": "169813-22",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-evaporation",
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "level": "advanced",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "小尧注意到广东“回南天”时衣服很难晒干，他猜想，液体蒸发的快慢可能与空气湿度有关。于是他设计并进行了如下实验：\n①在密闭的房间内，用智能加湿器调节房间内的空气湿度到一定数值；\n②用10g室温的水将一张面积为200cm^{2}棉质毛巾全部浸湿，然后完全展开，用细绳和吸管将其悬挂在电子秤下端，如图所示，稳定后记录电子秤的示数为m_{1}，1h后，再次记录电子秤的示数为m_{2}；\n③改变房间内的空气湿度，换用规格相同的棉质毛巾，重复以上步骤，多次实验并记录数据，如表所示（实验过程中，房间内温度及空气流动变化忽略不计）。\n（1）小尧每次实验都将湿毛巾完全展开，是为了 _______ （选填“加快”或“减慢”）蒸发速度；\n（2）根据表格数据计算：房间内的湿度为70%时，实验1h，蒸发掉的水的质量为 ________ g，单位时间内单位面积上蒸发水的质量称为“蒸发速度”，则在空气湿度为70%的实验中，蒸发速度为 _________ g/（cm^{2}•h）；\n（3）由实验可知：当其他条件相同时，空气湿度越大，水蒸发得越 _____ （选填“快”或“慢”）；\n（4）请你根据生活经验提出液体蒸发快慢还可能与 __________________ 有关；\n（5）要解决广东“回南天”衣服难晒干问题，可采取的办法是 ____________________ 。",
+    "options": [],
+    "answer": "（1）加快；（2）4.0；0.02；（3）慢；（4）温度（或液面上方空气流速）；（5）开启空调除湿（或开启除湿机、吹风等合理即可）。",
+    "explanation": "【解答】解：（1）将湿毛巾完全展开，增大液体的表面积，是为了加快蒸发速度。\n（2）湿度70%时，蒸发掉水的质量：Δm＝m_{1}﹣m_{2}＝11.8g﹣7.8g＝4.0g，蒸发速度：\\(蒸发速度=\\frac{Δm}{S⋅t}=\\frac{4.0g}{200{cm}^{2}\\times 1h}=0.02\\)。\n（3）观察表格，空气湿度越大，相同时间蒸发掉水的质量越小，说明其他条件相同时，空气湿度越大，水蒸发得越慢。\n（4）液体蒸发快慢还可能与温度（或液面上方空气流速）有关。\n（5）回南天空气湿度大，衣服难晒干，可采取的办法：关闭门窗，开启除湿机（或开风扇吹风、开启空调除湿模式）。\n故答案为：（1）加快；（2）4.0；0.02；（3）慢；（4）温度（或液面上方空气流速）；（5）开启空调除湿（或开启除湿机、吹风等合理即可）。",
+    "diagram": "<img src=\"thermal-source-assets/layout-49349ab538a98d022e2b.png\" width=\"338\" height=\"320\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "22",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "dfd198bd6225863032519624e2855b37ab0211bdabf4b879013366b3a53acb11"
+  },
+  {
+    "id": "jnhthermal-169813-23",
+    "sourceId": "169813-23",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "advanced",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "小丽和小敏对“除雪”展开项目探究。\n\n（1）探究撒盐除雪的原理。\n①如图甲，正确组装实验器材。某时刻温度计的示数如图乙，为_______ ℃；\n②图丙是根据实验数据绘制的熔化图像，分析图像可知，冰属于_______ （“晶体”、“非晶体”）；\n③图丙是换用相同质量的淡盐水和浓盐水制成的碎冰，用相同热源再次进行实验并绘制了熔化图像。分析可知，向冰雪路面撒盐，冰的熔点会_______ ，便于除雪。\n（2）如图丁，将装有冰水混合物的试管放入正在熔化的盐冰水混合物中，试管内的冰将_______ （选填“变多”、“变少”或“不变”）。\n（3）他们在甲图基础上撤去试管，进一步研究水沸腾实验。烧杯内的水中形成大量的气泡不断上升、变大，到水面破裂开来，里面的水蒸气散发到空气中，这说明水_______ （“已经”、“还未”）沸腾。\n（4）这样加热几分钟后，根据小丽和小敏的实验数据，得到如图所示水的温度随时间变化图象。分析图像可知：\n\n①在沸腾时，不断吸热，温度_________ ；\n②小丽所用水的质量_______ 小敏所用水的质量。",
+    "options": [],
+    "answer": "（1）﹣3；晶体；降低；\n（2）变多；\n（3）已经；\n（4）保持不变；小于。",
+    "explanation": "【解答】解：（1）观察图乙的温度计，分度值为1℃，因此示数为﹣3℃。\n从图丙的纯冰熔化图像可以看出，冰在熔化过程中存在一段温度保持不变的阶段，有固定的熔点，符合晶体的特征，因此冰属于晶体。\n对比纯冰、淡盐水冰、浓盐水冰的熔化图像，纯冰熔点为0℃，淡盐水冰熔点低于0℃，浓盐水冰熔点更低，说明向冰雪撒盐后，冰的熔点会降低，让冰可以在低于0℃的环境下熔化，便于除雪。\n（2）盐冰水混合物熔化时温度低于0℃；试管内冰水混合物温度是0℃，试管里的水会向外放热凝固，所以试管内的冰将变多。\n（3）水沸腾的典型现象就是水中形成大量气泡，不断上升、变大，到水面破裂，水蒸气散发到空气中，因此该现象说明水已经沸腾。\n（4）水沸腾的特点是持续吸热，但温度保持不变。\n小丽的水升温更快，相同热源，相同时间吸收的热量相同，升温快的质量小，所以小丽所用水的质量小于小敏所用水的质量。\n故答案为：（1）﹣3；晶体；降低；\n（2）变多；\n（3）已经；\n（4）保持不变；小于。",
+    "diagram": "<img alt=\"原题图\" height=\"190.73\" src=\"thermal-source-assets/a98873c01ff0e0232617.png\" style=\"max-width:100%;height:auto\" width=\"525.0\"/><img alt=\"原题图\" height=\"119.0\" src=\"thermal-source-assets/6afcf6f9389ed1724c23.png\" style=\"max-width:100%;height:auto\" width=\"184.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "第四章 物态变化（单元基础卷）",
+      "url": "https://www.szzx100.cn/Item/169813.aspx",
+      "documentId": "169813",
+      "questionNumber": "23",
+      "documentUrl": "thermal-source-documents/169813.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "a21f7e32b92250991a9134758bc81e0d09dcb309d06c82bead8576e01f4b5997"
+  },
+  {
+    "id": "jnhthermal-156940-1",
+    "sourceId": "156940-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "下列说法正确的是（　　）",
+    "options": [
+      "0℃的冰比0℃的水冷",
+      "洗热水澡时，洗澡水的适宜温度约40℃",
+      "正常情况下，人的体温约为35℃",
+      "﹣6℃读作“摄氏零下6度”"
+    ],
+    "answer": 1,
+    "explanation": "【解析】解：\nA、0℃的冰和水，状态虽然不同，但温度相同，所以冷热程度相同，故A错误；\nB、正常情况下，人的体温在37℃左右，洗澡水的适宜温度略高人的体温，约40℃，故B正确；\nC、正常情况下，人的体温在37℃左右，变化幅度很小，故C错误；\nD、﹣6℃读作“零下6摄氏度”，或“负6摄氏度”，故D错误。\n故选：B。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "1",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "9d93c306e2b5247ff4bf75ff63aab9da546b4d25d14a13dd54d91ee1d7515445"
+  },
+  {
+    "id": "jnhthermal-156940-2",
+    "sourceId": "156940-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "关于温度计使用时的正确放法，图中表示正确的是（　　）",
+    "options": [
+      "（见图A）",
+      "（见图B）",
+      "（见图C）",
+      "（见图D）"
+    ],
+    "answer": 3,
+    "explanation": "【解析】解：AB．温度计的玻璃泡碰到了烧杯底、侧壁，故AB错误；\nC．温度计的玻璃泡没在浸没在液体中，故C错误；\nD．温度计的玻璃泡浸没在液体中，且没有碰到烧杯底和侧壁，故D正确。\n故选：D。",
+    "diagram": "<img src=\"thermal-source-assets/layout-56ab8f444fa4ed7d4573.png\" width=\"94\" height=\"601\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "2",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "8b8def1117d79cbc137a7c7dbbb4ac0f696db3f4a7ccf40157f44709651e6e92"
+  },
+  {
+    "id": "jnhthermal-156940-3",
+    "sourceId": "156940-3",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "下列对物质的状态描述正确的是（　　）",
+    "options": [
+      "农家厨房烟囱冒出的“炊烟”是气态",
+      "夏天，饮料里冒的气泡为液态",
+      "空中弥漫的“雾气”是液态",
+      "烧开水时冒出的“白气”是气态"
+    ],
+    "answer": 2,
+    "explanation": "【解析】解：A．“炊烟”是固态的小颗粒，故A错误；\nB．夏天，饮料里冒的气泡内含的是二氧化碳等气体，故B错误；\nC．“雾气”是空气中的水蒸气遇冷液化形成的小水滴聚合而成，故C正确；\nD．“白气”是壶内逸出的高温水蒸气遇冷液化形成的小水滴聚合而成，故D错误。\n故选：C。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "3",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "beed8c0716f51334c457f38e62eb36180188f6518f723c73e33e60c47cc0ced2"
+  },
+  {
+    "id": "jnhthermal-156940-4",
+    "sourceId": "156940-4",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示的四个物态变化的实例中，属于凝华的是（　　）",
+    "options": [
+      "冰雪遇暖消融（见图A）",
+      "露珠逐渐消失（见图B）",
+      "电熨斗冒出白雾（见图C）",
+      "树枝上形成“雾凇”（见图D）"
+    ],
+    "answer": 3,
+    "explanation": "【解析】解：A、冰雪消融是固态冰变为液态水的熔化现象，故A不符合题意。\nB、露珠逐渐消失，是液态变为气态，是汽化现象，故B不符合题意。\nC、白雾是水蒸气遇冷液化形成的小水滴，故C不符合题意。\nD、“雾凇”是空气中的水蒸气直接变为固态的凝华现象，故D符合题意。\n故选：D。",
+    "diagram": "<img src=\"thermal-source-assets/layout-3476559e1047ab11b5dc.png\" width=\"182\" height=\"574\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "4",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "4841735212ffcbce3e52a980322f7d0d9774548904c860a15ee816dd6685d3d3"
+  },
+  {
+    "id": "jnhthermal-156940-5",
+    "sourceId": "156940-5",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-evaporation",
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "下列现象对应的物态变化过程属于汽化的是（　　）",
+    "options": [
+      "春天，河中的冰雪消融",
+      "夏天，清晨的迷雾消散",
+      "秋天，晶莹的露珠形成",
+      "冬天，冰冻的衣服晾干"
+    ],
+    "answer": 1,
+    "explanation": "【解析】解：A、冰雪消融，是固态变为液态，是熔化现象，故A不符合题意；\nB、清晨的迷雾消散，是液态变为气态，是汽化现象，故B符合题意；\nC、晶莹的露珠形成，是气态变为液态，是液化现象，故C不符合题意；\nD、冰冻的衣服晾干，是固态变为气态，是升华现象，故D不符合题意。\n故选：B。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "5",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "afca75ea5b1920c26ce837f4ce7f8b9c82d225fd06e40a52da0471f789b9a34f"
+  },
+  {
+    "id": "jnhthermal-156940-6",
+    "sourceId": "156940-6",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-boiling",
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示，烧瓶中的水加热沸腾后，停止加热水不再沸腾。此时，将烧瓶倒置，将冷水浇在烧瓶底部，烧瓶中的水会重新沸腾，这是因为（　　）",
+    "options": [
+      "冷水放热，对烧瓶中的水重新进行加热",
+      "烧瓶内气压降低，使得水的沸点降低",
+      "烧瓶内气压升高，使得水的沸点升高",
+      "烧瓶内水的汽化方式由沸腾变为蒸发"
+    ],
+    "answer": 1,
+    "explanation": "【解析】解：撤掉酒精灯，发现烧瓶中的水会停止沸腾，这说明水的沸腾需要吸收热量；当向瓶底浇冷水时，瓶内气体温度突然降低，气压减小，瓶内液面上方气压减小，导致沸点降低，所以水重新沸腾起来。\n故选：B。",
+    "diagram": "<img alt=\"原题图\" height=\"92.0\" src=\"thermal-source-assets/babd56e2c4dbae0931b2.png\" style=\"max-width:100%;height:auto\" width=\"122.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "6",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "036938bf1689f6ffe62e031a0d49de9da3d92f2c822330dc33800cef49053842"
+  },
+  {
+    "id": "jnhthermal-156940-7",
+    "sourceId": "156940-7",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-liquid",
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "诗词是中华优秀传统文化中的重要组成部分。下列唐诗中所描述的自然现象（各项指定字分别为“冰、雾、霜、雪”），属于液化形成的是（　　）",
+    "options": [
+      "雪消冰又释，景和风复暄",
+      "香雾云鬟湿，清辉玉臂寒",
+      "鸡声茅店月，人迹板桥霜",
+      "孤舟蓑笠翁，独钓寒江雪"
+    ],
+    "answer": 1,
+    "explanation": "A项加点字为“冰”，冰的形成是水凝固；B项“雾”由水蒸气遇冷液化形成；C项“霜”和D项“雪”由水蒸气凝华形成。因此选B。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "7",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。核对原Word w:em标记，指定字分别为冰、雾、霜、雪；原答案B保留，明确各项分析对象。"
+    },
+    "signature": "1adf174411782511a2330eabf77385ccd644b0bfed3bc49e856f5f7d1e8271f0"
+  },
+  {
+    "id": "jnhthermal-156940-8",
+    "sourceId": "156940-8",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-boiling",
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "有关厨房里的物理现象，下列说法正确的是（　　）",
+    "options": [
+      "液化石油气是用降温的办法把石油气液化装在钢罐里",
+      "烧水做饭时，开水引起的烫伤往往比水蒸气烫伤更严重",
+      "用高压锅更容易把食物煮熟是利用了液体沸点随气压增大而降低的原理",
+      "食物油炸比水煮熟得更快，是由于油的沸点比水的沸点高"
+    ],
+    "answer": 3,
+    "explanation": "【解析】解：\nA、液化石油气就是利用压缩体积的办法使气体液化的，液化可以大大的减少体积，可以节省空间，故A错误；\nB、100℃的水蒸气遇到相对温度比较低的人体，就会液化，液化要放出大量的热，所以100℃的水蒸气烫伤更厉害，故B错误；\nC、使用高压锅更容易把食物煮熟是利用了液体沸点随气压增大而升高的原理，故C错误；\nD、油炸食品比水煮熟得更快，是由于油的沸点比水的沸点高，故D正确。\n故选：D。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "8",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "f2d4893b242dd2b78e17361d6d9d1e9d138749281c0680bd8e07bb93abb1bc64"
+  },
+  {
+    "id": "jnhthermal-156940-9",
+    "sourceId": "156940-9",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "如图所示，四个节气对应的物态变化吸热的是（　　）",
+    "options": [
+      "惊蛰冰化水（见图A）",
+      "立秋露珠形（见图B）",
+      "立冬霜来降（见图C）",
+      "大寒挂雾凇（见图D）"
+    ],
+    "answer": 0,
+    "explanation": "【解析】解：A．冰化成水，属于熔化现象，需要吸热，故A符合题意；\nB．露是空气中的水蒸气遇冷液化形成的小水滴，需要放热，故B不符合题意；\nC．霜是空气中的水蒸气凝华形成的固态小冰晶，需要放热，故C不符合题意；\nD．“雾凇”是固态小冰晶，是水蒸气凝华形成的，属需要放热，故D不符合题意。\n故选：A。",
+    "diagram": "<img src=\"thermal-source-assets/layout-030d2637a932293ee203.png\" width=\"182\" height=\"615\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "9",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "2812bf869b76b6110d92d0f15b4bdef4fee64d3ce7160d32f7251e05920d962d"
+  },
+  {
+    "id": "jnhthermal-156940-10",
+    "sourceId": "156940-10",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "下列各组物质中，全部属于晶体的是（　　）",
+    "options": [
+      "海波、石英、玻璃",
+      "食盐、萘、沥青",
+      "海波、铁、水晶",
+      "松香、玻璃、石蜡"
+    ],
+    "answer": 2,
+    "explanation": "【解析】解：固体分晶体和非晶体两类，晶体有固定的熔点，非晶体没有固定的熔点。在本题中，属于晶体的是：海波、石英、萘、铁、水晶，它们都有固定的熔点；松香、玻璃、石蜡、沥青没有固定的熔点，是非晶体。\n故选：C。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "10",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "27b399f64c6752404e94aaa1adc5d047e8e017f7ece1ff3fe87364103d8f4bdc"
+  },
+  {
+    "id": "jnhthermal-156940-11",
+    "sourceId": "156940-11",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "将不同金属在同一容器中加热，让它们熔化并混合，冷凝后可以得到合金，这是制取合金的一种方法。如表提供了几种金属的熔点和沸点数据，则下列合金中，不能用该方法制取的是（　　）",
+    "options": [
+      "铝镁合金",
+      "镁铁合金",
+      "铁铜合金",
+      "铜铝合金"
+    ],
+    "answer": 1,
+    "explanation": "【解析】解：A．由镁的熔点649℃，沸点1090℃，铝的熔点为660℃，沸点2467℃，则温度高于660℃而低于1090℃时，金属不会汽化，可利用此法制取铝镁合金，故A错误；\nB．由铁的熔点为1535℃，镁的熔点和沸点分别为649℃、1090℃，显然铁熔化时镁已经汽化，所以不可采用此法制取镁铁合金，故B正确；\nC．由铁的熔点为1535℃，沸点2750℃，铜的熔点为1083℃，沸点2567℃，则温度高于1535℃而低于2567℃时，金属不会汽化，可制取铜铁合金，故C错误；\nD．由铜的熔点为1083℃，沸点2567℃，铝的熔点为660℃，沸点2467℃，则温度高于1083℃而低于2467℃时，金属不会汽化，所以可利用此法制取铝铜合金，故D错误。\n故选：B。",
+    "diagram": "<img src=\"thermal-source-assets/layout-5682e99a2114bd8d77cd.png\" width=\"329\" height=\"180\" alt=\"原题表格与配图\">",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "11",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "7d37e49beb30f2549a646dae2751f3ea409b87cda9b730b9ee18cc1e5bd9a5f5"
+  },
+  {
+    "id": "jnhthermal-156940-12",
+    "sourceId": "156940-12",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "在标准气压下，把10g、﹣2℃的冰放入200g、0℃的水中（不考虑环境温度），过一段时间后，下列说法正确的是（　　）",
+    "options": [
+      "冰、水的多少不变",
+      "有少量冰化成水",
+      "有少量水结成冰",
+      "冰水的温度不变"
+    ],
+    "answer": 2,
+    "explanation": "【解析】解：在标准气压下，水的凝固点是0℃，把10g、﹣2℃的冰放入200g、0℃的水中，此时水已经达到了凝固点，又因为冰的温度低于水的温度，有温度差，所以水会放出热量，凝固成冰；\n因为冰的质量较少，所以只会有少量的水结冰，当冰和水的温度相同，都达到0℃时，不考虑环境温度，冰水保持平衡，水不会结冰，冰不会熔化。\n故选：C。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "12",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "84174d8276bc9fd6bf2081bbb80cbb81f0b014c8082a13e820124051d4c0fed9"
+  },
+  {
+    "id": "jnhthermal-156940-13",
+    "sourceId": "156940-13",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "improved",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "一种合金魔术道具，久握在34℃的手中不熔化，放在60℃的水中会熔化，则该合金的熔点可能是（　　）",
+    "options": [
+      "16℃",
+      "30℃",
+      "47℃",
+      "70℃"
+    ],
+    "answer": 2,
+    "explanation": "【解析】解：将合金魔术道具，久握在34℃的手中不熔化，放在60℃的水中会熔化，说明该合金的熔点满足大于34℃，且小于60℃，故ABD选项错误，C选项正确。\n故选：C。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "13",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "046d2b3b11615bd99351b7035a779f89264516600ae570a34815b67e688f0ea7"
+  },
+  {
+    "id": "jnhthermal-156940-15",
+    "sourceId": "156940-15",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "basic",
+    "type": "choice",
+    "originalType": "choice",
+    "prompt": "首届“节水中国行”城市主题宣传活动于2024年3月在陕西西安举办。水资源是人类永恒的话题，下列有关水循环的说法正确的是（　　）",
+    "options": [
+      "水的循环中，小冰晶在降落过程中遇到热气流会熔化成雨滴",
+      "水的循环离不开太阳，整个过程是一个吸热的过程",
+      "水循环过程中水量不会减少，因此不必担心缺水问题",
+      "水的循环中，经历了3种状态，伴随着3种物态变化"
+    ],
+    "answer": 0,
+    "explanation": "【解析】解：A、水的循环中，小冰晶在降落过程中遇到热气流吸热会使冰晶熔化，形成雨滴，故A正确；\nBD、自然界水循环过程中，包括地表的水汽化成水蒸气、冰升华成水蒸气、或冰熔化成水后再汽化成水蒸气，这些都需要吸热；同时还存在的物态变化有：空中的水蒸气液化成水、水蒸气凝华成冰晶、或者水蒸气液化成水再凝固成冰晶，这些都需要放热，因此，整个自然界的水循环经历了三种状态，伴随着六种物态变化，故BD错误；\nC、水循环过程中水量不会减少，但是有些水在循环过程中会被污染，会出现缺水的现象，所以一定要节约用水，故C错误。\n故选：A。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 2,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "15",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "9b0b7c004da2d7db107d73724446efbaa207fb3c41d74c8df02e8720260d60b2"
+  },
+  {
+    "id": "jnhthermal-156940-16",
+    "sourceId": "156940-16",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "basic",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "物理学中，把物体的　       　 叫做温度；常用温度计上的单位符号　   　 表示采用的是摄氏温标，在标准气压下把　        　  的温度规定为0度，在标准气压下把　     　 的温度为100度。",
+    "options": [],
+    "answer": "冷热程度；℃；冰水混合物；沸水",
+    "explanation": "【解析】解：\n温度是表示物体冷热程度的物理量，物理学中，把物体的冷热程度叫做温度；\n温度计上的符号℃表示采用的是摄氏温度，是把一标准大气压下冰水混合物的温度规定为0度，沸水的温度规定为100度，在0﹣100度之间等分100等份，每一份为1℃。\n故答案为：冷热程度；℃；冰水混合物；沸水。",
+    "diagram": "",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "16",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "冷热程度；℃；冰水混合物；沸水",
+        "冷热程度 ℃ 冰水混合物 沸水",
+        "冷热程度，℃，冰水混合物，沸水",
+        "冷热程度;℃;冰水混合物;沸水"
+      ]
+    },
+    "signature": "349a75abdb1b67c323ee9adde7ff963cb1b5bca62e292b6701ef4afb81a8c1a8"
+  },
+  {
+    "id": "jnhthermal-156940-17",
+    "sourceId": "156940-17",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "如图是一支体温计，若此体温计未甩过，就用来测量体温为36.8℃和38.5℃的两个人的体温，测量结果分别为 　       　 ℃和 　       　 ℃。",
+    "options": [],
+    "answer": "37.8；38.5",
+    "explanation": "【解析】解：体温计的分度值为0.1℃，故示数为37.8℃；\n根据体温计的特点，使用前用力甩一下玻璃泡上方的水银才能回到玻璃泡中，没有甩的体温计的读数是37.8℃，没有甩直接用来测量人的体温，若体温高于37.8℃，体温计中的水银会上升，测量是比较准确的；若体温低于37.8℃，体温计中的水银不会下降，依然显示的是37.8℃。所以体温是36.8℃的人测量的结果是37.8℃，体温是38.5℃的人测量的结果是38.5℃。\n故答案为：37.8；38.5。",
+    "diagram": "<img alt=\"原题图\" height=\"34.0\" src=\"thermal-source-assets/3c7c0aff8da4664b2651.png\" style=\"max-width:100%;height:auto\" width=\"470.67\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "17",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "37.8；38.5",
+        "37.8 38.5",
+        "37.8，38.5",
+        "37.8;38.5"
+      ]
+    },
+    "signature": "3b36054a1ba4bc169e1a8205e962e16d0b229a621bb9ad3951e9ecf0008a5157"
+  },
+  {
+    "id": "jnhthermal-156940-18",
+    "sourceId": "156940-18",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "basic",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "如图表示某晶体的物态变化过程，请你分析箭头A表示的物态变化是 　     　 ，箭头C表示的物态变化是 　     　 ，箭头F表示的物态变化是 　     　 。",
+    "options": [],
+    "answer": "凝华；汽化；升华",
+    "explanation": "【解析】解：箭头A表示的是气态直接变成固态，属于凝华，箭头C表示的是从液态变成气态，属于汽化；箭头F表示的是从固态不经过液态而直接变成气态，属于升华。\n故答案为：凝华；汽化；升华。",
+    "diagram": "<img alt=\"原题图\" height=\"120.67\" src=\"thermal-source-assets/bd1cda4cd618f3d1c427.png\" style=\"max-width:100%;height:auto\" width=\"190.67\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "18",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "凝华；汽化；升华",
+        "凝华 汽化 升华",
+        "凝华，汽化，升华",
+        "凝华;汽化;升华"
+      ]
+    },
+    "signature": "d4d5c429ea3272e6d0045052f748355b6a87a9a2225743d2f6ecf50652cd0469"
+  },
+  {
+    "id": "jnhthermal-156940-19",
+    "sourceId": "156940-19",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "如图所示为同学们利用玻璃小药瓶、透明玻璃管、红墨水等器材制作的简易温度计。为了提高该温度计的精确度，可以换用内径更 　   　 的玻璃管（填“粗”或“细”）；如果将玻璃小药瓶放到热水中，玻璃管中的液柱会 　     　 （上升/下降），实际使用的温度计不用水作测温液体的原因之一，是水在 　   　 ℃时会凝固。",
+    "options": [],
+    "answer": "细；上升；0",
+    "explanation": "【解析】解：我们常用的温度计是液体温度计，液体受热以后，体积膨胀，液柱会沿着细玻璃管上升；液体遇冷以后，体积缩小，液柱会沿着细玻璃管下降，液柱的高低变化与温度有关，我们就是以此来测量温度的，所以液体温度计就是根据液体热胀冷缩的原理制成的；玻璃泡中的液体升高相同的温度t，体积膨胀相同ΔV，如果管内径s越细，上升的高度h\\(=\\frac{ΔV}{S}\\)越多，越容易观察，即越灵敏；水的凝固点是0℃。\n故答案为：细；上升；0。",
+    "diagram": "<img alt=\"原题图\" height=\"122.0\" src=\"thermal-source-assets/d3a79fe375e3667b92a7.png\" style=\"max-width:100%;height:auto\" width=\"52.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "19",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "细；上升；0",
+        "细 上升 0",
+        "细，上升，0",
+        "细;上升;0"
+      ]
+    },
+    "signature": "190fac10fab25afbb196b07c1de51f6b0307b690eba557921c60a90f9748c087"
+  },
+  {
+    "id": "jnhthermal-156940-20",
+    "sourceId": "156940-20",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-boiling",
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "用纸锅也能将水烧开。如图所示的纸锅，盛放一定量的水后，放在酒精灯上加热，一段时间，水沸腾了，但纸锅却并没有被点着。这是因为水加热到沸点后，需要　     　 （选填“吸收”或“放出”）大量的热量，温度　     　 （选填“上升”、“下降”或“不变”）。使盛水的纸锅的温度因为　     　 （选填“低于”或“高于”）着火点而不会燃烧。",
+    "options": [],
+    "answer": "吸收；不变；低于",
+    "explanation": "【解析】解：\n纸的燃点大约是180℃左右，而水在100℃时沸腾，且沸腾后温度保持不变，当纸盒里面装了水，用火焰加热纸杯底部时，纸盒吸热升温，并迅速把热量传递给水，当纸盒里的水吸热升温至沸点时，水开始沸腾；这时，继续加热纸盒，水温却不再升高，纸盒的温度也不再升高，就不会达到纸的着火点。所以，只要纸盒中有水，纸就不能达到燃点而燃烧。\n故答案为：吸收；不变；低于。",
+    "diagram": "<img alt=\"原题图\" height=\"70.67\" src=\"thermal-source-assets/66e0d468c4f01a488979.png\" style=\"max-width:100%;height:auto\" width=\"128.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "20",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "吸收；不变；低于",
+        "吸收 不变 低于",
+        "吸收，不变，低于",
+        "吸收;不变;低于"
+      ]
+    },
+    "signature": "675f085f3ea09c81a748dbbe59a1727c5e801945c83de8cf64148f9f131807f2"
+  },
+  {
+    "id": "jnhthermal-156940-21",
+    "sourceId": "156940-21",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-evaporation",
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "有一种能反映空气中水蒸气含量（空气湿度）的装置，叫作干湿球温度计，如图所示，它是由甲、乙两支相同的温度计并列组成的，其中乙的玻璃泡上包着湿棉纱布，甲是干燥的，我们发现 　   　 （选填“甲”或“乙”）温度计的示数要低一些，这是因为水蒸发时要 　     　 ；在一定温度下，空气湿度越大，两支温度计的示数差别越 　   　 （选填“大”或“小”）。",
+    "options": [],
+    "answer": "乙；吸热；小",
+    "explanation": "【解析】解：水的蒸发是汽化现象，需要吸热，所以乙的温度计的示数要低一些。\n在一定温度下，空气湿度越大，液体蒸发越慢，温度降低越小，故两支温度计的示数差别越小。\n故答案为：乙；吸热；小。",
+    "diagram": "<img alt=\"原题图\" height=\"228.0\" src=\"thermal-source-assets/768eef0546758a1faddc.png\" style=\"max-width:100%;height:auto\" width=\"204.67\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "21",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "乙；吸热；小",
+        "乙 吸热 小",
+        "乙，吸热，小",
+        "乙;吸热;小"
+      ]
+    },
+    "signature": "c1068904c5f8115ef13beb01baff9edb00916524247b00383a887799d8ab8802"
+  },
+  {
+    "id": "jnhthermal-156940-23",
+    "sourceId": "156940-23",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-sublimation",
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "小明在观察“碘锤”中的物态变化之前，查阅资料得知：酒精灯外焰的温度约为800℃。碘的熔点为113.7℃。采用图中的两种方式加热，图甲的碘颗粒吸热会 　     　 （填物态变化名称，下同），图乙中的碘颗粒吸热除了发生图甲中的物态变化外，还可能会 　     　 ；图甲中用水浴法加热的目的是使物体 　       　 。（选填“受热均匀”或“控制温度”）",
+    "options": [],
+    "answer": "升华；熔化；控制温度",
+    "explanation": "【解析】解：酒精灯外焰的温度约为800℃。碘的熔点为113.7℃。采用图甲中的加热方式时，水的温度达到100℃就会沸腾，温度不再上升，故这种加热方式中，碘吸热就只会发生升华现象；采用图乙中的加热方式时，碘不仅会升华还会熔化，故图甲中用水浴法加热的目的是控制温度；\n故答案为：升华；熔化；控制温度。",
+    "diagram": "<img alt=\"原题图\" height=\"147.33\" src=\"thermal-source-assets/5135844f8175439dc01f.png\" style=\"max-width:100%;height:auto\" width=\"168.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "23",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "升华；熔化；控制温度",
+        "升华 熔化 控制温度",
+        "升华，熔化，控制温度",
+        "升华;熔化;控制温度"
+      ]
+    },
+    "signature": "aea684d368eec8f72b28fb278f06fd1ee16925e1120fce6d0f45e872571b0943"
+  },
+  {
+    "id": "jnhthermal-156940-24",
+    "sourceId": "156940-24",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "improved",
+    "type": "fill",
+    "originalType": "fill",
+    "prompt": "固态、液态和气态是物质常见的三种状态，某物质通过放热、吸热在甲、乙、丙三种物态之间转化，如图，　   　 （选填“甲”、“乙”或“丙”）为气态，由丙到甲是 　     　 过程（填物态变化的名称）。",
+    "options": [],
+    "answer": "丙；液化",
+    "explanation": "【解析】解：由图知，丙到甲放热，甲到乙放热，所以丙为气态，甲为液态，则乙为固态；\n由丙到甲是气态变成液态的过程，所以是液化。\n故答案为：丙；液化。",
+    "diagram": "<img alt=\"原题图\" height=\"116.0\" src=\"thermal-source-assets/03bd0f390f1c3fb98230.png\" style=\"max-width:100%;height:auto\" width=\"152.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 4,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "24",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "丙；液化",
+        "丙 液化",
+        "丙，液化",
+        "丙;液化"
+      ]
+    },
+    "signature": "4303057b35f6dccb11041f192089769578e67875d2a98d0c2ab4b9dcfc5e8c7e"
+  },
+  {
+    "id": "jnhthermal-156940-25",
+    "sourceId": "156940-25",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "improved",
+    "type": "solution",
+    "originalType": "drawing",
+    "prompt": "按要求完成下列作图\n（1）请在图中两支温度计上用笔线分别画出温度计内液面的位置并将液柱涂黑。\n\n（2）如图所示，在常温环境中的甲、乙两烧杯内分别放入一些冰块和适量沸水，均用玻璃片盖住烧杯。一会儿，两烧杯上的玻璃片在不同表面附着了大量小水珠。请用“〇”表示小水珠，分别在两玻璃片上画出其表面附着的小水珠。（画在每片玻璃上的水珠一不少于5个〇）\n\n（3）在室温20℃的房间内，将一温度计的玻璃泡上面包着少量的酒精棉，请在图中画出温度计的示数变化的大致图像。",
+    "options": [],
+    "answer": "（1）第一支液柱画至7℃，第二支液柱画至-3℃。（2）甲杯水珠在玻璃片上表面，乙杯在下表面。（3）温度从20℃下降，酒精蒸发完后回升至20℃。",
+    "explanation": "（1）第一支液柱画至7℃，第二支液柱画至-3℃。（2）甲杯水珠在玻璃片上表面，乙杯在下表面。（3）温度从20℃下降，酒精蒸发完后回升至20℃。\n酒精蒸发吸热，使温度计示数降低；蒸发结束后与室内空气发生热传递，示数回到室温。水蒸气在较冷的一侧液化形成水珠。",
+    "diagram": "<img alt=\"原题图\" height=\"122.67\" src=\"thermal-source-assets/1debd8189607c24061b0.png\" style=\"max-width:100%;height:auto\" width=\"132.0\"/><img alt=\"原题图\" height=\"106.0\" src=\"thermal-source-assets/ad91b76906440dd853fa.png\" style=\"max-width:100%;height:auto\" width=\"239.33\"/><img alt=\"原题图\" height=\"176.0\" src=\"thermal-source-assets/c237513ee98bf7626808.png\" style=\"max-width:100%;height:auto\" width=\"168.0\"/>",
+    "explanationDiagram": "<img src=\"thermal-source-assets/layout-ae5df993e5a486af3854.png\" width=\"289\" height=\"1532\" alt=\"原题表格与配图\">",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "25",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "11ab85de804c25314026224f199a4855d46f21e51f1fe57d2f90deb6bc1cce7b"
+  },
+  {
+    "id": "jnhthermal-156940-26",
+    "sourceId": "156940-26",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-temperature",
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "level": "improved",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "小范同学用煤油温度计测水温，请回答以下问题：\n（1）该温度计的工作原理是 　          　 。\n（2）测量过程中，温度计的示数如图所示，其读数是 　     　 ℃。\n（3）小范发现，在同一个实验室里测量从同一个热水壶里倒出的热水的温度时，不同的小组得到的实验结果都不太一样。原因可能是多方面的，小范突发奇想，有没有可能是温度计不准确呢？她查阅了一些资料，并且按照如下方法校验煤油温度计：\nⅠ．检查温度计的玻璃部分是否有破损、刻度是否清晰；\nⅡ．用一个大烧杯盛放适量冰块，让它自然熔化，形成冰水混合物；\nⅢ．将待校验的温度计的玻璃泡完全浸没在标准大气压下冰水混合物中，读出此时示数为2℃；\nⅣ．取另一个大烧杯盛放适量水，用酒精灯加热至沸腾；\nV．将待校验的温度计的玻璃泡完全浸没在沸水中，读出此时示数为98℃。\n若用该温度计测量实际温度为50℃的物体时，该温度计的示数为 　     　 ℃；若测量某未知温度的物体时，示数为26℃，则该物体的实际温度为 　     　 ℃。",
+    "options": [],
+    "answer": "（1）液体的热胀冷缩；（2）25；（3）50；25。",
+    "explanation": "【解析】解：（1）温度计的工作原理是液体的热胀冷缩；\n（2）由图可知，温度计的分度值为1℃，越往上温度计上所标数值越大，故为零上，故温度计的示数为25℃；\n（3）标准大气压下冰水混合物的温度为0℃，沸水的温度为100℃，由步骤C可知，温度计的玻璃泡完全浸没在冰水混合物中时，示数为2℃，由步骤E可知，温度计的玻璃泡完全浸没在沸水中，示数为98℃，则温度计一个小格表示的实际温度为：\n\\(\\frac{100}{98-2}℃=\\frac{100}{96}℃\\) \n当实际温度50℃时，该温度计的示数为：\\(t=\\frac{50}{\\frac{100}{96}}℃+2℃=50℃\\)；\n[2]当温度计示数为26℃时，实际温度为：\\(t'=(26-2)\\times \\frac{100}{96}℃=25℃\\)。\n故答案为：（1）液体的热胀冷缩；（2）25；（3）50；25。",
+    "diagram": "<img alt=\"原题图\" height=\"138.0\" src=\"thermal-source-assets/445bb101ca96ea353c08.png\" style=\"max-width:100%;height:auto\" width=\"62.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "26",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "a116e42e21556b8f4ef04fdf4b510246a6b7a598382426a686a8cbb3bde00936"
+  },
+  {
+    "id": "jnhthermal-156940-28",
+    "sourceId": "156940-28",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-evaporation",
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "level": "advanced",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "【探究名称】液体蒸发快慢是否与液体的多少有关。\n【问题】小刚在物理课上学习了液体蒸发快慢与液体 　     　 、液体表面积和液体表面上方气体流动速度三个因素有关。他还想知道液体蒸发快慢是否与液体的多少有关，于是进行了如下探究。\n【证据】（1）如图所示，用滴管在两块 　     　 （选填“相同”或“不同”）的玻璃板上分别滴上一滴和两滴水，观察水蒸发的快慢。\n（2）一段时间后，小刚发现甲玻璃板上的水滴先蒸发完。\n【解释】根据以上实验现象，小刚得出结论：水蒸发快慢与水的多少 　     　 （选填“有关”或“无关”），水的量越少蒸发越 　   　 。\n【交流】（1）你认为小刚得出的这个结论是 　      　 （选填“正确”或“不正确”）的，原因是没有控制水的 　      　 相同。\n（2）请根据你的生活经验另提出一个液体蒸发快慢与哪种因素有关的猜想：液体蒸发快慢可能与 　        　 有关。",
+    "options": [],
+    "answer": "【问题】温度；\n【证据】（1）相同；\n【解释】（1）有关；快；\n【交流】不正确；表面积；（2）液体的种类。",
+    "explanation": "【解析】解：影响蒸发快慢的因素有：液体温度的高低、液体表面积的大小、液体上方空气流动的速度。\n（1）探究与液体质量是否有关，必须改变液体的质量，其他因素必须相同，故用滴管在两块相同的玻璃板上分别滴上一滴和两滴水，观察水蒸发的快慢。\n（2）一段时间后，小刚发现甲玻璃板上的水滴先蒸发完。\n【解释】根据以上实验现象，质量不同，蒸发的快慢不同，小刚得出结论：水蒸发快慢与水的质量有关，水的质量越小蒸发越快。\n【交流】\n（1）小刚得出的这个结论不正确，原因是没有控制水的表面积相同，且不能通过蒸发完显示蒸发的快慢。\n（2）根据酒精容器蒸发，可以提出的猜想：液体蒸发快慢可能与液体的种类有关。\n故答案为：【问题】温度；\n【证据】（1）相同；\n【解释】（1）有关；快；\n【交流】不正确；表面积；（2）液体的种类。",
+    "diagram": "<img alt=\"原题图\" height=\"70.67\" src=\"thermal-source-assets/0b0b3f0c8b154c3b9e86.png\" style=\"max-width:100%;height:auto\" width=\"164.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "28",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "160866e1bdba2d1a9be8f2e235f3f10c9ad98bf7c34a79a213cc56e84a606b08"
+  },
+  {
+    "id": "jnhthermal-156940-29",
+    "sourceId": "156940-29",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-melting",
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "level": "improved",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "某兴趣小组，设计了甲、乙两种装置来“探究冰熔化时温度的变化规律”。\n\n（1）应选用 　   　 （选填“甲”或“乙”）装置来进行实验，实验过程中选用 　      　 （选填“大冰块”或者“碎冰块”）效果更好。\n（2）选定好实验装置后，组装实验器材时应该按照 　       　 （选填“自上而下”或“自下而上”）的顺序进行。\n（3）实验中需要用到的测量工具除了温度计还需要的是 　     　 。\n（4）如图丙所示，是根据实验数据作出的冰在加热时温度随时间变化的图象，分析图象可知冰是 　     　 （选填“晶体”或“非晶体”），加热至第4min时，物质的状态 　       　 。\n（5）冰完全熔化后，酒精灯继续加热，当烧杯中的水沸腾时，试管中的水 　     　 （选填“能”或“不能”）沸腾。",
+    "options": [],
+    "answer": "（1）乙；碎冰块；\n（2）自下而上；\n（3）秒表；\n（4）晶体；固液共存；\n（5）不能。",
+    "explanation": "【解析】解：（1）水浴加热法可以使被加热物质受热更加均匀，加热过程更加缓慢，便于记录实验数据；\n使用碎冰块可以使冰块受热更加均匀；\n（2）实验中用酒精灯外焰加热，应该首先固定下面铁圈位置，再固定上面的，因此组装实验器材时应该按照自下而上安装；\n（3）实验过程中需要记录时间，因此还需要秒表；\n（4）冰在熔化过程中温度不变，因此属于晶体。第4min时处在熔化过程中，所以是固液共存状态；\n（5）烧杯中的水沸腾后温度不变，试管中的水温到达沸点，但是因为试管内外没有温差，试管中的水无法继续吸收热量，所以不会沸腾。\n故答案为：\n（1）乙；碎冰块；\n（2）自下而上；\n（3）秒表；\n（4）晶体；固液共存；\n（5）不能。",
+    "diagram": "<img alt=\"原题图\" height=\"202.67\" src=\"thermal-source-assets/4c4fb47c98d5d35e8dc2.png\" style=\"max-width:100%;height:auto\" width=\"542.67\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "29",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "8e8d62f3eb5979a44c7f4f3f7c820d817426d934a4a900455bbf4ae05aa0732d"
+  },
+  {
+    "id": "jnhthermal-156940-30",
+    "sourceId": "156940-30",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-water-cycle",
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "level": "advanced",
+    "type": "solution",
+    "originalType": "experiment",
+    "prompt": "学习小组在学校科技比赛中选择“人工增雨”模型进行研究。下面是项目研究的实施过程，回答问题。\n【项目分解】\n（1）查阅资料；\n（2）项目设计；\n（3）调试与评估。\n【项目实施】\n（1）查阅资料：\n随着科技的进步，人们可以在适合的天气实施人工增雨来缓解旱情。人工增雨运用“云降水”物理学知识，通过向云中撒播降雨剂（如干冰、碘化银），使水滴或冰晶增大到一定程度，降落到地面，形成降水，又称人工增加降水。\n一般在自然云已经降水或者接近于降水的条件下，人工增雨的方法才能发挥作用。当云里已经凝结的水分特别多，但是因为云中某些条件不具备，无法形成降水降落到地面时，可以用高射炮将带有干冰的炮弹射入云中爆炸，将干冰播撒向云中，如图所示，干冰会迅速升华，使空气中的水蒸气进一步凝结成更多更大的水滴或冰晶，降落到地面形成有效降雨。\n\n（2）项目设计：\na.研究小组根据查阅资料绘制了如图2所示的流程图，请将内容补充完整。\n①　     　 ；②　     　 ；④　     　 。（填物态变化名称）\nb.研究小组设计了如图3所示的实验装置，烧杯中装少量水的目的是 　           　 ；\n（3）调试与评估：\n实验时在玻璃板下表面形成较多的霜，较长时间后，才出现水滴：符合图2中的路径 　   　 （选填“一”或“二”）；若要调整实验方案，按照另一路径实现模拟人工增雨，应如何调整方案：　        　 （常见易获取的材料任选）。",
+    "options": [],
+    "answer": "（2）升华；液化；熔化；提供充足的水蒸气；（3）二；干冰换成冰。",
+    "explanation": "【解析】解：（2）①物质由固态变成气态是升华；②物质由气态变成液态是液化；④物质由固态变成液态是熔化；\nb.研究小组设计了如图3所示的实验装置，烧杯中装少量水的目的是提供充足的水蒸气；\n（3）玻璃板下表面形成较多的霜是凝华现象，符合图2中的路径二；将干冰换成冰后也可以实现模拟人工增雨。\n故答案为：（2）升华；液化；熔化；提供充足的水蒸气；（3）二；干冰换成冰。",
+    "diagram": "<img alt=\"原题图\" height=\"238.0\" src=\"thermal-source-assets/15302029eb276c9c51c2.png\" style=\"max-width:100%;height:auto\" width=\"550.67\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "30",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "bf6469c03d13357951da7ace5fc4554e1283af24741fc91af812b97b0f0cba1d"
+  },
+  {
+    "id": "jnhthermal-156940-31",
+    "sourceId": "156940-31",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "topic": "phy-liquid",
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "level": "improved",
+    "type": "solution",
+    "originalType": "solution",
+    "prompt": "阅读短文，回答问题\n空气能热水器\n空气能热水器是吸收空气的热能来制造热水的装置。如图所示是空气能热水器的工作原理示意图，它主要由储水箱、毛细管、蒸发器、压缩机、冷凝器等部件组成。制冷剂是一种在常温下极易汽化的液体，它在毛细管、蒸发器、压缩机、冷凝器之间的循环过程与我们所熟悉的电冰箱的制冷循环过程相同，其工作过程如下：\nA.液态制冷剂经过一段很细的毛细管缓慢地进入蒸发器，在蒸发器里迅速①，变成蒸气并从空气中吸收热能。\nB.制冷剂经过蒸发器生成的蒸气被压缩机压缩后变成高温高压的蒸气进入冷凝器。\nC.在冷凝器中，高温高压的蒸气将热能传递给冷水并液化成液态制冷剂。制冷剂依此不断循环流动，使水的温度不断上升。\n\n（1）给短文中的①处补写上适当的物态变化：　     　 。\n（2）在循环过程中，制冷剂流经部件 　   　 时从空气中吸收热量。\nA．毛细管\nB．冷凝器\nC．压缩机\nD．蒸发器\n（3）在循环过程中，高温高压的蒸气在冷凝器中通过 　     　 的方法使气体液化。\n（4）根据空气能热水器的工作原理，管中的“制冷剂”应具有 　   　 的物理性质。\nA．沸点低\nB．沸点高\nC．熔点低\nD．熔点高\n（5）制冷剂在工作循环过程中，将　     　 中的热能不断地“搬运”至 　   　 中。（两空都选填“空气”或“水”）",
+    "options": [],
+    "answer": "（1）汽化；（2）D；（3）降温；（4）A；（5）空气；水。",
+    "explanation": "【解析】解：（1）液态制冷剂经过毛细管进入蒸发器，在蒸发器迅速汽化，由液态变成气态，并从空气中吸收热能；\n（2）液态制冷剂经过毛细管进入蒸发器，在蒸发器迅速汽化，由液态变成气态，并从空气中吸收热能，故D符合题意；\n（3）在冷凝器中，高温高压的蒸气将热能传递给冷水并发生液化，即通过降低温度的方法使气体液化；\n（4）冷凝剂要求既容易汽化，又容易液化，所以应具有的主要物理性质是沸点低。故选A；\n（5）空气能热水器是吸收空气的热能，并传给水从而来制造热水。\n故答案为：（1）汽化；（2）D；（3）降温；（4）A；（5）空气；水。",
+    "diagram": "<img alt=\"原题图\" height=\"154.67\" src=\"thermal-source-assets/9bb9455528c1a153d739.png\" style=\"max-width:100%;height:auto\" width=\"258.0\"/>",
+    "explanationDiagram": "",
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 10,
+    "source": {
+      "title": "八上物理第四章《物态变化》单元基础卷",
+      "url": "https://www.szzx100.cn/Item/156940.aspx",
+      "documentId": "156940",
+      "questionNumber": "31",
+      "documentUrl": "thermal-source-documents/156940.docx",
+      "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
+    },
+    "signature": "0c1ea3f4b25b49afc40e1390acd74f9e82c1a31cd47e4a981163cf58f2fce157"
+  }
+]

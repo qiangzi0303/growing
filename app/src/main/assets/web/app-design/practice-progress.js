@@ -3,6 +3,7 @@
   'use strict';
   const valid=p=>p&&p.version===1&&p.total===10&&Number.isInteger(p.best)&&p.best>=0&&p.best<=10;
   function result(record){
+    if(record?.sourceRevision==='jnh-thermal-20261201-v1'&&record.practiceRound?.bankRevision===record.sourceRevision)return result({...record,sourceRevision:null,practiceSet:undefined});
     if(record?.practiceSet!==undefined){
       const set=record.practiceSet,items=record.practiceRound?.items;
       if(!Array.isArray(set)||set.length!==10||set.some(s=>typeof s!=='string')||items&&set.some((s,i)=>s!==(items[i]?.sourceKey||''))||!items&&set.some(Boolean))return {score:0,total:10,passed:false,legacy:false};
@@ -21,13 +22,14 @@
   function choices(value){return Object.fromEntries(Object.entries(value&&typeof value==='object'&&!Array.isArray(value)?value:{}).filter(([id,v])=>id.length<=120&&Number.isInteger(v)&&v>=0&&v<4).slice(0,10));}
   function round(p){
     if(p?.version===2){
-      const trial=p.bankRevision==='jiangnanhui-trial-20261130-v1',B=typeof module==='object'&&module.exports?(trial?require('./trial-source-bank.js'):require('./math-source-bank.js')):trial?globalThis.GrowingTrialSourceBank:globalThis.GrowingMathSourceBank,qs=B?.questions(p.topic)||[];
-      if(p.bankRevision!==B?.revision||!qs.length||p.total!==qs.length||!trial&&qs.length!==10||!Array.isArray(p.items)||p.items.length!==qs.length||!Number.isFinite(Date.parse(p.at)))return false;
+      const trial=['jiangnanhui-trial-20261130-v1','jnh-thermal-20261201-v1'].includes(p.bankRevision),B=typeof module==='object'&&module.exports?(trial?require('./trial-source-bank.js'):require('./math-source-bank.js')):trial?globalThis.GrowingTrialSourceBank:globalThis.GrowingMathSourceBank,qs=B?.questions(p.topic)||[];
+      if(p.bankRevision!==(trial?B?.forNode(p.topic)?.revision:B?.revision)||!qs.length||p.total!==qs.length||!trial&&qs.length!==10||!Array.isArray(p.items)||p.items.length!==qs.length||!Number.isFinite(Date.parse(p.at)))return false;
       return p.items.every((item,i)=>{
         const q=qs[i];if(!item||item.id!==q.id||item.type!==q.type||typeof item.passed!=='boolean'||item.assisted!==undefined&&typeof item.assisted!=='boolean')return false;
         if(item.unanswered)return item.passed===false;
         if(item.needsReview&&item.passed)return false;
         if(q.type==='choice')return Number.isInteger(item.choice)&&item.choice>=0&&item.choice<q.options.length&&item.passed===(item.choice===q.answer);
+        if(q.type==='multiple'){const values=item.choice;return Array.isArray(values)&&values.length>0&&new Set(values).size===values.length&&values.every(i=>Number.isInteger(i)&&i>=0&&i<q.options.length)&&item.passed===(values.length===q.answer.length&&values.every(i=>q.answer.includes(i)));}
         if(q.type==='fill'){const A=typeof module==='object'&&module.exports?require('./math-source-answer.js'):globalThis.GrowingMathSourceAnswer;if(typeof item.text!=='string'||!item.text||item.text.length>300||!A)return false;const graded=A.check(q,item.text);return item.passed===graded.passed&&(graded.verdict!=='pending'||item.needsReview===true);}
         return photo({version:2,total:1,items:[{...item,id:'round-application-1'}]})&&(!item.passed||item.score>=80);
       });

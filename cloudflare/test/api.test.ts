@@ -12,6 +12,8 @@ import diagnosis from '../../app/src/main/assets/web/app-design/diagnosis-engine
 import diagnosisRules from '../src/diagnosis-rules.json';
 import sentenceRules from '../src/english-sentence-rules.json';
 import englishRules from '../src/english-rules.json';
+import handwritingCore from '../../app/src/main/assets/web/app-design/handwriting-core.js';
+import thermalSource from '../../app/src/main/assets/web/app-design/thermal-source-bank.js';
 
 const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: 'export default {fetch(){return new Response("ok")}}', compatibilityDate: '2026-10-22', d1Databases: ['DB'] }));
 let db: Database;
@@ -57,6 +59,16 @@ const env = {
 const context = { waitUntil: (_promise: Promise<unknown>) => {} };
 let counter = 0;
 const password = "Test-Only-1987!";
+
+test('thermal originals persist through the real state API and reject invalid version or source ID',async()=>{
+ const student=await register(),bank=thermalSource.bank('physics-8a-04'),q=bank.questions.find((q:any)=>q.type==='solution');
+ const doc={...handwritingCore.create('physics',bank.unit,q.prompt),bankRevision:bank.revision,sourceQuestionId:q.id,practiceAttempt:'application:'+q.topic};
+ const key='growing-handwriting-v1:'+crypto.randomUUID();
+ const saved=await call('/api/student/state/'+key,'PUT',{revision:0,value:JSON.stringify(doc)},student.token);assert.equal(saved.status,200,await saved.text());
+ for(const patch of [{bankRevision:'jnh-thermal-20261201-v2'},{unitId:'physics-8a-01'},{sourceQuestionId:'jnhthermal-170697-999'}]){
+  const response=await call('/api/student/state/growing-handwriting-v1:'+crypto.randomUUID(),'PUT',{revision:0,value:JSON.stringify({...doc,...patch})},student.token);assert.equal(response.status,400,await response.text());
+ }
+});
 
 test('source course replacement atomically retires only its old documents and blocks stale restoration',async()=>{
  const s=await register(),store=new Store(db),unit='math-8a-04',key='growing-math-lessons-v1';

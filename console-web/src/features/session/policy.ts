@@ -21,6 +21,7 @@ export const businessPages = [
   { name: 'member-detail', path: '/members/:id', title: '会员详情', adminOnly: true, hidden: true, group: 'group-members', icon: 'mdi-account-group-outline' },
   { name: 'ai-models', path: '/ai-models', title: 'AI 模型配置', adminOnly: true, group: 'group-system', icon: 'mdi-robot-outline' },
   { name: 'ai-usage', path: '/ai-usage', title: 'AI 用量统计', adminOnly: true, group: 'group-system', icon: 'mdi-chart-line' },
+  { name: 'daily-quotes', path: '/daily-quotes', title: '每日一句', adminOnly: true, group: 'group-system', icon: 'mdi-school-outline' },
   { name: 'account', path: '/account', title: '账号与设置', adminOnly: false, group: 'group-system', icon: 'mdi-account-cog-outline' }
 ] as const;
 export function landing(profile: EntryProfile | null): string {

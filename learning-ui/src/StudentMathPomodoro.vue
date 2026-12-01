@@ -11,16 +11,18 @@ const plans=computed(()=>props.model.plans||[]);
 const selectedPlan=computed(()=>props.model.selectedPlan||plans.value.find(p=>p.id===props.model.selectedPlanId));
 const selected=computed(()=>rounds.value.find(r=>r.id===selectedId.value));
 const current=computed(()=>rounds.value.find(r=>!['finished','stopped'].includes(r.phase)));
-const planRound=computed(()=>current.value?.planId===selectedPlan.value?.id?current.value:selectedPlan.value?.status==='completed'?rounds.value.filter(r=>r.planId===selectedPlan.value.id).at(-1):null);
+const planRound=computed(()=>current.value?.planId===selectedPlan.value?.id?current.value:selectedPlan.value?.adaptive||selectedPlan.value?.status==='completed'?rounds.value.filter(r=>r.planId===selectedPlan.value.id).at(-1):null);
 const planEditable=computed(()=>planRound.value&&planRound.value.id===current.value?.id);
 const editable=computed(()=>selected.value&&selected.value.id===current.value?.id);
 const error=computed(()=>props.model.error||localError.value);
+const reportItems=computed(()=>props.model.adaptive?(selected.value?.items||[]).filter(i=>['recall','question'].includes(i.kind)):selected.value?.items||[]);
 const questions=computed(()=>selected.value?.items.filter(i=>i.kind==='question')||[]);
 const pending=computed(()=>questions.value.filter(i=>['submitted','pending'].includes(i.status)).length);
 const time=ms=>{const sec=Math.floor(Math.max(0,ms||0)/1000);return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;};
 const clock=r=>time(r.phase==='learning'?1500000-r.elapsedMs:r.phase==='break'?r.restMs:['finished','stopped'].includes(r.phase)?r.elapsedMs:0);
-const phase=r=>r.phase==='learning'?(r.pausedAt!=null?'已暂停':'计时中'):({ready:'本轮计时完成',break:'休息中',finished:'已完成',stopped:'提前结束'}[r.phase]||'');
+const phase=r=>r.phase==='learning'?(r.pausedAt!=null?'已暂停':'计时中'):({ready:'本轮计时完成',break:'休息中',finished:props.model.adaptive?'计时结束':'已完成',stopped:'提前结束'}[r.phase]||'');
 const status=i=>({read:'已阅读',graded:'已评分',submitted:'已提交',correct:'首次答对',incorrect:'需订正',corrected:'订正通过',pending:'待批改',answered:'已答疑'}[i.status]||'已记录');
+const planStatus=p=>p.adaptive?(p.canStart?'下一轮':p.status==='completed'?'已提交':`${p.done}/${p.total} 已提交`):(p.status==='completed'?'完成':p.done?`${p.done}/${p.total}`:'待学习');
 const ringProgress=r=>r?Math.max(0,Math.min(100,r.phase==='break'?r.restMs/Math.max(1,r.restTotalMs)*100:(1500000-r.elapsedMs)/1500000*100)):100;
 const progress=computed(()=>ringProgress(selected.value));
 async function act(name,value){if(working.value)return false;localError.value='';working.value=true;try{await props.actions[name](value);confirmFinish.value=false;await nextTick();return !error.value;}catch(e){localError.value=e?.message||'操作失败，请重试。';return false;}finally{working.value=false;}}
@@ -51,9 +53,9 @@ onBeforeUnmount(close);
 <template>
  <section class="math-pomo" aria-label="本单元番茄列表">
   <template v-if="plans.length">
-   <div class="mp-plan-heading"><span>基础计划 {{plans.length}} 个<template v-if="model.extraRounds"> · 另加 {{model.extraRounds}} 轮巩固</template></span><button v-if="rounds.length" class="mp-history" data-action="history" @click="open(current||rounds.at(-1),$event)">{{current?clock(current)+' · '+phase(current):'查看计时记录'}}</button></div>
+   <div class="mp-plan-heading"><span v-if="model.adaptive">按学习成果安排下一轮</span><span v-else>基础计划 {{plans.length}} 个<template v-if="model.extraRounds"> · 另加 {{model.extraRounds}} 轮巩固</template></span><button v-if="rounds.length" class="mp-history" data-action="history" @click="open(current||rounds.at(-1),$event)">{{current?clock(current)+' · '+phase(current):'查看计时记录'}}</button></div>
    <nav class="mp-track mp-plans" aria-label="选择番茄学习内容">
-    <button v-for="(plan,i) in plans" :key="plan.id" :data-plan="plan.id" class="mp-plan-token" :class="{selected:plan.id===model.selectedPlanId,complete:plan.status==='completed'}" :title="plan.title" :aria-label="`第 ${i+1} 个番茄：${plan.title}，${plan.status==='completed'?'目标完成':`${plan.done}/${plan.total} 项完成`}`" :aria-current="plan.id===model.selectedPlanId?'step':undefined" :disabled="working" @click="openPlan(plan,$event)"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 10C4 3 0 19 6 27c4 6 16 6 20 0 6-8 2-24-10-17Z" stroke="currentColor" stroke-width="1.5"/><path d="M16 10V4m0 6-6-3m6 3 6-3" stroke="#66816a" stroke-width="1.7"/></svg><span><small>{{i+1}} · {{plan.status==='completed'?'完成':plan.done?`${plan.done}/${plan.total}`:'待学习'}}</small><strong>{{plan.title}}</strong></span></button>
+    <button v-for="(plan,i) in plans" :key="plan.id" :data-plan="plan.id" class="mp-plan-token" :class="{selected:plan.id===model.selectedPlanId,complete:plan.status==='completed'}" :title="plan.title" :aria-label="`第 ${i+1} 个番茄：${plan.title}，${plan.adaptive?planStatus(plan):plan.status==='completed'?'目标完成':`${plan.done}/${plan.total} 项完成`}`" :aria-current="plan.id===model.selectedPlanId?'step':undefined" :disabled="working" @click="openPlan(plan,$event)"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 10C4 3 0 19 6 27c4 6 16 6 20 0 6-8 2-24-10-17Z" stroke="currentColor" stroke-width="1.5"/><path d="M16 10V4m0 6-6-3m6 3 6-3" stroke="#66816a" stroke-width="1.7"/></svg><span><small>{{i+1}} · {{planStatus(plan)}}</small><strong>{{plan.title}}</strong></span></button>
    </nav>
 
   </template>
@@ -71,21 +73,25 @@ onBeforeUnmount(close);
     <header class="mp-top"><div><h2>{{chapter.title}}</h2><p>{{selectedPlan.title}}</p></div><button class="mp-close" aria-label="关闭番茄计划" autofocus @click="close">×</button></header>
     <div class="mp-body"><div class="mp-workspace">
      <section class="mp-timer" aria-label="本轮计时">
-      <div class="mp-timer-head"><h3>本轮学习</h3><span>{{planRound?phase(planRound):selectedPlan.status==='completed'?'目标完成':'待开始'}}</span></div>
+      <div class="mp-timer-head"><h3>本轮学习</h3><span>{{planRound?phase(planRound):selectedPlan.status==='completed'?(selectedPlan.adaptive?'任务已提交':'目标完成'):'待开始'}}</span></div>
       <div class="mp-clock" :style="{'--progress':`${ringProgress(planRound)}%`}"><div><span>{{planRound?.phase==='break'?'休息剩余':planRound&&['finished','stopped'].includes(planRound.phase)?'本轮已计时':'本轮剩余'}}</span><strong>{{planRound?clock(planRound):'25:00'}}</strong><span>计划 25 分钟</span></div></div>
       <div class="mp-actions">
-       <button v-if="planEditable&&planRound.phase==='learning'&&planRound.pausedAt==null" class="mp-primary" data-action="pause" :disabled="working" @click="act('pomodoroPause')">暂停</button>
+       <button v-if="model.legacyReady" class="mp-primary" data-action="use-new-plan" :disabled="working" @click="act('pomodoroSkipBreak')">结束旧轮，使用新安排</button>
+       <button v-else-if="planEditable&&planRound.phase==='learning'&&planRound.pausedAt==null" class="mp-primary" data-action="pause" :disabled="working" @click="act('pomodoroPause')">暂停</button>
        <button v-else-if="planEditable&&planRound.phase==='learning'" class="mp-primary" data-action="resume" :disabled="working" @click="act('pomodoroResume')">继续计时</button>
        <button v-else-if="planEditable&&planRound.phase==='ready'" class="mp-primary" data-action="start-break" :disabled="working" @click="act('pomodoroStartBreak')">开始休息</button>
        <button v-else-if="planEditable&&planRound.phase==='break'" class="mp-primary" data-action="skip-break" :disabled="working" @click="act('pomodoroSkipBreak')">结束休息</button>
-       <button v-else-if="!current&&selectedPlan.status!=='completed'" class="mp-primary" data-action="start" :disabled="working" @click="enterClassroom('pomodoroStart')">{{selectedPlan.continuation?'继续本计划':'开始本轮'}}</button>
+       <button v-else-if="!current&&(model.adaptive?selectedPlan.canStart:selectedPlan.status!=='completed')" class="mp-primary" data-action="start" :disabled="working" @click="enterClassroom('pomodoroStart')">{{selectedPlan.continuation&&!selectedPlan.adaptive?'继续本计划':'开始本轮'}}</button>
        <button data-action="collapse" @click="close">收起</button>
       </div>
      </section>
    <section class="mp-plan-goal mp-report" aria-label="当前番茄目标">
-    <div class="mp-plan-summary"><div><p class="mp-plan-caption">本轮目标</p><h2>{{selectedPlan.goal}}</h2></div><span class="mp-plan-progress">{{selectedPlan.done}} / {{selectedPlan.total}} 项完成</span></div>
-    <nav class="mp-tasks" aria-label="本轮课堂任务"><button v-for="(task,i) in selectedPlan.tasks" :key="task.id" :data-task="task.id" :aria-current="task.id===taskId?'step':undefined" :aria-label="task.title+(task.done?'，已完成':'，待完成')" :class="{done:task.done}" :disabled="working" @click="enterClassroom('pomodoroGoTask',task.id)"><CompletionMark :done="task.done" :label="i+1"/><span>{{task.title}}<small v-if="task.priorMastery" class="mp-prior-mastery">已有掌握，略过讲解</small></span><small>{{task.minutes}} 分钟</small></button></nav>
-    <div class="mp-plan-controls"><button v-if="planRound" class="mp-history" data-action="timer" @click="open(planRound,$event)">查看本轮学习记录</button><button v-if="current&&model.activePlanId&&model.activePlanId!==model.selectedPlanId" class="mp-history" :disabled="working" @click="act('pomodoroSelectPlan',model.activePlanId)">返回正在学习的番茄</button><span v-if="selectedPlan.status==='completed'" class="mp-plan-complete">本轮目标已完成</span><span v-if="selectedPlan.continuation" class="mp-carry">尚有任务待完成，继续本计划</span></div>
+    <div class="mp-plan-summary"><div><p class="mp-plan-caption">本轮目标</p><h2>{{selectedPlan.goal}}</h2></div><span class="mp-plan-progress">{{selectedPlan.done}} / {{selectedPlan.total}} 项{{selectedPlan.adaptive?'已提交':'完成'}}</span></div>
+    <p v-if="model.legacyReady" class="mp-carry" role="status">上一轮已到时，结束旧轮后可开始新安排。原学习记录保留。</p>
+    <div v-if="selectedPlan.adaptive&&selectedPlan.canStart&&!current" class="mp-adaptive-config"><label>知识点<select :value="model.adaptiveNodeId" :disabled="working" @change="act('pomodoroConfigure',{nodeId:$event.target.value})"><option v-for="n in model.adaptiveNodes" :key="n.id" :value="n.id">{{n.title}}</option></select></label></div>
+    <nav class="mp-tasks" aria-label="本轮课堂任务"><button v-for="(task,i) in selectedPlan.tasks" :key="task.id" :data-task="task.id" :aria-current="task.id===taskId?'step':undefined" :aria-label="task.title+(selectedPlan.adaptive?'，'+(task.outcome||'待完成'):task.done?'，已完成':'，待完成')" :class="{done:task.done}" :disabled="working||model.legacyReady" @click="enterClassroom('pomodoroGoTask',task.id)"><CompletionMark :done="task.done" :label="i+1"/><span>{{task.title}}<small v-if="task.priorMastery" class="mp-prior-mastery">已有掌握，略过讲解</small><small v-if="selectedPlan.adaptive" class="mp-task-outcome" :class="{'is-passed':task.passed}">{{task.outcome||'待完成'}}</small></span><small v-if="!selectedPlan.adaptive">{{task.minutes}} 分钟</small></button></nav>
+    <div v-if="selectedPlan.adaptive&&selectedPlan.summary?.length" class="mp-outcome-summary" aria-label="本轮学习成果"><p v-for="(line,i) in selectedPlan.summary" :key="i">{{line}}</p></div>
+    <div class="mp-plan-controls"><button v-if="planRound" class="mp-history" data-action="timer" @click="open(planRound,$event)">查看本轮学习记录</button><button v-if="current&&!model.legacyReady&&model.activePlanId&&model.activePlanId!==model.selectedPlanId" class="mp-history" :disabled="working" @click="act('pomodoroSelectPlan',model.activePlanId)">返回正在学习的番茄</button><button v-if="selectedPlan.adaptive&&planEditable&&planRound.phase==='learning'&&selectedPlan.status==='completed'" class="mp-begin mp-primary" data-action="finish-next" :disabled="working" @click="act('pomodoroFinish')">结束本轮，安排下一轮</button><span v-else-if="selectedPlan.status==='completed'" class="mp-plan-complete">{{selectedPlan.adaptive?'本轮任务已提交':'本轮目标已完成'}}</span><span v-if="selectedPlan.continuation&&!selectedPlan.adaptive" class="mp-carry">尚有任务待完成，继续本计划</span></div>
    </section>
     </div>
     <p v-if="error" class="mp-error" role="alert">{{error}} <button :disabled="working" @click="act('pomodoroRetry')">重试</button></p>
@@ -106,12 +112,12 @@ onBeforeUnmount(close);
        <button data-action="collapse" @click="close">收起</button>
       </div>
       <button v-if="editable&&selected.phase==='learning'&&!confirmFinish" class="mp-secondary" data-action="request-finish" @click="confirmFinish=true">提前结束本轮</button>
-      <div v-if="editable&&selected.phase==='learning'&&confirmFinish" class="mp-confirm"><p>提前结束会保留记录，本轮标为未完成。</p><div class="mp-actions"><button data-action="cancel-finish" @click="confirmFinish=false">继续学习</button><button data-action="confirm-finish" :disabled="working" @click="act('pomodoroFinish')">确认结束</button></div></div>
+      <div v-if="editable&&selected.phase==='learning'&&confirmFinish" class="mp-confirm"><p>{{model.adaptive?'保留本轮成果，下一轮根据实际进度安排任务。':'提前结束会保留记录，本轮标为未完成。'}}</p><div class="mp-actions"><button data-action="cancel-finish" @click="confirmFinish=false">继续学习</button><button data-action="confirm-finish" :disabled="working" @click="act('pomodoroFinish')">确认结束</button></div></div>
       <button v-if="editable&&selected.phase==='ready'" class="mp-secondary" data-action="skip-break" :disabled="working" @click="act('pomodoroSkipBreak')">结束本次</button>
      </section>
-     <section class="mp-report"><div class="mp-report-head"><h3>本轮学习记录</h3><span>{{selected.items.length}} 项记录</span></div>
+     <section class="mp-report"><div class="mp-report-head"><h3>{{model.adaptive?'本轮学习成果':'本轮学习记录'}}</h3><span>{{reportItems.length}} 项记录</span></div>
       <div class="mp-metrics"><div><strong>{{time(selected.elapsedMs)}}</strong><span>番茄计时时长</span></div><div><strong data-metric="questions">{{questions.length}}</strong><span>已作答题目</span></div><div><strong data-metric="pending">{{pending}}</strong><span>待批改题目</span></div></div>
-      <details v-for="item in selected.items" :key="item.id" class="mp-record"><summary><strong>{{item.title}}</strong><span>{{status(item)}}</span></summary><p>{{item.detail||'已保存学习记录'}}<template v-if="typeof item.score==='number'"> · {{item.score}} / 10</template></p></details>
+      <details v-for="item in reportItems" :key="item.id" class="mp-record"><summary><strong>{{item.title}}</strong><span>{{status(item)}}</span></summary><p>{{item.detail||'已保存学习记录'}}<template v-if="typeof item.score==='number'"> · {{item.score}} / 10</template></p></details>
       <button class="mp-return mp-primary" @click="close">返回课堂继续学习</button>
      </section>
     </div><p v-if="error" class="mp-error" role="alert">{{error}} <button :disabled="working" @click="act('pomodoroRetry')">重试</button></p></div>
@@ -131,6 +137,7 @@ onBeforeUnmount(close);
 </style>
 
 <style scoped>
+.mp-adaptive-config{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.mp-adaptive-config label{display:flex;flex:1 1 180px;flex-direction:column;gap:6px;min-width:0;font-size:13px;color:#53685b}.mp-adaptive-config select{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #dce5de;border-radius:8px;background:white;color:#253b3d;font:inherit}.mp-adaptive-config select:focus-visible{outline:3px solid #347679;outline-offset:2px}.mp-tasks .mp-task-outcome{display:block;white-space:normal;margin-top:4px;font-size:12px;line-height:1.6}.mp-tasks .mp-task-outcome.is-passed{color:#22634b}.mp-outcome-summary{margin-top:18px;padding-top:12px;border-top:1px solid #dce5de}.mp-outcome-summary p{margin:6px 0;font-size:13px;line-height:1.8;color:#53685b;overflow-wrap:anywhere}
 .mp-plan-dialog .mp-plan-goal{margin:0;border:1px solid #dce5e2;border-radius:18px;padding:24px;background:white}.mp-plan-dialog .mp-plan-summary{align-items:flex-start;flex-direction:column;gap:8px}.mp-plan-dialog .mp-tasks{display:grid;grid-template-columns:1fr;overflow:visible}.mp-plan-dialog .mp-tasks button{width:100%;min-width:0;white-space:normal}.mp-plan-dialog .mp-tasks button>span:nth-child(2){flex:1;overflow-wrap:anywhere}.mp-plan-dialog .mp-tasks button>small{flex:none}.mp-plan-dialog .mp-plan-controls{margin-top:22px}
 @media(max-width:700px){.mp-plan-dialog .mp-plan-goal{padding:16px}.mp-plan-dialog .mp-tasks{padding:0}.mp-plan-dialog .mp-tasks button{min-height:52px;padding:10px}.mp-plan-dialog .mp-timer{display:block}.mp-plan-dialog .mp-clock{width:200px;height:200px;margin:16px auto}.mp-plan-dialog .mp-clock strong{font-size:46px}.mp-plan-dialog .mp-actions{flex-direction:row}}
 </style>

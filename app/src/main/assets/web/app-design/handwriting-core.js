@@ -3,6 +3,16 @@
   'use strict';
   const PREFIX='growing-handwriting-v1:',KEY=/^growing-handwriting-v1:[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
   const WIDTH=800,HEIGHT=1100,MAX_POINTS=18000,MAX_PAGES=8;
+  // Immutable v1 source-original allowlist: only the reviewed written/drawing
+  // questions have originals. Shared verbatim by browser and server validation.
+  const thermalOriginals=new Set(Object.entries({
+    '170697':['26','27','28','29'],
+    '169816':['16','17','18','19'],
+    '169813':['21','22','23'],
+    '156940':['25','26','28','29','30','31'],
+    '171018':['focus2-example4','focus2-variant4-1','focus3-variant4-1','focus3-variant4-2','advanced-8','advanced-9','advanced-10','advanced-12'],
+    '170698':['common-5','common-7','common-9','common-19','common-20','common-21','comprehensive-3','comprehensive-10']
+  }).flatMap(([document,ids])=>ids.map(id=>'jnhthermal-'+document+'-'+id)));
   const units=s=>s==='math'?['01','02','03','04','05'].map(n=>'math-8a-'+n).concat(['06','07','08','09','10','11'].map(n=>'math-8b-'+n)):s==='physics'?['01','02','03','04','05'].map(n=>'physics-8a-'+n):s==='english'?Array.from({length:8},(_,i)=>'english-8a-0'+(i+1)):[];
   const str=(v,n)=>typeof v==='string'&&v.length<=n;
   const integer=(v,n)=>Number.isInteger(v)&&v>=0&&v<=n;
@@ -62,7 +72,8 @@
     if(sourceExtra.length){
      const original=d.subject==='math'&&['math-8a-04','math-8b-11'].includes(d.unitId)&&d.bankRevision==='word-20261130-v1'&&/^ms26-\d{2}-\d+-\d+$/.test(d.sourceQuestionId);
      const trial=(d.subject==='math'&&d.unitId==='math-8a-05'||d.subject==='physics'&&d.unitId==='physics-8a-01')&&d.bankRevision==='jiangnanhui-trial-20261130-v1'&&/^jnh26-\d+-[abc]?\d+$/.test(d.sourceQuestionId);
-     if(sourceExtra.length!==3||!original&&!trial||!str(d.practiceAttempt,250)||!d.practiceAttempt)return false;extra.push(...sourceExtra);
+     const thermal=d.subject==='physics'&&d.unitId==='physics-8a-04'&&d.bankRevision==='jnh-thermal-20261201-v1'&&thermalOriginals.has(d.sourceQuestionId);
+     if(sourceExtra.length!==3||!original&&!trial&&!thermal||!str(d.practiceAttempt,250)||!d.practiceAttempt)return false;extra.push(...sourceExtra);
     }
     if(!exact(d,['version','unitId','subject','mode','prompt','pages','revision','recognition','grades','updatedAt',...extra,...('photos' in (d||{})?['photos']:[])])||d.version!==1||!units(d.subject).includes(d.unitId)||d.mode!==(d.subject==='english'?'essay':'solution')||!str(d.prompt,6000)||!integer(d.revision,1e9)||!timestamp(d.updatedAt)||!Array.isArray(d.pages)||d.pages.length<1||d.pages.length>MAX_PAGES)return false;
     if(d.photos!==undefined&&(!Array.isArray(d.photos)||d.photos.length!==d.pages.length||d.photos.some(p=>p!==null&&(typeof p!=='string'||p.length>650000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(p)))||d.photos.reduce((n,p)=>n+(p?.length||0),0)>650000))return false;

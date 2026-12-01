@@ -1,0 +1,4166 @@
+[
+  {
+    "id": "jnhthermal-171018-focus1-example1",
+    "sourceId": "171018-focus1-example1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-temperature",
+    "level": "basic",
+    "prompt": "在用温度计测量液体温度时，如图所示的四种方法中正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "见图A",
+      "见图B",
+      "见图C",
+      "见图D"
+    ],
+    "answer": 3,
+    "explanation": "A、温度计的玻璃泡与容器底接触了，故A错误。\nB、温度计的玻璃泡与容器壁接触了，故B错误；\nCD、读数时视线应与温度计管内液面相平，故C错误，D正确。\n故选：D。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向一·例题1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-fa0a7139fa1288e68b84.png\" width=\"329\" height=\"377\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "dca47caa12cdf5e45a364cf0bc1b44282a9b596d1bca646751cee2265b5cd9f7",
+    "sourceBlockRange": [
+      95,
+      98
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        95,
+        98
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus1-variant1-1",
+    "sourceId": "171018-focus1-variant1-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "下列说法中，正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "干冰投入热水中会熔化",
+      "冰在熔化过程中温度不断升高",
+      "冰箱冷冻室里出现的“霜”，是凝华现象",
+      "棒冰周围的“白气”，这是由于空气遇冷液化形成的"
+    ],
+    "answer": 2,
+    "explanation": "A、干冰投入热水会升华，水会汽化，故A错误；\nB、冰是晶体，在熔化过程中温度不变，故B错误；\nC、冰箱冷冻室里出现的“霜”，是凝华现象，故C正确；\nD、棒冰周围的“白气”，这是由于空气中的水蒸气遇冷液化形成的，故D错误。\n故选：C。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向一·变式1-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "53d5e100a3aa636c99136e1597b95421c0e391462cbf49bef17ae59ff5b848a2",
+    "sourceBlockRange": [
+      99,
+      104
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        99,
+        104
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-example1",
+    "sourceId": "171018-focus2-example1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-cooling",
+    "level": "basic",
+    "prompt": "如图所示的是甲、乙两物质熔化时温度随时间变化的图像，下列说法中错误的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "甲是晶体，乙是非晶体",
+      "甲在第6min时处于固液共存的状态",
+      "在第4min到第8min内，甲没有吸热，乙继续吸热",
+      "甲的熔点是48℃，乙没有固定的熔点"
+    ],
+    "answer": 2,
+    "explanation": "A．晶体有一定的熔点，非晶体没有，由图象可知，甲物质熔化过程中，吸收热量，温度不变，是晶体，乙物质熔化过程中，吸收热量，温度升高，是非晶体，故A正确；\nB．甲物质从第4分钟开始熔化，第8分钟熔化结束，第6min时甲物质处于固液共存状态，故B正确；\nC．在第4min到第8min内，甲乙物质都吸收热量，故C错误；\nD．甲物质从第4分钟开始熔化，第8分钟熔化结束，对应的熔化温度是48℃，熔点是48℃，乙物质是非晶体，没有固定的熔点，故D正确。\n故选：C。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·例题1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"183.03\" src=\"thermal-source-assets/c2cd001f391684e95f69.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"174.02\"/>",
+    "questionImages": [],
+    "signature": "3457673548522516cb8b64dbd2d4c8ed51091b17513a5c4b86f7d9b5b734b1f2",
+    "sourceBlockRange": [
+      106,
+      112
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        106,
+        112
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-variant1-1",
+    "sourceId": "171018-focus2-variant1-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-cooling",
+    "level": "improved",
+    "prompt": "0℃的室温下，小明将装有碎冰的试管放入盛有温水的烧杯中“探究冰的熔化特点”。用传感器采集数据得到冰和水的温度随时间变化的图像如图。第15min结束实验时，试管中仍有部分碎冰。下列说法正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "冰熔化历时10min，此过程中冰吸收热量，温度不变",
+      "图中B点时刻试管中冰的量等于A点时刻试管中冰的量",
+      "第11min时，烧杯中的物质处于固液共存态",
+      "第4min时，试管中的物质处于固液共存态"
+    ],
+    "answer": 1,
+    "explanation": "A．由图像可知，冰从第5min开始熔化，到第10min停止熔化，但题设说明实验结束时仍有碎冰，所以冰没有完全熔化，此过程中冰吸收热量，温度不变，故A错误；\nB．由于晶体在熔化过程中需要吸收热量，而从A点到B点，温度为0℃，冰不能吸收热量，即冰的量不会发生变化，故B正确；\nC．在冰熔化过程中，烧杯中的水放热，温度降低，但始终处于液态，到第11min时，烧杯中的物质处于液态，故C错误；\nD．第4min时，冰还没有开始熔化，此时试管中的物质处于固态；从第5min开始冰熔化，熔化过程中处于固液共存态，所以第4min时，试管中的物质处于固态，故D错误。\n故选：B。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·变式1-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。 入库修订：第10min为停止熔化，不是冰全部熔完。"
+    },
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"138.88\" src=\"thermal-source-assets/af6ae0f05ae71834a4a5.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"227.84\"/>",
+    "questionImages": [],
+    "signature": "bd53b4a459552dadc6a9c521ea76dbaa03fb6b33c769cd54af2c9ddc6bb257c7",
+    "sourceBlockRange": [
+      113,
+      119
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        113,
+        119
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-variant1-2",
+    "sourceId": "171018-focus2-variant1-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-cooling",
+    "level": "basic",
+    "prompt": "如图是某物质熔化和凝固的温度﹣时间图像，下列说法正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "该物质的凝固点是45℃",
+      "在t＝5min时，该物质处于液态",
+      "该物质在BC段不吸热",
+      "该物质在熔化过程中温度先升高后不变"
+    ],
+    "answer": 0,
+    "explanation": "A、由图知，该物质凝固时对应的温度是45℃，则该物质的凝固点为45℃，凝固点等于熔点，故A正确。\nB、由图知，有一段时间内物质吸热但温度不变，所以该物质是晶体，从3min开始熔化，到6min结束，故在t＝5min时，该物质处于固液共存态，故B错误。\nCD、该物质在BC段，即从3min开始熔化，到6min熔化结束，晶体熔化过程吸热温度保持不变，故CD错误。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·变式1-2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"154.88\" src=\"thermal-source-assets/06c250017f1ba5eef05f.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"239.04\"/>",
+    "questionImages": [],
+    "signature": "801729458241e11d3ffa7e03971438a781ec40c3d8fe5bc6ab85703a0b13b9ab",
+    "sourceBlockRange": [
+      120,
+      126
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        120,
+        126
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-example2",
+    "sourceId": "171018-focus2-example2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-cooling",
+    "level": "basic",
+    "prompt": "蜡烛燃烧时会有部分蜡变为蜡油滴落，滴落后重新变为固态蜡，下列各图中，能正确描述整个过程中温度变化的图像是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "见图A",
+      "见图B",
+      "见图C",
+      "见图D"
+    ],
+    "answer": 1,
+    "explanation": "蜡烛是非晶体，在这一过程中，要先升温再降温，固态非晶体不断吸热升温，开始逐渐变软，变稀，变成液态，这一过程中，温度逐渐升高；而后，物质处于液态，继续吸热升温；再停止加热，液态物质放热降温，液态物质渐渐凝固。\nA．是非晶体先凝固降温，后熔化升温的过程，故A错误；\nB．是非晶体先熔化升温，后凝固降温的过程，故B正确；\nC．是晶体先熔化升温，后凝固降温的过程，故C错误；\nD．是晶体先凝固降温，后熔化升温的过程，故D错误。\n故选：B。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·例题2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-5fe1f424f41500475f95.png\" width=\"383\" height=\"475\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "0cff70957e30dc242c2a31a5c483eafe7339b8a35cd086f0faab6d7d2d783fe7",
+    "sourceBlockRange": [
+      127,
+      131
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        127,
+        131
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-variant2-1",
+    "sourceId": "171018-focus2-variant2-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-cooling",
+    "level": "basic",
+    "prompt": "如图所示的四幅图像中能反映石蜡凝固特点的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "见图A",
+      "见图B",
+      "见图C",
+      "见图D"
+    ],
+    "answer": 1,
+    "explanation": "石蜡是非晶体，非晶体在凝固的过程中，温度会持续下降，非晶体没有固定的凝固点，故B正确。\n故选：B。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·变式2-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-a8f590c757f4fa1eb70f.png\" width=\"441\" height=\"356\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "f0941199ac2f2bcbafa357c4dbf5adc6816055dd6095a88ef63f289dd4fb8bc9",
+    "sourceBlockRange": [
+      132,
+      135
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        132,
+        135
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-variant2-2",
+    "sourceId": "171018-focus2-variant2-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-cooling",
+    "level": "basic",
+    "prompt": "如图所示，我国古代科技著作《天工开物》中，对釜的铸造有“铁化如水，以泥固针铁柄勺从嘴受注”这样的记载，其中“铁化如水”描述的物态变化对应的图像是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "见图A",
+      "见图B",
+      "见图C",
+      "见图D"
+    ],
+    "answer": 3,
+    "explanation": "“铁化如水”描述的是铁由固态熔化成液态的过程，铁是晶体，晶体熔化的特点是：熔化过程中温度保持不变，熔化前温度升高，熔化后温度继续升高。\nA、温度一直上升，没有固定熔点，属于非晶体的熔化图像，故A错误；\nB、温度一直下降，属于非晶体的凝固图像，故B错误；\nC、温度先下降，然后保持不变，再继续下降，属于晶体的凝固图像，故C错误；\nD、温度先升高，然后保持不变（对应晶体的熔点），再继续升高，符合晶体熔化的特点，故D正确。\n故选：D。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·变式2-2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-7e1f673d2486cf57a07a.png\" width=\"389\" height=\"480\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "c46aea4dc46c6b82e3f2a1230dcd866ac435dc8ce339aad51792e0753b70b100",
+    "sourceBlockRange": [
+      136,
+      140
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        136,
+        140
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-example3",
+    "sourceId": "171018-focus2-example3",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "basic",
+    "prompt": "先进战机机身会采用一种微胶囊自修复材料，其原理是在金属内部埋植固态合金，当机身出现裂纹，系统会控制加热装置工作，使微胶囊内的合金变成液态流出并填充裂纹，然后形成固态合金从而实现损伤修复。其中填充裂纹过程中的物态变化是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "凝固",
+      "熔化",
+      "液化",
+      "凝华"
+    ],
+    "answer": 1,
+    "explanation": "由题意可知，当机身出现裂纹，系统会控制加热装置工作，使微胶囊内的合金从固态熔化成液态流出并填充裂纹，然后凝固放热形成固态合金从而实现损伤修复。\n故选：B。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·例题3",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"88.04\" src=\"thermal-source-assets/a57f2d29a1ab01124b99.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"227.09\"/>",
+    "questionImages": [],
+    "signature": "d2686f91a37694fb0014fc4bc11a2ed5dfde8c8e3a32611235b7aed6db8033ec",
+    "sourceBlockRange": [
+      141,
+      144
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        141,
+        144
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-variant3-1",
+    "sourceId": "171018-focus2-variant3-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "basic",
+    "prompt": "“糖画”是中国传统的民间手工艺，艺人将糖汁制成各种造型，在液态糖汁冷却形成如图所示的糖人造型的过程中，发生的物态变化是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "凝固",
+      "汽化",
+      "液化",
+      "熔化"
+    ],
+    "answer": 0,
+    "explanation": "液态糖汁是液体状态，冷却后形成的糖人是固体状态，所以这一过程是物质由液态转变为固态，这个过程属于凝固现象，故A正确，BCD错误。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·变式3-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"123.0\" src=\"thermal-source-assets/c485d57d7d5b54022465.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"127.0\"/>",
+    "questionImages": [],
+    "signature": "53c870abd1498bed83217240711730c469a67d37524a9a686f6b2502eb1486ec",
+    "sourceBlockRange": [
+      145,
+      148
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        145,
+        148
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-variant3-2",
+    "sourceId": "171018-focus2-variant3-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "basic",
+    "prompt": "二十四节气体现了我国古代劳动人民的智慧。下列关于四个节气中所涉及的物态变化，属于凝固的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "“雨水”，冰雪消融",
+      "“立夏”，雾绕山峦",
+      "“冬至”，霜满枝头",
+      "“大寒”，滴水成冰"
+    ],
+    "answer": 3,
+    "explanation": "A、冰雪消融，是指雪由固态变为液态的水，属于熔化现象，故A错误；\nB、雾是空气中的水蒸气遇冷变成的小水珠，属于液化现象，故B错误；\nC、霜是空气中的水蒸气在温度较低时由气态直接变成固态的冰晶，属于凝华现象，故C错误；\nD、滴水成冰，是指水由液态变成固态的冰，属于凝固现象，故D正确。\n故选：D。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·变式3-2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "8b8885cbea97990bf98dbe7d2adff4a49e63464985ee01be305e70efe051c5b6",
+    "sourceBlockRange": [
+      149,
+      152
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        149,
+        152
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-example4",
+    "sourceId": "171018-focus2-example4",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "在“探究冰和石蜡熔化特点”的实验中。实验装置如图甲、乙所示，观察到电脑屏幕上显示的冰和石蜡熔化的温度﹣时间的图像分别如图丙和丁所示。\n\n（1）在组装器材放置温度传感器时，由于试管内物质熔化后表面会下降，所以温度传感器探头应该放置在物质中间略____ （选填“靠上”或“靠下”）的位置。\n（2）实验过程中利用温度传感器采集数据，还要观察冰和石蜡的____ 变化情况。\n（3）由图丙可知冰在熔化时需吸热，温度____ （选填“升高”“降低”或“不变”）；当加热到第300s时，试管中的物质处于____ 态（选填“固”“液”或“固液共存”）；\n（4）分析丁图，根据____ 可以判断石蜡是非晶体。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）靠下；（2）状态；（3）不变；固液共存；（4）熔化时吸热，温度不断上升",
+    "explanation": "（1）由于物质熔化后表面会下降，为了保证温度传感器探头能始终接触被测物质，应该将探头放置在物质中间偏靠下的位置。\n（2）实验中除了采集温度数据，还需要观察冰和石蜡的状态变化，判断它们是否在熔化、熔化过程的特点。\n（3）冰是晶体，晶体熔化的特点是吸热、温度不变；第300s时，冰处于熔化过程中，所以试管中的物质处于固液共存态。\n（4）分析丁图（石蜡的温度﹣时间图像），根据温度不断上升，没有固定的熔点，可以判断石蜡是非晶体。\n故答案为：（1）靠下；（2）状态；（3）不变；固液共存；（4）熔化时吸热，温度不断上升。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·例题4",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"420.8\" src=\"thermal-source-assets/e20b6d605fed196e956e.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"473.6\"/>",
+    "questionImages": [],
+    "signature": "334484d1a351c571310315fee34470a6e0c6e72b7136de893072d4c6501183a5",
+    "sourceBlockRange": [
+      153,
+      159
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        153,
+        159
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus2-variant4-1",
+    "sourceId": "171018-focus2-variant4-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "小明采用如图甲所示的实验装置探究冰的熔化特点。\n\n（1）将温度传感器与计算机连接，设置好数据采集软件的相关参数。为了使温度传感器探头与冰块充分接触，应选用颗粒较____ （“大”或“小”）的冰块做实验；实验中采用“水浴法”而不直接用酒精灯加热，除了能减缓升温之外还能使冰块____ ；\n（2）观察计算机屏幕上显示的冰从开始加热到熔化成水一段时间的温度﹣时间图像，如图乙所示。由图像可知：冰熔化时温度变化特点是____ ，此时物质处于____ 状态；\n（3）如果将冰块换成石蜡碎块做同样的实验，还需要添加的器材是____ ，实验结束后要及时地清洗试管，防止石蜡____ 导致探头无法取出。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）小；均匀受热；\n（2）不变；固液共存；\n（3）酒精灯；凝固",
+    "explanation": "（1）选用小颗粒冰块，能让温度传感器探头和冰块接触更充分。\n水浴法加热的两个优点是：减慢升温速度，同时让冰块受热均匀。\n（2）冰是晶体，从图乙的温度﹣时间图像可以看出，冰熔化时持续吸热但温度保持不变；晶体熔化过程中，既有未熔化的固态冰，又有液态水，因此物质处于固液共存状态。\n（3）冰的熔点为0℃，用温水即可满足熔化条件，但温水温度不足以让石蜡熔化，因此需要添加酒精灯给烧杯中的水加热；实验结束后温度降低，液态石蜡会凝固为固态，容易卡住温度传感器探头，因此需要及时清洗试管。\n故答案为：（1）小；均匀受热；\n（2）不变；固液共存；\n（3）酒精灯；凝固。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向二·变式4-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"248.1\" src=\"thermal-source-assets/643427d66ea0d0ce4fae.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"519.21\"/>",
+    "questionImages": [],
+    "signature": "eba47b5df3a8e9ed16837e11fe2cc54344afdefdae22f637919e6dd9e2be1f8f",
+    "sourceBlockRange": [
+      160,
+      165
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        160,
+        165
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-example1",
+    "sourceId": "171018-focus3-example1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-liquid",
+    "level": "basic",
+    "prompt": "小清吃雪糕时，看到雪糕周围冒“冷气”，由此她联想到了泡方便面时碗里冒“热气”的情景。以下是她对“冷气”和“热气”的思考，其中正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "都是水蒸气液化形成的小水珠",
+      "都是空气液化形成的小水珠",
+      "它们都是汽化成的水蒸气",
+      "前者是液化形成的，后者是汽化形成的"
+    ],
+    "answer": 0,
+    "explanation": "雪糕温度低，周围空气中的水蒸气遇冷放热，液化成小水珠，悬浮在空气中即呈“白气”状，故“冷气”是液化形成的小水珠。泡方便面时碗里冒“热气”是碗里蒸发出的水蒸气，在上升过程中，遇到温度较低的空气液化成的小水珠；所以它们的本质是相同的，都属于液化现象。故A正确，BCD错误。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·例题1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "c7024bae29aae6735ad7266ba40c67284b5f3bbed5e35fd254c0d34f9f832baf",
+    "sourceBlockRange": [
+      175,
+      180
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        175,
+        180
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-variant1-1",
+    "sourceId": "171018-focus3-variant1-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-liquid",
+    "level": "basic",
+    "prompt": "下列关于“气泡”、“白气”、“白雾”的说法正确的是（____）\n\n①图甲中水沸腾时，“气泡”里主要是水汽化形成的水蒸气\n②图乙“白气”和图丁“白雾”都是空气中的水蒸气的液化现象\n③图丙舞台附近的“白雾”是干冰升华形成的二氧化碳\n④图丙“白雾”和图丁“白雾”都是空气中的水蒸气的液化现象",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "①②",
+      "①③",
+      "①④",
+      "②④"
+    ],
+    "answer": 2,
+    "explanation": "①图甲中水沸腾时，“气泡”里主要是水汽化形成的水蒸气，故①正确；\n②图乙中的“白气”是壶嘴中冒出的水蒸气液化形成的，而图丁中的“白雾”是空气中的水蒸气的液化现象，故②错误；\n③图丙舞台附近的“白雾”是干冰升华使周围温度降低，空气中的水蒸气遇冷液化形成“白雾”，故③错误；\n④图丙“白雾”和图丁“白雾”都是空气中的水蒸气的液化现象，故④正确。\n综上，正确的是①④。\n故选：C。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·变式1-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"145.02\" src=\"thermal-source-assets/4323b59aee712bef5e0c.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"509.07\"/>",
+    "questionImages": [],
+    "signature": "9cfd2c7eb67d876fa2c45b329b297296a7a27a9b8ffeef372fd244cb1f705315",
+    "sourceBlockRange": [
+      181,
+      188
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        181,
+        188
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-variant1-2",
+    "sourceId": "171018-focus3-variant1-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-liquid",
+    "level": "basic",
+    "prompt": "如图所示的四种自然现象中，属于液化现象的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "冰雪消融",
+      "霜挂枝头",
+      "晨雾弥漫",
+      "大雪纷纷"
+    ],
+    "answer": 2,
+    "explanation": "A、冰化成水是由固态变为液态的过程，属于熔化现象，故A不符合题意；\nB、霜是固体，是由空气中的水蒸气遇冷形成的，是凝华现象，故B不符合题意；\nC、雾是小水滴，是由空气中的水蒸气遇冷形成的，是液化现象，故C符合题意；\nD、雪是固体，是由空气中的水蒸气遇冷形成的，是凝华现象，故D不符合题意。\n故选：C。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·变式1-2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-6001bb9fc14b6f6d76c1.png\" width=\"508\" height=\"294\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "2d22dfe16da8daaca382dc8a7c86424ad98fd4e3475f6f719e9583920fa00b64",
+    "sourceBlockRange": [
+      189,
+      192
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        189,
+        192
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-example2",
+    "sourceId": "171018-focus3-example2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-liquid",
+    "level": "improved",
+    "prompt": "如图所示，将热水、冰水和室温水（水温与室温相同）分别装入相同的杯中，一段时间后，发现其中两只杯子的杯壁上出现了小水珠。下列选项与图中三杯水排序相符的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "热水、冰水、室温水",
+      "室温水、热水、冰水",
+      "冰水、室温水、热水",
+      "室温水、冰水、热水"
+    ],
+    "answer": 1,
+    "explanation": "物质由气态变为液态的过程叫液化，需要放热，即高温水蒸气遇到低温物体才会液化。\n室温水的温度等于环境温度，杯内和杯外的温度一样，所以杯壁内外都不会有水蒸气遇冷液化，不会有小水珠出现。\n热水温度高于室温，杯内的水蒸气温度较高，遇到温度接近室温的杯壁，会在杯子的内表面液化形成小水珠。\n冰水温度低于室温，杯外的空气温度较高，含有较多水蒸气，这些水蒸气遇到温度较低的杯壁，在杯子的外表面液化形成小水珠。\n观察图中三个杯子，第一个杯子没有小水珠，应为室温水；第二个杯子小水珠在内部，属于热水；第三个杯子小水珠在外部，属于冰水。所以顺序是室温水、热水、冰水，对应选项B。\n故选：B。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·例题2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"82.88\" src=\"thermal-source-assets/fc639f5511dc3d45ec44.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"336.64\"/>",
+    "questionImages": [],
+    "signature": "2746c80b5201759a7961b49b1d6f6b0ceaa82d91e2c490744473ee3d4145a934",
+    "sourceBlockRange": [
+      193,
+      197
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        193,
+        197
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-variant2-1",
+    "sourceId": "171018-focus3-variant2-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-liquid",
+    "level": "basic",
+    "prompt": "如图所示为一款智能浴室镜。除雾功能打开，当传感器检测到空气的温度和湿度上升较快时，控制单元会自动打开镜面内的加热装置，防止镜面生雾或进行除雾。下列说法中正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "镜面温度若始终高于室温，就不易生雾",
+      "镜面上的雾，是空气中的水蒸气汽化形成的",
+      "加热镜面除雾时，镜面上的雾滴发生液化现象",
+      "除雾功能关闭时，用干冷毛巾擦去雾滴可以持续防止镜面上雾的再生"
+    ],
+    "answer": 0,
+    "explanation": "A、镜面温度始终高于室温时，空气中的水蒸气遇到温度较高的镜面，不易达到露点温度，从而不易凝结成小水滴，也就不易生雾，故A正确。\nB、镜面上的雾是空气中的水蒸气遇冷液化形成的小水滴，而不是汽化形成的，汽化是液态变为气态的过程，故B错误。\nC、加热镜面除雾时，镜面上的雾滴会吸收热量，由液态变为气态，发生汽化现象，而不是液化现象，故C错误。\nD、除雾功能关闭时，用干冷毛巾擦去雾滴，由于毛巾是冷的，且擦完后镜面温度仍然较低，周围空气中的水蒸气还是会在镜面上遇冷液化形成雾，不能持续防止镜面上雾的再生，故D错误。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·变式2-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"205.0\" src=\"thermal-source-assets/fa404a9e0103f4900592.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"213.0\"/>",
+    "questionImages": [],
+    "signature": "c147c6a28745353bf109dc05f822744fc9ff964fa6063094282e9e8dbac8b506",
+    "sourceBlockRange": [
+      198,
+      204
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        198,
+        204
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-variant2-2",
+    "sourceId": "171018-focus3-variant2-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-evaporation",
+    "level": "basic",
+    "prompt": "如图所示，天气较冷时，戴近视眼镜的人佩戴口罩，眼镜镜片容易变模糊，当他进入温暖的房间后，镜片又变清晰，下列与“变清晰”原理相同的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "冬天汽车尾气管冒“白气”",
+      "衣柜樟脑丸“变小”",
+      "西岭雪山树枝上的“雾凇”",
+      "教室里的积水“消失”"
+    ],
+    "answer": 3,
+    "explanation": "当他进入温暖的房间后，镜片又变清晰，是水的汽化现象；\nA、冬天汽车尾气管冒“白气”，是水蒸气的液化现象，故A不符合题意；\nB、衣柜樟脑丸“变小”，是升华现象，故B不符合题意；\nC、西岭雪山树枝上的“雾凇”，是水蒸气的凝华现象，故C不符合题意；\nD、教室里的积水“消失”，是水的汽化现象，故D符合题意。\n故选：D。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·变式2-2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"132.02\" src=\"thermal-source-assets/a126ba1f057993dc70e4.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"124.02\"/>",
+    "questionImages": [],
+    "signature": "c95349675f5f1e62374c9c852325596d1b9f02879fad5d205b3f4efb86dcea3b",
+    "sourceBlockRange": [
+      205,
+      211
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        205,
+        211
+      ]
+    },
+    "sourceAliases": [
+      {
+        "title": "第四章 物态变化（专项练习）",
+        "url": "https://www.szzx100.cn/Item/170698.aspx",
+        "documentId": "170698",
+        "questionNumber": "综合题8",
+        "documentUrl": "thermal-source-documents/170698.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      }
+    ]
+  },
+  {
+    "id": "jnhthermal-171018-focus3-example3",
+    "sourceId": "171018-focus3-example3",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "basic",
+    "prompt": "小明帮妈妈煮饺子时发现，水沸腾时，用铁勺从锅中盛出一部分水，勺中的水就不再沸腾了如图甲；再将勺子和水一起放回锅中时（注意，不是倒入），锅里的水依旧沸腾着，勺子里的水却不会沸腾如图乙。关于这一现象，下列分析正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "水沸腾时，锅边的“白气”是水汽化所形成的",
+      "图甲中，勺子中的水不沸腾是因为高于水的沸点",
+      "图乙中，勺子里的水虽没有沸腾但温度可达沸点",
+      "图乙中，适当调大火力可以使勺子里的水沸腾"
+    ],
+    "answer": 2,
+    "explanation": "A、水沸腾时，锅边的“白气”是水蒸气液化所形成的，故A错误；\nB、勺子里的水达到沸点后，不能继续吸热，故它不能沸腾，故B错误；\nC、乙图中勺子里的水虽没有沸腾但温度可达沸点，故C正确；\nD、乙图中，调大火力，锅中的水沸腾时水的温度不变，勺子里的水不会沸腾，故D错误。\n故选：C。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·例题3",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"152.06\" src=\"thermal-source-assets/7a9f2dc47c9c15c86f16.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"357.14\"/>",
+    "questionImages": [],
+    "signature": "15976226e9fb7c1189c61a6752e2879c8597a2fa02f64679b571ee3cd9005994",
+    "sourceBlockRange": [
+      212,
+      218
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        212,
+        218
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-variant3-1",
+    "sourceId": "171018-focus3-variant3-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-evaporation",
+    "level": "basic",
+    "prompt": "下列做法能使蒸发变慢的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "用塑料袋把水果包装密封好放在冰箱里",
+      "洗完头发后，用电吹风将头发吹干",
+      "洗完衣服后，把衣服摊开晾在向阳通风处",
+      "用扫把把地面上的积水向周围扫开"
+    ],
+    "answer": 0,
+    "explanation": "A、用塑料袋把水果包装密封好放在冰箱里，既降低了温度，又控制了空气的流动和液体的表面积，可有效减慢蒸发，符合题意；\nB、洗完头发后，用电吹风将头发吹干，可加快空气流动，加快了水的蒸发，不合题意；\nC、洗完衣服后，把衣服摊开晾在向阳通风处，从提高温度和加快空气流动两个方面，加快了衣服上水分的蒸发，不合题意；\nD、扫帚把洒在地面的水向周围扫开，增大了水的表面积，加快了水分的蒸发，不合题意。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·变式3-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "a2c893670158f4a363121efd174aff6964922695919f3c3013a673301454d0d3",
+    "sourceBlockRange": [
+      219,
+      224
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        219,
+        224
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-variant3-2",
+    "sourceId": "171018-focus3-variant3-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-evaporation",
+    "level": "basic",
+    "prompt": "天气较冷时，从室外进入温暖的房间后，眼镜镜片会变模糊，过一会儿，镜片又会变清晰。下列与“变清晰”原理相同的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "壶嘴吐“白气”",
+      "樟脑丸“变小”",
+      "河水结为冰面",
+      "汗水被风吹干"
+    ],
+    "answer": 3,
+    "explanation": "当他进入温暖的房间后，镜片又变清晰，是水的汽化现象；\nA、壶嘴吐“白气”，是水蒸气的液化现象，故A不符合题意；\nB、衣柜樟脑丸“变小”，是升华现象，故B不符合题意；\nC、河水结为冰面，是水的凝固现象，故C不符合题意；\nD、汗水被风吹干，是水的汽化现象，故D符合题意。\n故选：D。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·变式3-2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"66.03\" src=\"thermal-source-assets/7c180ba82296e83ddde5.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"99.04\"/>",
+    "questionImages": [],
+    "signature": "a97a5ea802911fdd36e59334b0b014d4ea12ca48c5361f21e4054e05867b4c31",
+    "sourceBlockRange": [
+      225,
+      229
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        225,
+        229
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-variant4-1",
+    "sourceId": "171018-focus3-variant4-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-evaporation",
+    "level": "improved",
+    "prompt": "实验小组在探究“影响液体蒸发快慢的因素”时，在相同的玻璃板上各滴一滴质量相同的水，进行如图所示的实验探究。\n（1）同学们在图甲、乙两次实验中，图乙的水先蒸发完，由此可知，水的____ 越大，水蒸发得越快。\n（2）甲、丁两次实验中，观察到图丁实验中玻璃板上的水先蒸发完，由此可知水表面的空气流动越快，水蒸发得越____ ；\n（3）分析比较图____ 两次实验可以探究水蒸发快慢与温度的关系。\n（4）该实验采用的研究方法叫做____ 法；",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）表面积；\n（2）快；\n（3）甲、丙；\n（4）控制变量",
+    "explanation": "（1）甲、乙中，水的温度和表面空气流速相同，只有表面积不同，图乙的水先蒸发完，说明水的表面积越大，水蒸发得越快。\n（2）甲、丁两次实验中，水的温度和表面积相同，丁图中水面空气流速快，水先蒸发完，说明水表面的空气流动越快，水蒸发得越快。\n（3）要探究蒸发快慢与温度的关系，需控制表面积和水面上的空气流速相同，只改变温度，因此应分析比较图甲、丙两次实验。\n（4）该实验每次只改变一个影响因素，控制其他因素不变，采用的研究方法叫做控制变量法。\n故答案为：（1）表面积；\n（2）快；\n（3）甲、丙；\n（4）控制变量。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·变式4-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"128.32\" src=\"thermal-source-assets/8fd56747d2a7fed2d257.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"256.64\"/>",
+    "questionImages": [],
+    "signature": "4474871c90cff950b9aac4883d70fa4091dd6ae752daf58ad9c762d362cd6578",
+    "sourceBlockRange": [
+      238,
+      244
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        238,
+        244
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-variant4-2",
+    "sourceId": "171018-focus3-variant4-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "improved",
+    "prompt": "“探究水在沸腾前后温度变化的特点”实验。\n\n（1）图示是小明组装的实验装置，其错误是 ____ ，调整装置无误后，在水温升到94.5℃后，每隔10s记录一次温度计的示数，同时注意观察水中 ____ 的变化，直到水沸腾并持续30s后停止加热。\n（2）根据数据在图乙中绘制水沸腾前后温度变化的图象。\n（3）停止加热后，发现水不能继续沸腾，这说明 ____ 。\n（4）探究水的沸点与气压的关系，小明可用乳胶管将气筒与烧瓶口的玻璃管连接，如图丙，并对着图中正在沸腾的水 ____ （选填“打气”、“抽气”或“两者均可”），观察水再次沸腾时的温度，重复上述实验，分析比较得出结论。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）温度计的玻璃泡碰到了容器底部；气泡；\n（2）按表格描点并用平滑曲线连接，沸腾阶段为水平段（见参考图）；\n（3）水沸腾需要持续吸热；\n（4）两者均可",
+    "explanation": "（1）图甲的错误是温度计的玻璃泡接触到了容器底部，这样会导致测量的温度不准确。\n实验中除了记录温度，还需要观察水中气泡的变化，沸腾前气泡上升时逐渐变小，沸腾时气泡上升时逐渐变大。\n（2）根据表格中的数据，在坐标纸上描出对应点。用平滑的曲线将这些点连接起来，图像如下：\n。\n（3）停止加热后，水不能继续沸腾；这说明水沸腾需要持续吸热，停止加热后，水无法继续吸收热量，沸腾停止。\n（4）：探究水的沸点与气压的关系时，既可通过打气增大瓶内气压，使沸点升高，待加热至水再次沸腾时测得更高沸点；也可通过抽气减小瓶内气压，使沸点降低，水会自发再次沸腾，测得更低沸点，两种操作均可完成探究。\n故答案为：（1）温度计的玻璃泡碰到了容器底部；气泡；\n（2）；\n（3）水沸腾需要持续吸热；\n（4）两者均可。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向三·变式4-2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-b5f5ea4c8dec9a81e291.png\" width=\"676\" height=\"350\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "77bdd5141af5aaddbf2f6eaf95b347859500505582a7c64c485a6847acdb270c",
+    "sourceBlockRange": [
+      245,
+      252
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        245,
+        252
+      ]
+    },
+    "explanationDiagram": "<img alt=\"题目公式或图形\" height=\"177.0\" src=\"thermal-source-assets/150e9e004761a5636c66.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"176.0\"/>\n<img alt=\"题目公式或图形\" height=\"177.0\" src=\"thermal-source-assets/298981662972565fe334.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"176.0\"/>\n<img alt=\"题目公式或图形\" height=\"177.0\" src=\"thermal-source-assets/bbf44a172032f28adee9.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"176.0\"/>"
+  },
+  {
+    "id": "jnhthermal-171018-focus4-example1",
+    "sourceId": "171018-focus4-example1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-sublimation",
+    "level": "improved",
+    "prompt": "物质M通过吸、放热，出现三种不同物态，如图所示，其中由甲到乙发生的物态变化是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "凝华",
+      "汽化",
+      "熔化",
+      "液化"
+    ],
+    "answer": 0,
+    "explanation": "根据图示的转化：甲状态→乙状态需要放热，反之乙物态→甲物态需要吸热；乙状态→丙状态吸热，可以确定乙状态为固态；\n丙状态→甲状态需要吸热，反之甲状态→丙状态需要放热；甲状态→乙状态需要放热，可以确定甲状态是气态，则丙物态为液态，甲到乙为气态到固态的转化，称为凝华现象。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向四·例题1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"81.03\" src=\"thermal-source-assets/bb1cf348998228efc5e5.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"296.12\"/>",
+    "questionImages": [],
+    "signature": "0e5832a10ebecc6d39cae872d608df59269d274e829b6e19230af2c85d814f24",
+    "sourceBlockRange": [
+      254,
+      257
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        254,
+        257
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus4-variant1-1",
+    "sourceId": "171018-focus4-variant1-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-sublimation",
+    "level": "basic",
+    "prompt": "下列物态变化属于升华的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "甲图：初春，冰雪消融",
+      "乙图：盛夏，薄雾消散",
+      "丙图：金秋，朝露晶莹",
+      "丁图：寒冬，雪人变小"
+    ],
+    "answer": 3,
+    "explanation": "A、冰雪消融，是冰雪由固态变成液态的过程，属于熔化现象，故A错误；\nB、薄雾消散，是物质由液态变成气态的过程，属于汽化现象，故B错误；\nC、朝露晶莹，是空气中水蒸气遇冷液化形成的，属于液化现象，故C错误；\nD、雪人变小，是雪由固态直接变成气态，属于升华现象，故D正确。\n故选：D。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向四·变式1-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"123.05\" src=\"thermal-source-assets/0ae0de97db9483db84b7.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"567.23\"/>",
+    "questionImages": [],
+    "signature": "0508bfce62cb009e9f281acfcccbae9393576084c3a39c70f06a85de0a9df58e",
+    "sourceBlockRange": [
+      258,
+      262
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        258,
+        262
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus4-variant1-2",
+    "sourceId": "171018-focus4-variant1-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-sublimation",
+    "level": "basic",
+    "prompt": "“果蔬脆”是将新鲜的果蔬低温冷冻，使果蔬中的水分形成冰晶，再在低温真空环境把冰晶直接变成气态，实现果蔬脱水。该过程水经历的物态变化是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "先凝固后熔化",
+      "先凝固后升华",
+      "先凝华后熔化",
+      "先凝华后升华"
+    ],
+    "answer": 1,
+    "explanation": "将新鲜的果蔬中的水分放入低温环境中，水变成冰晶，物质从液态变为固态是凝固。再在低温真空环境中，冰晶直接变成气态，物质从固态直接变为气态是升华。所以该过程水经历的物态变化是先凝固后升华。故B符合题意，ACD不符合题意。\n故选：B。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向四·变式1-2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "d6eb740dbc96abe613bd8bfa89f072ce0712880d967fb061a6cd659c1fe5d59d",
+    "sourceBlockRange": [
+      263,
+      266
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        263,
+        266
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus4-example2",
+    "sourceId": "171018-focus4-example2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-sublimation",
+    "level": "basic",
+    "prompt": "在观察碘的升华实验中，甲图用“水浴法”加热碘锤，乙图直接将碘锤放在酒精灯火焰上加热，两种方法碘锤中都出现碘蒸气，下列说法正确的是（已知在标准大气压下，水的沸点是100℃，碘的熔点是113.5℃、沸点是184.4℃，酒精灯外焰温度约为400℃）（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "观察碘的升华实验，选用图甲装置更合理",
+      "乙装置中固态碘只发生升华现象",
+      "选用甲图的加热方式，最主要的目的是使碘锤受热均匀",
+      "两种方式停止加热后，碘蒸气都会发生液化现象"
+    ],
+    "answer": 0,
+    "explanation": "A、观察碘的升华实验，选用图甲装置更合理，因为甲中水沸腾后温度保持100℃不变，达不到碘的熔点，碘不会发生熔化现象，但可以发生升华现象，故A正确。\nB、乙装置中，酒精灯外焰温度超过了碘的熔点和沸点，固态碘可以发生熔化现象，熔化后的碘会发生沸腾现象，固态碘也可以发生升华现象，故B错误。\nC、选用甲图的加热方式，最主要的目的是使碘不会发生熔化现象，只会发生升华现象，故C错误。\nD、碘蒸气在低于熔点的冷壁上可直接凝华成固态碘；不能说两种方式停止加热后都会发生液化，故D错误。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向四·例题2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"161.02\" src=\"thermal-source-assets/e0b9e5ff0e6c1f0127aa.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"204.03\"/>",
+    "questionImages": [],
+    "signature": "9e98c8c58dd66ebbc7535744fa2f30af947893ff2a5f81ccb641c5de60f60275",
+    "sourceBlockRange": [
+      267,
+      273
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        267,
+        273
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus4-variant2-1",
+    "sourceId": "171018-focus4-variant2-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "improved",
+    "prompt": "水是人类环境的重要组成部分，自然界中的水通过吸热、放热在固态、液态、气态之间转化，形成了雾、雨、雪、露、霜、雾凇等等自然现象，如图所示是水的三态变化图，下列说法中正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "冰雪消融是丙到乙的过程",
+      "露珠消失是乙到甲的过程",
+      "雾的形成是丙到甲的过程",
+      "雨的形成是甲到丙的过程"
+    ],
+    "answer": 2,
+    "explanation": "由题图可知，物质由丙—甲—乙，都是放热，则丙是气态、甲是液态、乙是固态。\nA．冰雪消融是固态熔化为液态的过程，是乙到甲的过程，故A错误，不符合题意；\nB．露珠消失是液态露珠汽化为水蒸气，是甲到丙的过程，故B错误，不符合题意；\nC．雾是由水蒸气遇冷液化成的小水滴，是丙到甲的过程，故C正确，符合题意；\nD．雨可能是水蒸气直接凝华成小冰晶，小冰晶在下降过程中，如果遇到地面附近的气温较高，熔化成的水珠，是乙到甲的过程；也可能是当水蒸气上升到高空中时，遇冷温度下降液化成的水珠，是丙到甲的过程，故D错误，不符合题意。\n故选：C。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向四·变式2-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"108.8\" src=\"thermal-source-assets/8942a001afeaada35f4d.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"152.64\"/>",
+    "questionImages": [],
+    "signature": "fc6909137a8f41a584b3b8c6a3ea2017ba8f8af55ea41cb07fe1bddad7ae6722",
+    "sourceBlockRange": [
+      274,
+      280
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        274,
+        280
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus4-variant2-2",
+    "sourceId": "171018-focus4-variant2-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "下列自然现象中的“水”物质，都表现为液态的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "雪、露",
+      "冰、雹",
+      "霜、露",
+      "雨、雾"
+    ],
+    "answer": 3,
+    "explanation": "雪、霜是由空气中的水蒸气直接形成的小冰晶，是固态。雾、露是由空气中的水蒸气液化形成的小水珠，是液态。冰、雹是由水变成的固体，是固态，故ABC不符合题意，D符合题意。\n故选：D。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向四·变式2-2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "1ec1b3e2fec4bab8f29e54c4aa4b64213825303baf55458fcc8f61635dd51d94",
+    "sourceBlockRange": [
+      281,
+      283
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        281,
+        283
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus4-example3",
+    "sourceId": "171018-focus4-example3",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "以下描述中“变多”“变少”的过程，吸热的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "①③",
+      "①④",
+      "②③",
+      "②④"
+    ],
+    "answer": 3,
+    "explanation": "①塑料片下的水是水蒸气的液化现象，液化放热；\n②烧杯内的冰变小，是冰的熔化现象，熔化过程吸热；\n③推动活塞乙醚变多，是气体乙醚的液化现象，液化放热；\n④碘粒变少是碘的升华现象，升华吸热。\n吸热的是②④，故ABC错误，D正确。\n故选：D。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向四·例题3",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"219.09\" src=\"thermal-source-assets/3cdb151c24cedf7ad70c.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"567.23\"/>",
+    "questionImages": [],
+    "signature": "7255777dcf7d6199f859c0847ec87e5d7e78950ea9b7aaec20f99533f3518076",
+    "sourceBlockRange": [
+      284,
+      287
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        284,
+        287
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus4-variant3-1",
+    "sourceId": "171018-focus4-variant3-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "对于下列现象的描述，“变多”“变少”的过程中放热的是（____）\n①冰冻杨梅上的白霜变多；\n②烧杯中的冰变少；\n③推动活塞液态乙醚变多；\n④碘锤中的紫色气体变多。",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "①③",
+      "①④",
+      "②③",
+      "②④"
+    ],
+    "answer": 0,
+    "explanation": "冰冻杨梅上的白霜是水蒸气遇冷凝华形成的，凝华放热，白霜“变多”的过程中放热，故①正确；\n烧杯中的冰变少是固态冰变成液态水，是熔化过程，熔化吸热，冰“变少”的过程中吸热，故②错误；\n液态乙醚变多是气态变液态，是液化过程，液化放热，液态乙醚“变多”的过程中放热，故③正确；\n碘锤中的紫色气体变多是固态变气态，是升华现象，升华吸热，紫色气体“变多”的过程中吸热，故④错误；\n故A正确，BCD错误。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向四·变式3-1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "da369c302eb403f6098cd92060660fec7efd46c082f4e0be94c80247cbe35ecd",
+    "sourceBlockRange": [
+      288,
+      294
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        288,
+        294
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus4-variant3-2",
+    "sourceId": "171018-focus4-variant3-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "中华诗词蕴含着丰富的物理知识，下列诗词中有关物态变化的分析，正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "“岚雾今朝重，江山此地深。”雾的形成是液化现象，需要放热",
+      "“青青园中葵，朝露待日晞。”露的形成是汽化现象，需要放热",
+      "“不知明镜里，何处得秋霜。”霜的形成是凝固现象，需要吸热",
+      "“皓月方离海，坚冰正满地。”冰的形成是凝华现象，需要放热"
+    ],
+    "answer": 0,
+    "explanation": "A．雾是水蒸气遇冷液化形成小水滴的现象，需要放热，故A正确；\nB．露是空气中水蒸气遇冷液化形成小水滴的现象，需要放热，故B错误；\nC．“不知明镜里，何处得秋霜”霜的形成是水蒸气遇冷直接凝华形成固态冰晶的现象，需要放热，故C错误；\nD．“皓月方离海，坚冰正满地”，冰的形成是液态水凝固形成冰的现象，需要放热，故D错误。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "考向四·变式3-2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "f0b31828d50f12a780faab89a7a93afcfddd6258dd6f4751f89eddaf775b8e7f",
+    "sourceBlockRange": [
+      295,
+      301
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        295,
+        301
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-1",
+    "sourceId": "171018-advanced-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "下列图中是厨房中的一些物态变化，对此解释正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "甲，冻豆腐里面的小孔是豆腐里的水先凝固后熔化造成的",
+      "乙，把鱼埋在干冰中储存是利用了干冰熔化吸热来保鲜鱼",
+      "丙，自制简易冰箱利用了水在蒸发过程中放热来保存食物",
+      "丁，烧水壶嘴附近的“白气”是壶里的水汽化形成的水蒸气"
+    ],
+    "answer": 0,
+    "explanation": "A．豆腐放到冰箱里，豆腐里的水先遇冷先凝固成冰，从冰箱取出后，冰熔化成水形成的，故A正确；\nB．把鱼埋在干冰中，利用了干冰升华时会吸收大量的热，从而吸收鱼放出的热量而保持新鲜，故B错误；\nC．自制简易冰箱是通过水的蒸发吸热来保持食物处于低温环境，故C错误；\nD．水烧开时冒出的大量“白气”，是热的水蒸气遇冷发生液化形成的小水滴，故D错误。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练1",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"123.05\" src=\"thermal-source-assets/c2f937a3176b7cd0bcdc.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"553.22\"/>",
+    "questionImages": [],
+    "signature": "17e507c6bf7f7811ed8063cda8f18eb1709b8cdb5fd8e1da77f04cbe635dffdb",
+    "sourceBlockRange": [
+      304,
+      309
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        304,
+        309
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-2",
+    "sourceId": "171018-advanced-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "如下表中列出了标准大气压下部分物质的熔点，据此分析得出下列结论，其中正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "水银温度计可以测量零下50℃的低温",
+      "在1083℃下，铜可能为液态，也可能为固态",
+      "金块掉进铁水中不会熔化",
+      "﹣260℃的氢是液态"
+    ],
+    "answer": 1,
+    "explanation": "（1）熔点为晶体从固态变为液态时候的温度，温度低于熔点为固态，高于熔点为液态，等于熔点可能为固态、液态或者固液共存态；\n（2）A、温度计的工作原理为液体的热胀冷缩，零下40℃的低温下水银为固态，水银温度计不能使用，故A错误；\nB、在1083℃下，铜可能为液态，也可能为固态，故B正确；\nC、铁水的温度高于金块的熔点，所以掉进会熔化，故C错误；\nD、﹣260℃低于固态氢的熔点，此时氢为固态，故D错误；\n故选：B。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练2",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-9287bef96a48c9b40f90.png\" width=\"432\" height=\"119\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "dffe6993516a2fd54346827881b91b76f477ab712f21f7be5fab344b18a912f5",
+    "sourceBlockRange": [
+      310,
+      315
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        310,
+        315
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-3",
+    "sourceId": "171018-advanced-3",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-sublimation",
+    "level": "improved",
+    "prompt": "在碘的升华实验中，图1用电吹风加热碘锤，如图2直接将碘锤放在酒精灯火焰上加热，两种方法碘锤中都出现碘蒸气，下列说法正确的是（____）（已知在标准大气压下，吹风机热风的温度约为70℃，碘的熔点是114.5℃，沸点是184.4℃，酒精灯外焰温度约为800℃）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "选用图1的加热方式，最主要的目的是使碘锤受热均匀",
+      "图2装置中固态碘只发生升华现象",
+      "观察碘的升华实验，选用图1装置更合理",
+      "两种方式停止加热后，碘蒸气都会发生液化现象"
+    ],
+    "answer": 2,
+    "explanation": "A、用电吹风加热的核心目的，不是让碘锤受热均匀，而是控制温度低于碘的熔点（114.5℃），确保碘不会熔化，只发生升华现象，从而验证升华的存在，故A错误；\nB、用酒精灯（800℃）加热，温度远高于碘的熔点（114.5℃）和沸点（184.4℃），因此固态碘会先熔化成液态碘，再汽化成碘蒸气，并非只发生升华，故B错误；\nC、图1的加热温度（70℃）低于碘的熔点，碘不会熔化，只能通过升华直接变成碘蒸气，能纯净地观察升华现象，观察碘的升华实验，选用图1装置更合理，故C正确；\nD、停止加热后，碘蒸气遇冷会凝华（气态直接变为固态），附着在碘锤内壁，而不是液化（液化是气态变为液态），故D错误。\n故选：C。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练3",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"103.01\" src=\"thermal-source-assets/6bf07bb21f85053e62a1.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"155.02\"/>",
+    "questionImages": [],
+    "signature": "9b1c3c36f2e55ef7f3f1133d6b582f467e827dc3a2e0ff76a351531302e9c553",
+    "sourceBlockRange": [
+      316,
+      321
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        316,
+        321
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-4",
+    "sourceId": "171018-advanced-4",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "关于如图所示的物态变化，下列说法正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "甲：冰凌的形成——凝固、吸热",
+      "乙：雾凇的形成——升华、吸热",
+      "丙：露珠的形成——液化、放热",
+      "丁：湿衣服变干——汽化、放热"
+    ],
+    "answer": 2,
+    "explanation": "A、冰凌的形成是水发生了凝固现象，凝固放热，故A错误；\nB、雾凇的形成是水蒸气凝华现象，凝华放热，故B错误；\nC、露珠的形成是水蒸气发生了液化现象，液化放热，故C正确；\nD、湿衣服变干是发生了蒸发现象，蒸发属于汽化，汽化吸热，故D错误。\n故选：C。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练4",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"123.05\" src=\"thermal-source-assets/4d57879ab36990e662eb.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"552.22\"/>",
+    "questionImages": [],
+    "signature": "ce5d7cc270e28badc0199b7a2281bc2205abc0f02bf35f1e5df5207d31fe93f1",
+    "sourceBlockRange": [
+      322,
+      327
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        322,
+        327
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-5",
+    "sourceId": "171018-advanced-5",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "以下描述“变多”、“变少”的过程中，放热的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "①③",
+      "①④",
+      "②③",
+      "②④"
+    ],
+    "answer": 0,
+    "explanation": "①金属盘下的水滴变多，是水蒸气的液化现象，液化放热；\n②烧杯内的冰变小，是冰的熔化现象，熔化吸热；\n③推动活塞乙醚变多，是气体乙醚的液化现象，液化放热；\n④碘颗粒变少是碘的升华现象，升华吸热。\n故放热的是①③，故A正确，BCD错误。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练5",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"199.03\" src=\"thermal-source-assets/edb1201a5b85ca747a0a.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"567.08\"/>",
+    "questionImages": [],
+    "signature": "ba683373e88a4abcde6fe40c80f10b77f69b9a88f4ac3e162f3894f56ac83539",
+    "sourceBlockRange": [
+      328,
+      330
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        328,
+        330
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-6",
+    "sourceId": "171018-advanced-6",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "《淮南子》完整记载的“二十四节气”是中华民族智慧的结晶，有关节气的谚语，下列分析正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "惊蛰：“微雨众卉新，一雷惊蛰始”，雨的形成是汽化现象，需要吸热",
+      "夏至：“荷风送香气，竹露滴清响”，露的形成是液化，需要放热",
+      "秋分：“霜降见霜，米谷满仓”，霜的形成是凝华，需要吸热",
+      "大寒：“厚冰无裂文，短日有冷光”，水结冰时温度降低，不断对外界放热"
+    ],
+    "answer": 1,
+    "explanation": "AB．雨、露都是空气中的水蒸气遇冷液化形成的，液化需要放热，故A错误，B正确；\nC．霜是空气中的水蒸气遇冷直接变成固态的小冰晶，是从气态直接变为固态的过程，属于凝华现象，凝华过程会放出热量，故C错误；\nD．水结冰是凝固过程，凝固过程放出热量，但是温度不变，故D错误。\n故选：B。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练6",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "c9a7e7b5ed0f54295d6d1d977889fc3b3b5c7d771c39c13e3940e778a1c7d7cd",
+    "sourceBlockRange": [
+      331,
+      335
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        331,
+        335
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-7",
+    "sourceId": "171018-advanced-7",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "basic",
+    "prompt": "2026年3月，在上海弄堂出现了一种相变电热水器。它采用了历经超万次固液转化测试的新型相变材料，利用材料在发生固液转化时吸收或释放大量热量的特性，实现超高密度的热能存储。该材料吸收热量时发生的物态变化是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "熔化",
+      "凝固",
+      "升华",
+      "液化"
+    ],
+    "answer": 0,
+    "explanation": "当材料吸收热量时，会从固态转变为液态，这一过程属于熔化。而如果是释放热量则是凝固。因此吸收热量对应的物态变化是熔化，故A正确，BCD错误。\n故选：A。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练7",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "3ed06af40ee90a9a22924607f8ee8cc084d33172f9ed216c44717e900b97855e",
+    "sourceBlockRange": [
+      336,
+      337
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        336,
+        337
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-8",
+    "sourceId": "171018-advanced-8",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "探究“冰熔化和水吸热升温时”的特点，小明用水浴法对试管中的冰加热，如图甲所示。\n\n（1）采用水浴法加热的优点是____ ；\n（2）加热前，用温度计测得冰的初温如图乙，冰的初温是____ ℃；\n（3）用温度计测量出不同时刻试管中冰和水的温度，绘制出温度随时间变化的图像，如图丙；观察图丙可知：bc段发生的物态变化是____ ；cd段不是直线，此过程中水吸热升温的特点是____ ；\\({t}_{1}\\)到\\({t}_{2}\\)这段时间内，若烧杯中的水正在沸腾，那么试管内的水____ （会/不会）沸腾；\n（4）如图丁所示，烧杯中的水沸腾时，小明将注射器内的冷水注入烧杯中，发现烧杯中的水停止沸腾，则烧杯中水的沸点____ （选填“升高”、“降低”或“不变”）。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）受热均匀；（2）﹣2；（3）熔化；温度越高，升温越慢；不会；（4）不变",
+    "explanation": "（1）采用水浴法加热的优点是能够实现均匀、温和的加热，便于观察和控制温度；\n（2）乙图中温度计的分度值是2℃，且液面在零刻线以下，读数为﹣2℃，则冰的初温是﹣2℃；\n（3）由图丙可知，bc段持续吸热，温度不变，所以是冰的熔化阶段；\n由图丙可知，cd段水吸热升温时，开始时温度上升比较快，但随着温度上升，升温速度减慢，则此过程中水吸热升温的特点是：温度越高，升温越慢；\n\\({t}_{1}\\)到\\({t}_{2}\\)这段时间内，若烧杯中的水正在沸腾，试管内水的温度到达沸点后，由于试管内外温度相同，试管内的水不能继续吸热，故试管内的水不会沸腾；\n（4）水的沸点和气压有关，实验中气压未变，故沸点不变。没有沸腾的原因是烧杯中注入冷水后，水温降低，水的温度低于沸点，故不会沸腾。\n故答案为：（1）受热均匀；（2）﹣2；（3）熔化；温度越高，升温越慢；不会；（4）不变。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练8",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting",
+      "phy-boiling",
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"183.07\" src=\"thermal-source-assets/a813293beb7287424b63.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"567.23\"/>",
+    "questionImages": [],
+    "signature": "fb6c845665665bff72de2989a0ceec61d7d806d1baad94197a462d737dc03f04",
+    "sourceBlockRange": [
+      338,
+      343
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        338,
+        343
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-9",
+    "sourceId": "171018-advanced-9",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "improved",
+    "prompt": "甲、乙两同学分别用完全相同的装置探究“水在沸腾前后温度变化的特点”，如图1所示。根据温度传感器测得的数据得到了水的温度随时间变化的关系图像如图2所示。\n\n（1）由图像可知，水的沸点是____ ℃，水在沸腾时会产生大量气泡，这些气泡实际上是____ 。\n（2）丙同学发现因为甲、乙同学所用水的质量不同，导致实验的图像存在差异，请判断甲、乙两同学所用水的质量大小关系，并说明理由____ 。\n（3）丙同学做了“针管烧水”的实验，如图3所示。他用注射器吸入适量80℃左右的水，用牙签将注射口堵住，用力向外拉动活塞，观察到针筒里的水冒泡泡沸腾起来。下列生活现象与其原理一致的是____ 。\nA.打开密封的碳酸饮料瓶时，瓶内迅速冒出大量气泡\nB.高海拔地区食物难以煮熟\nC.密封包装的薯片带到青藏高原包装袋膨胀",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）100；水蒸气；（2）乙的水质量更大。装置相同、初温和末温相同，乙加热时间更长，说明水量更大；（3）B",
+    "explanation": "（1）图中水平段对应100℃，为水的沸点；沸腾时气泡内主要是水蒸气。\n（2）乙的水质量更大。两装置相同，水都从20℃升至100℃，乙用时更长；相同加热条件下，水量越多，升高相同温度所需时间越长。\n（3）选B。向外拉活塞使气压降低，水的沸点随之降低。高海拔地区水不易煮熟同样因为气压低、沸点低；汽水冒泡是溶解气体逸出，薯片袋膨胀是内外气压差，都不是水的沸点降低。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练9",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"292.16\" src=\"thermal-source-assets/3157c5a7829649561cab.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"538.56\"/>",
+    "questionImages": [],
+    "signature": "21a7d45dc8e559008ff152d8fe4f3e283be6b074622ddd6eb0386cab79d81fcb",
+    "sourceBlockRange": [
+      344,
+      351
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        344,
+        351
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-10",
+    "sourceId": "171018-advanced-10",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "improved",
+    "prompt": "小华用如图甲所示的器材“探究水在沸腾前后温度的变化特点”。\n\n先在水壶中加入适量的水，将温度计插入玻璃盖孔中，调节铁架台的高度，闭合电水壶的开关，开始加热，当水温升高到80℃后，每隔10s记录一次温度计的示数，将数据填写在下列表格中。\n（1）在第50s时，温度计示数如图乙所示，此时水的温度为____ ℃；\n（2）请根据表格中的数据，在图丙中用描点法绘制出水的温度随时间变化的图像；\n（3）分析图像可知：①水沸腾前的特点是____ ；②水沸腾时的特点是____ ；\n（4）结合水的沸腾特点可知，元宵节煮汤圆时，当水沸腾以后，用____ （选填“大火”或“小火”）煮更合理。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）98；\n（2）按表格描点并用平滑曲线连接，沸腾阶段为水平段（见参考图）；\n（3）吸收热量，温度不断升高；吸收热量，温度保持不变；（4）小火",
+    "explanation": "（1）图乙中温度计刻度值上大下小为零上温度，分度值为1℃，示数为98℃，第50s时水的温度为98℃；\n（2）根据表格数据，在图丙中描点，然后用平滑曲线连接，如图所示：\n；\n（3）由图像可知，沸腾前（0～70s），温度随时间上升；沸腾时（70s后），温度保持100℃不变，因此水沸腾前吸收热量，温度不断升高；水沸腾时吸收热量，温度保持不变；\n（4）水沸腾后温度不再升高，小火足以维持沸腾状态，这样既可以达到节省能源的目的，又可以避免水剧烈沸腾时将汤圆煮破，因此当水沸腾后用小火煮汤圆更合理。\n故答案为：（1）98；\n（2）；\n（3）吸收热量，温度不断升高；吸收热量，温度保持不变；（4）小火。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练10",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-98627801d2aba138ef63.png\" width=\"623\" height=\"371\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "bf44f758f17c632304f140bff802f437047f613d3eae12d561676cffd5ec205b",
+    "sourceBlockRange": [
+      352,
+      359
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        352,
+        359
+      ]
+    },
+    "explanationDiagram": "<img alt=\"题目公式或图形\" height=\"220.09\" src=\"thermal-source-assets/bd3dca55fe1885f520e3.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"267.11\"/>\n<img alt=\"题目公式或图形\" height=\"220.09\" src=\"thermal-source-assets/946c49e4f684c3b4a358.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"267.11\"/>\n<img alt=\"题目公式或图形\" height=\"220.09\" src=\"thermal-source-assets/113450e8ea6e9d4eb725.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"267.11\"/>"
+  },
+  {
+    "id": "jnhthermal-171018-advanced-12",
+    "sourceId": "171018-advanced-12",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "improved",
+    "prompt": "在如图甲所示的“纸锅烧水”实验中：\n\n（1）图乙是小明绘制水的温度随时间变化的图像，由图可以看出：水沸腾时，温度变化的特点是____ ，沸点为____ ℃；\n（2）为了验证水在沸腾过程中是否需要吸热，小明可以____ ，观察水是否继续沸腾；\n（3）实验小组的同学对实验进行评估：他们认为将纸锅中的水加热至沸腾用时过长，要明显缩短加热时间，对加入烧杯中的水可采取的合理措施是____ ；\n（4）查询资料了解到：纸的着火点为183℃，酒精灯火焰温度可达500℃，但纸锅在实验中却不会被点燃，请结合本实验结果说说你的想法：____ ；\n（5）图丙是小雨同学采用“水浴法”做的冰熔化实验装置，实验中除了记录试管内物质的温度，还要观察试管内物质的____ 变化情况，由图丁可知，冰属于____ （选填“晶体”或“非晶体”），同时观察发现它\\({t}_{3}\\)时刻以后的温度变化特点与水沸腾时的温度变化特点相同，请问\\({t}_{3}\\)时刻以后试管中的水有没有沸腾？____ 。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）温度不变；99；\n（2）撤去酒精灯；\n（3）减少水的质量（或提高水的初温、给烧杯加盖、调大酒精灯的火焰）；\n（4）水沸腾时持续吸热温度不变，温度达不到纸的着火点；\n（5）物态；晶体；没有",
+    "explanation": "（1）从图乙可以看出，水在沸腾后温度不再随时间的增加而变大，而是保持不变，所以水沸腾时温度的变化特点是保持不变。\n从图乙可以看出，水温度稳定在99℃，所以沸点为99℃。\n（2）为了验证水在沸腾过程中是否需要吸热，小明可以撤去酒精灯，停止加热，观察水是否继续沸腾，若停止加热后水不再沸腾，说明沸腾需要持续吸热。\n（3）减少水的质量，意味着需要加热的物质更少，升高相同温度需要的热量也更少；提高水的初温，能缩短水从初始温度到沸点的升温时间；给烧杯加盖可以减少热量向空气中散失；调大酒精灯火焰则能增加单位时间内提供的热量，这些方法都能有效缩短加热时间。\n（4）水沸腾时的温度（99℃）低于纸的着火点（183℃），且水沸腾过程中持续吸热、温度保持不变，所以纸锅的温度不会达到着火点，因此纸锅不会被点燃。\n（5）在冰的熔化实验中，除了记录温度，还要观察试管内物态的变化情况（比如从固态逐渐变成固液共存态，再变成液态）。\n由图丁可以看出，冰在熔化过程中温度保持不变，有固定的熔点，所以冰属于晶体。\n水沸腾需要满足两个条件：达到沸点、持续吸热。试管中的水虽然能达到沸点，但它和烧杯中的水温度相同，无法从外界吸收热量，因此不会沸腾。\n故答案为：（1）温度不变；99；\n（2）撤去酒精灯；\n（3）减少水的质量（或提高水的初温、给烧杯加盖、调大酒精灯的火焰）；\n（4）水沸腾时持续吸热温度不变，温度达不到纸的着火点；\n（5）物态；晶体；没有。",
+    "source": {
+      "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+      "url": "https://www.szzx100.cn/Item/171018.aspx",
+      "documentId": "171018",
+      "questionNumber": "提优训练12",
+      "documentUrl": "thermal-source-documents/171018.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling",
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"215.0\" src=\"thermal-source-assets/1d3f3a9d75d8a2ec0e4a.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"561.0\"/>",
+    "questionImages": [],
+    "signature": "6dfb13a27b3ecbde44348b46cdf7edf4249413187691d838587b076ea20de24e",
+    "sourceBlockRange": [
+      367,
+      373
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        367,
+        373
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-1",
+    "sourceId": "170698-common-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-temperature",
+    "level": "basic",
+    "prompt": "下列温度值最接近实际的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "人体感觉舒适的环境温度约为37℃",
+      "洗澡时淋浴的适宜水温约为70℃",
+      "冰箱冷藏室的温度约为4℃",
+      "泉州冬天的最低气温约为﹣20℃"
+    ],
+    "answer": 2,
+    "explanation": "A、人体感觉舒适的环境温度约为26℃，故A错误；\nB、洗澡时淋浴的适宜水温约为40℃，故B错误；\nC、冰箱冷藏室的温度约为4℃，故C正确；\nD、泉州冬天的最低气温约为5℃，故D错误。\n故选：C。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题1",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "0019861fef84fa5de2453349fbbe495a180847783a878da1fa94bad149d22804",
+    "sourceBlockRange": [
+      25,
+      27
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        25,
+        27
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-2",
+    "sourceId": "170698-common-2",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-temperature",
+    "level": "basic",
+    "prompt": "以下温度中最接近25℃的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "健康成年人的体温",
+      "人感觉舒适的室内温度",
+      "冰水混合物的温度",
+      "泉州市夏季的最高气温"
+    ],
+    "answer": 1,
+    "explanation": "A．健康成年人的体温约为37℃，变化幅度不大，故A错误；\nB．人感觉舒适的室内温度约为23℃～26℃，最接近25℃，故B正确；\nC．标准大气压下冰水混合物的温度为0℃，故C错误；\nD．泉州市夏季最高气温超过35℃，故D错误。\n故选：B。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题2",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "9c1bc9b4c1148a8469aa3a62d65ce2d37fb0a394776cfe25227fd3bce131b731",
+    "sourceBlockRange": [
+      28,
+      30
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        28,
+        30
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-3",
+    "sourceId": "170698-common-3",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-temperature",
+    "level": "basic",
+    "prompt": "以下是小明估计的常见温度值，其中合理的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "考场的室温约为50℃",
+      "冰箱保鲜室中矿泉水的温度约为﹣15℃",
+      "洗澡时淋浴水温约为70℃",
+      "健康成年人的腋下体温约为37℃"
+    ],
+    "answer": 3,
+    "explanation": "A、考场的室温约为25℃，故A错误；\nB、冰箱保鲜室中矿泉水的温度约为5℃，故B错误；\nC、洗澡时淋浴水温约为40℃，故C错误；\nD、健康成年人的腋下体温约为37℃，故D正确。\n故选：D。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题3",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "f5dee5003bdf7bf16b0c74076cb89055c54d9a7f47831068329d49145afafdb1",
+    "sourceBlockRange": [
+      31,
+      33
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        31,
+        33
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-4",
+    "sourceId": "170698-common-4",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-temperature",
+    "level": "basic",
+    "prompt": "如图甲是一个自制温度计，把它从热水中取出，再放入冷水中，可观察到细管中液面的位置缓慢 _______ （选填“升高”或“降低”）；在读数时，乙图中的 _____ （选填“A”、“B”或“C”）方法是正确的；丙图中温度计的示数为 ________ ℃。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "降低；B；﹣10",
+    "explanation": "该温度计的原理是液体的热胀冷缩，把它从热水中取出，再放入冷水中，液体的体积会变小，细管中的液面会下降，细管中液面的位置缓慢降低；\n温度计读数时，视线要与温度计内液柱的液面相平，故B正确；\n由图丙可知，温度计的分度值为1℃，示数从下向上的数值逐渐减小，故此时应该是0℃以下，故读数为﹣10℃。\n故答案为：降低；B；﹣10。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题4",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"163.53\" src=\"thermal-source-assets/54dd2b363242221acf1b.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"300.47\"/>",
+    "questionImages": [],
+    "signature": "dbd8290adf408d75f12bfaff9158d1af5673dc8937c8eee38f42746ad6f7cc9a",
+    "sourceBlockRange": [
+      35,
+      36
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "降低；B；﹣10"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        35,
+        36
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-5",
+    "sourceId": "170698-common-5",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-temperature",
+    "level": "improved",
+    "prompt": "（1）实验用温度计的正确使用：\n\n①温度计的玻璃泡 _________ 被测液体中，不要碰到容器底或容器壁。\n②温度计的玻璃泡浸入液体后不要马上读数，待温度计示数稳定后再读数。\n③读数时玻璃泡要继续留在被测液体中，视线与温度计中液柱的上表面 _______ 。\n（2）小强在用温度计测量烧杯中液体温度时读取了四次数据，每次读数时温度计的位置如图甲所示，其中正确的是 _____ ，图乙、丙分别是测冰和水时的温度计示数，那么冰的温度是 ________ ℃，水的温度是 _______ ℃。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）①全部浸入；③相平；（2）D；﹣22；38",
+    "explanation": "（1）实验用温度计的正确使用：\n①温度计的玻璃泡全部浸入被测液体中，不要碰到容器底或容器壁。\n②温度计的玻璃泡浸入液体后不要马上读数，待温度计示数稳定后再读数。\n③读数时玻璃泡要继续留在被测液体中，视线与温度计中液柱的上表面相平。\n（2）小强在用温度计测量烧杯中液体温度时读取了四次数据，每次读数时温度计的位置如图甲所示，其中正确的是D，图乙、丙分别是测冰和水时的温度计示数，温度计的分度值为1℃，液面在零刻度的下方，那么冰的温度是﹣22℃，液面在零刻度的上方，水的温度是38℃。\n故答案为：（1）①全部浸入；③相平；（2）D；﹣22；38。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题5",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"152.0\" src=\"thermal-source-assets/ada26fbdaf11d92ec8ca.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"391.13\"/>",
+    "questionImages": [],
+    "signature": "429ce1872d6a334aad6d4ded9f53bc225dd8db179ed3e9ea3e022234cba1fc0e",
+    "sourceBlockRange": [
+      37,
+      42
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        37,
+        42
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-6",
+    "sourceId": "170698-common-6",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-temperature",
+    "level": "basic",
+    "prompt": "如图是两支水平放置的温度计，且这两支温度计的两端都没有画全。你能读出它们此时的示数分别是多少吗？甲的示数为_______ ℃，乙的示数为________ ℃。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "18；-16",
+    "explanation": "两支温度计的分度值都为1℃，且有液柱的部分是数较小的一边，故甲的示数为18℃，乙的示数为﹣16℃．他们都是利用液体的热胀冷缩的性质制成的。\n故答案为：18；﹣16。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题6",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"58.0\" src=\"thermal-source-assets/af3f66aec5aee37667f1.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"367.0\"/>",
+    "questionImages": [],
+    "signature": "04cc624ae4770c7cade26c8cefc63c24c142d8aad2f9b9ee23c73032070082ae",
+    "sourceBlockRange": [
+      43,
+      45
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "18；-16"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        43,
+        45
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-7",
+    "sourceId": "170698-common-7",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "improved",
+    "prompt": "在探究“水的沸腾”实验中：\n（1）实验装置如图甲所示，在组装过程中需要先调整的是_____ （选填“A”或“B”）部分；\n（2）当水温升高到90℃时，每隔1min记录一次温度，直到水沸腾后几分钟为止，记录的数据如表：分析表中数据可知，水沸腾时需要_____ 热，水沸腾时的温度_______ ；（填“增大”、“减小”或者“不变”）\n（3）某组同学在相同条件下，用不同质量的水进行两次实验得到如图乙所示的温度时间图象，根据图象可知，质量较大的是_____ （选填“a”或“b”）。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）B；（2）吸；不变；（3）b",
+    "explanation": "（1）组装实验器材时，应按照自下而上的顺序，酒精灯需用外焰加热，所以要放好酒精灯，再固定铁圈B的高度，最后调整A的高度，确保温度计的玻璃泡全部浸没在水中且不能碰到烧杯的底和侧壁；\n（2）由表格中数据知，水在沸腾过程中保持98℃不变，在沸腾过程中温度虽然保持不变，但要不断吸热；\n（3）由图象知，b加热到沸腾所用的时间较长，所以b的质量较大。\n故答案为：（1）B；（2）吸；不变；（3）b。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题7",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-0eb8bd73bae670976f48.png\" width=\"524\" height=\"269\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "b48bddac8a0cb6ba35b64ccc46adf40f3ff09af5c131bb531a3df5435475baa8",
+    "sourceBlockRange": [
+      48,
+      53
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        48,
+        53
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-9",
+    "sourceId": "170698-common-9",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "improved",
+    "prompt": "如图所示，是小明进行“探究水沸腾时温度变化的特点”的实验装置。\n（1）在组装图甲的器材时，温度计的玻璃泡碰到了烧杯底部，此时应当将_________ （选填“A处向上”或“B处向下”）调整。\n（2）当水温升高到90℃时，每隔一段时间记录一次温度计的示数，数据记录如图表所示，分析数据可知，水的沸点是________ 。\n（3）小明观察到水在沸腾前和沸腾时气泡的变化有所不同，则沸腾时水中气泡的情形为图丙中的_____ 图。（选填“a”或“b”）\n（4）小明同学想提高水的沸点，换用了火力更大的酒精灯加热，这种做法________ （选填“可行”或“不可行”）",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）A处向上；\n（2）99℃；\n（3）a；\n（4）不可行",
+    "explanation": "（1）图甲中，温度计的玻璃泡碰到了烧杯底部，为确保使用酒精灯的外焰加热，此时应当将A处向上调整。\n（2）由表中数据可知，第6次计时开始沸腾，水的温度不再升高，根据水沸腾特点可知，水的沸点是99℃。\n（3）图丙中a图气泡上升变大，是沸腾时的情形，b图中气泡上升变小，是沸腾前的情形。\n（4）由于水的沸点与气压有关，与火力大小无关。换用火力更大的酒精灯加热，不会提高水的沸点，故这种做法不可行。\n故答案为：（1）A处向上；\n（2）99℃；\n（3）a；\n（4）不可行。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题9",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-600df78f12cd47ae8ad9.png\" width=\"545\" height=\"291\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "1145c39f337285ae7953cef2fd38f0e77e69f9db7b15f56b0fb808ab1b4eba1e",
+    "sourceBlockRange": [
+      59,
+      65
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        59,
+        65
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-10",
+    "sourceId": "170698-common-10",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "basic",
+    "prompt": "如图所示，甲试管装水，乙试管装酒精，同时放入盛水的大烧杯中，对大烧杯加热使里面的水沸腾，则下列说法中正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "甲试管内的水和乙试管内的酒精都沸腾",
+      "甲试管内的水和乙试管内的酒精都不沸腾。",
+      "甲试管内的水沸腾，乙试管内的酒精不沸腾",
+      "甲试管内的水不沸腾，乙试管内的酒精沸腾"
+    ],
+    "answer": 3,
+    "explanation": "在大烧杯底部加热使烧杯内的水温度升高，由于水的沸点高于酒精的沸点，所以温度首先达到酒精的沸点，由于继续加热，所以乙试管内的酒精会沸腾；而甲试管内的水温度虽然能达到沸点，但不能继续从同温度的大烧杯里的水中吸热，所以试管内的水不能沸腾。\n故选：D。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题10",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"138.0\" src=\"thermal-source-assets/3fe2205d0cafdb488519.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"124.0\"/>",
+    "questionImages": [],
+    "signature": "5f92222c77aefbba3af9b740f4fa81ea16888ae910cb949a5b52ed1f9b943bad",
+    "sourceBlockRange": [
+      67,
+      72
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        67,
+        72
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-11",
+    "sourceId": "170698-common-11",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "basic",
+    "prompt": "生活中常把碗放在锅里的水中蒸食物。如图所示当锅里的水沸腾以后，碗中的水（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "温度低于沸点，不会沸腾",
+      "同时沸腾",
+      "温度达到沸点，不会沸腾",
+      "稍后也沸腾了"
+    ],
+    "answer": 2,
+    "explanation": "锅里的水达到沸点后继续吸热会沸腾，温度保持不变，所以碗内水的温度可以达到水的沸点，当碗内水的温度与锅内水的温度相等时，没有温度差，碗内水不能再继续吸热，故不会沸腾，故ABD错误、C正确。\n故选：C。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题11",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"101.0\" src=\"thermal-source-assets/41a82e14017dad990af8.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"116.0\"/>",
+    "questionImages": [],
+    "signature": "a6fef5cf557d6c7cb2d7fdcb0a80c43446574df077835858b977bce3bdaa56ee",
+    "sourceBlockRange": [
+      73,
+      78
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        73,
+        78
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-12",
+    "sourceId": "170698-common-12",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "basic",
+    "prompt": "如图所示，在盛有水的烧杯中，将两支装有适量的煤油、水或酒精的试管A、B插入烧杯的水中（试管未碰底）。当烧杯受到酒精灯持续加热后，A试管内的液体会沸腾起来，B试管内的液体没有沸腾。根据给出的物质在标准大气压下的沸点（如表），下列判断正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "试管A内是水，试管B内是煤油",
+      "试管A内是酒精，试管B内是煤油",
+      "若试管B中是水，改用猛火加热，B中水也能沸腾",
+      "若试管B中是水，在B上加盖再加热可以使B内水沸腾"
+    ],
+    "answer": 1,
+    "explanation": "A、试管A内是水，水沸点为100℃，烧杯中水最高温度为100℃，试管内水达到沸点后无法继续吸热，不能沸腾；试管B内煤油沸点150℃，达不到沸点，不能沸腾，故A错误。\nB、试管A内是酒精，酒精沸点78℃，低于100℃，可以达到沸点并持续吸热，能够沸腾；试管B内是煤油，沸点150℃，烧杯水温最高只有100℃，达不到煤油沸点，不会沸腾，故B正确。\nC、若试管B中是水，改用猛火加热，烧杯中水沸腾后温度依旧保持100℃不变，试管内水达到100℃后不能继续吸热，仍然不能沸腾，故C错误。\nD、若试管B加盖，试管内气压增大，水的沸点升高，烧杯水温最高只有100℃，达不到升高后的沸点，B内水不能沸腾，故D错误。\n故选：B。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题12",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-6ec328431df8756a8bde.png\" width=\"259\" height=\"323\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "7d1b5a779b9af47e094a87a6b6fdbce5883e318eefbcecefccf13b2028c85b95",
+    "sourceBlockRange": [
+      79,
+      85
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        79,
+        85
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-13",
+    "sourceId": "170698-common-13",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-evaporation",
+    "level": "basic",
+    "prompt": "为了更好地储存，新收获的粮食需要尽快脱水。下列措施有利于粮食尽快脱水的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "放于阴凉处",
+      "堆积放置",
+      "在阳光下摊开晾晒",
+      "放于密闭房间中"
+    ],
+    "answer": 2,
+    "explanation": "A．放于阴凉处，温度较低，会减慢水分的蒸发，故A不符合题意；\nB．堆积放置，减小了表面积，会减慢水分的蒸发，故B不符合题意；\nC．在阳光下摊开晾晒，使粮食中的水分温度升高，表面积增大，能够加快水分的蒸发，有利于粮食尽快脱水，故C符合题意；\nD．放于密闭房间中，减慢了液体表面的空气流动速度，会减慢水分的蒸发，故D不符合题意。\n故选：C。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题13",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "39c7555076d9a29bc2e57e0e1dd3dc1b02d449ef414df179114a56d7f3cc11fb",
+    "sourceBlockRange": [
+      87,
+      89
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        87,
+        89
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-14",
+    "sourceId": "170698-common-14",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-evaporation",
+    "level": "basic",
+    "prompt": "“晒秋”是我国南方山区村民利用房前屋后、窗台屋顶等空间晾晒农作物的传统农俗。下列做法不能加快蒸发的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "铺在宽大、多孔的竹匾中晾晒",
+      "选择高处通风的地方晾晒",
+      "在有阳光直射的地方晾晒",
+      "堆放在一起晾晒"
+    ],
+    "answer": 3,
+    "explanation": "A．铺在宽大多孔的竹匾中晾晒，增大了农作物中水分的表面积，可以加快蒸发，故A不符合题意；\nB．在高处通风处晾晒，加快了水分表面的空气流速，可以加快蒸发，故B不符合题意；\nC．在阳光直射处晾晒，提高了水分的温度，可以加快蒸发，故C不符合题意；\nD．堆放在一起晾晒，减小了水分的表面积，也减慢了内部水分表面的空气流动，不能加快蒸发，故D符合题意。\n故选：D。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题14",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"135.0\" src=\"thermal-source-assets/16299765104b4d27f4c8.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"110.0\"/>",
+    "questionImages": [],
+    "signature": "ed5fd65bc1b865112686ac259d535f1acc4ddde819da7b0c9da4db30b4c2724b",
+    "sourceBlockRange": [
+      90,
+      95
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        90,
+        95
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-15",
+    "sourceId": "170698-common-15",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-evaporation",
+    "level": "basic",
+    "prompt": "植树造林是一项能够改善生态环境、提升绿化覆盖率的重要举措。如图所示，同学们在移栽树苗时，常会剪掉其部分枝叶，以此提高树苗的成活率。下列对这一做法的分析，正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "降低液体温度，加快树苗水分汽化",
+      "便于吸收热量，减慢树苗水分升华",
+      "减小蒸发面积，减慢树苗水分蒸发",
+      "减慢空气流速，减慢树苗水分液化"
+    ],
+    "answer": 2,
+    "explanation": "植树时要将树苗的部分或全部枝叶剪去，这样可减少树叶与空气的接触面积，以减少树木的水分蒸发，便于树苗成活。\n故选：C。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题15",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-evaporation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"82.0\" src=\"thermal-source-assets/5e687aac33e4f65a6ff0.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"119.0\"/>",
+    "questionImages": [],
+    "signature": "a9760472cd2b45337b6f1e3f28ead7a6f710ebd1d822266f076a9dcdeab82404",
+    "sourceBlockRange": [
+      96,
+      101
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        96,
+        101
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-16",
+    "sourceId": "170698-common-16",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-liquid",
+    "level": "basic",
+    "prompt": "冬天，天一冷，小金就喜欢吃火锅：而到了夏天，天气一暖和，小金就喜欢吃雪糕。小金也观察到，火锅沸腾时会冒“热气”，而吃雪糕时，雪糕周围会冒“冷气”。以下是她对“冷气”和“热气”的思考，其中正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "“冷气”和“热气”本质是相同的，他们都是汽化成的水蒸气",
+      "“冷气”和“热气”本质是不同的，前者是小水珠，后者是水蒸气",
+      "“冷气”和“热气”本质是不同的，前者是液化形成的，后者汽化形成的",
+      "“冷气”和“热气”本质是相同的，都是液化形成的小水珠"
+    ],
+    "answer": 3,
+    "explanation": "火锅沸腾时会冒“热气”，是火锅内冒出的水蒸气遇冷液化形成的小水珠；\n吃雪糕时，雪糕周围会冒“冷气”，是空气中的水蒸气遇冷液化形成的小水珠；\n所以“冷气”和“热气”本质是相同的，都是液化形成的小水珠，故ABC错误；D正确。\n故选：D。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题16",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "f6ab608ead582679e4dae1bab6f89d9975e9881dfc4696e16f49d27fdc1d60d4",
+    "sourceBlockRange": [
+      103,
+      107
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        103,
+        107
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-17",
+    "sourceId": "170698-common-17",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-liquid",
+    "level": "basic",
+    "prompt": "早晨，小明起床后发现房间窗户的玻璃内侧出现水雾，这是水蒸气通过_________ 的方式液化形成的，此时的季节最有可能是_____ （选填“冬”或“夏”）季。使水蒸气液化的另一种方式是_________ 。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "降低温度；冬；压缩体积",
+    "explanation": "从液化的条件可知，窗户上出现水雾是通过降低温度的方法使物体液化的；因冬季室内温度高于室外玻璃温度，水蒸气液化形成的水雾附着在玻璃内侧，故对应季节为冬季；气体液化的另一种方式为压缩体积。\n故答案为：降低温度；冬；压缩体积。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题17",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "8f580a08bb8e70b9733ef3deb6ed4586d37b5c24c153ad6849d67f64014ab4fd",
+    "sourceBlockRange": [
+      108,
+      108
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "降低温度；冬；压缩体积"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        108,
+        108
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-18",
+    "sourceId": "170698-common-18",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-liquid",
+    "level": "basic",
+    "prompt": "蒸汽熨斗熨烫衣物时，通过加热使水 _______ ，然后在衣物纤维内 _______ 成小水珠，以软化纤维，达到平塑目标。相比高温的金属熨斗，蒸汽熨斗不容易烫焦衣物，原因是：水沸腾后持续吸热，温度 _________ 。（前两空填物态变化名称）",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "汽化；液化；保持不变",
+    "explanation": "蒸汽熨斗熨烫衣物时，通过加热使水汽化为水蒸气，水蒸气遇冷温度低的衣物液化成小水珠；\n相比高温的金属熨斗，蒸汽熨斗不容易烫焦衣物，是因为水沸腾后持续吸热，温度保持不变。\n故答案为：汽化；液化；保持不变。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题18",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "c6b019f3daa7a0d3a1a180f3451c3451edf43b4677de1c3d3bf1c3141743b9e7",
+    "sourceBlockRange": [
+      109,
+      110
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "汽化；液化；保持不变"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        109,
+        110
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-19",
+    "sourceId": "170698-common-19",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "如图甲所示，是小俊探究“冰熔化特点”的实验装置。\n（1）实验过程中，为了使试管中的冰受热均匀，他需要去找一些颗粒较_____ （填“大”、“小”）的纯冰。\n（2）正确组装好实验器材后，刚点燃酒精灯加热时（如图甲所示），他观察到温度计的示数是_______ ℃。\n\n（3）实验完成后，小俊根据实验数据绘制了冰熔化过程中温度随时间变化关系的图像如图乙所示，分析图像可知：当对冰加热到第4min时，试管内的物质处于_________ 态，当对冰加热到第6min时，试管内的物质处于_____ 态，将第5min时的物质放入0℃的房间足够长的时间后，物质中所含的冰的质量将_______ 。（填“增加”、“减少”、“不变”）\n（4）冰在熔化过程中虽然持续_______ （填“吸收”、“放出”）热量，但温度保持不变，由此可知，冰是_______ （填“晶体”、“非晶体”）。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）小；（2）﹣4；（3）固液共存；液；不变；（4）吸收；晶体",
+    "explanation": "（1）颗粒大的纯冰由于较厚或较长，热量由外传到内部用时较长，受热容易不均匀，为了使试管中的冰受热均匀，实验效果更好，他们需要去找一些颗粒较小的纯冰。\n（2）由图可知，温度计的分度值是1℃，且液柱在零刻度线下方第4小格处，因此该温度计的示数是−4℃。\n（3）由图乙可以看出，在第4min时，冰处于熔化过程中，有部分冰熔化成了水，所以此时处于固液共存态。\n第6min时，冰刚好完全熔化，所以此时试管内的物质处于液态。\n第5min时，冰处于熔化过程中，其温度为0℃，此时把物质放入0℃的房间足够长的时间后，由于环境温度与冰水混合物温度相同，则冰水混合物既不吸热、也不放热，故冰不会熔化、水也不能凝固，则冰的质量不变。\n（4）实验时，冰在熔化过程中，仍然需要用酒精灯加热，但是温度计的示数不变，故冰在熔化过程中虽然持续吸收热量，但温度保持不变。\n故答案为：（1）小；（2）﹣4；（3）固液共存；液；不变；（4）吸收；晶体。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题19",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"209.0\" src=\"thermal-source-assets/c0ac346169344264004c.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"399.0\"/>",
+    "questionImages": [],
+    "signature": "fe401ca7fb149fd9b94ef60628cddff1dd08e58d3511c385a6810410247e492a",
+    "sourceBlockRange": [
+      113,
+      118
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        113,
+        118
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-20",
+    "sourceId": "170698-common-20",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "在“探究某固体熔化时温度的变化规律”的实验中，小明采用水浴法进行加热，如图甲所示。\n（1）组装下列实验器材时，其合理的先后顺序是_________ （填序号）；\n①试管、温度计\n②陶土网\n③装水的烧杯\n④酒精灯\n（2）用水浴法加热的主要目的是使试管内的物质_________ ；\n（3）小明根据实验测得的数据作出图像，如图乙所示。由图像可知：\n①AB段该物质吸收热量，温度_______ ，该物质在第8min时处于_________ 状态；该熔化过程持续_____ min。\n②该物质熔化时的特点是________________ 。由实验可推断熔化的条件是：_________________ 。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）④②③①；（2）受热均匀；（3）①升高；固液共存；7；②持续吸热，温度保持不变；温度达到熔点并能持续吸热",
+    "explanation": "（1）组装下列实验器材时，其合理的先后顺序是从下到上，先安装酒精灯，依次安装陶土网，烧杯、试管、温度计，即④②③①。\n（2）用水浴法加热的主要目的是使试管内的物质均匀受热，便于观察熔化规律。\n（3）AB段该物质吸收热量，温度从30℃升温至60℃，故AB段该物质吸收热量，温度升高。\n该物质从6min开始熔化，熔化过程持续到13min结束，故物质在第8min时处于固液共存。\n该物质从6min开始熔化，熔化过程持续到13min结束，该物质熔化的时间为7min。\n该物质熔化时的特点是熔化时，不断吸收热量，温度保持不变；\n由实验可推断熔化的条件是：温度达到熔点并能持续吸热。\n故答案为：（1）④②③①；（2）受热均匀；（3）①升高；固液共存；7；②持续吸热，温度保持不变；温度达到熔点并能持续吸热。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题20",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"198.0\" src=\"thermal-source-assets/a142c9c04aeb5faf363d.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"334.0\"/>",
+    "questionImages": [],
+    "signature": "2113d43ff1b732b03349bfc4f43ad00c1d291c7dad53a48dcb34021cc1576ec9",
+    "sourceBlockRange": [
+      119,
+      129
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        119,
+        129
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-21",
+    "sourceId": "170698-common-21",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "如图（a），某实验小组利用该装置研究“冰熔化时温度变化规律”。\n\n（1）安装实验装置时，应先固定________ （填“陶土网”或“温度计”）的高度；\n（2）实验时，注意观察烧杯中冰的状态变化，每隔0.5min记录一次温度计的示数，填入下表中。\n①表中Ⅰ应填的内容是__________ ；\n②某时刻温度计的示数如图（b）所示，温度值为_______ ℃；\n③分析表中数据可以知，该物质熔化过程共经历了_____ min，冰在熔化过程中持续吸热，温度_______ ；\n（3）拓展：如图（c），若某容器中装有﹣4℃的冰，将装有冰水混合物的试管放入其中，过一会儿试管内冰的质量会_______ 。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）陶土网；\n（2）固液共存态；﹣3；2；不变；\n（3）增加",
+    "explanation": "（1）安装实验装置时，为了确保能利用下面酒精灯的外焰进行加热，通常需要遵循“自下而上”的规范实验原则进行组装。\n（2）冰属于晶体，结合表格数据可知，在第1min到第3min内物质处于正在熔化的阶段，此时物质的状态必然为固液共存态。\n观察图（b）可知，温度计的“0”刻度在上方，“10”刻度在下方，表明此时显示的是零下温度，该温度计的分度值为1℃，液面指示在0℃下方的第3个刻度处，因此正确的温度值为﹣3℃。\n结合表格记录的温度与物质状态数据可知，冰的熔点为0℃，熔化从1min开始，3min结束，该熔化过程共经历了3min﹣1min＝2min。\n根据晶体熔化的物理特性，冰在熔化阶段虽然需要持续吸收热量，但在完全熔化前其温度会保持不变。\n（3）冰水混合物的内部温度恒定为0℃，当把装有冰水混合物的试管放入﹣4℃的冰容器中时，两者之间存在温度差，试管内的水会向外围﹣4℃的冰放出热量，水放热后发生凝固现象，因此过一会儿试管内冰的质量会增加。\n故答案为：（1）陶土网；\n（2）固液共存态；﹣3；2；不变；\n（3）增加。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题21",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-d2aa3aeb59019d06b0c8.png\" width=\"630\" height=\"358\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "d6aede3b093e7dc6d514e2b603a1e0e8580a08acfe7dadbc57d38843540789c8",
+    "sourceBlockRange": [
+      130,
+      138
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        130,
+        138
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-22",
+    "sourceId": "170698-common-22",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "basic",
+    "prompt": "一种合金魔术道具，久握在34℃的手中不熔化，放在60℃的水中会熔化，则该合金的熔点可能是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "16℃",
+      "30℃",
+      "47℃",
+      "70℃"
+    ],
+    "answer": 2,
+    "explanation": "将合金魔术道具，久握在34℃的手中不熔化，放在60℃的水中会熔化，说明该合金的熔点满足大于34℃，且小于60℃，故ABD选项错误，C选项正确。\n故选：C。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题22",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "cd8c57007842b557c821d5d4c254b0c38b93e53c5201a8e8b162d115d64f9faf",
+    "sourceBlockRange": [
+      140,
+      141
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        140,
+        141
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-23",
+    "sourceId": "170698-common-23",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "将两种或多种金属在同一容器中加热使其成为液体后再融合，冷凝后得到具有金属特性的合金，这是制取合金的常用方法之一。表中是一个标准大气压下部分金属的熔点和沸点，试根据数据判断（加热条件可满足），下列说法中正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "680℃的铝主要是固态",
+      "铁块掉入大量的铜水中一定不会熔化",
+      "铝铁合金可以在铜锅中制取",
+      "镁铁合金不宜采用上述方法"
+    ],
+    "answer": 3,
+    "explanation": "A．680℃高于铝的熔点660℃，铝为液态，A错误。\nB．铜水只说明温度不低于铜的熔点，其温度也可能高于铁的熔点；铁块能否熔化还取决于铜水温度和供热条件，“一定不会”错误。\nC．使铁熔化需要达到1535℃，铜锅的熔点只有1083℃，铜锅会先熔化，不能在铜锅中制取铝铁合金，C错误。\nD．镁的沸点1107℃低于铁的熔点1535℃，加热至铁熔化前镁已剧烈汽化，因此不宜用此方法制取镁铁合金。故选D。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题23",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-ac7cd6315e6a2a84bcc7.png\" width=\"305\" height=\"154\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "0b808d6e05998b8d0152efaefa6e87d167146cbad9f0c981438d07b2cc045a9c",
+    "sourceBlockRange": [
+      142,
+      147
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        142,
+        147
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-24",
+    "sourceId": "170698-common-24",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "火山爆发的时候，熔岩从火山口喷出，岩浆在流淌的过程中温度不断降低，从火山口向周围扩散的范围会按“橄榄石——辉石——白云母——石英”的顺序形成一系列矿物；则这些矿物中熔点最高的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "橄榄石",
+      "辉石",
+      "白云母",
+      "石英"
+    ],
+    "answer": 0,
+    "explanation": "在岩浆流动的过程中，岩浆的温度是逐渐降低的，先凝固的说明凝固点高，后凝固的说明凝固点低，同种物质的熔点与凝固点是相同的，因此凝固点和熔点最低的是石英，最高的是橄榄石，故A正确。\n故选：A。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题24",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "2f0626652793ac2fae5109c9bf214a36b3ed2678c1cfad717df818f6faea3ab6",
+    "sourceBlockRange": [
+      148,
+      149
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        148,
+        149
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-25",
+    "sourceId": "170698-common-25",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-cooling",
+    "level": "basic",
+    "prompt": "如图所示是某种物质凝固时温度随时间变化的曲线图，下列分析正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "该物质可能是松香",
+      "在第2min时该物质已全部凝固",
+      "该物质在AB段放出热量但温度保持不变",
+      "在0～2min，该物质温度逐渐降低，它的凝固点也在降低"
+    ],
+    "answer": 2,
+    "explanation": "A．由图可知，该物质在AB段的温度不变，说明该物质是晶体，松香是非晶体，A错误；\nB．由图可知，第2min时物质恰好凝固开始，所以在第2min时该物质没有完全凝固，故B错误；\nC．晶体在凝固时温度不变，但要继续放热，故C正确，\nD．凝固点是物质的属性，与物质的温度无关，在0～2min，该物质温度降低，但凝固点不变，故D错误。\n故选：C。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题25",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"134.0\" src=\"thermal-source-assets/caac7e202928906b1895.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"227.0\"/>",
+    "questionImages": [],
+    "signature": "1d1e77eb9aebf90fe93db16aa14685b4d60e145bb39b96da7ae9595f4a12d9ca",
+    "sourceBlockRange": [
+      151,
+      156
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        151,
+        156
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-26",
+    "sourceId": "170698-common-26",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-cooling",
+    "level": "basic",
+    "prompt": "“奋斗者”号载人潜水器的壳体使用了新型高强、高韧钛合金。如图所示的图线中表示金属钛熔化时温度随时间变化的图线是_____ （选填“甲”或“乙”）。在第6min金属钛处于_________ （选填“固”、“液”或“固液共存”）态。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "甲；固液共存",
+    "explanation": "金属钛是晶体，有固定的熔点，图线是甲；熔化过程中不断吸收热量温度不变，从第4min开始熔化，到第8min熔化完成，在第6min金属钛处于熔化过程，处于固液共存状态。\n故答案为：甲；固液共存。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题26",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"186.0\" src=\"thermal-source-assets/dc5af64f623ce41af4eb.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"257.0\"/>",
+    "questionImages": [],
+    "signature": "b10dc7ef55257a7ed6fd24b20108ef779ba7588c511d4995e2b93dff9304ec41",
+    "sourceBlockRange": [
+      157,
+      158
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "甲；固液共存"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        157,
+        158
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-27",
+    "sourceId": "170698-common-27",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-cooling",
+    "level": "basic",
+    "prompt": "如图所示为“探究某物质凝固和熔化规律”的实验图像，由图像可知，该物质在BC段_______ （选填“吸热”或“放热”）但温度不变，在t＝13min时，该物质为__________ 态。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "放热；固液共存",
+    "explanation": "由图像可知，该物质在BC段处于凝固过程中，故需要放热，但温度不变，表明该物质为晶体；\n在t＝13min时，该物质处于熔化过程，故此时状态为固液共存态。\n故答案为：放热；固液共存态。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题27",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"141.0\" src=\"thermal-source-assets/8f0b455305350ce0ad06.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"284.07\"/>",
+    "questionImages": [],
+    "signature": "148e7321666743e727218bc15762d694f51eb1241152a571444c1ccd2c8c697b",
+    "sourceBlockRange": [
+      159,
+      160
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "放热；固液共存"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        159,
+        160
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-28",
+    "sourceId": "170698-common-28",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "在汽车行业，“热融紧固”技术得到广泛应用，如图所示，①利用电动工具使螺钉高速旋转并压向金属板材；②螺钉尖端与板材表面摩擦生热，板材局部 _______ （填物态变化名称）变软，螺钉尖端仍然坚硬；③螺纹完全拧入板材后螺钉停止转动，板材局部 _______ （填物态变化名称） 牢牢套住螺钉，利用该技术，铜螺钉可以拧入表格中 _____ 物质制作的板材。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "熔化；凝固；铝",
+    "explanation": "②螺钉尖端与板材表面摩擦生热，板材局部会熔化为液态；\n③螺纹完全拧入板材后螺钉停止转动，板材局部的温度变低，由液态凝固为固态，牢牢套住螺钉；\n④由表格中的数据可知，铜的熔点为1083℃，而铁的熔点要高于铜的熔点，铝的熔点低于铜的熔点，所以铜螺钉不能拧入铁物质制作的板材，可以拧入铝物质制作的板材。\n故答案为：熔化；凝固；铝。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题28",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img src=\"thermal-source-assets/layout-f8d92461b7feedb32011.png\" width=\"284\" height=\"384\" alt=\"原题表格与配图\">",
+    "questionImages": [],
+    "signature": "8ace6779f9862e03fef7538559fa0641a4cc8d425d1f9f664b8bc8e211d451f5",
+    "sourceBlockRange": [
+      162,
+      164
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "熔化；凝固；铝"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        162,
+        164
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-29",
+    "sourceId": "170698-common-29",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "basic",
+    "prompt": "3D打印过程一般是将固态材料在高温下变成液态材料，喷头按照3D图纸轨迹运动将液态材料挤出，材料冷却后形成立体实物的过程。在打印过程中材料经过的物态变化是先_______ 再_______ （填物态变化名称）。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "熔化；凝固",
+    "explanation": "在打印过程中，将固态材料在高温下变成液态材料，属于熔化，喷头按照3D图纸轨迹运动将液态材料挤出，材料冷却后形成立体实物，属于凝固。所用材料先后经历了熔化和凝固两种物态变化。\n故答案为：熔化；凝固。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题29",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"78.0\" src=\"thermal-source-assets/c7ef1f23d4e3f219123d.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"113.0\"/>",
+    "questionImages": [],
+    "signature": "1b035e233c999952ed0702370a5ca64a81ddd1ce7f27314d2ecd63848c4b2bda",
+    "sourceBlockRange": [
+      165,
+      166
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "熔化；凝固"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        165,
+        166
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-31",
+    "sourceId": "170698-common-31",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-sublimation",
+    "level": "basic",
+    "prompt": "英国科学家研发出一种“激光橡皮”。在激光照射下，纸张上的黑色碳粉直接 _______ （填物态变化名称）为高温碳蒸气，字迹消失；经过特殊冷却装置，高温碳蒸气又直接 _______ （填物态变化名称）成碳粉。这样，废纸和碳粉重新得到了利用，可有效地节约资源并保护环境。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "升华；凝华",
+    "explanation": "黑色碳粉是固态，碳蒸气是气态，由固态变成气态叫升华；经过特殊冷却装置，高温碳蒸气又直接凝华成碳粉。\n故答案为：升华；凝华。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题31",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "e01f134a1d68a42c4fbc7deb015967093cf4b97a6fdfbdd283aef7240c302307",
+    "sourceBlockRange": [
+      171,
+      171
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "升华；凝华"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        171,
+        171
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-32",
+    "sourceId": "170698-common-32",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-sublimation",
+    "level": "basic",
+    "prompt": "热转印是一项新兴的印刷工艺。其原理是在高温条件下，固态的油墨_______ （选填“吸热”或“放热”）升华变成蒸气后，渗入物体表面，然后通过降低温度，_______ 成固体（填物态变化名称），形成色彩亮丽的图像。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "吸热；凝华",
+    "explanation": "在高温条件下，固态油墨升华变成蒸气，属于升华，升华过程需要吸收热量；渗入物体表面，然后通过降低温度，蒸气直接变成固体，属于凝华，凝华放热。\n故答案为：吸热；凝华。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题32",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "61c0ca56092f89ae3c4ab29c94ae100f58a3bb49bd1a93816906140fb1855624",
+    "sourceBlockRange": [
+      172,
+      172
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "吸热；凝华"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        172,
+        172
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-33",
+    "sourceId": "170698-common-33",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-sublimation",
+    "level": "basic",
+    "prompt": "如图所示的冻干果蔬是将新鲜果蔬在真空环境下经过冷冻、干燥制成的，其凭借营养保留好、食用便捷、口感酥脆的特点在食品市场中崭露头角。制作时，首先将新鲜果蔬中的水分速冻成冰，此过程发生的物态变化是 _______ ，然后在低温真空环境下适当供热，使冰直接变成水蒸气，此过程发生的物态变化是 _______ ，果蔬因此而脱水干燥。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "凝固；升华",
+    "explanation": "制作冻干果蔬时首先将果蔬中的水分速冻成冰，此过程水由液态变为固态，发生的物态变化是凝固；\n在低温真空环境下适当供热，使冰直接变为水蒸气，物质由固态直接变为气态，此过程发生的物态变化是升华，升华吸热。\n故答案为：凝固；升华。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题33",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。 入库修订：原题“高温环境”改为低温真空适当供热，避免冻干过程先熔化。"
+    },
+    "knowledgePoints": [
+      "phy-sublimation"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"192.0\" src=\"thermal-source-assets/bd5f86a5a46ceb1ff416.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"165.0\"/>",
+    "questionImages": [],
+    "signature": "30cbfb92b1ceee3219ab958b9b151fb73e6c141c482b2f50c735f8969d31893e",
+    "sourceBlockRange": [
+      173,
+      174
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "凝固；升华"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        173,
+        174
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-34",
+    "sourceId": "170698-common-34",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "通过水的三态变化，地球上的水不停地循环，如图所示。水循环各过程所发生的物态变化及其吸、放热正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "过程①是水升华成水蒸气",
+      "过程②水蒸气要放出热量",
+      "过程③是水蒸气凝固成小冰晶",
+      "过程④是小水滴凝华成小冰珠"
+    ],
+    "answer": 1,
+    "explanation": "A、由图可知，过程①是水变成水蒸气，属于汽化现象，故A错误；\nB、过程②水蒸气变成小水珠，是液化现象，液化要放出热量，故B正确；\nC、过程③是水蒸气变成小冰晶，是凝华现象，凝华放热，故C错误；\nD、过程④是小水滴变成小冰珠，是凝固现象，凝固放热，故D错误。\n故选：B。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题34",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"139.8\" src=\"thermal-source-assets/b41a7eb5c8e4b5380780.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"385.6\"/>",
+    "questionImages": [],
+    "signature": "82d7411f8521e0dc66b33b13f845dc81bfc2fd36888344317310e83a25563e06",
+    "sourceBlockRange": [
+      176,
+      181
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        176,
+        181
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-35",
+    "sourceId": "170698-common-35",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "二十四节气歌词中写道“春雨惊春清谷天，夏满芒夏暑相连；秋处露秋寒霜降，冬雪雪冬小大寒。”以下二十四节气中有关水的物态变化分析正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "雨的形成是汽化现象，要放出热量",
+      "露的形成是液化现象，要放出热量",
+      "霜的形成是凝固现象，要吸收热量",
+      "雪的形成是凝华现象，要吸收热量"
+    ],
+    "answer": 1,
+    "explanation": "A．雨是高空中的水蒸气液化成小水滴，或高空中的小冰晶熔化形成小水滴，汽化是物质从液态变为气态的过程，汽化过程吸收热量，故A错误；\nB．露是空气中的水蒸气遇冷液化形成的小水滴，液化过程放出热量，故B正确；\nC．霜是空气中的水蒸气遇冷凝华形成的小冰晶，凝华过程放出热量，故C错误；\nD．雪是空气中的水蒸气遇冷凝华形成的小冰晶，凝华过程放出热量，故D错误。\n故选：B。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题35",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "",
+    "questionImages": [],
+    "signature": "60f4fc435461838715782aa1f2ded54909ebc5afa3d2a8fb300341f00cb3f17b",
+    "sourceBlockRange": [
+      182,
+      186
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        182,
+        186
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-36",
+    "sourceId": "170698-common-36",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "basic",
+    "prompt": "水是人类生存环境的重要组成部分，如图是大自然中部分“水循环”示意图，水循环造就了雪山和湖泊。下列说法正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "太阳光照射使海水温度升高，海水液化成为水蒸气",
+      "水蒸气上升到高空遇冷液化成小水滴或凝华成小冰晶",
+      "水蒸气在高空遇到寒冷的气流凝固，形成冰雹",
+      "小水滴在寒冷的高空急剧降温凝华，形成降雪"
+    ],
+    "answer": 1,
+    "explanation": "A、太阳光照射使海水温度升高，海水汽化成为水蒸气，故A错误；\nB、水蒸气上升到高空遇冷液化成小水滴或凝华成小冰晶，故B正确；\nC、水蒸气在高空遇到寒冷的气流先发生液化，形成小水滴，再发生凝固，形成冰雹，故C错误；\nD、水蒸气在寒冷的高空急剧降温凝华，形成降雪，故D错误。\n故选：B。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "常考题36",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"164.0\" src=\"thermal-source-assets/790601f731f1b8038e2e.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"317.07\"/>",
+    "questionImages": [],
+    "signature": "2b44828acc98a0f2edd742b7f590326fbbf5a29b34ea68433008375e4a461463",
+    "sourceBlockRange": [
+      187,
+      193
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        187,
+        193
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-comprehensive-1",
+    "sourceId": "170698-comprehensive-1",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "某学习小组，将装满水的密闭小瓶放在大玻璃杯的水中间，如图所示，再将大玻璃杯放入冰箱，过一段时间取出，发现大玻璃杯中的已有一大半水结冰，此时小瓶中的水 _____ （选填“能”或“不能”）达到凝固点，小瓶中 _______ （选填“会”或“不会”）出现冰。",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "能；不会",
+    "explanation": "凝固的条件是达到凝固点，持续放热。\n大烧杯中的一大半水结冰，说明大烧杯中是冰水混合物（一个标准大气压下，冰水混合物的温度是0℃），小烧杯中的水能够达到凝固点（0℃），但没有温度差，小瓶中的水不会向外放热，也不会结冰。\n故答案为：能；不会。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "综合题1",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"140.0\" src=\"thermal-source-assets/abaa853893649a2a2e6b.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"152.0\"/>",
+    "questionImages": [],
+    "signature": "0bc137e5fbedd5c6e3a9f89431e9c5e9f0de011ede651a0f6552b2ab45aecb45",
+    "sourceBlockRange": [
+      195,
+      196
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "能；不会"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        195,
+        196
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-comprehensive-3",
+    "sourceId": "170698-comprehensive-3",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-boiling",
+    "level": "improved",
+    "prompt": "物理李老师告诉同学们“留心处处皆学问”，物理实验室不仅在学校，厨房也是日常生活中的“实验室”。请根据自己在厨房的实践经历结合相关知识回答下面的问题。\n（1）图甲：煮饺子。在水煮沸时，若要揭开锅盖须注意避开________ ，以免烫伤；要想让饺子熟透，在水沸腾后仍需要加热一段时间，这时候应_______ 火焰（选填“调大”“调小”或“不调”）；\n（2）图乙：烧开水。用水壶烧开水，水烧开时，在离壶嘴一定高度处冒出大量“白气”。这是由于此处空气的温度与壶嘴处的温度相比，明显_______ （选填“高于”“等于”或“低于”）水蒸气的温度，来自壶内的水蒸气就发生了_______ （填物态变化名称）。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）水蒸气；调小；\n（2）低于；液化",
+    "explanation": "（1）在水沸腾时，当揭开锅盖，手接触到高温的水蒸气，水蒸气就会液化为小水珠，同时放出大量的热量，导致手被烫伤，故必须注意避开水蒸气。\n若想要让饺子熟透，在水沸腾后仍需要加热一段时间，这时候应调小火焰，因为当水煮沸时，水的温度会达到沸点且保持不变；若继续使用大火加热会加速水的汽化，而且浪费燃料，所以应调小火焰。\n（2）水蒸气遇冷会发生液化。水烧开时，壶嘴就会喷出大量的温度较高的水蒸气，由于接近壶嘴的区域温度较高，水蒸气不容易液化，而离壶嘴一定高度的位置，空气的温度明显低于水蒸气的温度，来自壶内的水蒸气遇冷就容易发生液化形成小水滴，故“白气”较多。\n故答案为：（1）水蒸气；调小；\n（2）低于；液化。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "综合题3",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-boiling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"108.0\" src=\"thermal-source-assets/7b5446d70456b6da2dfa.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"216.0\"/>",
+    "questionImages": [],
+    "signature": "0d280a42c147bf9265b83aa6691777a14693b4477c3258d20fc1565a826eb042",
+    "sourceBlockRange": [
+      198,
+      201
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        198,
+        201
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-comprehensive-4",
+    "sourceId": "170698-comprehensive-4",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-water-cycle",
+    "level": "improved",
+    "prompt": "固态的冰、液态的水和气态的水蒸气是水循环过程中水常见的三种状态，某同学据此画出了如图1所示水的三态变化图，甲、乙、丙分别代表水的三种状态，则甲是_____ ，乙是_____ （前两空选填“冰”“水”或“水蒸气”）。如图2所示，“热管”利用流体发生物态变化达到散热目的，被广泛应用于各种高端科技上，热管里的液体在A端吸热，然后流动到较冷的B端放热，B端通过散热风扇转动将热散出，则物质在A端发生的物态变化形式是_______ ，在B端发生的物态变化形式是_______ 。（后两空均填物态变化名称）",
+    "type": "fill",
+    "originalType": "fill",
+    "options": [],
+    "answer": "水；冰；汽化；液化",
+    "explanation": "甲、乙、丙分别代表水的三种状态，因甲到乙、丙到甲均为放热过程，故三种状态的能量高低为丙＞甲＞乙；水的三态中气态能量最高，液态次之，固态最低，因此甲是水，乙是冰。\n热管内液体在A端吸热发生汽化，气态物质流动到B端放热发生液化。\n故答案为：水；冰；汽化；液化。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "综合题4",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-water-cycle"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"112.27\" src=\"thermal-source-assets/36edfd9b5403ed82b559.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"341.4\"/>",
+    "questionImages": [],
+    "signature": "1cb634e3f557519a109b395abdc2d30e3b547a90a18dbc661e974ae8eaea396a",
+    "sourceBlockRange": [
+      202,
+      203
+    ],
+    "fillRule": {
+      "kind": "aliases",
+      "values": [
+        "水；冰；汽化；液化"
+      ]
+    },
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        202,
+        203
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-comprehensive-5",
+    "sourceId": "170698-comprehensive-5",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-temperature",
+    "level": "advanced",
+    "prompt": "如图甲为指针式寒暑表，其内部有双金属片作为感温元件来控制指针的转动。已知某种金属片常温时形状如图乙，当其受热后发生形变如图丙。下列推测不合理的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "若将双金属片放入冰水混合物中，其会向铁片一侧弯曲",
+      "温度改变时，铜片比铁片的热胀冷缩更明显",
+      "若仅将双金属片加长，同样的温度变化下指针偏转的角度将更大",
+      "指针式寒暑表利用了固体的热胀冷缩"
+    ],
+    "answer": 0,
+    "explanation": "A、用冰水混合物冷却，铜片收缩得更厉害，双金属片会向铜片一边弯曲，铜片的热胀冷缩效果要比铁片明显，故A不合理，符合题意；\nB、由图丙可知，双金属片向铁片一侧弯曲，说明铜片比铁片的热胀冷缩更明显，故B合理，不符合题意；\nC、若仅将双金属片加长，同样的温度变化下指针偏转的角度将更大，故C合理，不符合题意；\nD、指针式寒暑表是利用不同金属热胀冷缩的程度不同工作的，故D合理，不符合题意。\n故选：A。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "综合题5",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-temperature"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"168.0\" src=\"thermal-source-assets/98b15ae82a06dec1b299.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"493.07\"/>",
+    "questionImages": [],
+    "signature": "7da4e1743c635bdde636b901064c3c52a749a572206f856e1e592ca6c5316401",
+    "sourceBlockRange": [
+      204,
+      209
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        204,
+        209
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-comprehensive-6",
+    "sourceId": "170698-comprehensive-6",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-cooling",
+    "level": "improved",
+    "prompt": "如图是对冰块加热直至沸腾的过程中温度随时间变化的图像，下列从图像中获得的信息中正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "“冰”在第4min时处于固液共存态",
+      "DE段为气态，水全部沸腾变成了水蒸气",
+      "实验时，水面上方的大气压小于1个标准大气压",
+      "BC段温度保持不变，说明冰是晶体，熔化过程中不需要吸热"
+    ],
+    "answer": 0,
+    "explanation": "AD、由图可知，BC段为熔化过程，吸收热量，温度不变，说明冰是晶体，熔化过程中需要吸热，“冰”在第4min时处于固液共存态，故A正确，D错误；\nB、由图可知，DE段为水的沸腾阶段，在此过程中，水逐渐由液态变为气态，故B错误；\nC、由图可知，DE段为水的沸腾阶段，水的沸点是100℃，1个标准大气压水的沸点是100℃，所以，水面上方的大气压为1个标准大气压，故C错误。\n故选：A。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "综合题6",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"163.0\" src=\"thermal-source-assets/0812845157d3df48e5d4.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"261.0\"/>",
+    "questionImages": [],
+    "signature": "f691d8946b9e2580ac1926b2fb6c025263c29645e5b7a9d3b34da1ead5202584",
+    "sourceBlockRange": [
+      210,
+      215
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        210,
+        215
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-comprehensive-7",
+    "sourceId": "170698-comprehensive-7",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "advanced",
+    "prompt": "如图甲所示，架设两套完全相同的加热装置，两套装置的试管中分别装有少量等体积的M、N两种固态物质。它们用相同热源加热时温度随时间变化的图象如图乙所示。在16min内，M物质一部分从固体变为了液体，N物质始终是固体。根据图象分析，下列说法正确的是（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "oab为M物质的熔化图象，oa'b'为N物质的沸腾图象",
+      "在16﹣18min内，M物质处于固液共存状态，吸收热量",
+      "M物质肯定是晶体，N物质肯定是非晶体",
+      "M、N物质熔化过程都持续了10min"
+    ],
+    "answer": 1,
+    "explanation": "读图可知，M在 10～20min的10min 内，吸热但温度不变，说明此时物质达到了熔点，正在熔化，处于固液共存状态，因此这种物质属于晶体，oab 为 M 物质的熔化图象；\n在16min内N物质始终是固体，N之所以温度不变是因为水浴法加热，水达到了沸点温度不变导致的，故不能判断是晶体还是非晶体，N物质有可能是非晶体，在16﹣18min内，M物质处于固液共存状态，吸收热量，故ACD错误，B正确。\n故选：B。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "综合题7",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"182.67\" src=\"thermal-source-assets/0afc37f57f8e075a768b.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"298.2\"/>",
+    "questionImages": [],
+    "signature": "20e72d81b03b2dbd5c7694f598f235c5aa2629b2e2eee47855bef5a69d336956",
+    "sourceBlockRange": [
+      216,
+      221
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        216,
+        221
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-comprehensive-9",
+    "sourceId": "170698-comprehensive-9",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-liquid",
+    "level": "improved",
+    "prompt": "如图所示，常温下两个烧杯，分别盛有冰块和热水，上方分别盖有a、b玻璃片，过一会儿可明显看到（____）",
+    "type": "choice",
+    "originalType": "choice",
+    "options": [
+      "a、b两块玻璃外表面均有小水珠",
+      "a、b两块玻璃内表面均有小水珠",
+      "a块玻璃内表面，b块玻璃外表面有小水珠",
+      "a块玻璃外表面，b块玻璃内表面有小水珠"
+    ],
+    "answer": 2,
+    "explanation": "a杯中装的是热水，杯内温度高，杯内的水蒸气遇冷液化成小水珠附着在玻璃的内表面（即下表面）；\nb杯中放的是冰块，杯外温度高，杯外的水蒸气遇冷液化成小水珠附着在玻璃的外表面（即上表面）。\n故选：C。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "综合题9",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-liquid"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 3,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"108.47\" src=\"thermal-source-assets/74e6eae253dd3c60b3a0.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"239.0\"/>",
+    "questionImages": [],
+    "signature": "715f97e3cca96871f65585f98b24665120cb83cf4f4ce2689eeb026b39e11e2c",
+    "sourceBlockRange": [
+      228,
+      233
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        228,
+        233
+      ]
+    }
+  },
+  {
+    "id": "jnhthermal-170698-comprehensive-10",
+    "sourceId": "170698-comprehensive-10",
+    "bankRevision": "jnh-thermal-20261201-v1",
+    "topic": "phy-melting",
+    "level": "improved",
+    "prompt": "实验小组的同学进行了如下实验：\n\n（1）用图甲所示的装置探究“冰熔化时温度的变化规律”：\n①装有碎冰块的试管放在水中加热的目的是____________ ；\n②根据实验数据绘制了如图乙的温度随时间变化的图像，分析图像可知：冰熔化过程持续了_______ min；在第10min时试管内的物质处于__________ （选填“液态”、“固态”或“固液共存态”），可得出：冰_______ （选填“属于”或“不属于”）晶体。\n（2）待冰完全熔化后取出试管，将温度计玻璃泡放入烧杯内的水中（与容器不接触），“探究水沸腾时温度变化的特点”。\n\n①实验中水的温度随时间变化的图像如图丙所示，分析可得实验环境下水的沸点为_______ ℃，当地的大气压_______ （选填“大于”、“小于”或“等于”）标准大气压。\n②由图丙图像可知水正在沸腾时的特点是______________ 。\n③实验小组观察到水沸腾前和沸腾时水中气泡的情况如图所示，图中_____ （选填“甲”或“乙”）是水在沸腾时的情况。",
+    "type": "solution",
+    "originalType": "experiment",
+    "options": [],
+    "answer": "（1）①让冰块受热均匀；②10；固液共存态；属于；\n（2）①98；小于；②吸收热量，温度不变；③甲",
+    "explanation": "（1）①将装有碎冰块的试管放在水中加热是水浴加热法，目的是让冰块受热均匀；\n②从图乙可知，冰从第5min开始温度保持0℃不变，进入熔化过程，到第15min熔化结束，因此冰熔化过程持续了15min﹣5min＝10min\n第10min时冰正处于熔化过程中，既有未熔化的固态冰，也有熔化形成的液态水，因此是固液共存态；\n据乙图可知，冰有固定的熔点，因此冰属于晶体。\n（2）①液体沸腾时，保持不变的温度为沸点；\n液体的沸点随气压的减小而降低；\n②液体沸腾后持续吸收热量，但温度始终保持在沸点不变；\n③水沸腾时，整个容器内水温相同，水内部不停汽化，产生大量水蒸气进入气泡，气泡上升过程中不断变大，对应图甲。\n故答案为：（1）①让冰块受热均匀；②10；固液共存态；属于；\n（2）①98；小于；②吸收热量，温度不变；③甲。",
+    "source": {
+      "title": "第四章 物态变化（专项练习）",
+      "url": "https://www.szzx100.cn/Item/170698.aspx",
+      "documentId": "170698",
+      "questionNumber": "综合题10",
+      "documentUrl": "thermal-source-documents/170698.docx",
+      "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+    },
+    "knowledgePoints": [
+      "phy-melting",
+      "phy-boiling",
+      "phy-cooling"
+    ],
+    "application": true,
+    "reviewStatus": "verified",
+    "minutes": 8,
+    "unitId": "physics-8a-04",
+    "subject": "physics",
+    "diagram": "<img alt=\"题目公式或图形\" height=\"192.0\" src=\"thermal-source-assets/7b94a856db0edaf9ce86.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"509.0\"/>\n<img alt=\"题目公式或图形\" height=\"137.0\" src=\"thermal-source-assets/9a4409a8fe79645843f8.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"213.0\"/>",
+    "questionImages": [],
+    "signature": "c1dac7ed2dcc38fd511098a6fbf9dc7d989fc98c4fa48a90c01269cc2fd79ff2",
+    "sourceBlockRange": [
+      234,
+      245
+    ],
+    "reviewEvidence": {
+      "scope": "question_answer_and_embedded_figures",
+      "reviewedAt": "2026-12-01",
+      "sourceBlocks": [
+        234,
+        245
+      ]
+    }
+  }
+]

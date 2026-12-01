@@ -1,0 +1,42 @@
+[
+  {
+    "documentId": "170697",
+    "questionNumber": 4,
+    "note": "补明液柱上端位于两标记间，排除距离B点10cm却在B点上方的歧义。"
+  },
+  {
+    "documentId": "170697",
+    "questionNumber": 21,
+    "note": "原题“狗的汗腺在舌头上”不准确，改为舌面水分蒸发；物理考点及答案不变。"
+  },
+  {
+    "documentId": "170697",
+    "questionNumber": 26,
+    "note": "原解析“提高水的凝固点”修正为“降低水的凝固点”；补齐步骤实际使用的筷子。"
+  },
+  {
+    "documentId": "170697",
+    "questionNumber": 28,
+    "note": "明确每格示数1℃的隐含条件；独立核算5/3℃、35℃、56℃。"
+  },
+  {
+    "documentId": "169816",
+    "questionNumber": 6,
+    "note": "对直接火焰加热碘补充机制限制；不改变放热选项结论。"
+  },
+  {
+    "documentId": "169813",
+    "questionNumber": 3,
+    "note": "移除“病毒细胞脱水”错误生物学表述，保留原消毒方法选择。"
+  },
+  {
+    "documentId": "169813",
+    "questionNumber": 6,
+    "note": "直接火焰加热碘不能作为只发生升华的证据；不改变吸热选项结论，修订解析。"
+  },
+  {
+    "documentId": "156940",
+    "questionNumber": 7,
+    "note": "核对原Word w:em标记，指定字分别为冰、雾、霜、雪；原答案B保留，明确各项分析对象。"
+  }
+]

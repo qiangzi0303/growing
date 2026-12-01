@@ -11,7 +11,7 @@
   const bank=subject=>subject==='physics'?physics:{...upper,...lower};
   const item=(q,id,i)=>({...q,id:id+'-application-'+(i+1),topic:id,level:levels[i],type:q.type==='solution'?'solution':'choice'});
   function questions(node,subject){
-    const trial=trialBank(),selected=trial?.bank(subject==='physics'?'physics-8a-01':'math-8a-05');
+    const trial=trialBank(),selected=trial?.forNode(node.id);
     if(selected?.nodes.includes(node.id))return trial.questions(node.id);
     const native=subject==='math'&&sourceBank()?.questions(node.id);if(native?.length)return native;
     const extra=bank(subject)?.[node.id];
@@ -28,7 +28,7 @@
     if(key&&C.KEY.test(key))params.set('id',key.slice(C.PREFIX.length));
     return 'handwriting.html?'+params;
   }
-  const prompt=q=>q.prompt+(q.type==='choice'?'\n'+q.options.map((o,i)=>'ABCD'[i]+' · '+o).join('\n'):'');
+  const prompt=q=>q.prompt+(['choice','multiple'].includes(q.type)?'\n'+q.options.map((o,i)=>'ABCD'[i]+' · '+o).join('\n'):'');
   function results(storage,subject,unit,qs){
     const byPrompt=new Map((qs?qs.map(q=>({id:q.id,prompt:prompt(q),nodes:[q.topic],sourceKey:q.sourceKey})):tasks(subject,unit)).map(t=>[t.prompt,t])),found={},history={},uploads={};
     for(let i=0;i<storage.length;i++){
@@ -51,8 +51,9 @@
   }
   function score(qs,choices,solutions){
     if(qs.some(q=>q.type==='choice'&&(!Number.isInteger(choices[q.id])||choices[q.id]<0||choices[q.id]>3)))return null;
+    if(qs.some(q=>q.type==='multiple'&&(!Array.isArray(choices[q.id])||!choices[q.id].length||new Set(choices[q.id]).size!==choices[q.id].length||choices[q.id].some(i=>!Number.isInteger(i)||i<0||i>=q.options.length))))return null;
     let score=0,pending=0;
-    for(const q of qs)if(q.type==='choice')score+=Number(choices[q.id]===q.answer);else {const r=solutions[q.id];if(r?.status!=='graded')pending++;else score+=Number(r.passed);}
+    for(const q of qs)if(q.type==='choice')score+=Number(choices[q.id]===q.answer);else if(q.type==='multiple')score+=Number(choices[q.id].length===q.answer.length&&choices[q.id].every(i=>q.answer.includes(i)));else {const r=solutions[q.id];if(r?.status!=='graded')pending++;else score+=Number(r.passed);}
     return {score,total:qs.length,pending};
   }
   function snapshot(qs,results){return {...(qs.length===10?{version:1}:{version:2,total:qs.length}),items:qs.map(q=>{const r=results[q.id];return {id:q.id,key:r?.key||null,revision:r?.doc.revision??0,at:r?.grade?.at||null,score:r?.status==='graded'?r.grade.score:null,passed:r?.passed===true};})};}

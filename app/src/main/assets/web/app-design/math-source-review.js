@@ -45,7 +45,8 @@
    if(!q.id||ids.has(q.id))throw Error('题目编号重复');ids.add(q.id);
    if(!q.signature||signatures.has(q.signature))throw Error('原题尚未完成去重');signatures.add(q.signature);
    if(!bank.nodes.includes(q.topic)||!['basic','improved','advanced'].includes(q.level))throw Error('题目分类不完整');
-   if(!['choice','fill','solution'].includes(q.type))throw Error('题型尚未接入：'+q.id);
+   if(!['choice','multiple','fill','solution'].includes(q.type))throw Error('题型尚未接入：'+q.id);
+   if(q.type==='multiple'&&(!Array.isArray(q.options)||q.options.length<2||!Array.isArray(q.answer)||q.answer.length<2||new Set(q.answer).size!==q.answer.length||q.answer.some(i=>!Number.isInteger(i)||i<0||i>=q.options.length)))throw Error('多选题答案无效：'+q.id);
    if(!q.prompt||!q.source||!q.explanation||q.answer===undefined||q.reviewStatus!=='verified')throw Error('题目尚未核验：'+q.id);
    if(!Number.isFinite(q.minutes)||q.minutes<=0||q.minutes>20)throw Error('题目用时不适合番茄任务：'+q.id);
    if(q.type==='choice'&&(!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length))throw Error('选择题答案无效：'+q.id);

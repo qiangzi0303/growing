@@ -1,0 +1,499 @@
+[
+  {
+    "id": "jnhthermal-171018-focus2-variant4-2",
+    "reason": "包含内能、比热容/热量计算或液体压强等当前单元节点外小问；保留整题原件，不拆题混入应用练习",
+    "question": {
+      "id": "jnhthermal-171018-focus2-variant4-2",
+      "sourceId": "171018-focus2-variant4-2",
+      "bankRevision": "jnh-thermal-20261201-v1",
+      "topic": "phy-melting",
+      "level": "improved",
+      "prompt": "冬天给结冰（积雪）道路撒盐，可以有效地防止事故发生，为了解其原因，小明用如图甲所示实验装置，探究盐冰（浓盐水冻成的冰块）熔化时温度的变化规律。\n\n（1）实验中不用酒精灯给盐冰加热，可以____ ，便于实验现象观测和数据记录；\n（2）将盐冰碾碎后放入烧杯，温度计插入碎冰中，某时刻温度计示数如图甲所示，读数为____ ℃；\n（3）根据实验记录数据，作出温度随时间变化图像（如图乙）。\n根据图像可知盐冰在熔化时温度____ ，内能____ ，盐冰的熔点为____ ℃；\n（4）通过探究可知：为防止事故发生，冬天给结冰（积雪）道路撒盐可以使含盐的冰（雪）在更____ 的温度下熔化。",
+      "type": "solution",
+      "originalType": "experiment",
+      "options": [],
+      "answer": "（1）减缓物体升温速度；（2）﹣4；（3）不变；增大；﹣2；（4）低",
+      "explanation": "（1）不用酒精灯给盐冰加热，能减缓物体升温速度，便于实验现象观测和数据记录；\n（2）由图乙可知，温度计的最小刻度值是1℃，且液柱在零刻度线下方，因此该温度计的示数是﹣4℃；\n（3）晶体熔化时吸收热量、温度不变，内能增大；从图丙中可知，盐冰在熔化过程中温度保持﹣2℃不变，所以熔点是﹣2℃；\n（4）冬天给道路撒盐可有效地防止事故发生的原因是，撒盐后会降低水的凝固点，使冰雪在更低温度下熔化。\n故答案为：（1）减缓物体升温速度；（2）﹣4；（3）不变；增大；﹣2；（4）低。",
+      "source": {
+        "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+        "url": "https://www.szzx100.cn/Item/171018.aspx",
+        "documentId": "171018",
+        "questionNumber": "考向二·变式4-2",
+        "documentUrl": "thermal-source-documents/171018.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      },
+      "knowledgePoints": [
+        "phy-melting"
+      ],
+      "application": false,
+      "reviewStatus": "needs_review",
+      "minutes": 8,
+      "unitId": "physics-8a-04",
+      "subject": "physics",
+      "diagram": "<img alt=\"题目公式或图形\" height=\"209.08\" src=\"thermal-source-assets/a5db8b081ca32f969deb.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"415.17\"/>",
+      "questionImages": [],
+      "signature": "e6281aa05e58f2209616618081c291ec917d2ce924eb23ace9121ac1673047df",
+      "sourceBlockRange": [
+        166,
+        173
+      ],
+      "reviewEvidence": {
+        "scope": "question_answer_and_embedded_figures",
+        "reviewedAt": "2026-12-01",
+        "sourceBlocks": [
+          166,
+          173
+        ]
+      }
+    }
+  },
+  {
+    "id": "jnhthermal-171018-focus3-example4",
+    "reason": "倒置试管涉及液体压强且原解析将内部气压断为大于大气压，原图条件不足以支持该结论；整题待复核",
+    "question": {
+      "id": "jnhthermal-171018-focus3-example4",
+      "sourceId": "171018-focus3-example4",
+      "bankRevision": "jnh-thermal-20261201-v1",
+      "topic": "phy-boiling",
+      "level": "improved",
+      "prompt": "茶圣陆羽在《茶经》中，形容沸腾的水“势如奔涛”。物理兴趣小组的小芳与小明同学进行了关于“水沸腾”的实验探究。\n\n（1）如图甲所示是a、b分别是小芳与小明依据自己的实验数据所画出的曲线，分析a、b可知，水沸腾过程中，水的温度____ 。\n（2）由图甲的曲线可以看出，a曲线加热至沸腾的时间较长，其原因可能是____ 。\n（3）图甲a、b曲线升温与降温过程都不是直线，进一步分析可知，水的温度越高，____ （填“升温”或“降温”）越快。\n（4）小明同学想提高水的沸点到100℃，换用了火力更大的酒精灯加热，这种做法____ （填“可行”或“不可行”）。\n（5）小芳和小明对实验装置进行了适当改变，如图乙所示，试管甲管口朝上，试管乙管口朝下，内均有适量水，放在大烧杯的水中固定，然后对大烧杯进行加热，待大烧杯内的水沸腾后，会发现试管中的水____ （填“都能沸腾”“都不能沸腾”“只有甲沸腾”或“只有乙沸腾”）。",
+      "type": "solution",
+      "originalType": "experiment",
+      "options": [],
+      "answer": "（1）保持不变；（2）水的质量较大；（3）降温；（4）不可行；（5）都不能沸腾",
+      "explanation": "（1）根据水沸腾的特点，水在沸腾过程中，需要不断吸收热量，但温度保持不变。所以分析a、b可知，水沸腾过程中，水的温度保持不变。\n（2）水加热至沸腾的时间长短与水的质量、初温、酒精灯火焰大小等因素有关。水的质量越大、初温越低，加热至沸腾的时间越长。a曲线加热至沸腾的时间较长，且初温相同，其原因可能是水的质量较大。\n（3）水的温度越高，与周围环境的温差越大，根据热传递原理，温差越大，热传递速度越快，所以水散热越快，降温越快。故水的温度越高，降温越快。\n（4）水的沸点与气压有关，气压越大，沸点越高。在同一地点，气压基本是不变的，换用火力更大的酒精灯加热，只能加快水吸收热量的速度，使水更快沸腾，但不能改变水上方的气压，所以不能提高水的沸点。因此这种做法不可行。\n（5）烧杯中水面上方的气压与甲试管水面上方的气压相等，都等于大气压；乙试管中水面上方的气压大于大气压，则烧杯中水的沸点与甲试管水的沸点相等，乙试管中水的沸点较高。水沸腾时，温度保持沸点不变，甲试管中的温度达到沸点后，不能再吸收热量，则甲试管中的水不能沸腾；乙试管中的水的沸点大于烧杯中的水的沸点，故乙试管中水的温度无法达到沸点，因此乙试管中的水也无法沸腾。\n故答案为：（1）保持不变；（2）水的质量较大；（3）降温；（4）不可行；（5）都不能沸腾。",
+      "source": {
+        "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+        "url": "https://www.szzx100.cn/Item/171018.aspx",
+        "documentId": "171018",
+        "questionNumber": "考向三·例题4",
+        "documentUrl": "thermal-source-documents/171018.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      },
+      "knowledgePoints": [
+        "phy-boiling"
+      ],
+      "application": false,
+      "reviewStatus": "needs_review",
+      "minutes": 8,
+      "unitId": "physics-8a-04",
+      "subject": "physics",
+      "diagram": "<img alt=\"题目公式或图形\" height=\"174.72\" src=\"thermal-source-assets/e768253e3367d46b95f5.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"416.32\"/>",
+      "questionImages": [],
+      "signature": "1b1080b9ad9a31bdb5a2b7aed71c0e65041f9cd8a2474621722aa7f6c1004ded",
+      "sourceBlockRange": [
+        230,
+        237
+      ],
+      "reviewEvidence": {
+        "scope": "question_answer_and_embedded_figures",
+        "reviewedAt": "2026-12-01",
+        "sourceBlocks": [
+          230,
+          237
+        ]
+      }
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-11",
+    "reason": "包含内能、比热容/热量计算或液体压强等当前单元节点外小问；保留整题原件，不拆题混入应用练习",
+    "question": {
+      "id": "jnhthermal-171018-advanced-11",
+      "sourceId": "171018-advanced-11",
+      "bankRevision": "jnh-thermal-20261201-v1",
+      "topic": "phy-boiling",
+      "level": "improved",
+      "prompt": "如图甲是物理小组探究“晶体熔化和水沸腾时温度的变化规律”的实验装置，烧杯中装有适量的水，试管中装有某种固体颗粒，实验中烧杯和试管中温度计的示数随时间变化的图像如图乙所示。\n（1）由图像可知试管中的物质是____ （填“晶体”或“非晶体”）；\n（2）分析图象在第8min时，试管里的物质____ 沸腾（填“能”、“不能”或“不能确定”）；\n（3）物理小组的同学通过分析表格中的数据来选取本实验中的温度计，你认为表格中括号内应填入的内容是____ ，选取的温度计是____ （填“水银”或“酒精”）温度计；\n（4）实验中判断试管内物质开始熔化的依据是____ （填“温度保持不变”或“有液体出现”），物质开始熔化后，通过分析实验数据可以得出结论：观察图像，该物质完全熔化后的比热容____ 水的比热容（填“大于”、“等于”或“小于”）。",
+      "type": "solution",
+      "originalType": "experiment",
+      "options": [],
+      "answer": "（1）晶体；\n（2）不能；\n（3）沸点/℃水银；\n（4）有液体出现；小于",
+      "explanation": "（1）由图乙可知，该物质熔化时存在一段温度不变的过程，说明有固定熔点，因此是晶体。\n（2）沸腾的条件是达到沸点，继续吸热，第8min时，试管内物质的温度和烧杯中水的温度相等，无法发生热传递、不能继续吸热，因此不能沸腾。\n（3）温度计选择需要考虑测温液体的凝固点和沸点，表格中已经给出凝固点，因此第三列表头为沸点/℃。\n本实验中水沸腾温度为98℃，酒精沸点为78℃，低于98℃，无法测量该温度，水银沸点357℃高于98℃，因此选择水银温度计。\n（4）晶体熔化过程温度不变，温度保持不变是整个熔化过程的特点，观察到有液体出现才代表开始熔化。\n根据公式\\(Q=cmΔt\\)可知，相同热源相同时间，物质吸收热量相同，质量近似不变时，温度升高越快，比热容越小。该物质完全熔化后，温度升高比烧杯中的水更快，因此比热容小于水的比热容。\n故答案为：（1）晶体；\n（2）不能；\n（3）沸点/℃水银；\n（4）有液体出现；小于。",
+      "source": {
+        "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+        "url": "https://www.szzx100.cn/Item/171018.aspx",
+        "documentId": "171018",
+        "questionNumber": "提优训练11",
+        "documentUrl": "thermal-source-documents/171018.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      },
+      "knowledgePoints": [
+        "phy-boiling"
+      ],
+      "application": false,
+      "reviewStatus": "needs_review",
+      "minutes": 8,
+      "unitId": "physics-8a-04",
+      "subject": "physics",
+      "diagram": "<table style=\"border-collapse:collapse;max-width:100%;font-size:14px\"><tr><td style=\"border:1px solid #bbb;padding:5px\">测温物质</td><td style=\"border:1px solid #bbb;padding:5px\">凝固点/℃</td><td style=\"border:1px solid #bbb;padding:5px\">（　　）</td></tr><tr><td style=\"border:1px solid #bbb;padding:5px\">水银</td><td style=\"border:1px solid #bbb;padding:5px\">﹣39</td><td style=\"border:1px solid #bbb;padding:5px\">357</td></tr><tr><td style=\"border:1px solid #bbb;padding:5px\">酒精</td><td style=\"border:1px solid #bbb;padding:5px\">﹣117</td><td style=\"border:1px solid #bbb;padding:5px\">78</td></tr></table>\n<img alt=\"题目公式或图形\" height=\"211.52\" src=\"thermal-source-assets/e27fdbf24c82fa82acbb.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"383.36\"/>",
+      "questionImages": [],
+      "signature": "77ced623ca1bfe33f9f8a7c9a316f3d2effa05947d285af755dc52d97e82bd40",
+      "sourceBlockRange": [
+        360,
+        366
+      ],
+      "reviewEvidence": {
+        "scope": "question_answer_and_embedded_figures",
+        "reviewedAt": "2026-12-01",
+        "sourceBlocks": [
+          360,
+          366
+        ]
+      }
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-13",
+    "reason": "包含内能、比热容/热量计算或液体压强等当前单元节点外小问；保留整题原件，不拆题混入应用练习",
+    "question": {
+      "id": "jnhthermal-171018-advanced-13",
+      "sourceId": "171018-advanced-13",
+      "bankRevision": "jnh-thermal-20261201-v1",
+      "topic": "phy-melting",
+      "level": "improved",
+      "prompt": "在“探究冰的熔化特点”和“观察水的沸腾”实验中，小明同学进行了如下操作：\n\n（1）如图甲所示，将装有碎冰的烧杯不用酒精灯加热，直接放置在空气中也可以使冰熔化，实验中要观察冰的 ____ 并记录各个时刻的温度；\n（2）冰完全熔化完后，用酒精灯对烧杯进行加热，如图乙所示，加热一段时间后水沸腾；水中气泡上升过程如图a、b，则图 ____ 是沸腾时的情况，此时气泡内气体的主要成分是 ____ ；\n（3）小明画出了温度随时间变化图像如图丙，则B点时的内能 ____ C点时的内能（选填“大于”、“小于”或“等于”），图丙中线段AB和线段CD倾斜程度不同，原因是该物质在两种物态下 ____ 不同；\n（4）同组的小华同学设计了图丁的装置，但是一段时间后，观察到当烧杯中的水沸腾时，试管中的水不会沸腾，此时试管内的水和烧杯中的水相等的物理量是 ____ （选填“温度”、“热量”或“内能”）。",
+      "type": "solution",
+      "originalType": "experiment",
+      "options": [],
+      "answer": "（1）状态变化；（2）b；水蒸气；（3）小于；比热容；（4）温度",
+      "explanation": "（1）在探究冰的熔化特点实验中，要观察冰的状态变化并记录各个时刻的温度，以此来探究冰熔化时的温度变化规律和状态变化情况。\n（2）水沸腾时，整个容器内水温相同，水内部不停汽化，产生大量水蒸气进入气泡，气泡上升过程中不断变大，所以图b是沸腾时的情况。\n水沸腾时，气泡内气体的主要成分是水汽化形成的水蒸气。\n（3）如图丙，BC段为冰的熔化过程，冰在熔化过程中，持续吸收热量，温度保持不变，但内能增加，所以B点时的内能小于C点时的内能。\n图丙中线段AB为冰的升温过程，线段CD为水的升温过程，线段的倾斜程度不同，原因是该物质在两种物态下的比热容不同，水的比热容大于冰的比热容，水升温较慢。\n（4）沸腾的条件是：温度达到沸点，持续吸热。试管中的水会从烧杯的水中吸收热量，温度逐渐升高，直到和烧杯中水的温度相同，达到沸点，此时试管内的水和烧杯内的水温度相等，没有温度差，试管内的水无法继续吸收热量，所以不会沸腾。\n故答案为：（1）状态变化；（2）b；水蒸气；（3）小于；比热容；（4）温度。",
+      "source": {
+        "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+        "url": "https://www.szzx100.cn/Item/171018.aspx",
+        "documentId": "171018",
+        "questionNumber": "提优训练13",
+        "documentUrl": "thermal-source-documents/171018.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      },
+      "knowledgePoints": [
+        "phy-melting"
+      ],
+      "application": false,
+      "reviewStatus": "needs_review",
+      "minutes": 8,
+      "unitId": "physics-8a-04",
+      "subject": "physics",
+      "diagram": "<img alt=\"题目公式或图形\" height=\"178.0\" src=\"thermal-source-assets/10fded3235ca52dad6aa.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"519.0\"/>",
+      "questionImages": [],
+      "signature": "894a7500422c3f2c2b2c1d353e9dea6a5ad1ba9dcec7b4b18efcaa3bb9fdd745",
+      "sourceBlockRange": [
+        374,
+        379
+      ],
+      "reviewEvidence": {
+        "scope": "question_answer_and_embedded_figures",
+        "reviewedAt": "2026-12-01",
+        "sourceBlocks": [
+          374,
+          379
+        ]
+      }
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-14",
+    "reason": "包含内能、比热容/热量计算或液体压强等当前单元节点外小问；保留整题原件，不拆题混入应用练习",
+    "question": {
+      "id": "jnhthermal-171018-advanced-14",
+      "sourceId": "171018-advanced-14",
+      "bankRevision": "jnh-thermal-20261201-v1",
+      "topic": "phy-boiling",
+      "level": "improved",
+      "prompt": "在探究冰熔化的实验过程中，假设试管内的物体在相同时间内吸收相同的热量。\n\n（1）要对试管中的冰均匀加热，应采用甲、乙两图所示装置中的____ 图所示装置，理由是____ 。\n（2）实验中某时刻温度计的示数如图丙所示，此时冰的温度是____ ℃。\n（3）实验中同学们根据实验数据，绘出了其温度随时间变化的图像，如图丁所示，分析图像可知：\n①冰熔化过程中吸收热量，其内能____ ，温度____ ；\n②图丁中线段AB和线段CD倾斜程度不同，原因是该物质在两种物态下____ 不同。\n（4）试管内所有冰熔化完后，继续实验，当烧杯内的水沸腾时试管内的水____ 沸腾（选填“会”或“不会”）。",
+      "type": "solution",
+      "originalType": "experiment",
+      "options": [],
+      "answer": "（1）乙；使冰块受热均匀；（2）﹣6；（3）①增大；不变； ②比热容；（4）不会",
+      "explanation": "（1）本实验需要对冰均匀加热，乙图采用水浴法加热，相比甲图直接加热，水浴加热能让冰各部分受热更均匀，因此选择乙装置。\n（2）图丙温度计的分度值为2℃，液柱顶端在0℃以下第3格，因此读数为﹣6℃。\n（3）①冰是晶体，晶体熔化过程中持续吸收热量，因此内能增大，但温度保持不变。\n②题目说明相同时间物质吸收热量相同，AB段物质是固态冰，CD段物质是液态水，二者质量相同，吸收相同热量时温度变化不同，根据\\(Q=cmΔt\\)，可知原因是冰和水的比热容不同。\n（4）沸腾的条件是：温度达到沸点，且能持续吸热。烧杯内水沸腾后温度保持不变，试管内的水温度达到沸点后，和烧杯水温度相同，无法继续吸热，因此不会沸腾。\n故答案为：（1）乙；使冰块受热均匀；（2）﹣6；（3）①增大；不变； ②比热容；（4）不会。",
+      "source": {
+        "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+        "url": "https://www.szzx100.cn/Item/171018.aspx",
+        "documentId": "171018",
+        "questionNumber": "提优训练14",
+        "documentUrl": "thermal-source-documents/171018.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      },
+      "knowledgePoints": [
+        "phy-boiling"
+      ],
+      "application": false,
+      "reviewStatus": "needs_review",
+      "minutes": 8,
+      "unitId": "physics-8a-04",
+      "subject": "physics",
+      "diagram": "<img alt=\"题目公式或图形\" height=\"160.06\" src=\"thermal-source-assets/c6724d8d8718f01f184e.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"567.23\"/>",
+      "questionImages": [],
+      "signature": "354652d2ccbe436cb79bf8e03719e36507121a13f8e323b3f3043aa2d02a85f7",
+      "sourceBlockRange": [
+        380,
+        387
+      ],
+      "reviewEvidence": {
+        "scope": "question_answer_and_embedded_figures",
+        "reviewedAt": "2026-12-01",
+        "sourceBlocks": [
+          380,
+          387
+        ]
+      }
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-15",
+    "reason": "包含内能、比热容/热量计算或液体压强等当前单元节点外小问；保留整题原件，不拆题混入应用练习",
+    "question": {
+      "id": "jnhthermal-171018-advanced-15",
+      "sourceId": "171018-advanced-15",
+      "bankRevision": "jnh-thermal-20261201-v1",
+      "topic": "phy-boiling",
+      "level": "improved",
+      "prompt": "探究“水沸腾前后温度变化的特点”，实验装置如图甲所示：\n\n（1）正确组装后，闭合开关，加热壶中的水，观察实验现象并记录数据，某时刻温度计示数如图甲所示，此时水的温度为____ ℃；\n（2）正确描绘水沸腾时气泡情况的是乙图中的____ 。\n（3）若水壶内水的体积为2L，不计热量损失，根据丙图可知，水在20～60s内吸收的热量为　\\(6.72\\times 1{0}^{4}\\) J。【\\({c}_{水}=4.2\\times 1{0}^{3}\\)/（kg•℃）】",
+      "type": "solution",
+      "originalType": "experiment",
+      "options": [],
+      "answer": "（1）95；（2）B；（3）\\(6.72\\times 1{0}^{4}\\)",
+      "explanation": "（1）图中温度计的分度值为1℃，此时温度计读数为95℃；\n（2）水沸腾时从底部产生的气泡在上升的过程中会越来越大，所以能正确描绘水沸腾时气泡情景的是B；\n（3）由ρ\\(=\\frac{m}{V}\\)可知，水壶内水的质量：\\(m=ρv=1.0\\times 1{0}^{3} {kg/m}^{3}\\times 2\\times 1{0}^{-3} {m}^{3}=2 kg\\)；\n由图甲可知，2kg水在20～40s内温度由94℃升高至98℃，吸收的热量\\({Q}_{吸}=cmΔt=4.2\\times 1{0}^{3} J/(kg·℃)\\times 2 kg\\times \\left(98℃-94℃\\right)=3.36\\times 1{0}^{4} J\\)，\n相同时间吸收的热量相等，所以2kg水在40～60s内吸收的热量等于20～40s内吸收的热量，所以水在20～60s内吸收的热量\\({Q}_{总}=2{Q}_{吸}=2\\times 3.36\\times 1{0}^{4} J=6.72\\times 1{0}^{4} J\\)。\n故答案为：（1）95；（2）B；（3）\\(6.72\\times 1{0}^{4}\\)。",
+      "source": {
+        "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+        "url": "https://www.szzx100.cn/Item/171018.aspx",
+        "documentId": "171018",
+        "questionNumber": "提优训练15",
+        "documentUrl": "thermal-source-documents/171018.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      },
+      "knowledgePoints": [
+        "phy-boiling"
+      ],
+      "application": false,
+      "reviewStatus": "needs_review",
+      "minutes": 8,
+      "unitId": "physics-8a-04",
+      "subject": "physics",
+      "diagram": "<img alt=\"题目公式或图形\" height=\"176.0\" src=\"thermal-source-assets/8b2d9b65b8c0127b88cc.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"567.0\"/>",
+      "questionImages": [],
+      "signature": "5a48a47ad8e82d6853e06355ab1b952542505b7c171c98d00852c90fe6c38fa4",
+      "sourceBlockRange": [
+        388,
+        392
+      ],
+      "reviewEvidence": {
+        "scope": "question_answer_and_embedded_figures",
+        "reviewedAt": "2026-12-01",
+        "sourceBlocks": [
+          388,
+          392
+        ]
+      }
+    }
+  },
+  {
+    "id": "jnhthermal-171018-advanced-16",
+    "reason": "包含内能、比热容/热量计算或液体压强等当前单元节点外小问；保留整题原件，不拆题混入应用练习",
+    "question": {
+      "id": "jnhthermal-171018-advanced-16",
+      "sourceId": "171018-advanced-16",
+      "bankRevision": "jnh-thermal-20261201-v1",
+      "topic": "phy-boiling",
+      "level": "improved",
+      "prompt": "如图甲，小明利用该装置进行了“探究水在沸腾前后温度变化的特点”的实验。\n\n（1）向电水壶注入适量的水，闭合开关，水温升高到90℃后，每隔10s记录一次温度计的示数，如下表。第10s时温度计示数如图乙所示，读数为____ ℃。\n（2）小明看到电水壶中产生的气泡在上升过程中迅速变大，同时感觉到壶中声音变化，判定水已经沸腾。说明声音可以传递____ ，关于水沸腾时气泡上升过程中逐渐变大的原因，说法正确的是____ 。\nA.气泡上升时，所处水的深度变浅，液体压强减小，气泡膨胀\nB.沸腾时水持续汽化，不断有水蒸气进入气泡内\nC.气泡上升过程中，内部水蒸气受热发生膨胀\n（3）分析实验数据可知，水沸腾时的温度特点是____ 。\n（4）断开电水壶开关，水逐渐停止沸腾，说明沸腾需要____ 。\n（5）实验后，小明跟老师提出这样的问题：标准大气压下水的沸点是100℃，而实验中水的沸点为什么是98℃？老师将一刚停止沸腾的水放进能抽气的密闭玻璃罩中，如图丙所示，接通抽气机电源，随着玻璃罩中空气的抽出，热水居然重新沸腾起来。通过分析，发生此现象的原因是____ 。",
+      "type": "solution",
+      "originalType": "experiment",
+      "options": [],
+      "answer": "（1）92；（2）信息；AB；（3）继续吸热，但温度保持不变；（4）继续吸热；（5）抽气机抽气时，玻璃罩内的气压减小，水的沸点降低",
+      "explanation": "（1）图中温度计的分度值为1℃，读数92℃。\n（2）壶中水的声音变化，妈妈就知道水沸腾了，说明声音可以传递信息；\n沸腾时观察到水中的气泡逐渐变大原因是：气泡在上升过程中不断有水蒸气加入，同时气泡在上升时在水中的深度减小，气泡受到水的压强减小导致的，故选：AB；\n（3）水沸腾时的温度特点：继续吸热，但温度保持不变（本实验中水的沸点为98℃）；\n（4）水沸腾的条件是达到沸点且继续吸热，撤去酒精灯后，水不再吸收热量，逐渐停止沸腾，说明水的沸腾需要继续吸热；\n（5）抽气机抽气时，玻璃罩内的气压减小，根据气压越低沸点越低可知，此时水的沸点降低，因此在不加热的情况下，水能重新沸腾。\n故答案为：（1）92；（2）信息；AB；（3）继续吸热，但温度保持不变；（4）继续吸热；（5）抽气机抽气时，玻璃罩内的气压减小，水的沸点降低。",
+      "source": {
+        "title": "2027年中考物理一轮复习专题讲义04 物态变化",
+        "url": "https://www.szzx100.cn/Item/171018.aspx",
+        "documentId": "171018",
+        "questionNumber": "提优训练16",
+        "documentUrl": "thermal-source-documents/171018.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      },
+      "knowledgePoints": [
+        "phy-boiling"
+      ],
+      "application": false,
+      "reviewStatus": "needs_review",
+      "minutes": 8,
+      "unitId": "physics-8a-04",
+      "subject": "physics",
+      "diagram": "<img alt=\"题目公式或图形\" height=\"214.0\" src=\"thermal-source-assets/99f4c526438cd7452c09.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"450.0\"/>\n<table style=\"border-collapse:collapse;max-width:100%;font-size:14px\"><tr><td style=\"border:1px solid #bbb;padding:5px\">时间/s</td><td style=\"border:1px solid #bbb;padding:5px\">0</td><td style=\"border:1px solid #bbb;padding:5px\">10</td><td style=\"border:1px solid #bbb;padding:5px\">20</td><td style=\"border:1px solid #bbb;padding:5px\">30</td><td style=\"border:1px solid #bbb;padding:5px\">40</td><td style=\"border:1px solid #bbb;padding:5px\">50</td><td style=\"border:1px solid #bbb;padding:5px\">60</td><td style=\"border:1px solid #bbb;padding:5px\">70</td></tr><tr><td style=\"border:1px solid #bbb;padding:5px\">温度/℃</td><td style=\"border:1px solid #bbb;padding:5px\">90</td><td style=\"border:1px solid #bbb;padding:5px\"></td><td style=\"border:1px solid #bbb;padding:5px\">94</td><td style=\"border:1px solid #bbb;padding:5px\">96</td><td style=\"border:1px solid #bbb;padding:5px\">97</td><td style=\"border:1px solid #bbb;padding:5px\">98</td><td style=\"border:1px solid #bbb;padding:5px\">98</td><td style=\"border:1px solid #bbb;padding:5px\">98</td></tr></table>",
+      "questionImages": [],
+      "signature": "837860553000f0d207ec5ab6d01d5bb40e6dd4bd5514558cccb81e01ee68d1a1",
+      "sourceBlockRange": [
+        393,
+        404
+      ],
+      "reviewEvidence": {
+        "scope": "question_answer_and_embedded_figures",
+        "reviewedAt": "2026-12-01",
+        "sourceBlocks": [
+          393,
+          404
+        ]
+      }
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-8",
+    "reason": "原图丙仅画到98℃的上升线，未给出沸腾水平段，不能据此唯一核准原答案沸点98℃；保留原件待复核",
+    "question": {
+      "id": "jnhthermal-170698-common-8",
+      "sourceId": "170698-common-8",
+      "bankRevision": "jnh-thermal-20261201-v1",
+      "topic": "phy-boiling",
+      "level": "improved",
+      "prompt": "在“探究水在沸腾前后温度变化的特点”的实验中，小明用如图甲所示的实验装置进行了实验。\n\n（1）按图甲组装器材的过程中，发现烧杯中的温度计安装出现错误，该错误是____________________ 。改正错误并检查无其他错误后继续实验。\n（2）如图乙所示的是水在沸腾前后持续加热的过程中的四种现象，则它们出现的先后顺序应为_________ （填字母）。小明根据实验数据作出图像如图丙所示，发现水沸腾前不断吸热，温度_______ （填“升高”“不变”或“降低”），该实验测得水的沸点是_______ ℃。\n（3）小明在网上跟不同地区的学生交流实验过程，他整理了与他同在呼和浩特的小王、沈阳的小莉、拉萨的小尼四位同学的实验数据如图丁所示。代表小尼同学所做实验数据的对应的曲线应该是_____ ，a和c图像不同的主要原因是两位同学实验时水_______ 的不同。",
+      "type": "solution",
+      "originalType": "experiment",
+      "options": [],
+      "answer": "（1）温度计的玻璃泡接触到了烧杯的底部；（2）BADC；升高；98；（3）d；质量",
+      "explanation": "（1）根据温度计的使用规则，温度计的玻璃泡要全部浸没在液体中，且不能碰到容器壁和容器底。图甲中温度计的错误是玻璃泡碰到了烧杯底。\n（2）水在沸腾前，底部产生少量气泡，气泡在上升过程中，因上层水温较低，气泡遇冷收缩，体积逐渐变小；沸腾时，有大量气泡产生，气泡在上升过程中，由于水压减小等原因，体积逐渐变大。所以图乙中四种现象出现的先后顺序应为B、A、D、C。水沸腾前不断吸热，温度升高；水沸腾时，不断吸热，温度保持不变，这个不变的温度就是沸点，由图丙可知，该实验测得水的沸点是98℃。\n（3）水的沸点与气压有关，气压减小，沸点降低，气压升高，沸点升高。拉萨海拔高，气压低，水的沸点低。图丁中d的沸点最低，所以代表小尼同学（拉萨）所做实验数据对应的曲线应该是d。\n根据Q＝cmΔt，在其他条件相同时，水的质量不同，升高相同温度吸收热量不同，加热至沸腾时间不同，a和c图像不同的主要原因是两位同学实验时水质量的不同。\n故答案为：（1）温度计的玻璃泡接触到了烧杯的底部；（2）BADC；升高；98；（3）d；质量。",
+      "source": {
+        "title": "第四章 物态变化（专项练习）",
+        "url": "https://www.szzx100.cn/Item/170698.aspx",
+        "documentId": "170698",
+        "questionNumber": "常考题8",
+        "documentUrl": "thermal-source-documents/170698.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      },
+      "knowledgePoints": [
+        "phy-boiling"
+      ],
+      "application": false,
+      "reviewStatus": "needs_review",
+      "minutes": 8,
+      "unitId": "physics-8a-04",
+      "subject": "physics",
+      "diagram": "<img alt=\"题目公式或图形\" height=\"186.0\" src=\"thermal-source-assets/f45cc4723f8bd13ad58d.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"567.0\"/>",
+      "questionImages": [],
+      "signature": "d8a1f8de1516be47cd87d242cd02ee57ecdd670fede3f559ad3f73db4429d31f",
+      "sourceBlockRange": [
+        54,
+        58
+      ],
+      "reviewEvidence": {
+        "scope": "question_answer_and_embedded_figures",
+        "reviewedAt": "2026-12-01",
+        "sourceBlocks": [
+          54,
+          58
+        ]
+      }
+    }
+  },
+  {
+    "id": "jnhthermal-170698-common-30",
+    "reason": "压力融冰属于扩展内容，当前单元节点未覆盖",
+    "question": {
+      "id": "jnhthermal-170698-common-30",
+      "sourceId": "170698-common-30",
+      "bankRevision": "jnh-thermal-20261201-v1",
+      "topic": "phy-melting",
+      "level": "basic",
+      "prompt": "神奇的“复冰现象”。如图所示，在铜丝下面吊上重物，然后将铜丝搭在冰块上方，会发现在温度低于0℃的情况下，冰与铜丝接触处慢慢熔化，当铜丝穿过冰块下落后，发现冰仍然完整。这一现象说明：当压强增大的时候冰的熔点会_______ （选填“升高”或“降低”）；铜丝穿过后，熔化处又发生了_______ 现象，使冰块仍然保持完整。",
+      "type": "fill",
+      "originalType": "fill",
+      "options": [],
+      "answer": "降低；凝固",
+      "explanation": "压强增大的时候冰的熔点会降低。因为当用铜丝悬挂重物并搭在冰块上时，铜丝对冰块接触处压强大，尽管环境温度低于0℃，冰与铜丝接触处却会逐渐熔化，说明此时与铜丝接触处冰的熔点降低了。\n铜丝穿过后，压强又变成原来的大小，水的凝固点仍为0℃，所以在低温下水又重新凝固。\n故答案为：降低；凝固。",
+      "source": {
+        "title": "第四章 物态变化（专项练习）",
+        "url": "https://www.szzx100.cn/Item/170698.aspx",
+        "documentId": "170698",
+        "questionNumber": "常考题30",
+        "documentUrl": "thermal-source-documents/170698.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      },
+      "knowledgePoints": [
+        "phy-melting"
+      ],
+      "application": false,
+      "reviewStatus": "needs_review",
+      "minutes": 3,
+      "unitId": "physics-8a-04",
+      "subject": "physics",
+      "diagram": "<img alt=\"题目公式或图形\" height=\"125.0\" src=\"thermal-source-assets/36b86f4d5c5536528be9.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"161.0\"/>",
+      "questionImages": [],
+      "signature": "1b97b9382493c7d7b4943ecd5cfae11a08daaa730dd972b4194311418376abcc",
+      "sourceBlockRange": [
+        167,
+        168
+      ],
+      "fillRule": {
+        "kind": "aliases",
+        "values": [
+          "降低；凝固"
+        ]
+      },
+      "reviewEvidence": {
+        "scope": "question_answer_and_embedded_figures",
+        "reviewedAt": "2026-12-01",
+        "sourceBlocks": [
+          167,
+          168
+        ]
+      }
+    }
+  },
+  {
+    "id": "jnhthermal-170698-comprehensive-2",
+    "reason": "原图标示5min开始熔化、10min达到共同温度，题干/解析却使用6min与12min，并把停止熔化后错说成开始熔化；题图不一致待复核",
+    "question": {
+      "id": "jnhthermal-170698-comprehensive-2",
+      "sourceId": "170698-comprehensive-2",
+      "bankRevision": "jnh-thermal-20261201-v1",
+      "topic": "phy-cooling",
+      "level": "improved",
+      "prompt": "如图甲所示，将海波放入试管中，在烧杯内倒入热水。根据温度计A和B的示数，绘制出海波和热水的温度随时间变化的图像，如图乙所示。由图乙可知，第8min时，试管中的海波处于_________ 态。第12min后，海波的熔化将_______ （填“继续”或“停止”），海波的温度将____________ 。",
+      "type": "fill",
+      "originalType": "fill",
+      "options": [],
+      "answer": "固液共存；停止；先不变，后下降",
+      "explanation": "由图乙知道，海波在第6min已经开始熔化，所以，第8min时海波处于熔化过程中，为固液共存态。\n由图乙知道，第12min时，热水和海波的温度相同，海波不能从热水中吸收热量，停止熔化。\n第12min后，海波吸收热量开始熔化，海波熔化时温度不变。\n故答案为：固液共存；停止；先不变，后下降。",
+      "source": {
+        "title": "第四章 物态变化（专项练习）",
+        "url": "https://www.szzx100.cn/Item/170698.aspx",
+        "documentId": "170698",
+        "questionNumber": "综合题2",
+        "documentUrl": "thermal-source-documents/170698.docx",
+        "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
+      },
+      "knowledgePoints": [
+        "phy-cooling"
+      ],
+      "application": false,
+      "reviewStatus": "needs_review",
+      "minutes": 3,
+      "unitId": "physics-8a-04",
+      "subject": "physics",
+      "diagram": "<img alt=\"题目公式或图形\" height=\"183.0\" src=\"thermal-source-assets/0b39488290046669a43f.png\" style=\"max-width:100%;height:auto;vertical-align:middle\" width=\"330.0\"/>",
+      "questionImages": [],
+      "signature": "168b696d5f5d24a9cd6b19154cf0c7fa83e384cebfad1e07c537bb151762ff12",
+      "sourceBlockRange": [
+        197,
+        197
+      ],
+      "fillRule": {
+        "kind": "aliases",
+        "values": [
+          "固液共存；停止；先不变，后下降"
+        ]
+      },
+      "reviewEvidence": {
+        "scope": "question_answer_and_embedded_figures",
+        "reviewedAt": "2026-12-01",
+        "sourceBlocks": [
+          197,
+          197
+        ]
+      }
+    }
+  },
+  {
+    "id": "jnhthermal-170698-comprehensive-8",
+    "reason": "相同题干和选项，与 jnhthermal-171018-focus3-variant2-2 合并",
+    "duplicateOf": "jnhthermal-171018-focus3-variant2-2"
+  }
+]

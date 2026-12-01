@@ -7,7 +7,7 @@ function setup(records={},unit=1,extra='',request=async()=>JSON.stringify({meani
  class Clock extends Date {static now(){return at;}}
  const w={Date:Clock,Math,URLSearchParams,AbortController,setTimeout,clearTimeout,setInterval(fn){intervals.set(++seq,fn);return seq;},clearInterval(id){intervals.delete(id);},document:{hidden:false,hasFocus:()=>true,querySelector:()=>null,addEventListener(){},removeEventListener(){}},addEventListener(n,fn){events.set(n,fn);},removeEventListener(n){events.delete(n);},dispatchEvent(e){events.get(e.type)?.(e);},CustomEvent:class {constructor(type){this.type=type;}},GrowingCourseSpeech:{create:()=>({stop(){},play(){}})}};w.window=w;
  const context=vm.createContext(w);
- for(const file of ['curriculum.js','word-mastery-rules.js','english-sentence-progress.js','english-unit-score.js','english-score.js','english-engine.js','english-vocabulary.js','english-lessons.js','english-unit3-data.js','english-word-review.js','english-pomodoro.js','english-pomodoro-plan.js','english-pomodoro-catalog.js','student-english-course.js'])if(fs.existsSync(path.join(web,file)))vm.runInContext(fs.readFileSync(path.join(web,file),'utf8'),context,{filename:file});
+ for(const file of ['curriculum.js','word-mastery-rules.js','english-sentence-progress.js','english-unit-score.js','english-score.js','english-engine.js','english-vocabulary.js','trial-english-bank.js','english-lessons.js','english-unit3-data.js','english-word-review.js','english-pomodoro.js','english-pomodoro-plan.js','english-pomodoro-catalog.js','student-english-course.js'])if(fs.existsSync(path.join(web,file)))vm.runInContext(fs.readFileSync(path.join(web,file),'utf8'),context,{filename:file});
  for(const file of ['grammar-scenes/course-registry.js','grammar-scenes/unit1-content.js','english-sentence-units-13.js','english-sentence-units-2.js','english-sentence-units-45.js','english-sentence-units-678.js','english-sentence-data.js'])vm.runInContext(fs.readFileSync(path.join(web,file),'utf8'),context,{filename:file});
  for(const file of w.GrowingEnglishPointCourses.assets['english-8a-'+String(unit).padStart(2,'0')]||[]){
   if(file==='unit1-content.js')continue;
@@ -66,8 +66,11 @@ test('a completed textbook batch returns to the list without adding more goals t
  assert.equal(c.model.nextWordId,null);assert.equal(c.model.newWordIds.length,0);c.actions.nextWord();assert.equal(c.model.view,'words');
  const round=s.saved().pomodoro.rounds[0];assert.equal(round.goal,10);assert.equal(round.items.filter(i=>i.newWord).length,10);
  c.actions.startLearning();assert.equal(c.model.view,'words');assert.equal(s.saved().pomodoro.rounds.length,1);
- c.actions.pomodoroEnd(round.id);c.actions.startLearning();assert.equal(c.model.word.id,c.model.words[10].id);
- assert.equal(c.model.pomodoro.rounds.at(-1).targets.find(t=>t.newWord).wordId,c.model.word.id);
+ c.actions.pomodoroEnd(round.id);c.actions.startLearning();assert.equal(c.model.view,'words');
+ assert.equal(c.model.pomodoro.continuationRoundId,round.id);assert.equal(c.model.pomodoro.nextPlanId,null);
+ assert.equal(c.actions.pomodoroContinue(round.id),true);
+ assert.equal(c.model.pomodoro.rounds.at(-1).targets.some(t=>t.newWord),false);
+ assert.equal(c.model.newWordIds.length,0,'remaining non-word goals must finish before the next word batch');
 });
 
 test('the final textbook word returns to the list and leaves earlier unfinished words available',async t=>{
@@ -98,7 +101,7 @@ test('changing tomato rounds follows the textbook cursor without replacing the o
  const next=c.model.nextWordId;assert.ok(next);c.actions.pomodoroEnd(c.model.pomodoro.rounds.at(-1).id);
  assert.equal(c.model.nextWordId,next);assert.equal(c.model.run.draft,draft);
  const history=clone(s.saved().pomodoro.rounds[0]);
- const planned=c.model.pomodoro.plan.rounds[2];c.actions.pomodoroStart(planned.id);
+ assert.equal(c.actions.pomodoroContinue(history.id),true);
  assert.equal(c.model.nextWordId,next);assert.equal(c.model.run.draft,draft);
  assert.equal(c.model.pomodoro.rounds.at(-1).targets.find(t=>t.newWord).wordId,next);
  c.actions.nextWord();assert.equal(c.model.word.id,next);assert.deepEqual(s.saved().pomodoro.rounds[0],history);
@@ -107,7 +110,7 @@ test('changing tomato rounds follows the textbook cursor without replacing the o
 function targetFixture(t,kind,review=false){
  const seed=setup();t.after(()=>seed.close());
  const plan=clone(seed.controller.model.pomodoro.plan);
- const target=clone(plan.rounds.flatMap(r=>r.targets).find(x=>x.kind===kind&&!x.review));
+ const target=clone(plan.rounds.flatMap(r=>r.targets).find(x=>x.kind===kind&&!x.review&&(kind!=='point'||seed.w.GrowingEnglishPointCourses.get('english-8a-01').practice.point(x.lessonId,x.pointId).questions.length>1)));
  assert(target,'catalog contains '+kind);
  target.review=review;target.newWord=kind==='word'&&!review;
  if(review){target.id='review:'+target.id;if(kind==='word')target.eventId='review:'+target.wordId;}
@@ -135,27 +138,35 @@ test('new plan persists once, freezes on reload and schedules ten fresh words',t
  assert.equal(c.model.pomodoro.rounds.length,1);
 });
 
-test('any waiting round can start independently; manual end preserves it and permits an earlier round',t=>{
- const s=setup();t.after(()=>s.close());const c=s.controller,plan=c.model.pomodoro.plan;
- assert.equal(c.actions.pomodoroStart(plan.rounds[2].id),true);
- const third=c.model.pomodoro.rounds[0];assert.equal(third.planId,plan.rounds[2].id);assert.equal(third.targets.find(t=>t.newWord).wordId,c.model.words[0].id);assert.deepEqual(clone(third.targets.filter(t=>t.kind!=='word')),clone(plan.rounds[2].targets.filter(t=>t.kind!=='word')));
- assert.equal(c.actions.pomodoroStart(plan.rounds[0].id),false);assert.equal(c.model.pomodoro.rounds.length,1);
- s.elapse(60000);assert.equal(c.actions.pomodoroEnd(third.id),true);assert.equal(s.saved().pomodoro.rounds[0].endReason,'manual');
+test('all units start only the next round and continue unfinished goals before later rounds',t=>{
+ for(let unit=1;unit<=8;unit++){
+ const s=setup({},unit);t.after(()=>s.close());const c=s.controller,plan=c.model.pomodoro.plan;
+ assert.equal(c.actions.pomodoroStart(plan.rounds[2].id),false);assert.equal(c.model.pomodoro.rounds.length,0);
+ assert.equal(c.actions.pomodoroStart(plan.rounds[0].id),true);
+ const first=c.model.pomodoro.rounds[0];assert.equal(first.planId,plan.rounds[0].id);
+ assert.equal(c.model.pomodoro.nextPlanId,null);
+ assert.equal(c.actions.pomodoroStart(plan.rounds[1].id),false);assert.equal(c.model.pomodoro.rounds.length,1);
+ s.elapse(60000);assert.equal(c.actions.pomodoroEnd(first.id),true);assert.equal(s.saved().pomodoro.rounds[0].endReason,'manual');
  const stopped=clone(s.saved().pomodoro.rounds[0]);c.actions.recall();c.actions.recallInput('draft');s.elapse(5000);
  assert.equal(c.model.pomodoro.rounds.length,1);assert.deepEqual(s.saved().pomodoro.rounds[0],stopped);assert.equal(c.model.recallDraft,'draft');
- assert.equal(c.actions.pomodoroStart(plan.rounds[0].id),true);assert.equal(c.model.pomodoro.rounds[1].planId,plan.rounds[0].id);
- const original=s.records[courseKey];assert.equal(c.actions.pomodoroEnd(third.id),false);assert.equal(s.records[courseKey],original);
+ assert.equal(c.model.pomodoro.continuationRoundId,first.id);assert.equal(c.model.pomodoro.nextPlanId,null);
+ assert.equal(c.actions.pomodoroStart(plan.rounds[1].id),false);
+ assert.equal(c.actions.pomodoroStart(),true);assert.equal(c.model.pomodoro.rounds[1].retryOf,first.id);
+ const key=c.model.storageKey,original=s.records[key];assert.equal(c.actions.pomodoroEnd(first.id),false);assert.equal(s.records[key],original);
+ }
 });
 
-test('a future round target starts its selected round, including after save retry',t=>{
- const s=setup();t.after(()=>s.close());const c=s.controller,planned=c.model.pomodoro.plan.rounds[3],target=planned.targets.find(t=>t.kind==='word');
+test('future targets cannot bypass the next round, while its failed start retries once',t=>{
+ const s=setup();t.after(()=>s.close());const c=s.controller,planned=c.model.pomodoro.plan.rounds[0],future=c.model.pomodoro.plan.rounds[3],target=future.targets.find(t=>t.kind==='word');
+ const before=s.records[courseKey];assert.equal(c.actions.pomodoroOpenTarget(target.id,future.id),false);assert.equal(s.records[courseKey],before);
  s.fail(true);assert.equal(c.actions.pomodoroStart(planned.id),false);assert.equal(s.saved().pomodoro.rounds.length,0);
  s.fail(false);c.actions.pomodoroRetry();assert.equal(c.model.pomodoro.rounds[0].planId,planned.id);
+ c.actions.pomodoroRetry();assert.equal(c.model.pomodoro.rounds.length,1);
  c.actions.pomodoroEnd(c.model.pomodoro.rounds[0].id);
- const next=c.model.pomodoro.plan.rounds[1],word=next.targets.find(t=>t.kind==='word');
- assert.equal(c.actions.pomodoroOpenTarget(word.id,next.id),true,c.model.notice);assert.equal(c.model.pomodoro.rounds[1].planId,next.id);assert.equal(c.model.word.id,word.wordId);
- c.actions.pomodoroEnd(c.model.pomodoro.rounds[1].id);
- assert.equal(c.actions.pomodoroStart(planned.id),false);assert.equal(c.actions.pomodoroStart('unknown'),false);assert.equal(c.model.pomodoro.rounds.length,2);
+ assert.equal(c.actions.pomodoroOpenTarget(target.id,future.id),false);
+ const word=planned.targets.find(t=>t.kind==='word');
+ assert.equal(c.actions.pomodoroOpenTarget(word.id,planned.id),true,c.model.notice);assert.equal(c.model.pomodoro.rounds[1].planId,planned.id);assert.equal(c.model.word.id,word.wordId);
+ assert.equal(c.actions.pomodoroStart('unknown'),false);assert.equal(c.model.pomodoro.rounds.length,2);
 });
 
 test('all units can relearn the same tomato without replacing its history or drafts',t=>{
@@ -181,8 +192,8 @@ test('relearn failure retries once, preserves other fields, and guards stale or 
  assert.equal(c.actions.pomodoroRestart(first.id),true);assert.equal(c.model.pomodoro.rounds.length,2);
  const second=c.model.pomodoro.rounds[1];c.actions.pomodoroEnd(second.id);
  assert.equal(c.actions.pomodoroRestart(first.id),false);
- c.actions.pomodoroStart(c.model.pomodoro.plan.rounds[1].id);const running=s.records[courseKey];
- assert.equal(c.actions.pomodoroRestart(second.id),false);assert.equal(s.records[courseKey],running);
+ c.actions.pomodoroContinue(second.id);const running=s.records[courseKey];
+ assert.equal(c.actions.pomodoroRestart(first.id),false);assert.equal(s.records[courseKey],running);
 });
 
 test('relearn keeps mastery and makes learned words fresh review goals',async t=>{
@@ -299,7 +310,7 @@ test('point target opens the exact original lesson and review preparation is ide
  const P=f.seed.w.GrowingEnglishPointCourses.get('english-8a-01').practice,p=P.point(target.lessonId,target.pointId);
  const previous=P.empty();for(const q of p.questions)previous.answers[q.id]=q.type==='fill'?{texts:q.answers.map(forms=>forms[0]),checked:true}:{choice:q.answer,checked:true};
  previous.best=p.questions.length;previous.total=p.questions.length;previous.custom='keep';
- f.state.pointPractice={[target.lessonId]:{[target.pointId]:previous}};
+ f.state.pointPractice={[target.lessonId]:{[target.pointId]:P.savedRecord(p,previous,null)}};
  f.records[courseKey]=JSON.stringify(f.state);
  const s=setup(f.records);t.after(()=>s.close());const c=s.controller;
  c.actions.pomodoroStart();c.actions.pomodoroOpenTarget(target.id);
@@ -308,7 +319,7 @@ test('point target opens the exact original lesson and review preparation is ide
  assert.deepEqual(clone(clean.answers),{});assert.equal(clean.best,p.questions.length);assert.equal(clean.custom,'keep');
  assert.equal(clean.reviewRoundId,c.model.pomodoro.rounds[0].id);assert.equal(clean.reviewHistory.length,1);
  assert.deepEqual(clone(clean.reviewHistory[0].answers),clone(previous.answers));
- const draft=clone(clean),q=p.questions[0];draft.answers[q.id]={choice:q.answer,checked:true};
+ const draft=clone(clean),q=p.questions[0];draft.answers[q.id]=q.type==='fill'?{texts:q.answers.map(forms=>forms[0]),checked:true}:{choice:q.answer,checked:true};
  const saved=c.actions.pointSave(target.lessonId,target.pointId,draft,clean);
  c.actions.pomodoroOpenTarget(target.id);
  assert.deepEqual(clone(c.actions.pointRead(target.lessonId,target.pointId)),clone(saved));
@@ -398,7 +409,7 @@ test('targeted word review parks daily progress and restoring old feedback earns
 test('failed point review preparation preserves answers and the current view',t=>{
  const f=targetFixture(t,'point',true),target=f.target,P=f.seed.w.GrowingEnglishPointCourses.get('english-8a-01').practice,p=P.point(target.lessonId,target.pointId);
  const previous=P.empty();for(const q of p.questions)previous.answers[q.id]=q.type==='fill'?{texts:q.answers.map(forms=>forms[0]),checked:true}:{choice:q.answer,checked:true};previous.best=p.questions.length;
- f.state.pointPractice={[target.lessonId]:{[target.pointId]:previous}};f.records[courseKey]=JSON.stringify(f.state);
+ f.state.pointPractice={[target.lessonId]:{[target.pointId]:P.savedRecord(p,previous,null)}};f.records[courseKey]=JSON.stringify(f.state);
  const s=setup(f.records);t.after(()=>s.close());const c=s.controller;c.actions.pomodoroStart();
  const before=s.records[courseKey],view=c.model.view;s.fail(true);
  assert.equal(c.actions.pomodoroOpenTarget(target.id),false);
@@ -424,11 +435,31 @@ test('planned real completion and twenty-five minutes gate rest, then the next r
  s.elapse(20*60000);assert.equal(c.model.pomodoro.rounds[0].phase,'learning');
  s.elapse(5*60000-1);assert.equal(c.model.pomodoro.rounds[0].phase,'learning');
  s.elapse(1);assert.equal(c.model.pomodoro.rounds[0].phase,'break');
+ assert.equal(c.model.pomodoro.nextPlanId,null);assert.equal(c.actions.pomodoroStart('second-test'),false);
  s.elapse(5*60000-1);assert.equal(c.model.pomodoro.rounds[0].phase,'break');
  s.elapse(1);assert.equal(c.model.pomodoro.rounds[0].phase,'finished');
  assert.equal(c.model.pomodoro.rounds.length,1);assert.equal(c.model.pomodoro.nextPlanId,'second-test');
  s.elapse(60000);assert.equal(c.model.pomodoro.rounds.length,1);
  c.actions.pomodoroStart();assert.equal(c.model.pomodoro.rounds.length,2);assert.equal(c.model.pomodoro.rounds[1].items.length,0);
+});
+
+test('continuing after manual end or timeout carries only remaining goals and survives reload and save retry',async t=>{
+ for(const timeout of [false,true]){
+  const s=setup();t.after(()=>s.close());const c=s.controller;c.actions.startLearning();await master(s);
+  const completed=c.model.word.id;
+  if(timeout)s.elapse(50*60000);else c.actions.pomodoroEnd(c.model.pomodoro.rounds[0].id);
+  const before=s.saved(),first=before.pomodoro.rounds[0];
+  const again=setup(s.records);t.after(()=>again.close());const a=again.controller;
+  assert.equal(a.model.pomodoro.continuationRoundId,first.id);assert.equal(a.model.pomodoro.nextPlanId,null);
+  again.fail(true);assert.equal(a.actions.pomodoroContinue(first.id),false);assert.deepEqual(again.saved(),before);
+  again.fail(false);a.actions.pomodoroRetry();
+  const continued=again.saved().pomodoro.rounds[1];assert.equal(continued.retryOf,first.id);
+  assert.equal(continued.targets.length,first.targets.length-1);assert.equal(continued.targets.some(t=>t.wordId===completed),false);
+  assert.deepEqual(again.saved().pomodoro.rounds[0],first);assert.deepEqual(again.saved().words,before.words);
+  assert.equal(a.actions.pomodoroContinue(first.id),true);assert.equal(a.model.pomodoro.rounds.length,2);
+  a.actions.pomodoroEnd(continued.id);assert.equal(a.actions.pomodoroContinue(continued.id),true);
+  const running=clone(again.saved());assert.equal(a.actions.pomodoroContinue(first.id),false);assert.deepEqual(again.saved(),running);
+ }
 });
 
 test('completing only part of a planned round never starts rest after twenty-five minutes',async t=>{

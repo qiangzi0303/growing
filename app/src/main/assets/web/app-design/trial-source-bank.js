@@ -1,5 +1,5 @@
 /* Reviewed source papers; variable counts, original question types, metadata only in help. */
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.GrowingTrialSourceBank=factory();})(globalThis,()=>{
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(()=>require('./thermal-source-bank.js'));else root.GrowingTrialSourceBank=factory(()=>root.GrowingThermalSourceBank);})(globalThis,(thermal)=>{
  'use strict';
  const revision="jiangnanhui-trial-20261130-v1";
  const units={"math-8a-05": ["function-variable", "linear-function", "line-graph", "line-monotone", "line-coefficients", "line-model", "line-system"], "physics-8a-01": ["phy-source", "phy-medium", "phy-echo", "phy-pitch", "phy-loudness", "phy-timbre", "phy-noise", "phy-ultrasound"]};
@@ -4088,7 +4088,8 @@
   }
 ];
  const clone=value=>JSON.parse(JSON.stringify(value));
- function questions(nodeId){return clone(data.filter(q=>q.topic===nodeId));}
- function bank(unit){if(!units[unit])return null;return {unit,subject:unit.startsWith('math')?'math':'physics',revision,variableCount:true,nodes:units[unit].slice(),questions:clone(data.filter(q=>q.unitId===unit))};}
- return {revision,bank,questions};
+ function questions(nodeId){const native=forNode(nodeId);return native?clone(native.questions.filter(q=>q.topic===nodeId)):[];}
+ function bank(unit){if(unit==='physics-8a-04')return thermal()?.bank(unit)||null;if(!units[unit])return null;return {unit,subject:unit.startsWith('math')?'math':'physics',revision,variableCount:true,nodes:units[unit].slice(),questions:clone(data.filter(q=>q.unitId===unit))};}
+ function forNode(nodeId){const unit=Object.keys(units).find(id=>units[id].includes(nodeId));if(unit)return bank(unit);const extra=thermal()?.bank('physics-8a-04');return extra?.nodes.includes(nodeId)?extra:null;}
+ return {revision,bank,questions,forNode};
 });

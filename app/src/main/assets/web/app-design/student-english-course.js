@@ -69,6 +69,11 @@
    alignTextbookWords(latest);
   }
   const nextPlan=p=>p?.plan?.rounds.find(r=>!p.rounds.some(done=>done.planId===r.id));
+  const targetDone=(round,target)=>round.items.some(item=>(item.eventId||item.id)===target.eventId&&(!target.newWord||item.newWord));
+  function continuationRound(p){
+   const last=p?.rounds.at(-1);
+   return last?.phase==='finished'&&['manual','timeout'].includes(last.endReason)&&last.targets?.some(t=>!targetDone(last,t))?last:null;
+  }
   function textbookWords(latest,cursor=latest.wordCursor,after=false){
    const index=words.findIndex(w=>w.id===cursor);
    return words.slice(Math.max(0,index+(after?1:0))).filter(w=>!w.optional&&!E.wordPassed(w,latest.words[w.id]));
@@ -113,11 +118,11 @@
   }
   function canLearnNewWord(latest){
    if(!P)return true;
-   const current=P.advance(latest.pomodoro,id,now()).rounds.at(-1);
+   const p=P.advance(latest.pomodoro,id,now()),continuation=continuationRound(p),current=continuation||p.rounds.at(-1);
    if(current?.phase==='break')return false;
-   return current?.phase!=='learning'||!current.targets||current.targets.some(t=>t.newWord&&!E.wordPassed(words.find(w=>w.id===t.wordId),latest.words[t.wordId])&&!current.items.some(i=>(i.eventId||i.id)===t.eventId&&i.newWord));
+   return !continuation&&current?.phase!=='learning'||!current.targets||current.targets.some(t=>t.newWord&&!E.wordPassed(words.find(w=>w.id===t.wordId),latest.words[t.wordId])&&!targetDone(current,t));
   }
-  const decorated=(p,error='')=>({...p,nextPlanId:nextPlan(p)?.id||null,error});
+  const decorated=(p,error='')=>({...p,nextPlanId:p.rounds.some(r=>r.phase!=='finished')||continuationRound(p)?null:nextPlan(p)?.id||null,continuationRoundId:continuationRound(p)?.id||null,error});
   const pomodoroStamp=value=>JSON.stringify(value?.rounds.map(r=>[r.id,r.phase,r.pauseUntil,r.goal,r.items]));
   function pomodoroModel(raw=state.pomodoro){
    if(!P)return;
@@ -157,12 +162,20 @@
    check();if(!P)return true;
    try{
     const latest=read();ensurePlan(latest);sentenceCompletions(latest);
+    const continuation=continuationRound(latest.pomodoro);
+    if(method==='start'&&continuation){
+     if(options?.planId&&options.planId!==continuation.planId)throw Error('本轮仍有未完成目标，请先继续本轮。');
+     method='restart';options={roundId:continuation.id,remainingOnly:true,wordId:options?.wordId};
+    }
     let engineOptions=options;
     if(method==='restart'){
      if(m.pointUnsaved||m.reviewUnsaved||m.busy)throw Error('请先保存当前答案或等待当前评阅结束，再重新学习。');
      const previous=latest.pomodoro.rounds.find(r=>r.id===options?.roundId);
+     if(options?.remainingOnly&&previous?.id!==continuation?.id&&latest.pomodoro.rounds.at(-1)?.retryOf!==previous?.id)throw Error('待继续的番茄已变化，请重新打开当前目标。');
      if(previous?.targets){
-      const planRound={id:previous.planId,title:previous.title,kind:previous.kind,targets:copy(previous.targets)};
+      const targets=options?.remainingOnly?previous.targets.filter(t=>!targetDone(previous,t)):previous.targets;
+      if(!targets.length)throw Error('本轮目标已完成，可以开始下一轮。');
+      const planRound={id:previous.planId,title:previous.title,kind:previous.kind,targets:copy(targets)};
       for(const t of planRound.targets)if(t.newWord&&E.wordPassed(words.find(w=>w.id===t.wordId),latest.words[t.wordId])){t.newWord=false;t.review=true;t.eventId='review:'+t.wordId;}
       engineOptions={...options,planRound};
      }
@@ -172,8 +185,8 @@
      const requested=options?.planId;
      if(requested&&current&&current.phase!=='finished'&&current.planId!==requested)throw Error('请先结束当前番茄，再开始所选番茄。');
      if(!current||current.phase==='finished'){
-      const planned=requested?latest.pomodoro.plan.rounds.find(r=>r.id===requested):nextPlan(latest.pomodoro);
-      if(requested&&(!planned||latest.pomodoro.rounds.some(r=>r.planId===requested)))throw Error('请选择尚未开始的番茄，已结束记录不能覆盖。');
+      const planned=nextPlan(latest.pomodoro);
+      if(requested&&requested!==planned?.id)throw Error('请按顺序完成当前番茄，再开始下一轮。');
       if(!planned){pomodoroModel(latest.pomodoro);emit();return true;}
       const planRound=copy(planned);
       // Work completed ahead of schedule becomes a fresh review in its planned slot.
@@ -182,10 +195,10 @@
      }
     }
     latest.pomodoro=P[method](latest.pomodoro,id,now(),engineOptions);
-    if(method==='start'&&options?.wordId)latest.wordCursor=options.wordId;
+    if(options?.wordId)latest.wordCursor=options.wordId;
     alignTextbookWords(latest);
     check();storage.setItem(key,JSON.stringify(latest));state.pomodoro=latest.pomodoro;
-    if(method==='start'&&options?.wordId)state.wordCursor=latest.wordCursor;
+    if(options?.wordId)state.wordCursor=latest.wordCursor;
     pomodoroRetry=null;m.pomodoro=decorated(latest.pomodoro);emit();return true;
    }catch(error){pomodoroRetry=()=>pomodoroChange(method,options);m.pomodoro={...(m.pomodoro||{rounds:[]}),error:'番茄记录未保存：'+error.message};emit();return false;}
   }
@@ -296,6 +309,7 @@
    },
    pomodoroStart(planId){return pomodoroChange('start',{newWords:false,planId});},
    pomodoroRestart(roundId){return pomodoroChange('restart',{roundId});},
+   pomodoroContinue(roundId){return pomodoroChange('restart',{roundId,remainingOnly:true});},
    pomodoroEnd(roundId){return pomodoroChange('finish',{roundId});},
    pomodoroPause(){return pomodoroChange('pause');},
    pomodoroResume(){return pomodoroChange('resume');},
@@ -307,7 +321,8 @@
     try{
      const latest=read();ensurePlan(latest);const p=P.advance(latest.pomodoro,id,now()),last=p.rounds.at(-1),current=last&&last.phase!=='finished'?last:null;
      if(current&&current.phase!=='learning')throw Error('本轮正在休息，请休息结束后开始下一轮。');
-     const planned=planId?p.plan?.rounds.find(r=>r.id===planId&&!p.rounds.some(done=>done.planId===r.id)):nextPlan(p);
+     const continuation=continuationRound(p),planned=continuation?{id:continuation.planId,targets:continuation.targets.filter(t=>!targetDone(continuation,t))}:nextPlan(p);
+     if(!current&&planId&&planId!==planned?.id)throw Error('请按顺序完成当前番茄，再开始下一轮。');
      if(current&&planId&&current.planId!==planId)throw Error('请先结束当前番茄，再开始所选番茄。');
      const target=(current||planned)?.targets?.find(t=>t.id===targetId);
      if(!target)throw Error('请选择当前或尚未开始番茄的学习目标。');

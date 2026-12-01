@@ -3248,7 +3248,15 @@
       "phy-loudness",
       "phy-timbre",
       "phy-noise",
-      "phy-ultrasound"
+      "phy-ultrasound",
+      "phy-temperature",
+      "phy-cooling",
+      "phy-evaporation",
+      "phy-boiling",
+      "phy-liquid",
+      "phy-melting",
+      "phy-sublimation",
+      "phy-water-cycle"
     ],
     "nodes": [
       {
