@@ -9,7 +9,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
-MAX_APK_BYTES = 160 * 1024 * 1024
+MAX_APK_BYTES = 180 * 1024 * 1024
 SINGLE_FILE_BYTES = 25 * 1024 * 1024
 PART_BYTES = 20 * 1024 * 1024
 
@@ -36,7 +36,7 @@ def main():
     data = apk.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     if not data or len(data) > MAX_APK_BYTES or len(data) != manifest['sizeBytes'] or digest != manifest['sha256']:
-        raise ValueError('APK size or checksum does not match manifest, or exceeds 160 MiB')
+        raise ValueError('APK size or checksum does not match manifest, or exceeds 180 MiB')
     token = os.environ.get('APK_PUBLISH_TOKEN', '')
     if not args.verify_only and not token:
         raise RuntimeError('APK_PUBLISH_TOKEN is required; never pass it on the command line')
