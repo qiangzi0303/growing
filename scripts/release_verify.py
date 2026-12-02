@@ -11,7 +11,7 @@ def asset_matches(source, packaged):
     if local == packaged:
         return True
     # These text types are checked out as LF on CI by the repository .gitattributes.
-    lf_types = {'.java', '.js', '.gradle', '.xml', '.yml', '.html', '.css', '.py', '.sh'}
+    lf_types = {'.java', '.js', '.gradle', '.xml', '.yml', '.html', '.css', '.py', '.sh', '.svg'}
     return source.suffix in lf_types and local.replace(b'\r\n', b'\n') == packaged
 
 

@@ -29,7 +29,7 @@ test('practice feedback survives edits and reloads, only a new graded answer cha
   }finally{c.destroy();f.w.close();restored?.controller.destroy();restored?.w.close();}
  }
 });
-test('application hints unlock after two math or three physics mistakes and survive reload',async()=>{
+test('application hints unlock after two math or physics mistakes and survive reload',async()=>{
  for(const subject of ['math','physics']){
   const chapterId=subject==='physics'?'physics-8a-02':'math-8a-01',key='growing-'+subject+'-lessons-v1';
   let f=await fixture({subject,chapterId});
@@ -40,7 +40,7 @@ test('application hints unlock after two math or three physics mistakes and surv
     assert.equal(P.wrongCount(c.snapshot().record,q),count);
     await c.actions.submitPractice();assert.equal(P.wrongCount(c.snapshot().record,q),count,'duplicate group submission is not a new error');
     assert.equal(c.actions.practiceHelp(q.id),true);
-    assert.equal(!!c.snapshot().record.practiceAssisted?.[q.id]?.value,count>=(subject==='math'?2:3),'knowledge-only help is unassisted');
+    assert.equal(!!c.snapshot().record.practiceAssisted?.[q.id]?.value,count>=2,'knowledge-only help is unassisted');
     const data={[key]:JSON.parse(f.w.localStorage.getItem(key))};c.destroy();f.w.close();
     f=await fixture({subject,chapterId,data});c=f.controller;
     assert.equal(P.wrongCount(c.snapshot().record,q),count,'reload keeps count');
@@ -52,7 +52,7 @@ test('application hints unlock after two math or three physics mistakes and surv
   }finally{f.controller.destroy();f.w.close();}
  }
 });
-async function fixture({subject='math',data={},active=()=>true,request=async()=>'',photoApi,chapterId,liveSources=false}={}){
+async function fixture({subject='math',data={},active=()=>true,request=async()=>'',photoApi,chapterId,liveSources=false,sourceBankOverride}={}){
  const dom=new JSDOM('<main></main>',{url:'https://learn.test/math-course.html?chapter=math-8a-01',runScripts:'outside-only'}),w=dom.window;
  for(const [name,file] of Object.entries({GrowingMath:'math-data.js',GrowingPhysics:'physics-data.js',GrowingPracticeProgress:'practice-progress.js',GrowingPracticeMathUpper:'practice-math-upper.js',GrowingPracticeMathLower:'practice-math-lower.js',GrowingPracticePhysics:'practice-physics.js',GrowingWeek13:'math-week13.js',GrowingHandwriting:'handwriting-core.js',GrowingCourseTools:'course-tools.js',GrowingMathFeedback:'math-feedback.js'}))w[name]=require(folder+file);
  w.GrowingMathFigure=w.GrowingPhysicsFigure=()=>'<svg></svg>';w.GrowingCourseSpeech={create:()=>({stop(){},play(){}})};w.UnitRewards={register(){},update(){}};w.GrowingCourseAI={request};w.GrowingHandwritingAI={request};
@@ -62,6 +62,7 @@ async function fixture({subject='math',data={},active=()=>true,request=async()=>
  // Keep legacy behavior fixtures stable; coverage tests opt into the current downloaded bank.
  if(liveSources)w.GrowingJiangnanhuiSource=require(folder+'jiangnanhui-source-bank.js');
  for(const file of ['trial-source-bank.js','application-practice.js'])w.eval(await readFile(new URL(folder+file,import.meta.url),'utf8'));
+ if(sourceBankOverride)w.GrowingTrialSourceBank={bank:()=>sourceBankOverride};
  w.eval(await readFile(new URL(folder+'math-source-practice.js',import.meta.url),'utf8'));
  if(photoApi)w.GrowingQuestionAttempts={context:async()=>({studentId:'student',api:photoApi})};
  for(const [key,value] of Object.entries(data))w.localStorage.setItem(key,JSON.stringify(value));
@@ -69,6 +70,81 @@ async function fixture({subject='math',data={},active=()=>true,request=async()=>
  const chapter=chapterId||(subject==='physics'?'physics-8a-01':'math-8a-01');const controller=w.GrowingStudentMathCourse.create({subject,params:new URLSearchParams({chapter}),storage:w.localStorage,active});
  return {dom,w,controller};
 }
+test('source entry counters track current verdicts, deduplicate mistakes and retain removed wrong questions in total',async()=>{
+ const f=await fixture({chapterId:'math-8a-04'}),c=f.controller,key='growing-math-lessons-v1';
+ try{
+  c.actions.openBank();
+  const [correct,wrong]=c.sourcePractice.snapshot().questions.filter(q=>q.type==='choice');
+  const initial=c.snapshot().sourceCounts;assert.ok(initial.bank.total>2);assert.equal(initial.bank.correct,0);assert.equal(initial.wrong.total,0);
+  const seen=[];const off=c.subscribe(m=>seen.push(m.sourceCounts));
+  c.sourcePractice.actions.answer(correct.id,correct.answer);await c.sourcePractice.actions.help(correct.id);
+  c.sourcePractice.actions.answer(wrong.id,(wrong.answer+1)%wrong.options.length);await c.sourcePractice.actions.help(wrong.id);
+  let counts=c.snapshot().sourceCounts;
+  assert.equal(counts.bank.correct,1);assert.equal(counts.bank.incorrect,1);assert.equal(counts.wrong.remaining,1);assert.equal(counts.wrong.total,1);
+  assert.ok(seen.some(s=>s.bank.correct===1&&s.bank.incorrect===1),'completed grading notifies navigation counts');off();
+  await c.sourcePractice.actions.help(wrong.id);assert.equal(c.snapshot().sourceCounts.wrong.total,1);
+  c.sourcePractice.actions.answer(wrong.id,wrong.answer);await c.sourcePractice.actions.help(wrong.id);
+  counts=c.snapshot().sourceCounts;assert.equal(counts.bank.correct,2);assert.equal(counts.bank.incorrect,0);assert.equal(counts.wrong.total,1);
+  const data=JSON.parse(f.w.localStorage.getItem(key)),R=require(folder+'math-source-review.js'),s=data.sourcePractice['math-8a-04'];
+  const at=(s.review.questions[wrong.id].lastAt||Date.now())+1;
+  for(let i=0;i<2;i++)s.review=R.applyAttempt(s.review,wrong.id,{id:'review-'+i,at:at+i,verdict:'correct',mode:'review',roundId:'round-'+i,assisted:false});
+  s.review=R.applyAttempt(s.review,correct.id,{id:'pending',at:at+2,verdict:'pending',mode:'bank'});
+  f.w.localStorage.setItem(key,JSON.stringify(data));
+  counts=c.snapshot().sourceCounts;assert.equal(counts.wrong.remaining,0);assert.equal(counts.wrong.total,1);assert.equal(counts.bank.correct,2);
+  const restored=await fixture({chapterId:'math-8a-04',data:{[key]:data}});
+  try{assert.deepEqual(JSON.parse(JSON.stringify(restored.controller.snapshot().sourceCounts)),JSON.parse(JSON.stringify(counts)));}finally{restored.controller.destroy();restored.w.close();}
+ }finally{c.destroy();f.w.close();}
+});
+
+test('all five physics chapters share single-question counters across bank, wrong and training entries',async()=>{
+ for(let i=1;i<=5;i++){
+  const chapterId='physics-8a-0'+i,f=await fixture({subject:'physics',chapterId,liveSources:true}),c=f.controller,key='growing-physics-lessons-v1';let restored;
+  try{
+   assert.equal(c.snapshot().sourceEnabled,true);c.actions.openBank();
+   const sp=c.sourcePractice,initial=JSON.parse(JSON.stringify(c.snapshot().sourceCounts));
+   assert.equal(sp.snapshot().view,'bank');assert.equal(initial.bank.total,sp.snapshot().total);
+   const q=sp.snapshot().questions.find(q=>q.type==='choice');
+   sp.actions.answer(q.id,(q.answer+1)%q.options.length);await sp.actions.help(q.id);
+   let counts=c.snapshot().sourceCounts;
+   assert.equal(counts.bank.incorrect,1);assert.equal(counts.wrong.remaining,1);assert.equal(counts.wrong.total,1);
+   await sp.actions.help(q.id);assert.equal(c.snapshot().sourceCounts.wrong.total,1);
+   c.actions.openWrong();assert.equal(sp.snapshot().view,'wrong');assert.ok(sp.snapshot().questions.some(row=>row.id===q.id));
+   c.actions.trainTopic(q.topic);assert.equal(sp.snapshot().view,'bank');assert.equal(c.snapshot().sourceCounts.bank.total,initial.bank.total,'filter must not shrink chapter totals');
+   sp.actions.answer(q.id,q.answer);await sp.actions.help(q.id);
+   counts=c.snapshot().sourceCounts;assert.equal(counts.bank.correct,1);assert.equal(counts.bank.incorrect,0);assert.equal(counts.wrong.total,1);
+   const data=JSON.parse(f.w.localStorage.getItem(key));
+   restored=await fixture({subject:'physics',chapterId,liveSources:true,data:{[key]:data}});
+   assert.deepEqual(JSON.parse(JSON.stringify(restored.controller.snapshot().sourceCounts)),JSON.parse(JSON.stringify(counts)));
+   assert.equal(f.w.localStorage.getItem('growing-math-lessons-v1'),null,'physics must not save math progress');
+  }finally{c.destroy();f.w.close();restored?.controller.destroy();restored?.w.close();}
+ }
+});
+
+test('entry totals match extra-only banks and include training resource questions once',async()=>{
+ const base=require(folder+'math-source-bank.js').bank('math-8a-04'),application=base.questions.find(q=>q.application);
+ const bank={...base,bankExtrasOnly:true,resources:[{documentId:'training-test',title:'专题测试',resourceType:'专题资料'}],questions:base.questions.map(q=>q.id===application.id?{...q,sourceAliases:[q.source,{documentId:'training-test'},{resourceId:'training-test'}]}:q)};
+ const f=await fixture({chapterId:'math-8a-04',sourceBankOverride:bank});
+ try{
+  const counts=f.controller.snapshot().sourceCounts,bankTotal=bank.questions.filter(q=>!q.application).length;
+  assert.equal(counts.bank.total,bankTotal);assert.equal(counts.training.total,bankTotal+1);
+  f.controller.actions.openBank();assert.equal(f.controller.sourcePractice.snapshot().total,counts.bank.total);
+  f.controller.actions.trainResource('training-test');assert.equal(f.controller.sourcePractice.snapshot().total,1);
+ }finally{f.controller.destroy();f.w.close();}
+});
+
+test('ordinary training counters use graded application feedback and expose no fabricated source questions',async()=>{
+ const f=await fixture({chapterId:'math-8a-01'}),c=f.controller;
+ try{
+  assert.equal(c.snapshot().sourceEnabled,false);let counts=c.snapshot().sourceCounts;
+  assert.deepEqual(JSON.parse(JSON.stringify(counts.bank)),{correct:0,incorrect:0,total:0});assert.equal(counts.training.total,c.snapshot().chapter.nodes.length*10);
+  const q=c.snapshot().questions.find(q=>q.type==='choice');
+  c.actions.practiceChoice(q.id,(q.answer+1)%q.options.length);await c.actions.submitPractice();
+  counts=c.snapshot().sourceCounts;assert.equal(counts.training.incorrect,1);assert.equal(counts.wrong.total,1);
+  c.actions.practiceChoice(q.id,q.answer);await c.actions.submitPractice();
+  counts=c.snapshot().sourceCounts;assert.equal(counts.training.correct,1);assert.equal(counts.training.incorrect,0);assert.equal(counts.wrong.remaining,0);assert.equal(counts.wrong.total,1);
+ }finally{c.destroy();f.w.close();}
+});
+
 test('Feynman resets only a saved score below eight in math and physics',async()=>{
  for(const subject of ['math','physics'])for(const score of (subject==='math'?[0,6,6.5,7,7.5,8]:[0,6,7,8])){
   const answer='这是自己的概念解释，包括条件、方法和一个例子。';
@@ -234,7 +310,7 @@ test('math choices can be cleared without erasing graded history and stay empty 
   restored.controller.actions.practiceChoice(q.id,q.answer);assert.equal(restored.controller.snapshot().practice.choices[q.id],q.answer);
  }finally{c.destroy();f.w.close();restored?.controller.destroy();restored?.w.close();}
  const physics=await fixture({subject:'physics',chapterId:'physics-8a-02'});
- try{const q=physics.controller.snapshot().questions.find(q=>q.type==='choice');physics.controller.actions.practiceChoice(q.id,0);physics.controller.actions.practiceChoice(q.id,null);assert.equal(physics.controller.snapshot().practice.choices[q.id],0);}finally{physics.controller.destroy();physics.w.close();}
+ try{const q=physics.controller.snapshot().questions.find(q=>q.type==='choice');physics.controller.actions.practiceChoice(q.id,0);physics.controller.actions.practiceChoice(q.id,null);assert.equal(physics.controller.snapshot().practice.choices[q.id],undefined);assert.equal(physics.controller.snapshot().practice.completed,0);}finally{physics.controller.destroy();physics.w.close();}
 });
 
 test('uploads save only solution photos, retain originals and never grade before group submission',async()=>{

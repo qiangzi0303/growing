@@ -93,12 +93,12 @@ test('dynamic math questions retain their source and refuse mismatched contexts 
  }
 });
 
-test('ordinary physics application originals remain read-only',async()=>{
+test('ordinary physics application originals support editable handwriting',async()=>{
  const subject='physics',unit='physics-8a-02',seed=await setup({subject,unit}),task=seed.w.GrowingApplicationPractice.tasks(subject,unit)[0];seed.controller.destroy();
  const s=await setup({subject,unit,query:'practice='+task.id});
  try{
-  writeStroke(s.controller);assert.equal(JSON.parse(s.data.get(s.controller.snapshot().key)).pages[0].length,0);
-  s.controller.actions.addPage();assert.equal(s.controller.snapshot().pageCount,1);
+  writeStroke(s.controller);assert.equal(JSON.parse(s.data.get(s.controller.snapshot().key)).pages[0].length,1);
+  s.controller.actions.addPage();assert.equal(s.controller.snapshot().pageCount,2);
  }finally{s.controller.destroy();}
 });
 
@@ -167,6 +167,7 @@ for(const scopeMode of ['application','review','bank'])test('native written '+sc
  try{
   assert.equal(c.snapshot().answerUnlockCount,threshold,'saved original scope wins over URL view');
   for(const count of [1,2,3]){
+   if(count>1)writeStroke(c);
    await new Promise(r=>setTimeout(r,3));assert.equal(await c.actions.grade(),true);
    assert.equal(c.snapshot().questionReview.wrongCount,count);assert.equal(c.snapshot().questionReview.incorrect,true);
    assert.equal(c.actions.questionHelp(),true);assert.equal(c.actions.save(),true);

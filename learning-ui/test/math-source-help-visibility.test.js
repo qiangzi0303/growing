@@ -68,10 +68,10 @@ test('multiple-choice Vue UI keeps answer diagrams without original document dow
  }finally{f.close();}
 });
 
-test('math application help unlocks answers at two mistakes, including the initial zero-count state',async()=>{
+for(const subject of ['math','physics'])test(subject+' application help unlocks answers at two mistakes, including the initial zero-count state',async()=>{
  const f=await fixture({reviewDetails:true});
  try{
-  f.state.subject='math';f.state.questions=[{...f.state.questions[0],type:'solution',answer:'42',result:{passed:false},explanationDiagram:'<img src="answer-figure.png" alt="解答图">'}];
+  f.state.subject=subject;f.state.questions=[{...f.state.questions[0],type:'solution',answer:'42',result:{passed:false},explanationDiagram:'<img src="answer-figure.png" alt="解答图">'}];
   for(const count of [0,1,2]){
    Object.assign(f.state.questions[0],{wrongCount:count,incorrect:count>0});f.emit();await tick();f.help()[0].click();await tick();
    const popup=f.w.document.querySelector('[aria-label="题目详情"]');
@@ -117,10 +117,10 @@ test('default practice and source bank keep their existing title and help access
  }finally{scoped.close();}
 });
 
-test('math bank, wrong bank and topic training use per-question help with a strict three-mistake gate',async()=>{
+for(const subject of ['math','physics'])test(subject+' bank, wrong bank and topic training use per-question help with a strict three-mistake gate',async()=>{
  const f=await fixture({reviewDetails:true});
  try{
-  f.state.subject='math';
+  f.state.subject=subject;
   for(const [view,resource] of [['bank',''],['wrong',''],['bank','topic-paper']]){
    f.state.view=view;f.state.filterResource=resource;
    for(const count of [0,1,2,3]){
@@ -166,7 +166,9 @@ test('math single-choice clicks select, deselect and switch without affecting ot
   assert.ok([...radios].every(el=>el.getAttribute('aria-checked')==='false'));
   radios[0].click();await tick();radios[1].click();await tick();assert.equal(f.state.questions[0].choice,1);
   f.state.busy=true;f.emit();await tick();radios[1].click();await tick();assert.equal(f.state.questions[0].choice,1);
-  f.state.busy=false;f.state.subject='physics';f.emit();await tick();radios[1].click();await tick();assert.equal(f.state.questions[0].choice,1);
+  f.state.busy=false;f.state.subject='physics';f.emit();await tick();radios[1].click();await tick();assert.equal(f.state.questions[0].choice,null);
+  radios[1].click();await tick();assert.equal(f.state.questions[0].choice,1);
+  f.state.subject='english';f.emit();await tick();radios[1].click();await tick();assert.equal(f.state.questions[0].choice,1);
   assert.deepEqual(f.errors,[]);
  }finally{f.close();}
 });

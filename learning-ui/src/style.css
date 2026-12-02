@@ -241,3 +241,6 @@ html.student-vue-active[data-ui-kind=lab] .student-vue-root .van-button--primary
 .study-filter-tags .van-button {min-height:44px;max-width:100%;height:auto;white-space:normal}
 .study-filter-tags .van-button__text {overflow-wrap:anywhere}
 .archive-filters {margin:16px 0;padding:14px 16px;border:1px solid var(--ui-line,#dce4dc);border-radius:12px;background:var(--ui-surface,#fff)}
+/* Keep long formulas scrollable without small scrollbars in question text. */
+:is(.math-inline,.math-display,.katex-display) {scrollbar-width:none}
+:is(.math-inline,.math-display,.katex-display)::-webkit-scrollbar {display:none}

@@ -21,6 +21,17 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
  const app=w.MathClassTest.mount(null,controller);app.config.errorHandler=error=>componentErrors.push(error.message);app.mount(w.document.querySelector('#root'));await new Promise(r=>setTimeout(r,30));
  assert.equal(w.document.querySelectorAll('.lesson-tabs .van-button').length,3);assert.equal(w.document.querySelectorAll('select').length,0);
  assert.equal(w.document.querySelectorAll('[data-pomodoro-target]').length,0);
+ state.sourceCounts={bank:{correct:3,incorrect:9,total:99},training:{correct:4,incorrect:8,total:100},wrong:{remaining:3,total:10}};
+ listener({...state});await new Promise(r=>setTimeout(r,30));
+ const entryButtons=()=>[...w.document.querySelectorAll('.course-tools-nav button')];
+ assert.deepEqual(entryButtons().slice(0,3).map(el=>el.textContent),['真题题库（3/9/99）','错题库（3/10）','专题训练（4/8/100）']);
+ assert.equal(entryButtons()[0].querySelector('.entry-correct').textContent,'3');
+ assert.equal(entryButtons()[0].querySelector('.entry-incorrect').textContent,'9');
+ assert.equal(entryButtons()[1].querySelector('.entry-incorrect').textContent,'3');
+ assert.match(entryButtons()[1].getAttribute('aria-label'),/剩余 3 题，累计 10 题/);
+ state.sourceCounts={...state.sourceCounts,wrong:{remaining:2,total:10}};
+ listener({...state});await new Promise(r=>setTimeout(r,30));
+ assert.equal(entryButtons()[1].textContent,'错题库（2/10）');
  const controls=()=>[...w.document.querySelectorAll('.course-panel .course-actions button')];
  assert.deepEqual(controls().map(el=>el.textContent),['小鸭讲课','开始复述']);
  state.teachingState='connecting';listener({...state});await new Promise(r=>setTimeout(r,30));assert.equal(controls()[0].textContent,'正在连接…');assert.ok(controls()[0].querySelector('.van-loading__circular'));assert.equal(controls()[0].getAttribute('aria-busy'),'true');
@@ -82,7 +93,7 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
   assert.equal(viewed.at(-1),'q0','the controller decides whether the opened detail needs an assistance marker');
   assert.deepEqual([...w.document.querySelectorAll('.question-help-dialog>section h3')].map(e=>e.textContent),['考核知识点']);
   assert.match(w.document.querySelector('.question-help-dialog').textContent,/做错\s*1\s*次/);
-  state.questions[0].wrongCount=3;listener({...state});await new Promise(r=>setTimeout(r,20));
+  state.questions[0].wrongCount=2;listener({...state});await new Promise(r=>setTimeout(r,20));
   assert.deepEqual([...w.document.querySelectorAll('.question-help-dialog>section h3')].map(e=>e.textContent),['考核知识点','答案','解析','题目来源']);
   state.practice.busy=true;listener({...state});await new Promise(r=>setTimeout(r,20));
   assert.equal(w.document.querySelector('.question-help-trigger'),null,'submitting must hide details');
@@ -95,8 +106,8 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
   assert.match(w.document.querySelector('[data-question-id=q1] .grade-history').textContent,/需补充对应边相等的依据/);
  }
  for(const [path,native,base] of [['/app-design/physics-course.html',false,'/cloud/index.html'],['/learn/app-design/physics-course.html',false,'/'],['/assets/web/app-design/physics-course.html',true,'/assets/web/cloud/index.html']]){
-  w.history.replaceState(null,'',path);w.GrowingNative=native;listener({...state});await new Promise(r=>setTimeout(r,20));
-  const link=[...w.document.querySelectorAll('.course-tools-nav a')].find(el=>el.textContent==='真题题库'),url=new URL(link.href);
+  w.history.replaceState(null,'',path);w.GrowingNative=native;state.view='bank';listener({...state});await new Promise(r=>setTimeout(r,20));
+  const link=w.document.querySelector('.course-panel a'),url=new URL(link.href);
   assert.equal(url.pathname,base);assert.equal(url.searchParams.get('unit'),state.chapter.id);assert.equal(url.searchParams.get('subject'),'physics');assert.equal(url.hash,'#question-bank');
   state.view='wrong';listener({...state});await new Promise(r=>setTimeout(r,20));
   const wrongUrl=new URL(w.document.querySelector('.physics-wrong-bank a').href);assert.equal(wrongUrl.pathname,base);assert.equal(wrongUrl.searchParams.get('wrong'),'1');

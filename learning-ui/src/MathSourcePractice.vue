@@ -7,7 +7,8 @@ import './practice-feedback.css';
 import './math-choice-layout.css';
 const props=defineProps({controller:{type:Object,required:true},contextKey:String,reviewDetails:Boolean,handwritingEnabled:Boolean}),a=props.controller.actions,m=shallowRef(props.controller.snapshot());
 const showAll=ref(false);
-const individualReview=computed(()=>m.value.subject==='math'&&m.value.view!=='application');
+const mathExperience=computed(()=>['math','physics'].includes(m.value.subject));
+const individualReview=computed(()=>mathExperience.value&&m.value.view!=='application');
 watch(()=>props.contextKey,()=>{showAll.value=false;m.value=props.controller.snapshot();});
 const displayed=computed(()=>m.value.questions.map((q,i)=>({...q,number:i+1})).filter(q=>showAll.value||!m.value.targetIds?.length||m.value.targetIds.includes(q.id)));
 onMounted(async()=>{await nextTick();const id=decodeURIComponent(location.hash.slice(1));if(m.value.questions.some(q=>'question-'+q.id===id))document.getElementById(id)?.scrollIntoView({block:'start'});});
@@ -18,7 +19,7 @@ const title=()=>m.value.resourceTitle||({application:'应用练习',bank:'真题
 const verdict=r=>r?.unanswered?'未作答':r?.needsReview||r?.type==='solution'&&r?.score===null?'待复核':r?.passed?'答对':'答错';
 </script>
 <template>
- <section class="source-practice" :class="{'math-choice-layout':m.subject==='math','review-question-feedback':individualReview}" aria-label="原资料练习">
+ <section class="source-practice" :class="{'math-choice-layout':mathExperience,'review-question-feedback':individualReview}" aria-label="原资料练习">
   <div v-if="m.view!=='application'" class="source-filters">
    <label>知识点<select :value="m.filterTopic" :disabled="m.busy" @change="a.filter($event.target.value,m.filterLevel)"><option value="">全部</option><option v-for="n in m.nodes" :key="n.id" :value="n.id">{{n.title}}</option></select></label>
    <label>难度<select :value="m.filterLevel" :disabled="m.busy" @change="a.filter(m.filterTopic,$event.target.value)"><option value="">全部</option><option value="basic">基础</option><option value="improved">提高</option><option value="advanced">拔尖</option></select></label>
@@ -29,11 +30,11 @@ const verdict=r=>r?.unanswered?'未作答':r?.needsReview||r?.type==='solution'&
   <p v-if="!m.total">{{m.view==='wrong'?'暂时没有未掌握的错题。':'当前筛选没有题目。'}}</p>
   <article v-for="(q,i) in displayed" :key="q.id" :id="'question-'+q.id" class="source-question" :class="{'inline-feedback':reviewDetails}" :data-question-id="q.id" :data-level="q.level" :data-feedback="q.feedback">
    <p v-if="q.feedback&&(!reviewDetails||['solution','multiple'].includes(q.type))" class="practice-feedback-mark" role="status"><span aria-hidden="true">{{q.feedback==='correct'?'✓':'✕'}}</span> {{q.feedback==='correct'?'答对':'答错'}}</p>
-   <div class="source-heading"><QuestionHelp v-if="!reviewDetails||m.view!=='application'||q.result&&!q.result.unanswered&&!m.busy" :question="q" :knowledge="m.nodes.find(n=>n.id===q.topic)?.title" :incorrect="q.incorrect" :wrong-count="q.wrongCount" :answer-unlock-count="m.subject==='math'?(individualReview?3:2):0" :disabled="m.busy||!m.enabled" :before-open="()=>a.help(q.id)" :review-layout="reviewDetails" math/><h3><span>{{q.number}}. </span><span v-html="html(q.prompt)"/></h3></div>
+   <div class="source-heading"><QuestionHelp v-if="!reviewDetails||m.view!=='application'||q.result&&!q.result.unanswered&&!m.busy" :question="q" :knowledge="m.nodes.find(n=>n.id===q.topic)?.title" :incorrect="q.incorrect" :wrong-count="q.wrongCount" :answer-unlock-count="mathExperience?(individualReview?3:2):0" :disabled="m.busy||!m.enabled" :before-open="()=>a.help(q.id)" :review-layout="reviewDetails" math/><h3><span>{{q.number}}. </span><span v-html="html(q.prompt)"/></h3></div>
    <p v-if="q.originalType" class="source-question-type">{{q.originalType==='fill'&&q.originalGroup?'填空题（整组作答）':({choice:'单选题',multiple:'多选题（全部选对得分）',fill:'填空题',solution:'解答题',experiment:'实验探究题',drawing:'作图题',writing:'作文','reading-answer':'阅读表达',translation:'翻译题'})[q.originalType]||q.originalType}}</p>
    <div v-if="q.diagram" class="source-figure" v-html="q.diagram"/>
    <CheckboxGroup v-if="q.type==='multiple'" :model-value="Array.isArray(q.choice)?q.choice:[]" :disabled="m.busy||!m.enabled" :aria-label="'第 '+q.number+' 题多选答案'" @update:model-value="value=>a.answer(q.id,value)"><Checkbox v-for="(o,j) in q.options" :key="j" :name="j"><span class="choice-answer"><b>{{String.fromCharCode(65+j)}}.</b> <span v-html="html(o)"/></span></Checkbox></CheckboxGroup>
-   <RadioGroup v-else-if="q.type==='choice'" :model-value="q.choice" :disabled="m.busy||!m.enabled" :aria-label="'第 '+q.number+' 题答案'" @update:model-value="value=>a.answer(q.id,m.subject==='math'&&q.choice===value?null:value)"><Radio v-for="(o,j) in q.options" :key="j" :name="j"><span class="choice-answer"><b>{{String.fromCharCode(65+j)}}.</b> <span v-html="html(o)"/></span><span v-if="reviewDetails&&q.feedback&&q.choice===j" class="practice-feedback-mark inline-feedback-mark" role="status"><span aria-hidden="true">{{q.feedback==='correct'?'✓':'✕'}}</span> {{q.feedback==='correct'?'答对':'答错'}}</span></Radio></RadioGroup>
+   <RadioGroup v-else-if="q.type==='choice'" :model-value="q.choice" :disabled="m.busy||!m.enabled" :aria-label="'第 '+q.number+' 题答案'" @update:model-value="value=>a.answer(q.id,mathExperience&&q.choice===value?null:value)"><Radio v-for="(o,j) in q.options" :key="j" :name="j"><span class="choice-answer"><b>{{String.fromCharCode(65+j)}}.</b> <span v-html="html(o)"/></span><span v-if="reviewDetails&&q.feedback&&q.choice===j" class="practice-feedback-mark inline-feedback-mark" role="status"><span aria-hidden="true">{{q.feedback==='correct'?'✓':'✕'}}</span> {{q.feedback==='correct'?'答对':'答错'}}</span></Radio></RadioGroup>
    <template v-else-if="q.type==='fill'"><div v-if="reviewDetails" class="fill-answer-row"><input class="fill-answer-line" type="text" :value="q.text" :disabled="m.busy||!m.enabled" maxlength="300" :aria-label="'第 '+q.number+' 题答案'" autocomplete="off" @input="a.answer(q.id,$event.target.value)"/><span v-if="q.feedback" class="practice-feedback-mark inline-feedback-mark" role="status"><span aria-hidden="true">{{q.feedback==='correct'?'✓':'✕'}}</span> {{q.feedback==='correct'?'答对':'答错'}}</span></div><Field v-else :model-value="q.text" :disabled="m.busy||!m.enabled" label="填写答案" type="textarea" autosize rows="1" maxlength="300" :aria-label="'第 '+q.number+' 题填写答案'" @update:model-value="value=>a.answer(q.id,value)"/><div v-if="q.text&&!reviewDetails" class="answer-preview" aria-label="答案排版预览" v-html="html(q.text)"/></template>
    <template v-else>
     <p v-if="m.subject==='english'&&q.answerText" class="source-typed-preview" aria-label="我的文字答案">{{q.answerText}}</p>
@@ -58,7 +59,7 @@ const verdict=r=>r?.unanswered?'未作答':r?.needsReview||r?.type==='solution'&
 </style>
 <style scoped>
 .source-figure :deep(img){display:block;max-width:100%;height:auto;margin:8px auto}
-.source-question :deep(.katex){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.source-question :deep(.math-inline){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 3px}
 .source-practice .source-question input.fill-answer-line[type=text]{display:block;box-sizing:border-box;width:min(100%,420px);min-height:44px;padding:8px 6px 4px;border:0;border-bottom:1px solid #66796d;border-radius:0;background:transparent;color:inherit;font:inherit;font-size:17px;line-height:1.8;box-shadow:none}
 .source-practice .source-question input.fill-answer-line[type=text]:focus{outline:none;border-bottom-color:#245a91;box-shadow:0 1px 0 #245a91}
 .source-practice .source-question input.fill-answer-line[type=text]:disabled{opacity:.55;cursor:not-allowed}

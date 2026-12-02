@@ -100,6 +100,44 @@ test('partial submissions cannot bypass application completeness or submit an un
  }finally{h.close();}
 });
 
+test('application submissions skip absent and empty written originals without grading or counting mistakes',async()=>{
+ for(const original of ['absent','empty','extra-page','eraser']){
+  const h=setup();try{
+   h.c.actions.open('application');
+   const choice=h.c.snapshot().questions.find(q=>q.type==='choice'),written=h.c.snapshot().questions.find(q=>q.type==='solution');
+   assert.ok(choice);assert.ok(written);
+   let aiCalls=0;
+   const unexpected=async()=>{aiCalls++;throw Error('Blank originals must not reach AI');};
+   h.w.GrowingHandwritingAI={answerPages:unexpected,request:unexpected};
+   if(original!=='absent'){
+    h.c.actions.handwriting(written.id);
+    const key=h.row(written.id).key,doc=JSON.parse(h.storage.getItem(key));
+    if(original==='extra-page')doc.pages.push([]);
+    if(original==='eraser')doc.pages[0].push({tool:'eraser',width:20,points:[[20,30,.5],[40,50,.5]]});
+    if(original!=='empty')C.change(doc);
+    assert.equal(C.validate(doc),true,original);
+    h.storage.setItem(key,JSON.stringify(doc));
+   }
+   assert.equal(h.row(written.id).hasAnswer,false,original);
+   assert.equal(h.c.snapshot().completed,0,original);
+   assert.equal(await h.c.actions.submit(),false,original);
+   assert.equal(h.c.snapshot().submitted,false,original);
+   h.c.actions.answer(choice.id,choice.answer);
+   assert.equal(await h.c.actions.submit(),true,original);
+   assert.equal(h.c.snapshot().completed,1,original);
+   assert.equal(h.c.snapshot().score,1,original);
+   assert.equal(h.row(choice.id).result.passed,true,original);
+   for(const q of h.c.snapshot().questions.filter(q=>q.type==='solution')){
+    assert.equal(q.result.unanswered,true,original);
+    assert.equal(q.result.score,null,original);
+    assert.equal(q.wrongCount,0,original);
+    assert.equal(q.incorrect,false,original);
+   }
+   assert.equal(aiCalls,0,original);
+  }finally{h.close();}
+ }
+});
+
 test('clearing a math choice persists an unanswered draft without deleting its graded history',async()=>{
  const h=setup();try{
   const q=h.c.snapshot().questions.find(q=>q.type==='choice');

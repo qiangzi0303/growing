@@ -45,7 +45,7 @@
   function help(key,id){
    const {value}=state(),t=value.scopes[key];if(!t?.ids.includes(id))throw Error('题目不在当前轮');
    const r=t.drafts[id]?.result,history=value.review.questions[id],incorrect=r&&!r.unanswered&&!r.needsReview&&!(r.type==='solution'&&r.score===null)?!r.passed:history?.lastVerdict==='incorrect';
-   const math=(bank.subject||'math')==='math',threshold=math&&/^(application|review):/.test(key)?2:math&&key.startsWith('bank:')?3:0;
+   const questionInteraction=['math','physics'].includes(bank.subject||'math'),threshold=questionInteraction&&/^(application|review):/.test(key)?2:questionInteraction&&key.startsWith('bank:')?3:0;
    if(threshold?(history?.wrongCount||0)<threshold:incorrect&&(history?.wrongCount||0)<3)return;
    return change(s=>{const t=s.scopes[key];t.drafts[id]={...t.drafts[id],assisted:true};});
   }
@@ -54,7 +54,7 @@
    if(items.length!==questions.length||items.some((item,i)=>item.id!==questions[i].id))throw Error('评分题目与当前轮不一致');
    return change((s,data)=>{
     const t=s.scopes[key],questionIds=questions.map(q=>q.id);
-    const validPartial=partial&&(bank.subject||'math')==='math'&&mode==='bank'&&key.startsWith('bank:')&&questionIds.length===1&&t?.ids.includes(questionIds[0]);
+    const validPartial=partial&&['math','physics'].includes(bank.subject||'math')&&mode==='bank'&&key.startsWith('bank:')&&questionIds.length===1&&t?.ids.includes(questionIds[0]);
     if(!t||(partial?!validPartial:JSON.stringify(t.ids)!==JSON.stringify(questionIds)))throw Error('评分题组已变更');
     const before=R.wrongIds(s.review,bank.questions).length,at=now();let changed=false;
     for(const item of items){
@@ -65,7 +65,7 @@
      if(!sameSubmission){
       changed=true;
       s.sequence=(s.sequence||0)+1;
-      const eventId=item.type==='solution'&&item.key&&item.at?'original:'+item.key+':'+item.revision+':'+item.at:key+':'+item.id+':'+s.sequence;
+      const eventId=item.type==='solution'&&item.key&&item.at?'original:'+item.key+':'+item.revision+(bank.subject==='english'?':'+item.at:''):key+':'+item.id+':'+s.sequence;
       s.review=R.applyAttempt(s.review,item.id,{id:eventId,at,verdict,mode,roundId,assisted:d.assisted});
       t.drafts[item.id]={...d,result:{...item,assisted:!!d.assisted},submittedSignature:signature};
      }else if(!d.result||!!d.result.assisted!==!!d.assisted){

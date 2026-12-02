@@ -25,7 +25,7 @@
 :is(.source-practice,.application-round).math-choice-layout :is(.source-question,.practice-question) :is(.van-radio__label,.van-checkbox__label){
  min-width:0;
  display:flex;
- flex-wrap:wrap;
+ flex-wrap:nowrap;
  align-items:center;
  gap:4px 8px;
  line-height:1.8;

@@ -5,7 +5,7 @@
  function create({subject='math',params=new URLSearchParams(location.search),storage=W.localStorage,active=()=>true,onNavigate,now=()=>Date.now()}={}){
   const physics=subject==='physics',name=physics?'物理':'数学',D=physics?W.GrowingPhysics:W.GrowingMath,T=W.GrowingCourseTools,P=W.GrowingPracticeProgress,A=W.GrowingApplicationPractice,C=W.GrowingHandwriting,F=W.GrowingMathFeedback;
   const chapter=D.chapters.find(c=>c.id===params.get('chapter')),listeners=new Set(),cleanups=[];
-  let alive=true,records={},learning=T.empty(),unreadable=false,storageError='',selected=chapter?.nodes.find(n=>n.id===params.get('node'))?.id||chapter?.nodes[0]?.id,tab=params.has('practice')||['bank','wrong'].includes(params.get('sourceView'))?'practice':'learn',view=(physics?['wrong','training']:['bank','wrong','training']).includes(params.get('view'))?params.get('view'):'home',message='',busy=false,request=null,doubtBusy=false,doubtRequest=null,doubtMessage='',calendarDay=T.day();
+  let alive=true,records={},learning=T.empty(),unreadable=false,storageError='',selected=chapter?.nodes.find(n=>n.id===params.get('node'))?.id||chapter?.nodes[0]?.id,tab=params.has('practice')||['bank','wrong'].includes(params.get('sourceView'))?'practice':'learn',view=['bank','wrong','training'].includes(params.get('view'))?params.get('view'):'home',message='',busy=false,request=null,doubtBusy=false,doubtRequest=null,doubtMessage='',calendarDay=T.day();
   let pendingTime=0,timeTopic=selected,lastTick=performance.now(),lastInput=lastTick,teachingState='idle';
   const photoJobs=new Map(),photoMessages=new Map(),unsaved=new Map(),viewHistory=[];
   let practiceJob=null,practiceMessage='';
@@ -250,6 +250,20 @@
    return {id:n.id,title:n.title,section:section(n),ms,time:T.format(ms),state,label:state==='mastered'&&quiz.legacy?'历史已掌握':{pending:'待学习',learning:'学习中',completed:'已完成',mastered:'已掌握'}[state],score:P.mastery(r).score};
   }
   function chapterScore(){assertActive();if(unreadable)throw Error('原学习记录无法读取，暂不计算章节分数。');return W.GrowingMathScore.fromRecords(chapter.nodes,records,learning,W.GrowingMathWrongIndex?.[chapter.id]||[],W.GrowingMathScore.loadWrong(storeApi),P,validGrade,sourceSession?.snapshot('').review);}
+  function sourceCounts(){
+   if(!['math','physics'].includes(subject))return undefined;
+   const tally=(qs,verdict)=>{const unique=[...new Map(qs.map(q=>[q.id,q])).values()];return {correct:unique.filter(q=>verdict(q)==='correct').length,incorrect:unique.filter(q=>verdict(q)==='incorrect').length,total:unique.length};};
+   if(sourceBank){
+    const state=sourceSession?.snapshot(''),review=state?.review.questions||{},bankQuestions=sourceBank.questions.filter(q=>!sourceBank.bankExtrasOnly||!q.application);
+    const resources=new Set(trainingResources.map(r=>String(r.documentId)));
+    const trainingQuestions=sourceBank.questions.filter(q=>!sourceBank.bankExtrasOnly||!q.application||[q.source,...(q.sourceAliases||[])].some(s=>[s?.documentId,s?.resourceId].some(id=>id!=null&&resources.has(String(id)))));
+    const verdict=q=>review[q.id]?.lastVerdict;
+    return {bank:tally(bankQuestions,verdict),training:tally(trainingQuestions,verdict),wrong:{remaining:state?.wrongIds.length||0,total:new Set(sourceBank.questions.filter(q=>review[q.id]?.wrongCount>0).map(q=>q.id)).size}};
+   }
+   const all=chapter.nodes.flatMap(n=>{const qs=questions(n),r=record(n.id),feedback=practiceFeedback(qs,r);return qs.map(q=>({...q,verdict:feedback[q.id]?(feedback[q.id].passed?'correct':'incorrect'):undefined,everWrong:P.wrongCount(r,q)>0||feedback[q.id]?.passed===false}));});
+   const training=tally(all,q=>q.verdict);
+   return {bank:{correct:0,incorrect:0,total:0},training,wrong:{remaining:training.incorrect,total:new Set(all.filter(q=>q.everWrong).map(q=>q.id)).size}};
+  }
   function wrongState(){
    if(sourceBank||view!=='wrong')return {physicsWrongItems:[],physicsWrongError:''};
    try{
@@ -268,7 +282,7 @@
    const ids=chapter.nodes.map(n=>n.id),dates=[...new Set(Object.entries(learning.mastery).filter(([id,date])=>ids.includes(id)&&date).map(([,date])=>date))].sort(),baseline=ids.filter(id=>Object.hasOwn(learning.mastery,id)&&!learning.mastery[id]).length;let total=baseline;
    const points=dates.map(date=>({date,total:total+=ids.filter(id=>learning.mastery[id]===date).length}));
    const toolFile=physics?'physics-knowledge.html':'knowledge.html';
-   return {kind:'course',...wrongState(),sourceEnabled:!!sourceBank,trainingResources,sourceResource:sourcePractice?.location().resource||'',sourceWrongCount:sourceSession?.snapshot('').wrongIds.length||0,pomodoro:planModel(),lessonTask:lessonTask(),teachingState,photoLoading,photoLoadError,photoCount:photoCounts[selected]||0,subject,subjectName:name,chapter,node:n,selected,tab,view,message,busy,doubtBusy,doubtMessage,storageError,record:{...r,self:[...r.self],attempts:[...r.attempts]},metrics:chapter.nodes.map(metrics),read:chapter.nodes.filter(n=>record(n.id).seen).length,questions:qs,practice:practiceError?{choices:{},completed:0,total:0,busy:false,message:'',result:null}:practiceState(qs),practiceError,figure:(physics?W.GrowingPhysicsFigure:W.GrowingMathFigure)(n),feedback:!physics&&r.attempts.at(-1)?.schema==='math-four-part-v1'?F.render(r.attempts.at(-1)):'',doubt:{draft:draft.draft,messages:draft.messages.map(m=>({...m,html:!physics&&m.role==='assistant'?F.renderAnswer(m.text):null}))},calendar:{day:calendarDay,totals:T.totals(learning,calendarDay,ids),rows:chapter.nodes.filter(n=>learning.days[calendarDay]?.[n.id]).map(n=>({id:n.id,title:n.title,...learning.days[calendarDay][n.id]})),days:Object.keys(learning.days).filter(date=>ids.some(id=>learning.days[date][id])),baseline,points,total,maximum:ids.length},summaryHref:'unit-summary.html?'+new URLSearchParams({subject,unit:chapter.id}),graphHref:toolFile+'?'+new URLSearchParams({chapter:chapter.id,node:selected}),wrongHref:physics?null:'math-wrong-questions.html?'+new URLSearchParams({unit:chapter.id}),labHref:(physics?(chapter.number===1?'physics-sound-lab.html':'physics-explore-lab.html'):'math-explore-lab.html')+'?'+new URLSearchParams({chapter:chapter.id,node:selected}),backHref:'units.html?'+new URLSearchParams({subject,term:chapter.term})};
+   return {kind:'course',...wrongState(),sourceEnabled:!!sourceBank,sourceCounts:sourceCounts(),trainingResources,sourceResource:sourcePractice?.location().resource||'',sourceWrongCount:sourceSession?.snapshot('').wrongIds.length||0,pomodoro:planModel(),lessonTask:lessonTask(),teachingState,photoLoading,photoLoadError,photoCount:photoCounts[selected]||0,subject,subjectName:name,chapter,node:n,selected,tab,view,message,busy,doubtBusy,doubtMessage,storageError,record:{...r,self:[...r.self],attempts:[...r.attempts]},metrics:chapter.nodes.map(metrics),read:chapter.nodes.filter(n=>record(n.id).seen).length,questions:qs,practice:practiceError?{choices:{},completed:0,total:0,busy:false,message:'',result:null}:practiceState(qs),practiceError,figure:(physics?W.GrowingPhysicsFigure:W.GrowingMathFigure)(n),feedback:!physics&&r.attempts.at(-1)?.schema==='math-four-part-v1'?F.render(r.attempts.at(-1)):'',doubt:{draft:draft.draft,messages:draft.messages.map(m=>({...m,html:!physics&&m.role==='assistant'?F.renderAnswer(m.text):null}))},calendar:{day:calendarDay,totals:T.totals(learning,calendarDay,ids),rows:chapter.nodes.filter(n=>learning.days[calendarDay]?.[n.id]).map(n=>({id:n.id,title:n.title,...learning.days[calendarDay][n.id]})),days:Object.keys(learning.days).filter(date=>ids.some(id=>learning.days[date][id])),baseline,points,total,maximum:ids.length},summaryHref:'unit-summary.html?'+new URLSearchParams({subject,unit:chapter.id}),graphHref:toolFile+'?'+new URLSearchParams({chapter:chapter.id,node:selected}),wrongHref:physics?null:'math-wrong-questions.html?'+new URLSearchParams({unit:chapter.id}),labHref:(physics?(chapter.number===1?'physics-sound-lab.html':'physics-explore-lab.html'):'math-explore-lab.html')+'?'+new URLSearchParams({chapter:chapter.id,node:selected}),backHref:'units.html?'+new URLSearchParams({subject,term:chapter.term})};
   }
   function context(){if(!valid()||!chapter)return;const n=node(),exam=view==='home'&&tab!=='learn',focus=!physics&&W.GrowingMathStudyFocus?.[n.id];W.GrowingDuckContext={id:subject+':'+chapter.id+':'+n.id,title:chapter.title+' · '+n.title,subject,mode:exam?'exam':'learn',segments:exam?[]:[n.review,...(focus?.segments||[]),...(n.steps||[]),n.example,n.pitfall?'易错提醒：'+n.pitfall:''].filter(Boolean)};W.dispatchEvent(new CustomEvent('duck:course-context',{detail:W.GrowingDuckContext}));}
   function route(){if(!valid()||!chapter)return;const search=new URLSearchParams({chapter:chapter.id,node:selected});for(const key of ['v','ui'])if(params.has(key))search.set(key,params.get(key));if(selectedPlanId)search.set('plan',selectedPlanId);if(lessonTaskId)search.set('task',lessonTaskId);if(tab==='practice'){
@@ -325,17 +339,17 @@
    const url=URL.createObjectURL(file),image=new Image();try{image.src=url;await image.decode();assertActive();const canvas=document.createElement('canvas');canvas.width=C.WIDTH;canvas.height=C.HEIGHT;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,C.WIDTH,C.HEIGHT);const scale=Math.min(C.WIDTH/image.naturalWidth,C.HEIGHT/image.naturalHeight),width=image.naturalWidth*scale,height=image.naturalHeight*scale;ctx.drawImage(image,(C.WIDTH-width)/2,(C.HEIGHT-height)/2,width,height);for(const quality of [.9,.8,.65,.5]){const data=canvas.toDataURL('image/jpeg',quality);if(data.length<=650000)return data;}throw Error('照片过大，请重新拍摄单页答案');}finally{URL.revokeObjectURL(url);}
   }
   function persistPhoto(key,doc){assertActive();if(!C.validate(doc))throw Error('原稿或批改格式无效');storeApi.setItem(key,JSON.stringify(doc));}
-  function practiceHelp(id,nodeId=selected){
+  function practiceHelp(id,nodeId=selected,unlockCount=2){
    const n=chapter?.nodes.find(n=>n.id===nodeId);
    if(!valid()||!['math','physics'].includes(subject)||!n)return false;
    const q=questions(n).find(q=>q.id===id);if(!q)return false;
-   if(subject==='math'?P.wrongCount(record(nodeId),q)<2:practiceFeedback([q],record(nodeId),roundDrafts.get(nodeId))[id]?.passed===false&&P.wrongCount(record(nodeId),q)<3)return true;
+   if(P.wrongCount(record(nodeId),q)<unlockCount)return true;
    const saved=store({practiceAssisted:{...record(nodeId).practiceAssisted,[id]:{sourceKey:q.sourceKey||'',value:true}}},nodeId);
    if(!saved){practiceMessage='答案查看标记尚未保存，请恢复存储后重试。';notify();}
    return saved;
   }
   function practiceChoice(id,value){
-   const clearing=subject==='math'&&value===null;
+   const clearing=['math','physics'].includes(subject)&&value===null;
    if(!valid()||photoLoading||practiceJob||!clearing&&(!Number.isInteger(value)||value<0||value>3)||!questions().some(q=>q.id===id&&q.type==='choice'))return;
    const q=questions().find(q=>q.id===id),previousChoice=record().practiceChoices?.[id];
    const task=lessonTask(),roundId=capturePomo(),round=roundId&&pomodoro.model().rounds.find(r=>r.id===roundId),fresh=task?.questionIds.includes(id)&&round?.planId===planModel()?.selectedPlanId&&!round.items.some(i=>i.id===pomoQuestion(q,0,'','').id);
@@ -436,7 +450,7 @@
    rewards(){if(!valid()||physics)return;flushTime();try{if(!W.GrowingMathScore||!W.UnitRewards?.open)throw Error('评分与奖励组件未加载，请刷新重试');W.UnitRewards.open(chapter.id);}catch(error){message=error.message;notify();}},
    choose,open,navigate,grade,ask,uploadPhoto,practiceChoice,practiceHelp,submitPractice,loadPhotoPractice,cancelPractice(){cancelPractice();notify();},
    handwriting(id){
-    if(!valid()||physics||sourceBank||photoLoading||practiceJob||photoJobs.size||unsaved.size)return;
+    if(!valid()||sourceBank||photoLoading||practiceJob||photoJobs.size||unsaved.size)return;
     const q=questions().find(q=>q.id===id&&q.type==='solution');if(!q)return;
     try{
      let saved=results([q])[id];
@@ -449,10 +463,10 @@
     }catch(error){practiceMessage='手写答案暂未打开：'+error.message;notify();}
    },
    wrongQuestion(item){if(sourceBank||!wrongState().physicsWrongItems.some(q=>q.questionId===item.questionId&&q.nodeId===item.nodeId))return;navigate((physics?'physics-course.html':'math-course.html')+'?'+new URLSearchParams({chapter:chapter.id,node:item.nodeId,practice:'1'})+'#question-'+encodeURIComponent(item.questionId));},
-   wrongHelp(item){return practiceHelp(item.questionId,item.nodeId);},
+   wrongHelp(item){return practiceHelp(item.questionId,item.nodeId,3);},
    openSourceBank(wrong=false){if(!valid()||!sourcePractice)return;view='home';tab='practice';lessonTaskId=null;sourcePractice.actions.open(wrong?'wrong':'bank');route();notify();},
-   openBank(){if(!valid()||physics)return;if(sourceBank){actions.openSourceBank(false);return;}open('bank');},
-   openWrong(){if(!valid()||physics)return;if(sourceBank){actions.openSourceBank(true);return;}open('wrong');},
+   openBank(){if(!valid())return;if(sourceBank){actions.openSourceBank(false);return;}open('bank');},
+   openWrong(){if(!valid())return;if(sourceBank){actions.openSourceBank(true);return;}open('wrong');},
    trainResource(id){
     if(!valid()||!trainingResources.some(r=>r.documentId===id)||!sourcePractice||sourcePractice.snapshot().busy)return;
     view='home';tab='practice';lessonTaskId=null;sourcePractice.actions.resource(id);route();notify();

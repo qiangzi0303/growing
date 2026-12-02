@@ -67,7 +67,7 @@ watch(()=>props.question.id||props.question.qid||props.question.prompt,()=>{open
 .question-help-solution :deep(.solution-equation){display:flex;align-items:baseline;gap:3px;max-width:100%;overflow-x:auto;padding:6px 0;margin:6px 0;white-space:normal}
 .question-help-solution :deep(.solution-equation .math-display){flex:none}
 .question-help-solution :deep(.solution-equation .katex-display){margin:0;text-align:left;overflow:visible;padding:3px 0}
-.question-help-solution :deep(.math-inline){display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;padding:2px 0}
+.question-help-solution :deep(.math-inline){display:inline;overflow:visible;vertical-align:baseline}
 .question-help-dialog .question-help-wrong-count{margin-top:12px;color:#b42318;font-size:14px;font-weight:600}
 
 .question-help-trigger.van-button{flex:none;margin-left:auto;align-self:flex-start;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-color:transparent;background:transparent;color:var(--ui-muted,#52675b)}.question-help-trigger span{display:grid;place-items:center;width:23px;height:23px;border:1.5px solid currentColor;border-radius:50%;font-size:16px;font-weight:600;line-height:1}.question-help-trigger:focus-visible{outline:2px solid var(--ui-accent,#22634b);outline-offset:2px}

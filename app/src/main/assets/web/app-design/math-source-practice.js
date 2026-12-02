@@ -3,7 +3,7 @@
  'use strict';const W=window;
  W.GrowingMathSourcePractice={create({storage,unit,session,bank,currentNode,task=()=>null,round=()=>null,active=()=>true,onSaved=()=>{},onViewChange=()=>{},onNavigate,recordPomodoro=()=>{},now=()=>Date.now(),outcomePlanning=false}){
   const C=W.GrowingHandwriting,A=W.GrowingApplicationPractice,listeners=new Set();
-  const subject=bank.subject||'math';
+  const subject=bank.subject||'math',questionInteraction=['math','physics'].includes(subject);
   let mode='application',filterTopic='',filterLevel='',filterResource='',group=null,busy=false,message='',job=null,alive=true;
   const unsaved=new Map();
   const valid=()=>alive&&active()!==false;
@@ -40,8 +40,8 @@
   }
   function emit(){if(!valid())return;onSaved(session.read());for(const fn of listeners)fn(snapshot());}
   function change(fn){let saved=false;try{guard();fn();message='';saved=true;}catch(e){message=e.message+'；尚未保存，请重试。';}emit();return saved;}
-  function answer(id,value){if(busy)return;change(()=>{const ctx=ensure(),q=ctx.qs.find(q=>q.id===id);if(!q||!ctx.enabled)return;if(q.type==='choice'&&!(subject==='math'&&value===null)&&(!Number.isInteger(value)||value<0||value>=q.options.length))return;if(q.type==='multiple'){if(!Array.isArray(value)||new Set(value).size!==value.length||value.some(i=>!Number.isInteger(i)||i<0||i>=q.options.length))return;value=[...value].sort((a,b)=>a-b);}if(q.type==='fill'&&(typeof value!=='string'||value.length>300))return;session.draft(ctx.key,id,value);});}
-  function help(id){return subject==='math'&&mode!=='application'?checkAndHelp(id):change(()=>{const ctx=ensure();session.help(ctx.key,id);});}
+  function answer(id,value){if(busy)return;change(()=>{const ctx=ensure(),q=ctx.qs.find(q=>q.id===id);if(!q||!ctx.enabled)return;if(q.type==='choice'&&!(questionInteraction&&value===null)&&(!Number.isInteger(value)||value<0||value>=q.options.length))return;if(q.type==='multiple'){if(!Array.isArray(value)||new Set(value).size!==value.length||value.some(i=>!Number.isInteger(i)||i<0||i>=q.options.length))return;value=[...value].sort((a,b)=>a-b);}if(q.type==='fill'&&(typeof value!=='string'||value.length>300))return;session.draft(ctx.key,id,value);});}
+  function help(id){return questionInteraction&&mode!=='application'?checkAndHelp(id):change(()=>{const ctx=ensure();session.help(ctx.key,id);});}
   async function checkAndHelp(id){
    if(busy)return false;
    let ctx,q;
@@ -82,7 +82,7 @@
   });}
   async function submit(id){
    if(busy)return false;const ctx=ensure(),s=snapshot(),partial=typeof id==='string';
-   if(partial&&(subject!=='math'||mode==='application'))return false;
+   if(partial&&(!questionInteraction||mode==='application'))return false;
    const qs=partial?ctx.qs.filter(q=>q.id===id):ctx.qs;
    if(!ctx.enabled){message='请开始本轮复习计时，再作答提交。';emit();return false;}
    if(!qs.length||!(partial?s.questions.some(q=>q.id===id&&answered(q)):s.completed))return false;

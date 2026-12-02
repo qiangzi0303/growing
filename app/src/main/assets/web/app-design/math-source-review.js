@@ -10,7 +10,11 @@
   // A failed recognition or unanswered question is not evidence of a mistake.
   if(event.verdict==='pending'||event.verdict==='unanswered')return state;
   const before=state.questions[questionId]||{attempts:[],wrongCount:0,independentRounds:[]};
-  if(before.attempts.some(a=>a.id===event.id))return state;
+  // Earlier writers appended a grading timestamp; grading the same original
+  // revision again is not a new answer, including across editor/classroom entry.
+  const revisionEvent=/^original:.*:\d+$/.test(event.id);
+  const originalId=id=>revisionEvent&&typeof id==='string'&&id.startsWith('original:')?id.replace(/:(\d+):\d{4}-\d{2}-\d{2}T.*$/,':$1'):id;
+  if(before.attempts.some(a=>originalId(a.id)===event.id))return state;
   if(before.lastAt>event.at)throw Error('本题已有更新的作答结果，请刷新后重试');
   let rounds=[...before.independentRounds];
   const wrong=event.verdict==='incorrect';

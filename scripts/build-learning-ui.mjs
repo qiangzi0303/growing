@@ -40,15 +40,17 @@ function reviseHtml(path,names){
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
   params.set('jnh','20261202-v1');
+  if(['student-pages.js','handwriting-ai.js'].includes(name))params.set('answerPages','20261202-1');
   if(['student-pages.js','trial-source-bank.js','trial-source-adapter.js','math-source-session.js','math-source-review.js','math-source-practice.js','student-math-course.js','practice-progress.js','application-practice.js'].includes(name))params.set('thermalPack','20261201-1');
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-data.js','physics-data.js','diagnosis-engine.js'].includes(name))params.set('trial','20261130-v1');
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-chapter-score.js','course-pomodoro-plan.js'].includes(name))params.set('mathSource','20261130-native-1');
   if(['student-pages.js','student-english-course.js','student-math-course.js','math-pomodoro-session.js','app.js','pomodoro-sync.js'].includes(name))params.set('pomodoro','20261129-sync-1');
   if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if((name==='student-pages.js'&&path.endsWith('units.html'))||name==='student-catalog-model.js'){params.set('rewards','20261129-cache-fix-2');}
-  if(name==='student-pages.js'&&(path.endsWith('math-course.html')||path.endsWith('handwriting.html'))){params.set('studentUi','20261202-question-feedback-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
+  if(name==='student-pages.js'&&(path.endsWith('math-course.html')||path.endsWith('handwriting.html'))){params.set('studentUi','20261202-entry-counts-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(name==='student-pages.js'&&path.endsWith('english-course.html')){params.set('studentUi','20261130-practice-entry-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
-  if(name==='student-pages.js'&&path.endsWith('physics-course.html')){params.set('studentUi','20261201-physics-experience-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
+  if(name==='student-pages.js')params.set('physicsInteraction','20261202-1');
+  if(name==='student-pages.js'&&path.endsWith('physics-course.html')){params.set('studentUi','20261202-physics-interaction-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(name==='student-pages.js'&&path.endsWith('math-resources.html')){params.set('studentUi','20261201-radical-paper-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(['student-pages.js','application-practice.js','student-resources-model.js','student-handwriting.js'].includes(name)){params.set('studentUi','20261127-week13-graph-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(['student-platform.js','student-paper-pages.js','vant-home.js'].includes(name)){params.set('studentUi','20261127-polish-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
