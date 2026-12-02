@@ -103,7 +103,10 @@ test('English quizzes reveal details only after submission while diagnosis keeps
    assert.equal(root.querySelector('[role=radio]').getAttribute('aria-checked'),'true');
    model.attempt={...model.attempt,result:{answers:['Sam'],correct:0,saved:false}};update({...model});await tick();
    assert.doesNotMatch(root.textContent,/正确答案：|本文明确介绍/);root.querySelector('[aria-label="查看题目来源、知识点与解析"]').click();await tick();
-   const dialog=w.document.querySelector('[aria-label="题目详情"]');assert.match(dialog.textContent,/本文明确介绍/);
+   const dialog=w.document.querySelector('[aria-label="题目详情"]');assert.doesNotMatch(dialog.textContent,/本文明确介绍/);assert.match(dialog.textContent,/已做错 1 次/);
+   assert.deepEqual([...dialog.querySelectorAll('section h3')].map(el=>el.textContent),['考核知识点']);
+   model.attempt.result.wrongCounts={'quiz-one':3};update({...model});await tick();
+   assert.match(dialog.textContent,/本文明确介绍/);
    assert.deepEqual([...dialog.querySelectorAll('section h3')].map(el=>el.textContent),['考核知识点','答案','解析','题目来源']);
    w.document.querySelector('[aria-label="关闭题目详情"]').click();await tick();
   }

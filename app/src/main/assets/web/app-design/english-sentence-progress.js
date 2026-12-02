@@ -6,6 +6,7 @@
   function restore(raw){
     if(raw==null)return {version:1,sentences:{}};
     if(!object(raw)||raw.version!==1||!object(raw.sentences))throw Error('句子完成记录格式无法识别，原记录已保留');
+    if(raw.wrongCounts!==undefined&&(!object(raw.wrongCounts)||Object.values(raw.wrongCounts).some(n=>!Number.isSafeInteger(n)||n<0)))throw Error('句子错题次数无法读取，原记录已保留');
     return {...raw,sentences:{...raw.sentences}};
   }
   const valid=(sentence,record)=>object(record)&&record.protocol==='sentence-typing-v1'&&record.answer===sentence.en&&
@@ -27,5 +28,6 @@
     const records=raw?.version===1&&object(raw.sentences)?raw.sentences:{};
     return {completed:sentences.filter(s=>valid(s,records[s.id])).length,total:sentences.length};
   }
-  return {key,restore,valid,complete,summary};
+  function wrong(raw,taskId){const state=restore(raw);state.wrongCounts={...state.wrongCounts,[taskId]:(state.wrongCounts?.[taskId]||0)+1};return state;}
+  return {key,restore,valid,complete,summary,wrong};
 });

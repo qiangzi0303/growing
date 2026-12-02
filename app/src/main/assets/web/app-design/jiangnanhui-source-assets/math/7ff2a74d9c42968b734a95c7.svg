@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190"><rect width="320" height="190" fill="white"/><rect x="20" y="20" width="280" height="140" fill="none" stroke="black"/><path d="M65 100 Q40 50 110 55 Q160 20 170 65 Q255 40 260 100 Q245 145 180 125 Q90 160 65 100Z" fill="#ddd" stroke="black"/><text x="32" y="181" font-size="13">矩形包围不规则图形，矩形内均匀随机投点</text></svg>

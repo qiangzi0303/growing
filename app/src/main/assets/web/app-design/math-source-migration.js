@@ -1,5 +1,5 @@
 /* Shared local/cloud tombstone rules for only the two replaced math units. */
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./math-source-bank.js'));else root.GrowingMathSourceMigration=factory(root.GrowingMathSourceBank);})(globalThis,B=>{
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./math-source-bank.js'),()=>require('./jiangnanhui-source-manifest.js'));else root.GrowingMathSourceMigration=factory(root.GrowingMathSourceBank,()=>root.GrowingJiangnanhuiManifest);})(globalThis,(B,reviewed)=>{
  'use strict';const KEY='growing-math-lessons-v1';
  const parse=value=>{try{return typeof value==='string'?JSON.parse(value):value;}catch{return null;}};
  const replaced=lesson=>Object.keys(B.units).filter(unit=>lesson?.sourcePractice?.[unit]?.revision===B.revision);
@@ -8,6 +8,7 @@
   if(/^growing-diagnosis(?:-year8)?-v1:/.test(key))return units.some(unit=>key.endsWith(':'+unit));
   if(!key.startsWith('growing-handwriting-v1:'))return false;
   const doc=parse(value);if(doc?.subject!=='math'||!units.includes(doc.unitId))return false;
+  if(reviewed()?.questions.some(q=>q.type==='solution'&&q.subject===doc.subject&&q.unit===doc.unitId&&q.id===doc.sourceQuestionId&&q.revision===doc.bankRevision))return false;
   const q=B.get(doc.sourceQuestionId);
   return !(doc.bankRevision===B.revision&&q&&B.units[doc.unitId].includes(q.topic));
  }

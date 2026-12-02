@@ -1,8 +1,8 @@
-/* Read-only index of actual physics practice mistakes; no new grading or storage. */
+/* Read-only index of actual course practice mistakes; no new grading or storage. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.GrowingPhysicsWrongBank=factory();})(globalThis,()=>{
  'use strict';
  function collect({chapter,records,questions,progress}){
-  if(!chapter?.id?.startsWith('physics-')||!Array.isArray(chapter.nodes)||typeof questions!=='function')return [];
+  if(!/^(physics|math)-/.test(chapter?.id||'')||!Array.isArray(chapter.nodes)||typeof questions!=='function')return [];
   const rows=[],seen=new Set();
   for(const node of chapter.nodes){
    const record=records?.[node.id]||{},round=progress?.round(record.practiceRound)?record.practiceRound:null;
@@ -16,7 +16,7 @@
      if(!item||item.score===null||!original||original.status!=='graded'||original.passed!==false||original.key!==item.key||original.revision!==item.revision||original.at!==item.at)continue;
     }
     if(q.sourceKey&&q.type==='choice'&&(!item?.gradeId||item.gradeId!==q.sourcePhoto?.latestGrade?.id))continue;
-    rows.push({...q,nodeId:node.id,questionId:q.id,nodeTitle:node.title,submittedAt:round?.at||null,result:{...result},source:q.source||q.origin||(!q.sourceKey?{title:'课程应用练习'}:undefined)});
+    rows.push({...q,wrongCount:progress.wrongCount?.(record,q)??1,nodeId:node.id,questionId:q.id,nodeTitle:node.title,submittedAt:round?.at||null,result:{...result},source:q.source||q.origin||(!q.sourceKey?{title:'课程应用练习'}:undefined)});
    }
   }
   return rows;

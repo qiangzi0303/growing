@@ -1,8 +1,8 @@
 /* Vector originals contain no image URLs or model credentials. Shared with the portal. */
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.GrowingHandwriting=factory();})(globalThis,()=>{
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(()=>require('./jiangnanhui-source-manifest.js'));else root.GrowingHandwriting=factory(()=>root.GrowingJiangnanhuiManifest);})(globalThis,sourceManifest=>{
   'use strict';
   const PREFIX='growing-handwriting-v1:',KEY=/^growing-handwriting-v1:[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
-  const WIDTH=800,HEIGHT=1100,MAX_POINTS=18000,MAX_PAGES=8;
+  const WIDTH=800,HEIGHT=1100,MAX_POINTS=18000,MAX_PAGES=8,MAX_ANSWER_TEXT=6000;
   // Immutable v1 source-original allowlist: only the reviewed written/drawing
   // questions have originals. Shared verbatim by browser and server validation.
   const thermalOriginals=new Set(Object.entries({
@@ -73,8 +73,10 @@
      const original=d.subject==='math'&&['math-8a-04','math-8b-11'].includes(d.unitId)&&d.bankRevision==='word-20261130-v1'&&/^ms26-\d{2}-\d+-\d+$/.test(d.sourceQuestionId);
      const trial=(d.subject==='math'&&d.unitId==='math-8a-05'||d.subject==='physics'&&d.unitId==='physics-8a-01')&&d.bankRevision==='jiangnanhui-trial-20261130-v1'&&/^jnh26-\d+-[abc]?\d+$/.test(d.sourceQuestionId);
      const thermal=d.subject==='physics'&&d.unitId==='physics-8a-04'&&d.bankRevision==='jnh-thermal-20261201-v1'&&thermalOriginals.has(d.sourceQuestionId);
-     if(sourceExtra.length!==3||!original&&!trial&&!thermal||!str(d.practiceAttempt,250)||!d.practiceAttempt)return false;extra.push(...sourceExtra);
+     const reviewed=sourceManifest()?.questions.some(q=>q.id===d.sourceQuestionId&&q.unit===d.unitId&&q.subject===d.subject&&q.revision===d.bankRevision&&q.type==='solution');
+     if(sourceExtra.length!==3||!original&&!trial&&!thermal&&!reviewed||!str(d.practiceAttempt,250)||!d.practiceAttempt)return false;extra.push(...sourceExtra);
     }
+    if(Object.hasOwn(d||{},'answerText')){if(d.subject!=='english'||!str(d.answerText,MAX_ANSWER_TEXT))return false;extra.push('answerText');}
     if(!exact(d,['version','unitId','subject','mode','prompt','pages','revision','recognition','grades','updatedAt',...extra,...('photos' in (d||{})?['photos']:[])])||d.version!==1||!units(d.subject).includes(d.unitId)||d.mode!==(d.subject==='english'?'essay':'solution')||!str(d.prompt,6000)||!integer(d.revision,1e9)||!timestamp(d.updatedAt)||!Array.isArray(d.pages)||d.pages.length<1||d.pages.length>MAX_PAGES)return false;
     if(d.photos!==undefined&&(!Array.isArray(d.photos)||d.photos.length!==d.pages.length||d.photos.some(p=>p!==null&&(typeof p!=='string'||p.length>650000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(p)))||d.photos.reduce((n,p)=>n+(p?.length||0),0)>650000))return false;
     let points=0;
@@ -108,6 +110,18 @@
     return [...latest.values()];
   }
   function create(subject,unitId,prompt=''){return {version:1,subject,unitId,mode:subject==='english'?'essay':'solution',prompt,pages:[[]],revision:0,recognition:null,grades:[],updatedAt:new Date().toISOString()};}
+  function hasAnswer(d){if(!d)return false;if(Object.hasOwn(d,'answerText'))return d.subject==='english'&&typeof d.answerText==='string'&&!!d.answerText.trim();return !!d.pages?.some((p,i)=>d.photos?.[i]||p.some(s=>s.tool==='pen'&&s.points.length));}
+  function clearEnglishOriginals(storage){
+    const keys=Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(key=>KEY.test(key));let cleared=0;
+    for(const key of keys){
+      const raw=storage.getItem(key);let doc;try{doc=JSON.parse(raw);}catch{continue;}
+      if(!validate(doc)||doc.subject!=='english'||!doc.pages.some(p=>p.length)&&!Object.hasOwn(doc,'photos')&&doc.recognition===null)continue;
+      if(!Object.hasOwn(doc,'answerText')){change(doc);doc.answerText='';}
+      doc.pages=[[]];delete doc.photos;doc.recognition=null;
+      storage.setItem(key,JSON.stringify(doc));cleared++;
+    }
+    return cleared;
+  }
   function count(d){return d.pages.reduce((sum,page)=>sum+page.reduce((n,s)=>n+s.points.length,0),0);}
   function change(d){if(d.revision>=1e9)throw Error('原稿修订次数已达上限，请新建作业。');d.revision++;d.recognition=null;d.updatedAt=new Date().toISOString();}
   function draw(canvas,strokes){
@@ -116,5 +130,5 @@
       for(let i=0;i<s.points.length;i++){const p=s.points[i],prev=s.points[Math.max(0,i-1)],w=s.width*(s.tool==='eraser'?1:.35+.65*p[2]);ctx.lineWidth=w;ctx.beginPath();if(i===0){ctx.arc(p[0],p[1],w/2,0,Math.PI*2);ctx.fill();}else{ctx.moveTo(prev[0],prev[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();}}
     }ctx.globalCompositeOperation='source-over';
   }
-  return {PREFIX,KEY,WIDTH,HEIGHT,MAX_POINTS,MAX_PAGES,units,validate,grade,create,count,change,draw,knowledgeNodes,knowledgeUnits,nodeUnit,knowledgeLink,knowledgeStatus,matchesKnowledge,evidence};
+  return {PREFIX,KEY,WIDTH,HEIGHT,MAX_POINTS,MAX_PAGES,MAX_ANSWER_TEXT,units,validate,grade,create,hasAnswer,clearEnglishOriginals,count,change,draw,knowledgeNodes,knowledgeUnits,nodeUnit,knowledgeLink,knowledgeStatus,matchesKnowledge,evidence};
 });

@@ -36,7 +36,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "1",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "9c02482dce6482f8e39e18442194d194c60a84c4522293e6d1f3c51ec52561a4",
@@ -77,7 +76,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "2",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "96bc7573c08754669b59abe43a0bcfc6e8146b3b67034f569fe10c8d86064746",
@@ -118,7 +116,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "3",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "0e55377531aff59431cca0e048a83819eec3b7a813f489e7607608ab2a209591",
@@ -159,7 +156,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "4",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。补明液柱上端位于两标记间，排除距离B点10cm却在B点上方的歧义。"
     },
     "signature": "3d943855b1c8e430b45d511c3c5a9c9107a68c081590910140adf52ffd158c0d"
@@ -196,7 +192,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "5",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "2f01797b886ed5d12955ee193dfff3e169e917d797fbaa473ab24f1d6f4f9451"
@@ -233,7 +228,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "6",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "133d2308a0ba07c394911013b3d1cc6d6511dae74ebea7757a137a9a072965e2",
@@ -274,7 +268,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "7",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "9ef6a4c39ffed7141cd8bbf94ede337e2f858bc9e38c9a35ae04d98dae6fc754",
@@ -315,7 +308,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "8",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "94890c2b0ef6735498b462ba65bc883f04a920c8dc7ab7fd136f15d33de6d378",
@@ -356,7 +348,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "9",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "26fcbad0dfdfb562980d3ebea551b2b173c72f813c853abd34ba392c6dfe7238",
@@ -397,7 +388,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "10",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "52d9c869c5bb4e4466f86d025d2999edac5512b83d6c03f53990327e0f600780"
@@ -434,7 +424,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "11",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "d9676ce2e525fe6bf345dc8630ef170f52cb84de0fe515d2080c18c989881f22",
@@ -475,7 +464,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "12",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "b7e3a127a282be3f50b1a3174ad2e93844ed7836d466318616ed1b86fc9873fe",
@@ -516,7 +504,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "13",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "95db4efd15f93e7183070232324828f8fdddcf28627d339221af158b0b6ba5ac",
@@ -557,7 +544,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "14",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "e188f366f6e70df60306790418b6359c8e22f9ba02cf76501e60afb5d499d3e0"
@@ -594,7 +580,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "15",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "e5438fac11587afc76b311deac927b2012fe77db9823842294965ae5343b8ce0",
@@ -638,7 +623,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "16",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "2d2fd093802c126d43e10f5246290e143bb540cabf9971c283f92b9490f8d7a1",
@@ -682,7 +666,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "17",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "9aa8db89674cd7ee8bc2ba06ce6f486349c5130250692b73dc06cb6e514ca7d6",
@@ -726,7 +709,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "18",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "f3daf201518281052f3af7fb8915812ab1645058999cb3bffa7a1ef2233522a8",
@@ -771,7 +753,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "19",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "19554d43440a300fbe6965015c03b8ef5c281a22b3eaac3c719805643780882c"
@@ -811,7 +792,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "20",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "8484233426c762740bfd00dda3cf99127ae518890041020770326806150bae35",
@@ -847,7 +827,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "21",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。原题“狗的汗腺在舌头上”不准确，改为舌面水分蒸发；物理考点及答案不变。"
     },
     "fillRule": {
@@ -889,7 +868,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "22",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -930,7 +908,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "23",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -968,7 +945,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "26",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。原解析“提高水的凝固点”修正为“降低水的凝固点”；补齐步骤实际使用的筷子。"
     },
     "signature": "42abb6e28615d1854e6f0b1fd6e4f5d546a6c2be47c646cad5ade9371d1ef43a",
@@ -1004,7 +980,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "27",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "c952c96ad8b30a6e0d3b0b9f1787b1d0ddfb87dacd510aad803efa14c39c0f23",
@@ -1040,7 +1015,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "28",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。明确每格示数1℃的隐含条件；独立核算5/3℃、35℃、56℃。"
     },
     "signature": "4d55a2ee977653ed2f464bffe0f075b53c28a6413ea332212cf012ddcb925d04"
@@ -1072,7 +1046,6 @@
       "url": "https://www.szzx100.cn/Item/170697.aspx",
       "documentId": "170697",
       "questionNumber": "29",
-      "documentUrl": "thermal-source-documents/170697.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "de0ff1ece2084f0d12aef29b078e1091e6d00f20e182fce906c4fcf0167b900c",
@@ -1113,7 +1086,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "1",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "e143d5b7f0cf00ae68dc0923ad0cb390cccbae8a16827a8f052de4bdc9309de7"
@@ -1150,7 +1122,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "2",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "452913fd81b645fd74c8729e7f9b7850d67902f1be9a750b7fa88bb71420942d",
@@ -1191,7 +1162,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "3",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "5a267760e6896a68764c143c01cc06bb69aa58a34f790bdf235856a154279a92",
@@ -1232,7 +1202,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "4",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "3606d00891282eb898ce491179b106c8007c6aa7bed7667b88c8c5b51c09a6bf",
@@ -1273,7 +1242,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "5",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "89863aafef92803ac0c6f2007a1c78bee3a1514a8889c4ba5cb1ba5fbef8f8f2",
@@ -1314,7 +1282,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "6",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。对直接火焰加热碘补充机制限制；不改变放热选项结论。"
     },
     "signature": "0c1013f855b3478dd279dc1af2155f541210fc033cfbb94af8f74d86d4ac695b",
@@ -1328,7 +1295,6 @@
         "url": "https://www.szzx100.cn/Item/171018.aspx",
         "documentId": "171018",
         "questionNumber": "考向四·变式3-1",
-        "documentUrl": "thermal-source-documents/171018.docx",
         "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
       }
     ]
@@ -1365,7 +1331,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "7",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "74ea16cf0e81f9b32791257b5bd1ef9689ba9ead1856a23981e7566dd8592966"
@@ -1402,7 +1367,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "8",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "9315388b9fd2a758817931ddb7b660f353fe46c2bc0b0a5f86c835fadcf12496",
@@ -1443,7 +1407,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "9",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "8965869a034fad7e3918cf03ee3743748df96dd6f66fedf8038b1cf42d3cde58",
@@ -1479,7 +1442,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "10",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -1524,7 +1486,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "11",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -1569,7 +1530,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "12",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -1614,7 +1574,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "13",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -1659,7 +1618,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "14",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -1704,7 +1662,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "15",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -1749,7 +1706,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "16",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "413c618184c98a7e54970fc3f9509907cbf2cfa9d142837841222d11ba178c26",
@@ -1785,7 +1741,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "17",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "33d0f1db70532dfa08430b676907e2b797201b74a14a2544f45a57ddc63e9cc7",
@@ -1822,7 +1777,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "18",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "3e59a517844d51da05e78f21bac88ee94a89e8fbb35a4dcd7b0f03175f86fe23",
@@ -1858,7 +1812,6 @@
       "url": "https://www.szzx100.cn/Item/169816.aspx",
       "documentId": "169816",
       "questionNumber": "19",
-      "documentUrl": "thermal-source-documents/169816.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "47a3ef41371855c4e0e290489e28a5883ad2c84dc66c064f9298012bb194786f",
@@ -1899,7 +1852,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "1",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "eb8ca9246c6abde4c5cabca68f0acf8b32139b68f03e9a0c6c1231049426dbc0"
@@ -1936,7 +1888,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "2",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "b6491aa2cadd2be2ba189595a457d11688dfd1210ec6c30c1907c59076bb708a",
@@ -1977,7 +1928,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "3",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。移除“病毒细胞脱水”错误生物学表述，保留原消毒方法选择。"
     },
     "signature": "8e6c782c2354173eb32e8735bca6426cf45c79e0913c993b68a7de0799d221f9"
@@ -2014,7 +1964,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "4",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "511f79c6cd1ab0f584f60b301ff5baf6f3cada921f6f2dcfa1fc8c12e7dbf29b"
@@ -2051,7 +2000,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "6",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。直接火焰加热碘不能作为只发生升华的证据；不改变吸热选项结论，修订解析。"
     },
     "signature": "a18f0590af5738c5c4dddf9d3ceb98af2f2f6df4418eaf988f29b81f7553328d",
@@ -2065,7 +2013,6 @@
         "url": "https://www.szzx100.cn/Item/171018.aspx",
         "documentId": "171018",
         "questionNumber": "考向四·例题3",
-        "documentUrl": "thermal-source-documents/171018.docx",
         "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
       }
     ]
@@ -2102,7 +2049,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "7",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "a5e10a7b32408a1e3bd9b0eafa9212c0fa347c74e1d7ceb8e875b91236216968",
@@ -2143,7 +2089,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "8",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "94372a4e4a2fb7c37cc8fe71e2a8ce00cd70c0eb7d9039f1c355ea310acf9232",
@@ -2184,7 +2129,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "9",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "178369842dad9e76f7f4775baff43bd011351bba4cc7de09db019e946582181a",
@@ -2225,7 +2169,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "10",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "256edd84b72a5149248b83a829be8fc6b078b898572277fcb3e8d9693415b6fc",
@@ -2239,7 +2182,6 @@
         "url": "https://www.szzx100.cn/Item/171018.aspx",
         "documentId": "171018",
         "questionNumber": "提优训练2",
-        "documentUrl": "thermal-source-documents/171018.docx",
         "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
       }
     ]
@@ -2276,7 +2218,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "11",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "1190edf27469e3fd8af0b4bc3aae9a8bf9766f37255f2c08cbc0fd397e5e311e",
@@ -2290,7 +2231,6 @@
         "url": "https://www.szzx100.cn/Item/171018.aspx",
         "documentId": "171018",
         "questionNumber": "考向三·变式2-1",
-        "documentUrl": "thermal-source-documents/171018.docx",
         "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
       }
     ]
@@ -2327,7 +2267,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "12",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "71f4dd3041424e652d62d5dbd49b332ea906ec27c64b9ef4b36417369a63e088",
@@ -2341,7 +2280,6 @@
         "url": "https://www.szzx100.cn/Item/171018.aspx",
         "documentId": "171018",
         "questionNumber": "考向二·例题1",
-        "documentUrl": "thermal-source-documents/171018.docx",
         "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
       }
     ]
@@ -2373,7 +2311,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "13",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -2418,7 +2355,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "14",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -2463,7 +2399,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "15",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -2508,7 +2443,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "16",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -2549,7 +2483,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "17",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -2590,7 +2523,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "18",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -2631,7 +2563,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "19",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -2676,7 +2607,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "21",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "91fecc1ffdb35859552cc1c956425f966f8a2f2a600154d7391437086b10afbd",
@@ -2712,7 +2642,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "22",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "143b3716473ffa64c8dc1eece2329efc808a443f66e4ad27fcb1509ebd63d512",
@@ -2748,7 +2677,6 @@
       "url": "https://www.szzx100.cn/Item/169813.aspx",
       "documentId": "169813",
       "questionNumber": "23",
-      "documentUrl": "thermal-source-documents/169813.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "e797d74352d32820ed8e23f059c6c34d68db45dde60e0e46aa604b66958273e5",
@@ -2790,7 +2718,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "1",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "4d7d9e908a3592bf58b13abe3efc077c7c94595f79c3507fcd81b2a9ae4732f8"
@@ -2827,7 +2754,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "2",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "f6c5f0893971110e9dd636df44656513f750fec52d3db02983e28363a038b411",
@@ -2868,7 +2794,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "3",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "4b5bed857d6d4fac7719bac1f834e4b46f179bc70a0d02dada17d9a9bb828ccb"
@@ -2905,7 +2830,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "4",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "16af5a49fffa88b6574750adff45c99445beaa5430bec099a39d4950b610181d",
@@ -2946,7 +2870,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "5",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "a0f41f4ebf48e680e8f8ee5adac2f3b593e574b6b623571afff8aa4723b4a366"
@@ -2983,7 +2906,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "6",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "0a1b097fc9ff8dffc5021a84092d912449f5d029f1c69a0b009108ea38750e16",
@@ -3024,7 +2946,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "7",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。核对原Word w:em标记，指定字分别为冰、雾、霜、雪；原答案B保留，明确各项分析对象。"
     },
     "signature": "07077f4cc933789f9085a0893ec578db6f1a47861e7cf15bd30294e4dec19ffd"
@@ -3061,7 +2982,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "8",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "830680959f8da40932108e985a84e27060282310d02338c5289b62885fa22da0"
@@ -3098,7 +3018,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "9",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "bb80026cbe704f78d6a0f212ea3081d2251deeb32c98aa78eb4d119c5be0c603",
@@ -3139,7 +3058,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "10",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "cd980f9f90880bdb3a95dbfa5fba93200ca36ac132d3b3fd8e249fc35218899f"
@@ -3176,7 +3094,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "11",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "897d790a93e75fbc96b6a4b692356dbd187361e6b4af23792973929f905c3581",
@@ -3217,7 +3134,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "12",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "040929a68e06c36bae9ba799b9362a6777bf7d3db152b7aecf9247e3ff3258c0"
@@ -3254,7 +3170,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "13",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "c63ccf203d0ea5dfabc71d443e1b4053b48512d030f468773d8a05dd6da9e820",
@@ -3264,7 +3179,6 @@
         "url": "https://www.szzx100.cn/Item/170698.aspx",
         "documentId": "170698",
         "questionNumber": "常考题22",
-        "documentUrl": "thermal-source-documents/170698.docx",
         "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
       }
     ]
@@ -3301,7 +3215,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "15",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "6d7045e59bb83a86bc96b33bc429e9cf310a1b2e4788cbb43cf2ac91f6ddc5a7"
@@ -3333,7 +3246,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "16",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -3374,7 +3286,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "17",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -3419,7 +3330,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "18",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -3464,7 +3374,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "19",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -3509,7 +3418,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "20",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -3554,7 +3462,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "21",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -3599,7 +3506,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "23",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -3644,7 +3550,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "24",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "fillRule": {
@@ -3689,7 +3594,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "25",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "954da728a405fbf66e13dac58796b59d5afa0f56b7c5112753a7a14f325d5eae",
@@ -3727,7 +3631,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "26",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "420857a2472b7e3fa0f04756ecd7c9fd872effb0deb3267b4d5b6b7c62c423ad",
@@ -3763,7 +3666,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "28",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "ab123151e11526e98be73d2f57e0bcd2e96b44c9b9b1162a98a22b09ae079e03",
@@ -3799,7 +3701,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "29",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "53ac088473f8d130a709c3319dea82a0f520180dc5649b21e1b5f5398e1d0707",
@@ -3835,7 +3736,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "30",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "72081ea7bbd070e9e666f7fc2ae6084b42a881a9d9f435a9858ca59f1f7b527f",
@@ -3871,7 +3771,6 @@
       "url": "https://www.szzx100.cn/Item/156940.aspx",
       "documentId": "156940",
       "questionNumber": "31",
-      "documentUrl": "thermal-source-documents/156940.docx",
       "note": "核对物态起止状态、吸放热与实验条件；数值题复算，依赖读图的温度/曲线/装置已核对原图。"
     },
     "signature": "e90ca0ac56a8adf10f1caf8ea30e501a90119cfa943924b72e05549a8ce8f8a0",
@@ -3902,7 +3801,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向一·例题1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -3954,7 +3852,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向一·变式1-1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4003,7 +3900,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向二·变式1-1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。 入库修订：第10min为停止熔化，不是冰全部熔完。"
     },
     "knowledgePoints": [
@@ -4055,7 +3951,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向二·变式1-2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4107,7 +4002,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向二·例题2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4159,7 +4053,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向二·变式2-1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4211,7 +4104,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向二·变式2-2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4263,7 +4155,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向二·例题3",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4315,7 +4206,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向二·变式3-1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4367,7 +4257,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向二·变式3-2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4411,7 +4300,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向二·例题4",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4458,7 +4346,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向二·变式4-1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4510,7 +4397,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向三·例题1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4559,7 +4445,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向三·变式1-1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4611,7 +4496,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向三·变式1-2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4663,7 +4547,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向三·例题2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4715,7 +4598,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向三·变式2-2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4749,7 +4631,6 @@
         "url": "https://www.szzx100.cn/Item/170698.aspx",
         "documentId": "170698",
         "questionNumber": "综合题8",
-        "documentUrl": "thermal-source-documents/170698.docx",
         "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
       }
     ],
@@ -4777,7 +4658,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向三·例题3",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4829,7 +4709,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向三·变式3-1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4878,7 +4757,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向三·变式3-2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4925,7 +4803,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向三·变式4-1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -4972,7 +4849,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向三·变式4-2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5025,7 +4901,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向四·例题1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5077,7 +4952,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向四·变式1-1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5129,7 +5003,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向四·变式1-2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5178,7 +5051,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向四·例题2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5230,7 +5102,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向四·变式2-1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5282,7 +5153,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向四·变式2-2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5331,7 +5201,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "考向四·变式3-2",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5380,7 +5249,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "提优训练1",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5432,7 +5300,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "提优训练3",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5484,7 +5351,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "提优训练4",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5536,7 +5402,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "提优训练5",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5588,7 +5453,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "提优训练6",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5637,7 +5501,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "提优训练7",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5681,7 +5544,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "提优训练8",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5730,7 +5592,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "提优训练9",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5777,7 +5638,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "提优训练10",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5825,7 +5685,6 @@
       "url": "https://www.szzx100.cn/Item/171018.aspx",
       "documentId": "171018",
       "questionNumber": "提优训练12",
-      "documentUrl": "thermal-source-documents/171018.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5878,7 +5737,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题1",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5927,7 +5785,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题2",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -5976,7 +5833,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题3",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6020,7 +5876,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题4",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6073,7 +5928,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题5",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6120,7 +5974,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题6",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6173,7 +6026,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题7",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6220,7 +6072,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题9",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6272,7 +6123,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题10",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6324,7 +6174,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题11",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6376,7 +6225,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题12",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6428,7 +6276,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题13",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6477,7 +6324,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题14",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6529,7 +6375,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题15",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6581,7 +6426,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题16",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6625,7 +6469,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题17",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6675,7 +6518,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题18",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6725,7 +6567,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题19",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6772,7 +6613,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题20",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6819,7 +6659,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题21",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6871,7 +6710,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题23",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6923,7 +6761,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题24",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -6972,7 +6809,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题25",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7019,7 +6855,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题26",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7072,7 +6907,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题27",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7125,7 +6959,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题28",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7178,7 +7011,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题29",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7231,7 +7063,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题31",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7281,7 +7112,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题32",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7331,7 +7161,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题33",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。 入库修订：原题“高温环境”改为低温真空适当供热，避免冻干过程先熔化。"
     },
     "knowledgePoints": [
@@ -7389,7 +7218,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题34",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7441,7 +7269,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题35",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7490,7 +7317,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "常考题36",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7537,7 +7363,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "综合题1",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7590,7 +7415,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "综合题3",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7637,7 +7461,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "综合题4",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7695,7 +7518,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "综合题5",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7747,7 +7569,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "综合题6",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7799,7 +7620,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "综合题7",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7851,7 +7671,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "综合题9",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7898,7 +7717,6 @@
       "url": "https://www.szzx100.cn/Item/170698.aspx",
       "documentId": "170698",
       "questionNumber": "综合题10",
-      "documentUrl": "thermal-source-documents/170698.docx",
       "note": "已逐题核对题设、选项/小问与答案，图题已查看原始嵌入图；保留来源解析并修订已发现错误。题目核验不代表原整份讲义全部内容已核准。"
     },
     "knowledgePoints": [
@@ -7936,7 +7754,6 @@
   {
     "documentId": "170697",
     "title": "第四章 物态变化（单元练习卷）",
-    "url": "thermal-source-documents/170697.docx",
     "sourceUrl": "https://www.szzx100.cn/Item/170697.aspx",
     "updatedAt": "2026-11-19",
     "questionCount": 27,
@@ -7945,7 +7762,6 @@
   {
     "documentId": "169816",
     "title": "八上物理第四章《物态变化》综合测试卷",
-    "url": "thermal-source-documents/169816.docx",
     "sourceUrl": "https://www.szzx100.cn/Item/169816.aspx",
     "updatedAt": "2026-10-31",
     "questionCount": 19,
@@ -7954,7 +7770,6 @@
   {
     "documentId": "169813",
     "title": "第四章 物态变化（单元基础卷）",
-    "url": "thermal-source-documents/169813.docx",
     "sourceUrl": "https://www.szzx100.cn/Item/169813.aspx",
     "updatedAt": "2026-10-31",
     "questionCount": 21,
@@ -7963,7 +7778,6 @@
   {
     "documentId": "156940",
     "title": "八上物理第四章《物态变化》单元基础卷",
-    "url": "thermal-source-documents/156940.docx",
     "sourceUrl": "https://www.szzx100.cn/Item/156940.aspx",
     "updatedAt": "2025-11-10",
     "questionCount": 28,
@@ -7972,7 +7786,6 @@
   {
     "documentId": "171018",
     "title": "2027年中考物理一轮复习专题讲义04 物态变化",
-    "url": "thermal-source-documents/171018.docx",
     "sourceUrl": "https://www.szzx100.cn/Item/171018.aspx",
     "updatedAt": "2026-11-27",
     "questionCount": 39,
@@ -7981,7 +7794,6 @@
   {
     "documentId": "170698",
     "title": "第四章 物态变化（专项练习）",
-    "url": "thermal-source-documents/170698.docx",
     "sourceUrl": "https://www.szzx100.cn/Item/170698.aspx",
     "updatedAt": "2026-11-19",
     "questionCount": 41,

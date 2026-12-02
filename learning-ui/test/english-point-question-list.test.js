@@ -5,6 +5,37 @@ import {JSDOM} from 'jsdom';
 
 const base=new URL('../../app/src/main/assets/web/app-design/',import.meta.url);
 const clone=value=>JSON.parse(JSON.stringify(value));
+test('point practice first two wrong submissions show only knowledge and count, third reveals solution after reload',()=>{
+ for(const unit of ['english-8a-02','english-8a-03','english-8a-04','english-8a-05','english-8a-06','english-8a-07','english-8a-08']){
+  let s=setup(unit);try{
+   const q=s.point.questions.find(q=>q.type!=='fill');
+   for(let count=1;count<=3;count++){
+    if(count>1)s.form(q).querySelector('[data-action=retry-question]').click();
+    s.choose(q,(q.answer+1)%q.options.length);s.submit(q);const writes=s.writes;s.submit(q);assert.equal(s.writes,writes);
+    assert.equal(s.saved().wrongCounts[q.id],count);
+    s.form(q).querySelector('.question-help-trigger').click();const dialog=s.w.document.querySelector('dialog');
+    assert.match(dialog.textContent,new RegExp('已做错 '+count+' 次'));
+    assert.equal(!!dialog.querySelector('.question-help-answer'),count>=3);assert.equal(!!dialog.querySelector('.question-help-explanation'),count>=3);
+    if(count<3){assert.equal(dialog.querySelectorAll('section').length,2);assert.ok(!dialog.textContent.includes(q.explanation));}
+    s.w.document.querySelector('[aria-label="关闭题目详情"]').click();
+    if(count===1){const records=clone(s.records);s.close();s=setup(unit,records);assert.equal(s.saved().wrongCounts[q.id],1);}
+   }
+  }finally{s.close();}
+ }
+});
+test('mixed passage hints never reveal other blanks early and failed save retries count once',()=>{
+ const s=setup('english-8a-01');try{
+  const group=s.point.questions.filter(q=>q.passageId),q=group[0];
+  group.forEach((item,i)=>s.fill(item,i?item.answers.map(a=>a[0]):['wrong']));
+  s.fail(true);s.submit(q);assert.equal(s.saved().wrongCounts?.[q.id],undefined);assert.equal(s.form(q).querySelector('.question-help-trigger'),null);
+  s.fail(false);s.w.document.querySelector('#retry-save').click();assert.equal(s.saved().wrongCounts[q.id],1);
+  s.form(q).querySelector('.question-help-trigger').click();const dialog=s.w.document.querySelector('dialog');assert.equal(dialog.querySelector('.question-help-answer'),null);assert.match(dialog.textContent,/已做错 1 次/);
+  s.w.document.querySelector('[aria-label="关闭题目详情"]').click();
+  for(let count=2;count<=3;count++){s.form(q).querySelector('[data-action=retry-question]').click();s.submit(q);assert.equal(s.saved().wrongCounts[q.id],count);}
+  s.form(q).querySelector('.question-help-trigger').click();assert.ok(dialog.querySelector('.question-help-answer'));assert.ok(dialog.querySelector('.question-help-explanation'));
+  for(const item of group.slice(1))assert.equal(s.saved().wrongCounts[item.id],0);
+ }finally{s.close();}
+});
 function setup(unit='english-8a-02',records={},prepare=()=>{}){
  const dom=new JSDOM(readFileSync(new URL('english-point-scenes.html',base),'utf8'),{url:'https://test.invalid/english-point-scenes.html?unit='+unit+'&lesson=reading&embed=1&practice=1',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
  w.matchMedia=()=>({matches:false,addEventListener(){}});

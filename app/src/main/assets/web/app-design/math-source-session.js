@@ -4,7 +4,7 @@
  const KEY='growing-math-lessons-v1';
  function create({storage,unit,bank,tools,now=()=>Date.now(),active=()=>true}){
   R.validateBank(bank);
-  const KEY=bank.subject==='physics'?'growing-physics-lessons-v1':'growing-math-lessons-v1';
+  const KEY=bank.subject==='english'?'growing-english-source-lessons-v1':bank.subject==='physics'?'growing-physics-lessons-v1':'growing-math-lessons-v1';
   const ids=new Set(bank.questions.map(q=>q.id));
   function read(){
    if(active()===false)throw Error('学习账号已变更，请重新进入课堂');
@@ -42,22 +42,34 @@
   }
   function patch(key,id,values){return change(s=>{const t=s.scopes[key];if(!t?.ids.includes(id))throw Error('题目不在当前轮');const old=t.drafts[id]||{};t.drafts[id]={...old,...values,editedAt:now(),result:null};});}
   function draft(key,id,choice){return patch(key,id,{choice});}
-  function help(key,id){return change(s=>{const t=s.scopes[key];if(!t?.ids.includes(id))throw Error('题目不在当前轮');t.drafts[id]={...t.drafts[id],assisted:true};});}
-  function submit(key,questions,items,{mode='application',roundId=null}={}){
+  function help(key,id){
+   const {value}=state(),t=value.scopes[key];if(!t?.ids.includes(id))throw Error('题目不在当前轮');
+   const r=t.drafts[id]?.result,history=value.review.questions[id],incorrect=r&&!r.unanswered&&!r.needsReview&&!(r.type==='solution'&&r.score===null)?!r.passed:history?.lastVerdict==='incorrect';
+   const math=(bank.subject||'math')==='math',threshold=math&&/^(application|review):/.test(key)?2:math&&key.startsWith('bank:')?3:0;
+   if(threshold?(history?.wrongCount||0)<threshold:incorrect&&(history?.wrongCount||0)<3)return;
+   return change(s=>{const t=s.scopes[key];t.drafts[id]={...t.drafts[id],assisted:true};});
+  }
+  function submit(key,questions,items,{mode='application',roundId=null,partial=false}={}){
    if(!questions.length)throw Error('题组至少需要一道有效题目');
    if(items.length!==questions.length||items.some((item,i)=>item.id!==questions[i].id))throw Error('评分题目与当前轮不一致');
    return change((s,data)=>{
-    const t=s.scopes[key];if(!t||JSON.stringify(t.ids)!==JSON.stringify(questions.map(q=>q.id)))throw Error('评分题组已变更');
+    const t=s.scopes[key],questionIds=questions.map(q=>q.id);
+    const validPartial=partial&&(bank.subject||'math')==='math'&&mode==='bank'&&key.startsWith('bank:')&&questionIds.length===1&&t?.ids.includes(questionIds[0]);
+    if(!t||(partial?!validPartial:JSON.stringify(t.ids)!==JSON.stringify(questionIds)))throw Error('评分题组已变更');
     const before=R.wrongIds(s.review,bank.questions).length,at=now();let changed=false;
     for(const item of items){
      const d=t.drafts[item.id]||{},verdict=item.unanswered?'unanswered':item.needsReview||item.type==='solution'&&item.score===null?'pending':item.passed?'correct':'incorrect';
-     const signature=JSON.stringify([item.choice??null,item.text??null,item.key??null,item.revision??null,item.at??null,verdict,d.assisted===true]);
-     if(d.submittedSignature!==signature){
+     const signature=JSON.stringify([item.choice??null,item.text??null,item.key??null,item.revision??null,item.at??null,verdict]);
+     // Older signatures included assistance. Viewing a hint/solution is not a new answer.
+     const sameSubmission=[signature,signature.slice(0,-1)+',true]',signature.slice(0,-1)+',false]'].includes(d.submittedSignature);
+     if(!sameSubmission){
       changed=true;
       s.sequence=(s.sequence||0)+1;
       const eventId=item.type==='solution'&&item.key&&item.at?'original:'+item.key+':'+item.revision+':'+item.at:key+':'+item.id+':'+s.sequence;
       s.review=R.applyAttempt(s.review,item.id,{id:eventId,at,verdict,mode,roundId,assisted:d.assisted});
       t.drafts[item.id]={...d,result:{...item,assisted:!!d.assisted},submittedSignature:signature};
+     }else if(!d.result||!!d.result.assisted!==!!d.assisted){
+      changed=true;t.drafts[item.id]={...d,result:{...item,assisted:!!d.assisted},submittedSignature:signature};
      }
     }
     if(mode==='application'&&changed){

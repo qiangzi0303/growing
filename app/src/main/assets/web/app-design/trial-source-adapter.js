@@ -9,7 +9,7 @@
    chapter.bankRevision=bank.revision;chapter.variableCount=true;
    if(bank.preserveDiagnostics)continue;
    for(const node of chapter.nodes)node.practice=B.questions(node.id);
-   chapter.questions=bank.nodes.flatMap(topic=>B.questions(topic).filter(q=>q.type==='choice').slice(0,2).map((q,i)=>({...q,difficulty:i?'basic':'standard'})));
+   chapter.questions=bank.nodes.flatMap(topic=>(bank.diagnosticQuestions||bank.questions).filter(q=>q.topic===topic&&q.application!==false&&q.type==='choice').slice(0,2).map((q,i)=>({...q,difficulty:i?'basic':'standard'})));
   }
   return {...data,variableQuestionNodes:[...nodes],questions:[...data.questions.filter(q=>!replacedNodes.has(q.topic)),...data.chapters.filter(c=>replaced.some(b=>b.unit===c.id)).flatMap(c=>c.questions)]};
  }

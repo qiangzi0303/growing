@@ -1,6 +1,6 @@
 """Build the reviewed additive thermal pack. Does not download, publish or alter scores."""
 from pathlib import Path
-import json,re,hashlib,shutil
+import json,re,hashlib
 
 REPO=Path(__file__).resolve().parents[1]
 ROOT=REPO.parent
@@ -46,11 +46,15 @@ def build():
     resources=[]
     for item in manifest['items']:
         if not item.get('selected') or not item.get('documents'):continue
-        did=item['id'];rel='thermal-source-documents/'+did+'.docx'
-        dest=WEB/rel;dest.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(ROOT/item['documents'][0]['file'],dest)
-        resources.append({'documentId':did,'title':item['title'],'url':rel,'sourceUrl':item['detailUrl'],'updatedAt':item['sortTime'],'questionCount':sum(q['source']['documentId']==did for q in questions),'sha256':hashlib.sha256(dest.read_bytes()).hexdigest()})
+        did=item['id'];document=item['documents'][0]
+        original=(ROOT/document['file']).resolve()
+        assert original.is_relative_to((ROOT/'试卷下载').resolve()),original
+        checksum=hashlib.sha256(original.read_bytes()).hexdigest()
+        assert checksum==document['sha256'],did+' local original changed'
+        resources.append({'documentId':did,'title':item['title'],'sourceUrl':item['detailUrl'],'updatedAt':item['sortTime'],'questionCount':sum(q['source']['documentId']==did for q in questions),'sha256':checksum})
     for q in questions:
+        # Public provenance identifies the source; original files remain local only.
+        for source in [q['source'],*q.get('sourceAliases',[])]:source.pop('documentUrl',None)
         for field in ['diagram','explanationDiagram']:
             for rel in re.findall(r'<img\b[^>]*src=[\"\']([^\"\']+)',q.get(field,'')):
                 assert re.fullmatch(r'thermal-source-assets/[a-zA-Z0-9_-]+\.png',rel),rel

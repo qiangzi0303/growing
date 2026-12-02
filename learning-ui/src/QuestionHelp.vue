@@ -1,11 +1,29 @@
 <script setup>
-import {computed,nextTick,ref,watch} from 'vue';
-import {Button,Popup} from 'vant';
+import {computed,nextTick,onBeforeUnmount,ref,watch} from 'vue';
+import {Button,Popup,showFailToast} from 'vant';
 import {usePopupFocus} from './popup-focus.js';
 import {courseMathHtml} from './course-math.js';
-const props=defineProps({question:{type:Object,required:true},knowledge:{type:String,default:''},math:{type:Boolean,default:false},beforeOpen:Function,reviewLayout:Boolean});
+import {courseSolutionHtml} from './course-solution.js';
+const props=defineProps({question:{type:Object,required:true},knowledge:{type:String,default:''},math:{type:Boolean,default:false},beforeOpen:Function,disabled:Boolean,reviewLayout:Boolean,incorrect:{type:Boolean,default:undefined},wrongCount:{type:Number,default:undefined},answerUnlockCount:{type:Number,default:0}});
+const incorrect=computed(()=>props.incorrect??props.question.incorrect??false);
+const wrongCount=computed(()=>Math.max(incorrect.value?1:0,Math.floor(Number(props.wrongCount??props.question.wrongCount)||0)));
+const hintOnly=computed(()=>props.answerUnlockCount>0?wrongCount.value<props.answerUnlockCount:incorrect.value&&wrongCount.value<3);
+const sections=computed(()=>hintOnly.value?['knowledge']:props.reviewLayout?['knowledge','answer','explanation','source']:['source','knowledge','answer','explanation']);
 const emit=defineEmits(['viewed']);
-function show(){if(props.beforeOpen?.()===false)return;emit('viewed');open.value=true;}
+const opening=ref(false);let alive=true;
+const questionId=()=>props.question.id||props.question.qid||props.question.prompt;
+onBeforeUnmount(()=>{alive=false;});
+async function show(){
+ if(opening.value||props.disabled)return;
+ const id=questionId();opening.value=true;
+ try{
+  if(await props.beforeOpen?.()===false)return;
+  await nextTick();
+  if(!alive||id!==questionId())return;
+  emit('viewed');open.value=true;
+ }catch(error){if(alive)showFailToast(error?.message||'本题核验未完成，请重试。');}
+ finally{opening.value=false;}
+}
 const open=ref(false),trigger=ref(null),popupFocus=usePopupFocus();
 function close(){open.value=false;nextTick(()=>trigger.value?.$el?.focus());}
 const source=computed(()=>props.question.source||props.question.origin||props.question.sourcePhoto&&{title:props.question.sourcePhoto.paperTitle,questionNumber:props.question.sourcePhoto.number}||null);
@@ -23,22 +41,34 @@ const answer=computed(()=>{
 });
 const explanation=computed(()=>props.question.explanation||props.question.explain||'未提供解析');
 const mathHtml=value=>courseMathHtml(String(value??''),window.GrowingMathFormat);
+const solutionHtml=computed(()=>courseSolutionHtml(explanation.value,window.GrowingMathFormat));
 watch(()=>props.question.id||props.question.qid||props.question.prompt,()=>{open.value=false;});
 </script>
 <template>
- <Button ref="trigger" class="question-help-trigger" type="default" aria-label="查看题目来源、知识点与解析" :aria-expanded="open" aria-haspopup="dialog" @click="show"><span aria-hidden="true">?</span></Button>
+ <Button ref="trigger" class="question-help-trigger" type="default" :loading="opening" :disabled="disabled||opening" aria-label="查看题目来源、知识点与解析" :aria-expanded="open" aria-haspopup="dialog" @click="show"><span aria-hidden="true">?</span></Button>
  <Popup v-if="open" v-bind="popupFocus('question-help',close)" :show="open" @update:show="close" teleport="body" round class="question-help-dialog" :class="{'review-details':reviewLayout}" role="dialog" aria-modal="true" aria-label="题目详情">
   <header><h2>题目详情</h2><Button icon="cross" aria-label="关闭题目详情" @click="close"/></header>
-  <template v-for="part in (reviewLayout?['knowledge','answer','explanation','source']:['source','knowledge','answer','explanation'])" :key="part">
-   <section v-if="part==='source'" class="question-help-source"><h3>题目来源</h3><a v-if="sourceUrl" :href="sourceUrl" target="_blank" rel="noopener noreferrer">{{sourceLabel}}</a><p v-else>{{sourceLabel}}</p><p v-if="source?.documentUrl"><a :href="source.documentUrl" download>下载原始资料</a></p><p v-if="source?.section">{{source.section}}</p><p v-if="source?.note">{{source.note}}</p><p v-for="s in otherSources" :key="sourceKey(s)">{{s.title}} · 第 {{s.questionNumber}} 题</p></section>
-   <section v-else-if="part==='knowledge'" class="question-help-knowledge"><h3>考核知识点</h3><ul><li v-for="(point,index) in points" :key="index">{{point}}</li></ul></section>
+  <template v-for="part in sections" :key="part">
+   <section v-if="part==='source'" class="question-help-source"><h3>题目来源</h3><a v-if="sourceUrl" :href="sourceUrl" target="_blank" rel="noopener noreferrer">{{sourceLabel}}</a><p v-else>{{sourceLabel}}</p><p v-if="source?.section">{{source.section}}</p><p v-if="source?.note">{{source.note}}</p><p v-for="s in otherSources" :key="sourceKey(s)">{{s.title}} · 第 {{s.questionNumber}} 题</p></section>
+   <section v-else-if="part==='knowledge'" class="question-help-knowledge"><h3>考核知识点</h3><ul><li v-for="(point,index) in points" :key="index">{{point}}</li></ul><p v-if="incorrect||answerUnlockCount>0" class="question-help-wrong-count">已做错 {{wrongCount}} 次</p></section>
    <section v-else-if="part==='answer'" class="question-help-answer"><h3>答案</h3><div v-if="math" class="question-help-copy" v-html="mathHtml(answer)"/><p v-else class="question-help-copy">{{answer}}</p></section>
-   <section v-else class="question-help-explanation"><h3>解析</h3><div v-if="math" class="question-help-copy" v-html="mathHtml(explanation)"/><p v-else class="question-help-copy">{{explanation}}</p><div v-if="question.explanationDiagram" class="question-help-copy source-explanation-figure" v-html="question.explanationDiagram"/></section>
+   <section v-else class="question-help-explanation"><h3>解析</h3><div v-if="math" class="question-help-copy question-help-solution" v-html="solutionHtml"/><p v-else class="question-help-copy">{{explanation}}</p><div v-if="question.explanationDiagram" class="question-help-copy source-explanation-figure" v-html="question.explanationDiagram"/></section>
   </template>
  </Popup>
 </template>
 <style scoped>
 .source-explanation-figure{overflow-x:auto}.source-explanation-figure :deep(img){max-width:100%;height:auto}
+.question-help-solution{line-height:1.95;white-space:normal}
+.question-help-solution :deep(.solution-part){margin-top:20px}
+.question-help-solution :deep(.solution-part:first-child){margin-top:12px}
+.question-help-solution :deep(.solution-part-label){font-weight:700;margin-bottom:8px}
+.question-help-solution :deep(.solution-paragraph){margin:0 0 12px;white-space:pre-wrap}
+.question-help-solution :deep(.solution-paragraph:last-child){margin-bottom:0}
+.question-help-solution :deep(.solution-equation){display:flex;align-items:baseline;gap:3px;max-width:100%;overflow-x:auto;padding:6px 0;margin:6px 0;white-space:normal}
+.question-help-solution :deep(.solution-equation .math-display){flex:none}
+.question-help-solution :deep(.solution-equation .katex-display){margin:0;text-align:left;overflow:visible;padding:3px 0}
+.question-help-solution :deep(.math-inline){display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;padding:2px 0}
+.question-help-dialog .question-help-wrong-count{margin-top:12px;color:#b42318;font-size:14px;font-weight:600}
 
 .question-help-trigger.van-button{flex:none;margin-left:auto;align-self:flex-start;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-color:transparent;background:transparent;color:var(--ui-muted,#52675b)}.question-help-trigger span{display:grid;place-items:center;width:23px;height:23px;border:1.5px solid currentColor;border-radius:50%;font-size:16px;font-weight:600;line-height:1}.question-help-trigger:focus-visible{outline:2px solid var(--ui-accent,#22634b);outline-offset:2px}
 .question-help-dialog{box-sizing:border-box;width:min(92vw,640px);max-height:85dvh;padding:20px 24px;overflow:auto;background:var(--ui-surface,#fff);color:var(--ui-ink,#263c32)}.question-help-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}.question-help-dialog header h2{font-size:20px;margin:0}.question-help-dialog header .van-button{width:44px;min-height:44px;padding:0;flex:none}.question-help-dialog section{padding:14px 0;border-top:1px solid var(--ui-line,#dde5df);margin-top:12px}.question-help-dialog h3{margin:0 0 8px;font-size:15px}.question-help-dialog p,.question-help-dialog ul{margin:0}.question-help-dialog ul{padding-left:20px}.question-help-dialog a{color:var(--ui-accent,#22634b);overflow-wrap:anywhere}.question-help-copy{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:15px}.question-help-dialog :deep(.katex-display){max-width:100%;overflow-x:auto}@media(max-width:600px){.question-help-dialog{padding:16px}}

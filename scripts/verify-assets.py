@@ -3,6 +3,8 @@ import re
 
 root=Path(__file__).resolve().parents[1]
 web=root/'app/src/main/assets/web'
+if any(p.is_file() for folder in web.rglob('*-source-documents') for p in folder.rglob('*')):
+    raise SystemExit('Original paper documents must remain in the local download archive, outside app assets.')
 launcher=(web/'app-design/course-duck.js').read_text(encoding='utf-8')
 companion=(web/'app-design/companion-duck/index.html').read_text(encoding='utf-8')
 if 'launcher.png' not in launcher or any(value in launcher for value in ('launcher-girl.png','girl-avatar.html','character=shared')):

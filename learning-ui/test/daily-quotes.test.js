@@ -32,3 +32,33 @@ test('browser and native use the configured backend without sending account cred
   assert.ok(requests.every(r=>r.options.credentials==='omit'&&r.options.cache==='no-store'));
  }finally{globalThis.window=previousWindow;globalThis.fetch=previousFetch;}
 });
+
+test('rich content survives validation and cache serialization while legacy text keeps its shape', () => {
+  const content = {type:'doc',content:[
+    {type:'heading',attrs:{level:2},content:[{type:'text',text:'每日进步',marks:[{type:'bold'}]}]},
+    {type:'orderedList',attrs:{start:3},content:[{type:'listItem',content:[{type:'paragraph',content:[{type:'text',text:'先思考',marks:[{type:'italic'},{type:'underline'}]},{type:'hardBreak'},{type:'text',text:'再练习'}]}]}]},
+    {type:'blockquote',content:[{type:'paragraph',content:[{type:'text',text:'不要放弃',marks:[{type:'strike'}]}]}]},
+    {type:'horizontalRule'}
+  ]};
+  const rich = {revision:2,quotes:[{id:'rich',text:'每日进步\n先思考\n再练习\n不要放弃',content}]};
+  assert.deepEqual(validateQuoteData(JSON.parse(JSON.stringify(validateQuoteData(rich)))),rich);
+  assert.deepEqual(validateQuoteData(data),data);
+});
+
+test('untrusted rich content cannot introduce executable elements, attributes or unbounded trees', () => {
+  const paragraph = {type:'paragraph',content:[{type:'text',text:'正文'}]};
+  const invalid = [
+    {type:'doc',content:[{type:'script',text:'alert(1)'}]},
+    {type:'doc',content:[{...paragraph,attrs:{onclick:'alert(1)'}}]},
+    {type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'正文',marks:[{type:'link',attrs:{href:'javascript:alert(1)'}}]}]}]},
+    {type:'doc',content:[{type:'heading',attrs:{level:1},content:paragraph.content}]},
+    {type:'doc',content:[{type:'orderedList',attrs:{start:-1},content:[{type:'listItem',content:[paragraph]}]}]},
+    {type:'doc',content:Array.from({length:2001},()=>paragraph)},
+    {type:'doc',content:[{type:'paragraph'}]},
+    {type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'正文',marks:[{type:'bold'},{type:'bold'}]}]}]}
+  ];
+  let nested = paragraph;
+  for(let i=0;i<17;i++)nested={type:'blockquote',content:[nested]};
+  invalid.push({type:'doc',content:[nested]});
+  for(const content of invalid)assert.throws(()=>validateQuoteData({revision:2,quotes:[{id:'rich',text:'正文',content}]}));
+});

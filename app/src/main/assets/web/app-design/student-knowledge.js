@@ -17,12 +17,12 @@
   const studyLink=(c=chapter,id='')=>'study.html?'+new URLSearchParams({subject,term:c.term,unit:c.id,v:'shared-ai-1',...(id?{node:id}:{})});
   const state=()=>session?E.inspect(g,session):null;
   function save(){
-   guard();try{storage.setItem(KEY,JSON.stringify(session));}catch{notice='浏览器暂时无法保存诊断。仍可完成本轮，关闭页面后可能无法恢复；原课程记录未改动。';}
-   const credit=E.assessmentCredit(g,session);if(!credit)return;
+   guard();try{storage.setItem(KEY,JSON.stringify(session));}catch{notice='浏览器暂时无法保存诊断，请恢复存储后重新提交；原课程记录未改动。';return false;}
+   const credit=E.assessmentCredit(g,session);if(!credit)return true;
    guard();try{const saved=JSON.parse(storage.getItem(RESULT_KEY)||'{"version":1,"records":{}}');if(saved.version!==1||!saved.records||typeof saved.records!=='object'||Array.isArray(saved.records))throw Error('invalid evidence');const records=saved.records;
     for(const [id,value] of Object.entries(credit)){if(!chapter.nodes.some(n=>n.id===id))continue;let previous=null;try{previous=E.assessmentCredit(g,records[id]);}catch{}if(!previous||value>(previous[id]??-1))records[id]=session;}
     guard();storage.setItem(RESULT_KEY,JSON.stringify({version:1,...(trial?{bankRevision:trial.revision}:{}),records}));
-   }catch{notice='本轮已完成，但排行榜评测记录未能保存，请检查浏览器存储后重试；原记录未改动。';}
+   }catch{notice='本轮已完成，但排行榜评测记录未能保存，请检查浏览器存储后重试；原记录未改动。';}return true;
   }
   function readHandwriting(){
    handwriting=new Map();const H=window.GrowingHandwriting;if(!H||chapter.id!=='math-8b-10')return;const docs=[];let corrupt=false;
@@ -41,7 +41,7 @@
    const panorama={...layout,nodes:layout.nodes.map(n=>({...n,...node(n.id),relation:n.id===selected?'is-selected':before.has(n.id)?'is-before':after.has(n.id)?'is-after':'is-other',group:g.data.chapters.find(c=>c.id===g.byId.get(n.id).chapter)?.number||null})),edges:layout.edges.map(e=>({...e,onPath:before.has(e.from)&&(before.has(e.to)||e.to===selected)||(after.has(e.from)||e.from===selected)&&after.has(e.to),label:title(e.from)+' → '+title(e.to)+'：'+e.reason}))};
    const n=node(selected),c=D.chapters.find(c=>c.id===n.chapter),report=s&&!s.canContinue?{
     ...s,credit:E.assessmentCredit(g,session),closed:session.closed,limit:session.limit,targets:session.targets.map(title),groups:['weak','shaky','screened','untested','pending'].map(key=>({key,label:labels[key],count:s.order.filter(id=>(s.states[id]||'untested')===key).length})),
-    roots:s.roots.map(r=>({...r,title:title(r.id),uncertainTitles:r.uncertain.map(title)})),path:s.path.map(node),soft:s.soft.map(node),evidence:s.order.map(id=>({...node(id),status:s.states[id]||'untested',statusLabel:labels[s.states[id]||'untested'],attempts:(s.attempts[id]||[]).map(a=>{const q=g.bank.get(id).find(q=>q.id===a.qid);return {...a,prompt:q.prompt,chosen:a.choice===null?'暂时不会 / 不确定':q.options[a.choice],answer:q.options[q.answer],explanation:q.explanation,source:q.source,origin:q.origin,knowledgePoints:q.knowledgePoints};})}))
+    roots:s.roots.map(r=>({...r,title:title(r.id),uncertainTitles:r.uncertain.map(title)})),path:s.path.map(node),soft:s.soft.map(node),evidence:s.order.map(id=>({...node(id),status:s.states[id]||'untested',statusLabel:labels[s.states[id]||'untested'],attempts:(s.attempts[id]||[]).map(a=>{const q=g.bank.get(id).find(q=>q.id===a.qid);return {...a,incorrect:a.choice!==null&&!a.correct,wrongCount:E.wrongCounts(g,session)[a.qid]||0,prompt:q.prompt,chosen:a.choice===null?'暂时不会 / 不确定':q.options[a.choice],answer:q.options[q.answer],explanation:q.explanation,source:q.source,origin:q.origin,knowledgePoints:q.knowledgePoints};})}))
    }:null;
    if(target!=='chapter'&&!chapter.nodes.some(n=>n.id===target))target='chapter';
    model={kind:'knowledge',title:chapter.title+'知识图谱与诊断',subject,subjectName,chapter,chapters:D.chapters,mode,range,scope,target,selected:n,notice,feedback,searchNote,labels,graphNodes,graphEdges:D.edges,panorama,
@@ -58,12 +58,12 @@
    locate:act(id=>{if(!g.byId.has(id))return;selected=id;target=id;if(mode!=='panorama')mode='graph';}),
    prepare:act(id=>{target=chapter.nodes.some(n=>n.id===id)?id:'chapter';mode='diagnosis';running=false;setup=true;}),
    target:act(id=>{target=id==='chapter'||chapter.nodes.some(n=>n.id===id)?id:'chapter';}),
-   start:act(()=>{try{session=E.createAssessment(g,target==='chapter'?chapter.nodes.map(n=>n.id):[target]);running=true;setup=false;feedback='';save();}catch(e){notice=e.message;}}),
-   answer:act(choice=>{const next=state()?.next;if(!next||!running||setup)return;if(choice!==null&&(!Number.isInteger(choice)||choice<0||choice>=next.question.options.length))throw Error('请选择一个答案');session=E.answer(g,session,next.question.id,choice);save();running=!!state().next;feedback='';}),
+   start:act(()=>{try{session=E.createAssessment(g,target==='chapter'?chapter.nodes.map(n=>n.id):[target],session);running=true;setup=false;feedback='';save();}catch(e){notice=e.message;}}),
+   answer:act(choice=>{const next=state()?.next;if(!next||!running||setup)return;if(choice!==null&&(!Number.isInteger(choice)||choice<0||choice>=next.question.options.length))throw Error('请选择一个答案');const previous=session;session=E.answer(g,session,next.question.id,choice);if(!save())session=previous;running=!!state().next;feedback='';}),
    undo:act(()=>{if(!session?.answers?.length)return;session=E.undo(g,session);running=true;setup=false;feedback='已撤销上一题，请重新选择。';save();}),
    resume:act(()=>{if(!session)return;running=!session.closed&&!!state().next;setup=false;}),
    continue:act(()=>{if(!session)return;session={...session,closed:false};running=true;setup=false;save();}),
-   retry:act(()=>{if(!session)return;session=E.createAssessment(g,session.targets);running=true;setup=false;feedback='';save();}),newTarget:act(()=>{running=false;setup=true;}),
+   retry:act(()=>{if(!session)return;session=E.createAssessment(g,session.targets,session);running=true;setup=false;feedback='';save();}),newTarget:act(()=>{running=false;setup=true;}),
    range:act(value=>{range=value==='year'?'year':'chapter';if(range==='chapter'&&!available.has(selected)){selected=chapter.nodes[0].id;target=selected;}}),
    search:act(query=>{query=String(query).trim();const nodes=model.panorama.nodes,exact=nodes.filter(n=>n.title===query),found=exact.length?exact:nodes.filter(n=>n.title.includes(query));if(query&&found.length===1){selected=found[0].id;target=selected;searchNote='';}else searchNote=!query?'请输入知识点名称。':found.length?'找到多个相关知识点，请在快速定位中选择。':'当前范围没有找到，请尝试切换到全部章节。';}),
    chapter(id){guard();if(D.chapters.some(c=>c.id===id))onNavigate?.(graphFile+'?'+new URLSearchParams({chapter:id,mode,...(mode==='panorama'?{range}:{})}));},refresh:()=>refresh()

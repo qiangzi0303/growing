@@ -10,6 +10,38 @@
     if(photo){while(result.length>maxLength&&canvas.width>350){const smaller=document.createElement('canvas');smaller.width=Math.round(canvas.width*.85);smaller.height=Math.round(canvas.height*.85);smaller.getContext('2d').drawImage(canvas,0,0,smaller.width,smaller.height);canvas.width=smaller.width;canvas.height=smaller.height;canvas.getContext('2d').drawImage(smaller,0,0);result=canvas.toDataURL('image/png');}}
     return result;
   }
+  function textPages(text){
+    if(typeof text!=='string'||!text.trim())throw Error('请先输入英语答案，再提交批改。');
+    if(text.length>C.MAX_ANSWER_TEXT)throw Error('英语答案不能超过 '+C.MAX_ANSWER_TEXT+' 个字符。');
+    const margin=48,lineHeight=34,canvas=document.createElement('canvas');canvas.width=C.WIDTH;canvas.height=C.HEIGHT;
+    const ctx=canvas.getContext('2d'),font='22px Arial, sans-serif',maxWidth=C.WIDTH-margin*2,lines=[];
+    ctx.font=font;
+    for(const paragraph of text.replace(/\r\n?/g,'\n').replace(/\t/g,'    ').split('\n')){
+      let line='';
+      for(const token of paragraph.match(/\s+|\S+/gu)||[]){
+        if(line&&ctx.measureText(line+token).width>maxWidth){lines.push(line);line='';}
+        for(const char of token){if(line&&ctx.measureText(line+char).width>maxWidth){lines.push(line);line='';}line+=char;}
+      }
+      lines.push(line);
+    }
+    const perPage=Math.floor((C.HEIGHT-margin*2)/lineHeight),pageCount=Math.ceil(lines.length/perPage);
+    if(pageCount>C.MAX_PAGES)throw Error('英语答案排版超过 '+C.MAX_PAGES+' 页，请减少多余空行或分成新的作业；全文已保留。');
+    const pages=[];
+    for(let page=0;page<pageCount;page++){
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,C.WIDTH,C.HEIGHT);ctx.fillStyle='#182a3a';ctx.font=font;ctx.textBaseline='top';
+      lines.slice(page*perPage,(page+1)*perPage).forEach((line,i)=>ctx.fillText(line,margin,margin+i*lineHeight));
+      const image=canvas.toDataURL('image/png');if(image.length>990000)throw Error('英语答案页面过大，请分成新的作业；全文已保留。');pages.push(image);
+    }
+    return pages;
+  }
+  async function answerPages(doc,loadPhoto){
+    if(Object.hasOwn(doc,'answerText')){if(doc.subject!=='english')throw Error('当前学科不支持文字原稿。');return textPages(doc.answerText);}
+    return Promise.all(doc.pages.map(async(strokes,i)=>{
+      let image=null;
+      if(doc.photos?.[i]){if(loadPhoto)image=await loadPhoto(doc.photos[i]);else{image=new Image();image.src=doc.photos[i];await image.decode();}}
+      return pageImage(strokes,C.draw,C.WIDTH,C.HEIGHT,image);
+    }));
+  }
   async function call(data,signal){
     const native=window.GrowingNative,base=String(native?.cloudApiUrl?.()||'').replace(/\/$/,'');
     const headers={'Content-Type':'application/json','X-Growing-Client':'1'};
@@ -40,5 +72,5 @@
     const knowledge=g.knowledge?'<h3>关联知识点</h3><ul>'+g.knowledge.map(k=>`<li class="${k.score===null||k.score<80?'assessment-gap':''}"><a href="${esc(linkPrefix+C.knowledgeLink(k.nodeId))}" target="_top">${esc(C.knowledgeNodes[k.nodeId])} →</a> · ${C.knowledgeStatus(k.score)}${k.score===null?'':' · '+k.score+'/100'}<p>${esc(k.feedback)}</p></li>`).join('')+'</ul><p class="muted">知识点评价仅反映本题表现。</p>':'';
     return corrections+knowledge;
   }
-  window.GrowingHandwritingAI={request,reviewOriginal,pageImage,details};
+  window.GrowingHandwritingAI={request,reviewOriginal,pageImage,textPages,answerPages,details};
 })();

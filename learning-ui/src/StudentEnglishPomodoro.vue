@@ -35,6 +35,7 @@ const goalSummary=r=>{
  for(const group of groups(r).filter(g=>g.id!=='words'))parts.push(`${group.name} ${group.targets.length} 项`);
  return parts.join(' · ')||(r.goal?`掌握 ${r.goal} 个新词`:'继续本轮课堂学习');
 };
+const goalProgress=r=>r.targets?.length?`${r.targets.filter(t=>done(r,t)).length} / ${r.targets.length} 项目标完成`:'学习进度已保存';
 const entryNumber=r=>(entries.value.find(e=>e.id===r.id||(r.planId?e.planId===r.planId:family(e)===family(r)))?.index??r.index??0)+1;
 const error=computed(()=>props.model.error||localError.value);
 const newWords=computed(()=>selected.value?.items.filter(i=>i.newWord).length||0);
@@ -57,27 +58,27 @@ onBeforeUnmount(close);
 </script>
 
 <style scoped>
-.ep-current-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-size:13px;color:#5c6d64}
-.ep-history-link{border:0;background:transparent;color:#347679;text-decoration:underline;text-underline-offset:4px;min-height:36px;padding:4px 0}
-.english-pomo .ep-token.ep-current-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;width:100%;height:auto;min-height:112px;padding:16px 20px;white-space:normal;letter-spacing:0;text-align:left;font-size:14px}
-.english-pomo .ep-current-card .ep-current-title{font-size:16px;line-height:1.5;color:#253b3d}
-.english-pomo .ep-current-card .ep-current-clock{font-size:25px;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums;color:#38694f}
-.ep-current-summary{grid-column:1/-1;line-height:1.8!important;font-size:14px!important;color:#53695c;overflow-wrap:anywhere}
-.ep-current-progress{font-size:12px!important;color:#617668}.ep-current-open{font-size:12px!important;text-align:right!important;color:#347679}
-@media(max-width:760px){.english-pomo .ep-token.ep-current-card{padding:14px 16px;gap:8px 12px}.english-pomo .ep-current-card .ep-current-clock{font-size:22px}.ep-current-summary{font-size:13px!important}}
+.english-pomo .ep-track{align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:44px;overflow:visible}
+.english-pomo .ep-history-link{border:0;background:transparent;color:#347679;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:4px 0;font-size:12px;white-space:nowrap}
+.english-pomo .ep-history-link:focus-visible{outline:2px solid #38694f;outline-offset:2px}
+.english-pomo .ep-token.ep-current-card{display:flex;flex:0 1 180px;justify-content:space-between;gap:8px;width:180px;max-width:100%;height:44px;min-height:44px;padding:3px 7px;border-radius:8px;letter-spacing:0;text-align:left}
+.english-pomo .ep-current-label{min-width:0}
+.english-pomo .ep-current-card .ep-current-title,.english-pomo .ep-current-card small{font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.english-pomo .ep-current-card .ep-current-title{color:#253b3d}
+.english-pomo .ep-current-card .ep-current-clock{flex:none;font-size:20px;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums;color:#38694f}
 </style>
 
 <template>
  <section class="english-pomo" :class="{'in-library':view==='words'}" aria-label="当前英语番茄">
-  <div class="ep-current-heading"><span>一次完成一轮学习目标</span><button v-if="rounds.length" class="ep-history-link" data-action="history" @click="open(rounds.at(-1),$event,true)">学习记录</button></div>
-  <button v-if="focusEntry" :data-round="focusEntry.id" :data-action="focusEntry.phase==='ready'?'start':undefined" class="ep-token ep-current-card" :class="{running:active,paused:focusEntry.pauseUntil!=null,overtime:focusEntry.phase==='learning'&&focusEntry.elapsedMs>=STUDY,expired:focusEntry.endReason==='timeout'}" :aria-label="`第 ${focusEntry.index+1} 个番茄，${focusEntry.phase==='ready'?'待开始':phase(focusEntry)}，${goalSummary(focusEntry)}`" @click="open(focusEntry,$event)">
-   <span><strong class="ep-current-title">第 {{focusEntry.index+1}} 个番茄</strong><small>{{focusEntry.phase==='ready'?'待开始':continuation&&!active?'未完成目标待继续':phase(focusEntry)}}</small></span>
+  <div class="ep-track">
+  <button v-if="focusEntry" :data-round="focusEntry.id" :data-action="focusEntry.phase==='ready'?'start':undefined" class="ep-token ep-current-card" :class="{running:active,paused:focusEntry.pauseUntil!=null,overtime:focusEntry.phase==='learning'&&focusEntry.elapsedMs>=STUDY,expired:focusEntry.endReason==='timeout'}" :title="`${goalSummary(focusEntry)} · ${goalProgress(focusEntry)}`" :aria-label="`第 ${focusEntry.index+1} 个番茄，${focusEntry.phase==='ready'?'待开始':continuation&&!active?'未完成目标待继续':phase(focusEntry)}，${focusEntry.phase==='ready'?'25:00':clock(focusEntry)}，${goalSummary(focusEntry)}，${goalProgress(focusEntry)}`" aria-haspopup="dialog" @click="open(focusEntry,$event)">
+   <span class="ep-current-label"><strong class="ep-current-title">第 {{focusEntry.index+1}} 个番茄</strong><small>{{focusEntry.phase==='ready'?'待开始':continuation&&!active?'待继续':phase(focusEntry)}}</small></span>
    <strong class="ep-current-clock">{{focusEntry.phase==='ready'?'25:00':clock(focusEntry)}}</strong>
-   <span class="ep-current-summary">{{goalSummary(focusEntry)}}</span>
-   <span class="ep-current-progress">{{focusEntry.targets?.length?`${focusEntry.targets.filter(t=>done(focusEntry,t)).length} / ${focusEntry.targets.length} 项目标完成`:'学习进度已保存'}}</span><span class="ep-current-open">查看本轮目标 →</span>
   </button>
   <PomodoroStartButton v-else-if="!model.plan&&!active" :label="entries.length?`第 ${entries.length+1} 个番茄`:'开始番茄'" title="25 分钟专注" @click="act('pomodoroStart')"/>
   <p v-else class="ep-plan-done" role="status">本单元番茄目标已全部完成。</p>
+  <button v-if="rounds.length" class="ep-history-link" data-action="history" @click="open(rounds.at(-1),$event,true)">学习记录</button>
+  </div>
   <p v-if="error" class="ep-error" role="alert">{{error}} <button data-action="retry" @click="act('pomodoroRetry')">重试</button></p>
   <dialog ref="dialog" class="ep-dialog" aria-label="番茄完成记录" @cancel.prevent="close" @close="restore" @click.self="close">
    <template v-if="selected">

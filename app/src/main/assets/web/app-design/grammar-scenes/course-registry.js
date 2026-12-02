@@ -12,6 +12,7 @@
   if(!p||!object(r)||r.version!==1||!Number.isInteger(r.index)||r.index<0||r.index>=Math.max(1,p.questions.length)||!object(r.answers)||!Number.isInteger(r.best)||r.best<0||r.best>p.questions.length)throw Error('要点练习记录格式无法识别，原记录已保留');
   if(p.bankRevision&&r.bankRevision!==undefined&&(r.bankRevision!==p.bankRevision||JSON.stringify(r.questionIds)!==JSON.stringify(p.questions.map(q=>q.id))))throw Error('练习题库版本不匹配');
   if(r.questionSet!==undefined&&r.questionSet!==p.questionSet)throw Error('练习题库版本不匹配，原记录已保留');
+  if(r.wrongCounts!==undefined&&(!object(r.wrongCounts)||Object.values(r.wrongCounts).some(n=>!Number.isSafeInteger(n)||n<0)))throw Error('错题次数无法读取，原记录已保留');
   for(const [id,a] of Object.entries(r.answers)){const q=[...p.questions,...p.legacyQuestions||[]].find(q=>q.id===id);if(!q||!object(a)||typeof a.checked!=='boolean'||(q.type==='fill'?!Array.isArray(a.texts)||a.texts.length!==q.answers.length||a.texts.some(t=>typeof t!=='string'||t.length>160||a.checked&&!t.trim()):!Number.isInteger(a.choice)||a.choice<0||a.choice>=q.options.length))throw Error('练习答案与题目不匹配，原记录已保留');}
   return r;
  }

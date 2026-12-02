@@ -35,6 +35,7 @@ test('migration and review scopes are isolated; assistance and unfinished work n
  s.scope('app',q);s.draft('app',q[0].id,1);s.help('app',q[0].id);
  const items=q.map((x,i)=>({id:x.id,type:x.type,choice:i?null:1,passed:false,unanswered:i>0}));s.submit('app',q,items);
  assert.equal(P.round(s.read().topics.coordinates.practiceRound),true);assert.deepEqual(s.snapshot('').wrongIds,[q[0].id]);
+ for(const key of ['second-wrong','third-wrong']){s.scope(key,[q[0]]);s.submit(key,[q[0]],[items[0]],{mode:'bank'});}
  const before=JSON.stringify(s.read().topics.coordinates);
  const review=(key,assisted=false)=>{s.scope(key,[q[0]]);if(assisted)s.help(key,q[0].id);s.submit(key,[q[0]],[{id:q[0].id,type:'choice',choice:q[0].answer,passed:true}],{mode:'review',roundId:key});};
  review('r1',true);review('r2');review('r2');assert.equal(s.snapshot('').wrongIds.length,1);review('r3');assert.equal(s.snapshot('').wrongIds.length,0);
@@ -44,6 +45,56 @@ test('migration and review scopes are isolated; assistance and unfinished work n
  assert.deepEqual(s.snapshot('').wrongIds,[]);assert.equal(s.snapshot('app').scope,undefined);
  assert.equal(s.read().sourcePractice['math-8a-04'].revision,B.revision,'reset keeps the old-client tombstone');
  assert.equal(s.read().pomodoro.other.keep,1);
+});
+
+test('two math application mistakes unlock solutions without counting hints, duplicate submissions, pending work or failed writes',async()=>{
+ const dom=new JSDOM('<body/>',{url:'https://course.test/',runScripts:'outside-only'}),w=dom.window,st=storage(),bank=B.bank('math-8a-04');
+ for(const [name,file] of Object.entries({GrowingHandwriting:'handwriting-core.js',GrowingApplicationPractice:'application-practice.js',GrowingMathSourceFigures:'math-source-figures.js',GrowingMathSourceAnswer:'math-source-answer.js'}))w[name]=require(dir+file);
+ w.eval(await readFile(new URL(dir+'math-source-practice.js',import.meta.url),'utf8'));
+ const s=S.create({storage:st,unit:'math-8a-04',bank,tools:T}),c=w.GrowingMathSourcePractice.create({storage:st,unit:'math-8a-04',session:s,bank,currentNode:()=> 'coordinates',onNavigate(){}}),id=q[0].id,wrong=q[0].options.map((_,i)=>i).filter(i=>i!==q[0].answer),row=()=>c.snapshot().questions.find(q=>q.id===id);
+ try{
+  c.actions.help(id);assert.equal(row().assisted,false,'zero mistakes exposes knowledge only');
+  for(let index=0;index<3;index++){
+   c.actions.answer(id,wrong[index%wrong.length]);await c.actions.submit();
+   assert.equal(row().wrongCount,index+1);assert.equal(row().incorrect,true);
+   const before=s.snapshot('').review.questions[id].attempts.length;c.actions.help(id);await c.actions.submit();
+   assert.equal(row().wrongCount,index+1,'viewing help and resubmitting does not add a mistake');
+   assert.equal(s.snapshot('').review.questions[id].attempts.length,before);
+   assert.equal(row().assisted,index>=1,'knowledge-only hints do not mark assisted; two mistakes unlock the answer');
+  }
+  const restored=S.create({storage:st,unit:'math-8a-04',bank,tools:T});assert.equal(restored.snapshot('').review.questions[id].wrongCount,3);
+  c.actions.open('wrong');assert.equal(row().wrongCount,3);assert.equal(row().incorrect,true);
+  s.scope('pending',[q[0]]);s.submit('pending',[q[0]],[{id,type:'choice',passed:false,needsReview:true}],{mode:'bank'});assert.equal(row().wrongCount,3);
+  const set=st.setItem,before=st.getItem(S.KEY);st.setItem=()=>{throw Error('quota');};
+  assert.throws(()=>s.submit('pending',[q[0]],[{id,type:'choice',choice:wrong[0],passed:false}],{mode:'bank'}),/quota/);assert.equal(st.getItem(S.KEY),before);st.setItem=set;
+  c.actions.answer(id,q[0].answer);await c.actions.submit();assert.equal(row().incorrect,false);assert.equal(row().wrongCount,3,'a later correct answer keeps the actual mistake count');
+ }finally{c.destroy();w.close();}
+});
+
+test('math review tasks share the two-mistake gate while public bank help retains its rule',()=>{
+ const st=storage(),s=S.create({storage:st,unit:'math-8a-04',bank:B.bank('math-8a-04'),tools:T}),id=q[0].id;
+ for(const key of ['review:round:task','bank:all'])s.scope(key,[q[0]]);
+ s.help('review:round:task',id);assert.equal(s.snapshot('review:round:task').scope.drafts[id]?.assisted,undefined);
+ for(let i=1;i<=2;i++){
+  const key='wrong-'+i;s.scope(key,[q[0]]);s.submit(key,[q[0]],[{id,type:'choice',choice:(q[0].answer+i)%4,passed:false}],{mode:'bank'});
+  s.help('review:round:task',id);assert.equal(!!s.snapshot('review:round:task').scope.drafts[id]?.assisted,i===2);
+  s.help('bank:all',id);assert.equal(s.snapshot('bank:all').scope.drafts[id]?.assisted,undefined);
+ }
+});
+
+test('one valid written original counts once across the editor and classroom; pending and unanswered never unlock help',()=>{
+ const st=storage(),bank=B.bank('math-8a-04'),s=S.create({storage:st,unit:'math-8a-04',bank,tools:T,now:()=>Date.parse('2026-12-02T06:02:00.000Z')}),question=bank.questions.find(q=>q.type==='solution'&&q.application),id=question.id,scope='review:round:written';
+ s.scope(scope,[question]);
+ const key='growing-handwriting-v1:12345678-1234-1234-1234-123456789abc',at='2026-12-02T06:00:00.000Z';
+ const data=s.read();data.sourcePractice['math-8a-04'].review=R.applyAttempt(data.sourcePractice['math-8a-04'].review,id,{id:'original:'+key+':1:'+at,at:Date.parse(at),verdict:'incorrect',mode:'bank'});st.setItem(S.KEY,JSON.stringify(data));
+ const item={id,type:'solution',key,revision:1,at,score:60,passed:false};
+ s.submit(scope,[question],[item],{mode:'review',roundId:'one'});
+ s.submit(scope,[question],[item],{mode:'review',roundId:'one'});
+ assert.equal(s.snapshot(scope).review.questions[id].wrongCount,1);
+ for(const pending of [{...item,revision:2,score:null,needsReview:true},{...item,revision:2,score:null,unanswered:true}])s.submit(scope,[question],[pending],{mode:'review',roundId:'one'});
+ s.help(scope,id);assert.equal(s.snapshot(scope).review.questions[id].wrongCount,1);assert.equal(s.snapshot(scope).scope.drafts[id].assisted,undefined);
+ s.submit(scope,[question],[{...item,revision:2,at:'2026-12-02T06:01:00.000Z'}],{mode:'review',roundId:'one'});
+ s.help(scope,id);assert.equal(s.snapshot(scope).review.questions[id].wrongCount,2);assert.equal(s.snapshot(scope).scope.drafts[id].assisted,true);
 });
 test('unverified banks and failed writes cannot pretend to migrate or save an attempt',()=>{
  const st=storage(),bank=B.bank('math-8a-04');assert.throws(()=>S.create({storage:st,unit:'math-8a-04',bank:{...bank,questions:bank.questions.slice(1)},tools:T}),/6基础/);assert.equal(st.getItem(S.KEY),null);
@@ -73,7 +124,7 @@ test('source practice persists native fill drafts and grades the actual current 
  const dom=new JSDOM('<body/>',{url:'https://course.test/',runScripts:'outside-only'}),w=dom.window,st=w.localStorage;
  for(const [name,file] of Object.entries({GrowingHandwriting:'handwriting-core.js',GrowingApplicationPractice:'application-practice.js',GrowingMathSourceFigures:'math-source-figures.js',GrowingMathSourceAnswer:'math-source-answer.js'}))w[name]=require(dir+file);
  const bank=B.bank('math-8a-04'),s=S.create({storage:st,unit:'math-8a-04',bank,tools:T}),C=w.GrowingHandwriting;
- w.GrowingHandwritingAI={pageImage:async strokes=>{assert.equal(strokes[0].points.length,2);return 'test-page';},request:async payload=>{assert.equal(payload.pages[0],'test-page');assert.ok(payload.reference.includes('参考答案'));return {score:100,parts:[20,30,30,20],feedback:'测试批改响应',needsReview:false,source:'handwriting',corrections:[],knowledge:[{nodeId:'coordinates',score:100,feedback:'测试'}]};}};
+ w.GrowingHandwritingAI={answerPages:async doc=>{assert.equal(doc.pages[0][0].points.length,2);assert.equal(doc.answerText,undefined);return ['test-page'];},request:async payload=>{assert.equal(payload.pages[0],'test-page');assert.ok(payload.reference.includes('参考答案'));return {score:100,parts:[20,30,30,20],feedback:'测试批改响应',needsReview:false,source:'handwriting',corrections:[],knowledge:[{nodeId:'coordinates',score:100,feedback:'测试'}]};}};
  w.eval(await readFile(new URL(dir+'math-source-practice.js',import.meta.url),'utf8'));
  const c=w.GrowingMathSourcePractice.create({storage:st,unit:'math-8a-04',session:s,bank,currentNode:()=> 'coordinates',onNavigate:()=>{}});
  try{

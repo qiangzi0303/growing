@@ -71,6 +71,18 @@ test('thermal originals persist through the real state API and reject invalid ve
  }
 });
 
+test('English source practice persists through state API and stays student scoped',async()=>{
+ const a=await register(),b=await register(),key='growing-english-source-lessons-v1';
+ const value=JSON.stringify({version:1,topics:{},sourcePractice:{'english-8a-07':{revision:'jnh-20261202-v1',review:{version:1,questions:{}},scopes:{all:{answers:{'conjunction-1':'but'}}}}}});
+ const saved=await call('/api/student/state/'+key,'PUT',{revision:0,value},a.token);
+ assert.equal(saved.status,200,await saved.text());
+ const state=await (await call('/api/student/state','GET',undefined,a.token)).json() as any[];
+ assert.equal(state.find(d=>d.key===key)?.value,value);
+ const other=await (await call('/api/student/state','GET',undefined,b.token)).json() as any[];
+ assert.equal(other.some(d=>d.key===key),false);
+ assert.equal((await call('/api/student/state/'+key+'-other','PUT',{revision:0,value},a.token)).status,400);
+});
+
 test('source course replacement atomically retires only its old documents and blocks stale restoration',async()=>{
  const s=await register(),store=new Store(db),unit='math-8a-04',key='growing-math-lessons-v1';
  const oldKey='growing-handwriting-v1:'+crypto.randomUUID(),otherKey='growing-handwriting-v1:'+crypto.randomUUID();

@@ -1,5 +1,22 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const web=path.join(__dirname,'../app/src/main/assets/web/app-design');
+test('lesson quiz wrong counts persist per question, ignore duplicate or failed submits and preserve best evidence',()=>{
+ const records={},s=setup(records,async()=>'', 'unit=english-8a-02');
+ try{
+  const c=s.controller,l=c.model.lesson,wrong=l.questions.map(q=>q.options.find(a=>a!==q.answer));
+  for(let count=1;count<=3;count++){
+   c.actions.quiz();c.actions.submitQuiz(wrong);c.actions.submitQuiz(wrong);
+   const saved=JSON.parse(records[c.model.storageKey]).lessons[l.id];
+   l.questions.forEach((q,i)=>assert.equal(saved.wrongCounts[q.id||l.id+':'+i],count));
+   assert.deepEqual(JSON.parse(JSON.stringify(c.model.attempt.result.wrongCounts)),saved.wrongCounts);
+  }
+  c.actions.quiz();c.actions.submitQuiz(l.questions.map(q=>q.answer));
+  const before=JSON.parse(records[c.model.storageKey]).lessons[l.id];assert.equal(before.bestQuiz.protocol,'three-correct');
+  c.actions.quiz();const write=s.storage.setItem;s.storage.setItem=()=>{throw Error('quota');};c.actions.submitQuiz(wrong);s.storage.setItem=write;
+  assert.deepEqual(JSON.parse(records[c.model.storageKey]).lessons[l.id],before);
+  const restarted=setup(records,async()=>'', 'unit=english-8a-02');try{restarted.controller.actions.quiz();restarted.controller.actions.submitQuiz(wrong);const after=JSON.parse(records[c.model.storageKey]).lessons[l.id];assert.equal(after.bestQuiz.protocol,'three-correct');l.questions.forEach((q,i)=>assert.equal(after.wrongCounts[q.id||l.id+':'+i],4));}finally{restarted.close();}
+ }finally{s.close();}
+});
 function submit(c,value){if(c.model.studyEnabled){c.actions.recallInput(value);c.actions.submitRecall();}else c.actions.submitRecall(value);}
 test('formal recall immediately advances seven times, wrong spelling resets and empty repeated submit does nothing',()=>{
  const s=setup({},async()=>'', 'unit=english-8a-01',true);try{const c=s.controller,w=c.model.word;c.actions.recall();submit(c,w.word);submit(c,w.word);submit(c,'wrong');assert.equal(c.model.run.answers.length,0);assert.equal(c.model.recallDraft,'');assert.equal(c.model.recallFeedback,null);for(let i=1;i<=7;i++){submit(c,w.word);assert.equal(c.model.run.answers.length,i);assert.equal(c.model.recallDraft,'');assert.equal(c.model.recallFeedback,null);c.actions.submitRecall();assert.equal(c.model.run.answers.length,i);}assert.equal(c.model.stage,'plural');}finally{s.close();}
@@ -42,22 +59,70 @@ test('merged review saves draft feedback and plan while preserving historical ma
 test('failed review save retains feedback and retry writes once; conflicts and account expiry protect storage',()=>{
  const s=setup({},async()=>'', 'unit=english-8a-01',true);try{const c=s.controller;c.actions.startWordReview();c.actions.reviewInput(c.model.word.word);const set=s.storage.setItem;s.storage.setItem=()=>{throw Error('quota');};c.actions.submitReview();assert.equal(c.model.reviewUnsaved,true);assert.equal(c.model.reviewSession.feedback.correct,true);c.actions.navigate('words');assert.equal(c.model.view,'review');s.storage.setItem=set;c.actions.retryReviewSave();assert.equal(c.model.reviewUnsaved,false);const before=s.records[c.model.storageKey];c.actions.retryReviewSave();assert.equal(s.records[c.model.storageKey],before);c.actions.reviewNext();c.actions.startWordReview();const external=JSON.parse(s.records[c.model.storageKey]);external.words.other={practice:{answers:[]}};s.records[c.model.storageKey]=JSON.stringify(external);c.actions.reviewInput('x');assert.equal(c.model.reviewUnsaved,true);assert.ok(JSON.parse(s.records[c.model.storageKey]).words.other);s.expire();assert.throws(()=>c.actions.retryReviewSave(),/expired/);}finally{s.close();}
 });
-function setup(records={},request=async()=>'',query='unit=english-8a-01',review=false,cards=null){
+function setup(records={},request=async()=>'',query='unit=english-8a-01',review=false,cards=null,sourceBank=null){
  const w={URLSearchParams,AbortController,Date,Math,setTimeout,clearTimeout,setInterval,clearInterval,document:{hidden:false,hasFocus:()=>true,querySelector:()=>null,addEventListener(){},removeEventListener(){}},addEventListener(){},removeEventListener(){},dispatchEvent(){},CustomEvent:class{constructor(type,value){this.type=type;this.detail=value?.detail;}},UnitRewards:{register(){},update(){}},GrowingCourseSpeech:{create:()=>({stop(){},play(){}})}};w.window=w;
+ w.URL=URL;w.location={href:'https://learn.test/english-course.html?'+query};w.history={state:{course:true},replaceState(state,title,url){this.state=state;w.location.href=String(url);}};
  const context=vm.createContext(w);for(const file of ['curriculum.js','word-mastery-rules.js','english-sentence-progress.js','english-unit-score.js','english-score.js','english-engine.js','english-vocabulary.js','english-lessons.js','english-word-pilot-data.js','english-word-pilot-core.js','student-word-pilot.js','student-english-course.js'])vm.runInContext(fs.readFileSync(path.join(web,file),'utf8'),context);
  if(review)vm.runInContext(fs.readFileSync(path.join(web,'english-word-review.js'),'utf8'),context);
  if(cards)w.GrowingEnglishWordStudyData=cards;
+ if(sourceBank){
+  w.GrowingJiangnanhuiSource={bank:id=>id===sourceBank.unit?sourceBank:null};
+  for(const [name,file] of [['GrowingMathSourceSession','math-source-session.js'],['GrowingMathSourceFigures','math-source-figures.js'],['GrowingMathSourceAnswer','math-source-answer.js'],['GrowingHandwriting','handwriting-core.js'],['GrowingApplicationPractice','application-practice.js']])w[name]=require(path.join(web,file));
+  vm.runInContext(fs.readFileSync(path.join(web,'math-source-practice.js'),'utf8'),context);
+ }
  const storage={getItem:key=>records[key]??null,setItem:(key,value)=>records[key]=value,removeItem:key=>delete records[key]};let alive=true;
- const controller=w.GrowingStudentEnglishCourse.create({params:new URLSearchParams(query),storage,active(){if(!alive)throw Error('session expired');},request});
+ const controller=w.GrowingStudentEnglishCourse.create({params:new URL(w.location.href).searchParams,storage,active(){if(!alive)throw Error('session expired');},request});
  return {w,records,storage,controller,expire(){alive=false;},close(){controller.destroy();}};
 }
-test('Feynman clears only scores below seven, persists the reset and keeps feedback',async()=>{
- for(const score of [0,6,7,10]){
+
+test('English source routes preserve unrelated URL state and restore topic choice drafts after refresh',()=>{
+ const q={id:'route-choice',signature:'route-choice',subject:'english',unitId:'english-8a-07',topic:'eng7-conjunctions',type:'choice',answer:1,options:['and','but','or','so'],prompt:'He is tired, ___ he keeps working.',explanation:'转折',level:'basic',application:true,minutes:1,reviewStatus:'verified',source:{documentId:'conj',title:'连词'}};
+ const bank={unit:'english-8a-07',subject:'english',revision:'jnh-20261202-v1',preserveHistory:true,variableCount:true,nodes:['eng7-conjunctions'],questions:[q],resources:[{documentId:'conj',title:'连词',resourceType:'专题资料'}]};
+ const records={},first=setup(records,async()=>'', 'unit=english-8a-07&from=parent&lesson=reading#keep',false,null,bank);let restored;
+ try{
+  assert.ok(first.controller.sourcePractice,first.controller.model.notice);first.controller.actions.sourceTopics();assert.equal(new URL(first.w.location.href).searchParams.get('sourceView'),'topics');
+  first.controller.actions.sourceResource('conj');first.controller.sourcePractice.actions.filter('eng7-conjunctions','basic');first.controller.sourcePractice.actions.answer(q.id,1);
+  let url=new URL(first.w.location.href);assert.equal(url.searchParams.get('unit'),'english-8a-07');assert.equal(url.searchParams.get('from'),'parent');assert.equal(url.searchParams.get('lesson'),'reading');assert.equal(url.hash,'#keep');assert.equal(url.searchParams.get('sourceResource'),'conj');assert.equal(url.searchParams.get('sourceTopic'),'eng7-conjunctions');
+  restored=setup(records,async()=>'',url.search.slice(1)+url.hash,false,null,bank);
+  assert.equal(restored.controller.model.view,'source-topic');assert.equal(restored.controller.sourcePractice.snapshot().questions[0].choice,1);assert.equal(restored.controller.sourcePractice.snapshot().filterLevel,'basic');
+  restored.controller.actions.practice('source:eng7-conjunctions');url=new URL(restored.w.location.href);assert.equal(url.searchParams.get('sourceView'),'application');assert.equal(url.searchParams.get('sourceNode'),'eng7-conjunctions');assert.equal(url.searchParams.has('sourceResource'),false);
+  restored.close();restored=setup(records,async()=>'',url.search.slice(1)+url.hash,false,null,bank);assert.equal(restored.controller.model.view,'source-application');
+  restored.controller.actions.sourceBank();assert.equal(new URL(restored.w.location.href).searchParams.get('sourceView'),'bank');
+  restored.controller.actions.navigate('words');url=new URL(restored.w.location.href);assert.equal(url.searchParams.has('sourceView'),false);assert.equal(url.searchParams.has('sourceNode'),false);assert.equal(url.searchParams.get('from'),'parent');assert.equal(url.hash,'#keep');
+ }finally{first.close();restored?.close();}
+});
+
+test('English source topics and application drafts stay additive and use their own account storage',async()=>{
+ const records={'growing-math-lessons-v1':'{"version":1,"topics":{},"sentinel":"math"}','growing-physics-lessons-v1':'{"version":1,"topics":{},"sentinel":"physics"}'},original={...records};
+ const q={id:'jnh-test-english',signature:'unique-test-english',unitId:'english-8a-02',subject:'english',topic:'eng2-amount',type:'fill',answer:'fewer',answers:[['fewer']],aliases:['fewer'],prompt:'We have ___ tests than last term. (few)',explanation:'tests is countable, so the comparative is fewer.',level:'basic',application:true,reviewStatus:'verified',minutes:1,source:{documentId:'test-source',title:'数量比较专题'}};
+ q.fillRule={kind:'aliases',exhaustive:true,values:['fewer']};
+ const bank={unit:'english-8a-02',subject:'english',revision:'jnh-20261202-v1',preserveHistory:true,variableCount:true,nodes:['eng2-amount'],questions:[q],resources:[{documentId:'test-source',title:'数量比较专题',resourceType:'专题资料'}]};
+ const s=setup(records,async()=>'', 'unit=english-8a-02',false,null,bank);
+ try{
+  const c=s.controller,oldGroups=c.model.practiceGroups.filter(g=>g.kind!=='source');assert.ok(oldGroups.length);assert.ok(c.sourcePractice);
+  const old=records[c.model.storageKey];c.actions.sourceTopics();assert.equal(c.model.view,'source-topics');
+  c.actions.sourceResource('test-source');assert.equal(c.sourcePractice.snapshot().filterResource,'test-source');assert.equal(c.sourcePractice.snapshot().questions.length,1);
+  c.actions.practice('source:eng2-amount');assert.equal(c.model.view,'source-application');assert.equal(c.sourcePractice.snapshot().questions[0].id,q.id);
+  c.sourcePractice.actions.answer(q.id,'more');await c.sourcePractice.actions.submit();assert.equal(c.sourcePractice.snapshot().questions[0].feedback,'incorrect',c.sourcePractice.snapshot().message);assert.equal(c.sourcePractice.snapshot().questions[0].result.needsReview,false);
+  c.sourcePractice.actions.answer(q.id,'fewer');await c.sourcePractice.actions.submit();assert.equal(c.sourcePractice.snapshot().score,1);
+  assert.equal(records[c.model.storageKey],old);for(const [key,value]of Object.entries(original))assert.equal(records[key],value);
+  assert.equal(JSON.parse(records['growing-english-source-lessons-v1']).topics['eng2-amount'].practiceRound.items[0].passed,true);
+  const r=setup(records,async()=>'', 'unit=english-8a-02&sourceNode=eng2-amount',false,null,bank);
+  try{assert.equal(r.controller.model.view,'source-application');assert.equal(r.controller.sourcePractice.snapshot().questions[0].text,'fewer');}finally{r.close();}
+  s.expire();assert.throws(()=>c.sourcePractice.snapshot(),/expired/);
+ }finally{s.close();}
+});
+test('Feynman clears only scores below eight, persists the reset and keeps feedback',async()=>{
+ for(const score of [0,7,8,10]){
   const answer='解释定义、使用条件和自己的例子',s=setup({},async()=>JSON.stringify({score,feedback:'复述反馈',criticalErrors:[]}));
-  try{const c=s.controller;c.actions.navigate('feynman');c.actions.feynmanDraft(answer);await c.actions.gradeFeynman();const record=c.model.state.feynman[c.model.lesson.id];assert.equal(record.draft,score<7?'':answer);assert.equal(record.attempts.at(-1).score,score);assert.equal(record.attempts.at(-1).feedback,'复述反馈');const restored=setup(s.records);try{assert.equal(restored.controller.model.state.feynman[c.model.lesson.id].draft,record.draft);}finally{restored.close();}c.actions.feynmanDraft('重新输入的解释和例子');assert.equal(c.model.state.feynman[c.model.lesson.id].draft,'重新输入的解释和例子');}finally{s.close();}
+  try{const c=s.controller;c.actions.navigate('feynman');c.actions.feynmanDraft(answer);await c.actions.gradeFeynman();const record=c.model.state.feynman[c.model.lesson.id];assert.equal(record.draft,score<8?'':answer);assert.equal(record.attempts.at(-1).answer,answer);assert.equal(record.attempts.at(-1).score,score);assert.equal(record.attempts.at(-1).feedback,'复述反馈');const restored=setup(s.records);try{assert.equal(restored.controller.model.state.feynman[c.model.lesson.id].draft,record.draft);}finally{restored.close();}c.actions.feynmanDraft('重新输入的解释和例子');assert.equal(c.model.state.feynman[c.model.lesson.id].draft,'重新输入的解释和例子');}finally{s.close();}
  }
 });
 
+test('Feynman low score preserves a newer draft from another controller',async()=>{
+ let resolve;const s=setup({},()=>new Promise(r=>resolve=r));let other;
+ try{const c=s.controller;c.actions.navigate('feynman');c.actions.feynmanDraft('Submitted explanation');const task=c.actions.gradeFeynman();other=setup(s.records);other.controller.actions.feynmanDraft('New explanation from another page');resolve(JSON.stringify({score:7,feedback:'try again',criticalErrors:[]}));await task;const record=c.model.state.feynman[c.model.lesson.id];assert.equal(record.draft,'New explanation from another page');assert.equal(record.attempts.at(-1).answer,'Submitted explanation');}finally{other?.close();s.close();}
+});
 test('Feynman preserves the draft when grading or saving fails',async()=>{
  for(const failure of ['invalid','network','storage']){
   const s=setup({},async()=>{if(failure==='network')throw Error('offline');return JSON.stringify(failure==='invalid'?{score:1}:{score:1,feedback:'重写',criticalErrors:[]});});

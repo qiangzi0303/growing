@@ -22,8 +22,13 @@
   function choices(value){return Object.fromEntries(Object.entries(value&&typeof value==='object'&&!Array.isArray(value)?value:{}).filter(([id,v])=>id.length<=120&&Number.isInteger(v)&&v>=0&&v<4).slice(0,10));}
   function round(p){
     if(p?.version===2){
-      const trial=['jiangnanhui-trial-20261130-v1','jnh-thermal-20261201-v1'].includes(p.bankRevision),B=typeof module==='object'&&module.exports?(trial?require('./trial-source-bank.js'):require('./math-source-bank.js')):trial?globalThis.GrowingTrialSourceBank:globalThis.GrowingMathSourceBank,qs=B?.questions(p.topic)||[];
-      if(p.bankRevision!==(trial?B?.forNode(p.topic)?.revision:B?.revision)||!qs.length||p.total!==qs.length||!trial&&qs.length!==10||!Array.isArray(p.items)||p.items.length!==qs.length||!Number.isFinite(Date.parse(p.at)))return false;
+      const B=typeof module==='object'&&module.exports?require('./trial-source-bank.js'):globalThis.GrowingTrialSourceBank,N=typeof module==='object'&&module.exports?require('./math-source-bank.js'):globalThis.GrowingMathSourceBank,bank=B?.forNode(p.topic),source=bank?.revision===p.bankRevision;
+      let qs=(source?bank.questions.filter(q=>q.topic===p.topic&&q.application):N?.questions(p.topic))||[];
+      // An additive pack keeps the complete installed round valid. Arbitrary
+      // subsets of either the installed or expanded round are still rejected.
+      const previous=source?(bank.diagnosticQuestions||[]).filter(q=>q.topic===p.topic&&q.application):[];
+      if(previous.length&&Array.isArray(p.items)&&p.items.length===previous.length&&p.items.every((item,i)=>item?.id===previous[i].id))qs=previous;
+      if(p.bankRevision!==(source?bank.revision:N?.revision)||!qs.length||p.total!==qs.length||!source&&qs.length!==10||!Array.isArray(p.items)||p.items.length!==qs.length||!Number.isFinite(Date.parse(p.at)))return false;
       return p.items.every((item,i)=>{
         const q=qs[i];if(!item||item.id!==q.id||item.type!==q.type||typeof item.passed!=='boolean'||item.assisted!==undefined&&typeof item.assisted!=='boolean')return false;
         if(item.unanswered)return item.passed===false;
@@ -49,5 +54,23 @@
     return {feynman,application,score:Math.round((feynman*.3+application*.7)*10)/10};
   }
   function fraction(record,historical=false){const attempts=(Array.isArray(record?.attempts)?record.attempts:[]).filter(a=>a?.valid===true).map(a=>({...a,feedback:a.feedback??a.comment??'',criticalErrors:a.criticalErrors||[]})),r=mastery({...record,attempts});if(!attempts.length&&historical){r.feynman=100;r.score=Math.round((30+r.application*.7)*10)/10;}return r;}
-  return {valid,result,choices,photo,round,mastery,fraction};
+  const mistakeKey=item=>JSON.stringify([item.id,item.sourceKey||'']);
+  const scored=item=>item&&!item.unanswered&&!item.needsReview&&typeof item.passed==='boolean'&&!(item.type==='solution'&&item.score===null);
+  function mistakes(record,items){
+    const next={...record?.practiceMistakes};
+    for(const item of [...(round(record?.practiceRound)?record.practiceRound.items.filter(item=>!Object.hasOwn(next,mistakeKey(item))):[]),...(items||[])]){
+      if(!scored(item))continue;
+      const key=mistakeKey(item),old=next[key],signature=JSON.stringify(item.type==='choice'?[item.choice,item.gradeId||null]:[item.key,item.revision,item.at]);
+      if(old?.signature===signature)continue;
+      next[key]={count:(Number.isInteger(old?.count)?old.count:0)+(item.passed?0:1),signature};
+    }
+    return next;
+  }
+  function wrongCount(record,q){
+    const count=record?.practiceMistakes?.[mistakeKey(q)]?.count;
+    if(Number.isInteger(count)&&count>=0)return count;
+    const item=(round(record?.practiceRound)?record.practiceRound.items.find(item=>item.id===q.id):null)||record?.practiceFeedback?.[q.id];
+    return scored(item)&&item.passed===false&&(item.sourceKey||'')===(q.sourceKey||'')?1:0;
+  }
+  return {valid,result,choices,photo,round,mastery,fraction,mistakes,wrongCount};
 });

@@ -94,3 +94,60 @@ test('two concurrent saves have one winner; disabling all content and empty list
   response=await call('/api/admin/daily-quotes','PUT',{revision:saved.revision+1,quotes:[]});assert.equal(response.status,200);
   assert.deepEqual(await read(),{revision:saved.revision+2,quotes:[]});
 });
+
+test('rich documents persist and publish formatting with server-derived plain text for old clients', async () => {
+  const current = await read();
+  const content = { type: 'doc', content: [
+    { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: '每天进步', marks: [{ type: 'bold' }] }] },
+    { type: 'paragraph', content: [{ type: 'text', text: '先思考', marks: [{ type: 'italic' }, { type: 'underline' }] }, { type: 'hardBreak' }, { type: 'text', text: '<script>只是文字</script>' }] },
+    { type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: '再练习' }] }] }] },
+    { type: 'orderedList', attrs: { start: 2 }, content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: '回顾' }] }] }] },
+    { type: 'blockquote', content: [{ type: 'paragraph', content: [{ type: 'text', text: '旧想法', marks: [{ type: 'strike' }] }] }] },
+    { type: 'horizontalRule' }, { type: 'paragraph' }
+  ] };
+  const response = await call('/api/admin/daily-quotes', 'PUT', {
+    revision: current.revision, quotes: [{ id: 'rich', text: '客户端过时的正文', enabled: true, content }, { id: 'legacy', text: '纯文本\n仍然兼容', enabled: false }]
+  });
+  assert.equal(response.status, 200);
+  const saved = await response.json() as DailyQuoteConfig;
+  assert.equal(saved.quotes[0].text, '每天进步\n先思考\n<script>只是文字</script>\n再练习\n回顾\n旧想法\n\n');
+  assert.deepEqual(saved.quotes[0].content, content);
+  assert.deepEqual(saved.quotes[1], { id: 'legacy', text: '纯文本\n仍然兼容', enabled: false });
+  assert.deepEqual(await new DailyQuotes(db).list(), saved);
+  assert.deepEqual(await (await call('/api/daily-quotes', 'GET', undefined, 'none')).json(), {
+    revision: saved.revision, quotes: [{ id: 'rich', text: saved.quotes[0].text, content }]
+  });
+});
+
+test('rich content rejects executable attributes, unsupported nodes and malformed or excessive trees atomically', async () => {
+  const current = await read();
+  const paragraph = { type: 'paragraph', content: [{ type: 'text', text: '正文' }] };
+  const doc = (node: unknown) => ({ type: 'doc', content: [node] });
+  let deep: unknown = paragraph;
+  for (let i = 0; i < 17; i++) deep = { type: 'blockquote', content: [deep] };
+  const invalid = [null, {}, paragraph, { type: 'doc', content: [] },
+    doc({ ...paragraph, attrs: { onclick: 'alert(1)' } }),
+    doc({ type: 'image', attrs: { src: 'javascript:alert(1)' } }),
+    doc({ type: 'heading', attrs: { level: 1 }, content: paragraph.content }),
+    doc({ type: 'heading', attrs: { level: 2, style: 'color:red' }, content: paragraph.content }),
+    doc({ type: 'orderedList', attrs: { start: -1 }, content: [] }),
+    doc({ type: 'bulletList', content: [paragraph] }),
+    doc({ type: 'listItem', content: [paragraph] }),
+    doc({ type: 'paragraph', content: [paragraph] }),
+    doc({ type: 'paragraph', content: [{ type: 'text', text: '正文', marks: [{ type: 'link', attrs: { href: 'javascript:alert(1)' } }] }] }),
+    doc({ type: 'paragraph', content: [{ type: 'text', text: '正文', marks: [{ type: 'bold', attrs: {} }] }] }),
+    doc({ type: 'paragraph', content: [{ type: 'text', text: '正文', marks: [{ type: 'bold' }, { type: 'bold' }] }] }),
+    doc({ type: 'paragraph', content: [{ type: 'hardBreak', text: '偷偷附加正文' }] }),
+    doc({ type: 'paragraph', content: [{ type: 'text', text: '\u0000' }] }),
+    doc({ type: 'paragraph', content: [{ type: 'text', text: 'x'.repeat(8001) }] }),
+    doc({ type: 'paragraph', content: [{ type: 'text', text: 'x'.repeat(4000) }, { type: 'text', text: 'y'.repeat(4001) }] }),
+    doc(deep), { type: 'doc', content: Array.from({ length: 2001 }, () => ({ type: 'paragraph' })) },
+    doc({ type: 'paragraph', content: Array.from({ length: 800 }, () => ({ type: 'text', text: '字', marks: [{ type: 'bold' }, { type: 'italic' }, { type: 'strike' }, { type: 'underline' }] })) }),
+    doc({ type: 'paragraph' })
+  ];
+  for (const content of invalid) {
+    const response = await call('/api/admin/daily-quotes', 'PUT', { revision: current.revision, quotes: [{ id: 'bad', text: '客户端声称有效', enabled: true, content }] });
+    assert.equal(response.status, 400, JSON.stringify(content).slice(0, 180));
+  }
+  assert.deepEqual(await read(), current);
+});

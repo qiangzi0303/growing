@@ -6,7 +6,7 @@ interface ThermalBank {
  unit: 'physics-8a-04'; subject: 'physics'; revision: string;
  variableCount: true; preserveHistory: true; preserveDiagnostics: true;
  nodes: string[]; questions: ThermalQuestion[];
- resources: Array<{documentId:string;title:string;url:string;sourceUrl:string;updatedAt:string;questionCount:number;sha256:string}>;
+ resources: Array<{documentId:string;title:string;sourceUrl:string;updatedAt:string;questionCount:number;sha256:string}>;
 }
 declare const thermal: {
  revision: string;

@@ -37,9 +37,9 @@
   catch(error){note.hidden=false;note.textContent='未能恢复本机诊断记录（记录版本、格式或浏览器存储不可用）。可以重新诊断；原课程记录未改动。';}
   function save(){
     try{localStorage.setItem(KEY,JSON.stringify(session));}
-    catch(error){note.hidden=false;note.textContent='浏览器暂时无法保存诊断。仍可完成本轮，关闭页面后可能无法恢复；原课程记录未改动。';}
+    catch(error){note.hidden=false;note.textContent='浏览器暂时无法保存诊断，请恢复存储后重新提交；原课程记录未改动。';return false;}
     const credit=E.assessmentCredit(g,session);
-    if(!credit)return;
+    if(!credit)return true;
     try{
       const saved=JSON.parse(localStorage.getItem(RESULT_KEY)||'{"version":1,"records":{}}');
       const records=saved.version===1&&saved.records&&typeof saved.records==='object'?saved.records:{};
@@ -49,7 +49,7 @@
         if(!previous||value>(previous[id]??-1))records[id]=session;
       }
       localStorage.setItem(RESULT_KEY,JSON.stringify({version:1,records}));
-    }catch(error){note.hidden=false;note.textContent='本轮已完成，但排行榜评测记录未能保存，请检查浏览器存储后重试。';}
+    }catch(error){note.hidden=false;note.textContent='本轮已完成，但排行榜评测记录未能保存，请检查浏览器存储后重试。';}return true;
   }
   const state=()=>session?E.inspect(g,session):null;
   const visibleState=()=>{const s=state();return s&&!s.canContinue?s:null;};
@@ -166,7 +166,8 @@
       <p class="small">复习后回测原目标：${session.targets.map(title).map(esc).join('、')}。新一轮仍只作初筛。</p></section>
       <section class="result-section"><h3>逐点证据与解析</h3><p class="small">只根据直接作答给标签。未作答的先修点不会由后续题的结果代推。</p>${s.order.map(id=>`<details class="evidence"><summary>${esc(title(id))} · ${labels[s.states[id]||'untested']} · ${(s.attempts[id]||[]).length} 题</summary>${(s.attempts[id]||[]).map(a=>{
         const q=g.bank.get(id).find(x=>x.id===a.qid);
-        return `<div class="answer-record"><strong>${esc(q.prompt)}</strong><p>你的选择：${a.choice===null?'暂时不会 / 不确定':esc(q.options[a.choice])} · ${a.correct?'通过':'未通过'}</p><p>参考答案：${esc(q.options[q.answer])}<br>${esc(q.explanation)}</p></div>`;
+        const incorrect=a.choice!==null&&!a.correct,count=E.wrongCounts(g,session)[q.id]||0;
+        return `<div class="answer-record"><strong>${esc(q.prompt)}</strong><p>你的选择：${a.choice===null?'暂时不会 / 不确定':esc(q.options[a.choice])} · ${a.correct?'通过':'未通过'}</p>${incorrect?`<details class="question-help"><summary aria-label="查看题目知识点与解析">?</summary><h3>考核知识点</h3><p>${esc(title(id))}</p><p>已做错 ${count} 次</p>${count>=3?`<h3>答案</h3><p>${esc(q.options[q.answer])}</p><h3>解析</h3><p>${esc(q.explanation)}</p>`:''}</details>`:`<p>参考答案：${esc(q.options[q.answer])}<br>${esc(q.explanation)}</p>`}</div>`;
       }).join('')||'<p>本轮没有直接作答证据。未测不表示会，也不表示不会。</p>'}<button class="text-button" data-locate="${id}">查看知识点 →</button></details>`).join('')}</section>
       <div class="actions"><button class="primary" id="retry">复习后，回测原目标</button><button id="new">换个目标</button><button id="undo" ${!s.asked.length?'disabled':''}>撤销最后一题</button>${s.canContinue?'<button id="continue">继续尚未做完的题</button>':''}<a class="link-button" href="${studyLink()}">回${esc(chapter.title)}课程</a></div>
       <p class="save-hint">本轮涉及 ${s.order.length} 个目标及先修点，未测 ${untested.length} 个；未作整章或全年掌握判断。</p></section>`;
@@ -181,11 +182,11 @@
       screen.innerHTML=`<div class="diagnosis-shell">${setupMarkup(state())}</div>`;return;}
     if(b.id==='start'){
       const targets=target==='chapter'?chapter.nodes.map(n=>n.id):[target];
-      session=E.createAssessment(g,targets);active=true;feedback='';save();render();
+      session=E.createAssessment(g,targets,session);active=true;feedback='';save();render();
     }else if(b.id==='resume'){active=!session.closed&&!!state().next;render();}
     else if(b.id==='undo'){session=E.undo(g,session);active=true;feedback='已撤销上一题，请重新选择。';save();render();}
     else if(b.id==='continue'){session={...session,closed:false};active=true;save();render();}
-    else if(b.id==='retry'){session=E.createAssessment(g,session.targets);active=true;feedback='';save();render();}
+    else if(b.id==='retry'){session=E.createAssessment(g,session.targets,session);active=true;feedback='';save();render();}
     else if(b.id==='new'){active=false;screen.innerHTML=`<div class="diagnosis-shell">${setupMarkup(state())}</div>`;}
   });
   document.addEventListener('change',event=>{
@@ -200,7 +201,7 @@
     if(event.target.id!=='answer-form')return;event.preventDefault();
     const field=new FormData(event.target).get('choice');if(field===null)return;
     const item=state().next,choice=field==='unsure'?null:Number(field);
-    session=E.answer(g,session,item.question.id,choice);save();
+    const previous=session;session=E.answer(g,session,item.question.id,choice);if(!save())session=previous;
     active=!!state().next;
     feedback='';
     render();document.getElementById(active?'question-title':'report-title')?.focus();

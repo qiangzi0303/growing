@@ -11,7 +11,7 @@ test('compiled physics wrong bank filters locally and uses the original practice
  const code=(Array.isArray(result)?result:[result]).flatMap(r=>r.output).find(o=>o.type==='chunk').code;
  const dom=new JSDOM('<div id="root"></div>',{url:'https://course.test/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
  w.matchMedia=()=>({matches:false,addListener(){},removeListener(){}});w.eval(code);
- const items=[0,1].map(i=>({id:'q'+i,questionId:'q'+i,nodeId:'phy-'+i,nodeTitle:i?'光的反射':'平面镜成像',prompt:'请判断物理规律',type:'choice',options:['正确规律','错误规律'],answer:0,explanation:'依据题设条件判断。',result:{choice:1,passed:false},source:{title:'课程应用练习'}}));
+ const items=[0,1].map(i=>({id:'q'+i,questionId:'q'+i,nodeId:'phy-'+i,wrongCount:i?1:3,nodeTitle:i?'光的反射':'平面镜成像',prompt:'请判断物理规律',type:'choice',options:['正确规律','错误规律'],answer:0,explanation:'依据题设条件判断。',result:{choice:1,passed:false},source:{title:'课程应用练习'}}));
  const calls=[],errors=[];let allow=false;
  const app=w.PhysicsWrongTest.mount({items,photoHref:'/?unit=physics-8a-02&wrong=1#question-bank',actions:{wrongQuestion:q=>calls.push(['practice',q.questionId,q.nodeId]),wrongHelp:q=>(calls.push(['help',q.questionId]),allow)}});
  app.config.errorHandler=e=>errors.push(e.message);app.mount(w.document.querySelector('#root'));
@@ -26,6 +26,8 @@ test('compiled physics wrong bank filters locally and uses the original practice
   [...w.document.querySelectorAll('button')].find(b=>b.textContent==='重新作答').click();assert.deepEqual(calls.at(-1),['practice','q0','phy-0']);
   const filter=w.document.querySelector('select');filter.value='phy-1';filter.dispatchEvent(new w.Event('change',{bubbles:true}));await tick();
   assert.equal(w.document.querySelectorAll('.wrong-question').length,1);assert.equal(w.document.querySelector('.wrong-question').dataset.questionId,'q1');
+  w.document.querySelector('.question-help-trigger').click();await tick();
+  const hint=w.document.querySelector('[aria-label="题目详情"]');assert.match(hint.textContent,/考核知识点/);assert.match(hint.textContent,/做错\s*1\s*次/);assert.doesNotMatch(hint.textContent,/正确规律|依据题设条件判断|解析/);
   assert.doesNotMatch(w.document.querySelector('.physics-wrong-bank').textContent,/上一个知识点|下一个知识点|图文讲解|闭卷复述/);assert.deepEqual(errors,[]);
  }finally{app.unmount();w.close();}
 });

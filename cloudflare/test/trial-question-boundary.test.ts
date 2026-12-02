@@ -161,7 +161,7 @@ test('real math/physics sessions, English controller and handwritten IDs pass HT
   }
   for(const unit of ['math-8a-05','physics-8a-01']){
    const [board]=await f.db.query<any>('SELECT * FROM GrowingRankings WHERE StudentId=?1 AND BoardId=?2',['s',unit]),bank=B.bank(unit);
-   const tested=bank.nodes.filter((n:string)=>bank.questions.some((q:any)=>q.topic===n&&q.type==='choice')).length;
+   const tested=bank.nodes.filter((n:string)=>(bank.diagnosticQuestions||bank.questions).some((q:any)=>q.topic===n&&q.type==='choice')).length;
    assert.equal(board.DiagnosisDone,tested);assert.equal(board.DiagnosisTotal,bank.nodes.length);assert.ok(Number.isFinite(board.Score));
   }
  }finally{await f.db.close();}
@@ -172,7 +172,17 @@ test('tool counters are rebuilt from new question evidence and mastery needs a c
  const B=require(fileURLToPath(new URL('trial-source-bank.js',web))),S=require(fileURLToPath(new URL('math-source-session.js',web))),T=require(fileURLToPath(new URL('course-tools.js',web))),manifest={...realManifest,ready:true} as TrialManifest;
  const key='growing-physics-lessons-v1',map=new Map<string,string>(),storage={getItem:(k:string)=>map.get(k)??null,setItem:(k:string,v:string)=>map.set(k,v)},at=Date.parse('2026-11-30T04:00:00Z');
  const s=S.create({storage,unit:'physics-8a-01',bank:B.bank('physics-8a-01'),tools:T,now:()=>at}),qs=B.questions('phy-loudness');
- s.scope('round',qs);s.submit('round',qs,qs.map((q:any)=>({id:q.id,type:'choice',choice:q.answer,passed:true})));
+ const A=require(fileURLToPath(new URL('math-source-answer.js',web)));
+ const graded=qs.map((q:any)=>{
+  const item={id:q.id,type:q.type,passed:true};
+  if(q.type==='choice'||q.type==='multiple')return {...item,choice:q.answer};
+  if(q.type==='fill'){
+   const text=[q.answer,...(q.aliases||[]),...(q.fillRule?.values||[])].find((value:any)=>typeof value==='string'&&A.check(q,value).passed);
+   assert.ok(text,'a verified accepted fill answer exists for '+q.id);return {...item,text};
+  }
+  return {...item,score:100,key:'growing-handwriting-v1:12345678-1234-1234-1234-123456789abc',revision:0,at:new Date(at).toISOString()};
+ });
+ s.scope('round',qs);s.submit('round',qs,graded);
  const data=s.read();data.topics['phy-loudness'].attempts=[{score:9,criticalErrors:[],feedback:'概念准确'}];
  data.tools.mastery={'phy-loudness':'2020-01-01','phy-source':'2020-01-01'};
  data.tools.days['2026-11-30']['phy-loudness'].practice=999;

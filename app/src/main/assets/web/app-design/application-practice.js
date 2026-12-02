@@ -19,8 +19,9 @@
     return [...node.practice,...extra].map((q,i)=>item(q,node.id,i));
   }
   function tasks(subject,unit){
-    if(!['math','physics'].includes(subject)||!unit.startsWith(subject+'-'))return [];
+    if(!['math','physics','english'].includes(subject)||!unit.startsWith(subject+'-'))return [];
     const native=trialBank()?.bank(unit)||(subject==='math'&&sourceBank()?.bank(unit));if(native)return native.questions.filter(q=>q.type==='solution').map(q=>({id:q.id,title:C.knowledgeNodes[q.topic],prompt:q.prompt,nodes:[q.topic],nodeId:q.topic,question:q,reference:'参考答案：'+q.answer+'\n解析：'+q.explanation}));
+    if(subject==='english')return [];
     return [...Object.keys(C.knowledgeUnits[unit]||{}).flatMap(id=>(bank(subject)?.[id]||[]).map((q,i)=>item(q,id,i+3)).filter(q=>q.type==='solution').map(q=>({id:q.id,title:labels[q.level]+' · '+C.knowledgeNodes[id],prompt:q.prompt,nodes:[id],nodeId:id,question:q}))),...(subject==='math'?week13()?.tasks(unit)||[]:[])];
   }
   function link(q,subject,unit,key){

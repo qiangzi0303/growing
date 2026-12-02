@@ -1,3 +1,5 @@
+import { validateQuoteContent } from './daily-quote-rich-text.js';
+
 // Daily reading is managed by the backend; only successful responses are cached.
 export const quoteCacheKey = 'growing-daily-quotes-cache-v1';
 
@@ -7,7 +9,7 @@ export function validateQuoteData(value) {
   const quotes = value.quotes.map(q => {
     if (!q || typeof q.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(q.id) || ids.has(q.id) || typeof q.text !== 'string' || !q.text.trim() || q.text.length > 8000) throw Error('每日一句内容格式无效');
     ids.add(q.id);
-    return { id: q.id, text: q.text };
+    return { id: q.id, text: q.text, ...(q.content === undefined ? {} : { content: validateQuoteContent(q.content) }) };
   });
   return { revision: value.revision, quotes };
 }

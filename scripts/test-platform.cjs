@@ -1,4 +1,12 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),S=require('../platform-web/sync-core.js');
+test('English source practice syncs edits and restores on another device without widening keys',()=>{
+ const key='growing-english-source-lessons-v1',value=JSON.stringify({version:1,sourcePractice:{'english-8a-07':{scopes:{all:{answers:{q:'but'}}}}}});
+ assert.equal(S.allowed(key),true);
+ assert.equal(S.plan({[key]:value},{},{[key]:{value:null,revision:0}})[0].type,'push');
+ assert.equal(S.plan({},{[key]:{value,revision:1}},{})[0].server.value,value);
+ assert.equal(S.plan({[key]:value},{[key]:{value:'{}',revision:2}},{[key]:{value:null,revision:0}})[0].type,'pull');
+ for(const invalid of [key+':english-8a-01',key+'-other','growing-english-source-lessons-v2'])assert.equal(S.allowed(invalid),false);
+});
 test('completed diagnosis evidence adopts cloud updates and preserves deletion revisions',()=>{
   for(const id of ['math-8a-01','math-8b-10','math-8b-11','physics-8a-05']){
     const k='growing-diagnosis-v1:'+id;

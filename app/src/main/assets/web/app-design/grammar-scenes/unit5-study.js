@@ -37,16 +37,21 @@
   const section=(title,text,kind)=>{const el=document.createElement('section'),heading=document.createElement('h3'),body=document.createElement('p');el.className='question-help-'+kind;heading.textContent=title;body.textContent=text;el.append(heading,body);helpDialog.append(el);return body;};
   const knowledge=[...new Set(questions.flatMap(q=>q.knowledgePoints||[]).map(value=>typeof value==='string'?value:value.title).filter(Boolean))];
   section('考核知识点',knowledge?.length?knowledge.join('、'):p.title||'未提供考核知识点','knowledge');
+  const mistakes=questions.filter(q=>!answerCorrect(q,record().answers[q.id]));
+  if(mistakes.length)section('错误次数',mistakes.map(q=>prefix(q)+'已做错 '+wrongCount(q)+' 次').join('\n'),'wrong-count');
+  if(!mistakes.some(q=>wrongCount(q)<3)){
   section('答案',questions.map(q=>prefix(q)+(q.type==='fill'?q.answers.map((forms,i)=>(q.answers.length>1?(i+1)+'. ':'')+forms.join(' / ')).join('；'):Number.isInteger(q.answer)?String.fromCharCode(65+q.answer)+'. '+q.options[q.answer]:q.answer??'未提供答案')).join('\n'),'answer');
   section('解析',questions.map(q=>prefix(q)+(q.explanation||q.explain||'未提供解析')).join('\n'),'explanation');
   const source=q.source,label=typeof source==='string'?source:[source?.title,source?.year,source?.page!=null?'第 '+source.page+' 页':'',questions.length>1?'第 '+questions.map(q=>q.blankNumber).join('、')+' 题':source?.questionNumber!=null?'第 '+source.questionNumber+' 题':''].filter(Boolean).join(' · ');
   const origin=section('题目来源',label||'未提供题目来源','source');
   if(source?.note){const note=document.createElement('p');note.textContent=source.note;origin.parentNode.append(note);}
   try{const url=new URL(source?.url);if(['http:','https:'].includes(url.protocol)){const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=origin.textContent;origin.replaceChildren(link);}}catch{}
+  }
   positionHelp();helpDialog.showModal();watchHelpViewport();positionHelp();helpDialog.scrollTop=0;helpTrigger.setAttribute('aria-expanded','true');close.focus({preventScroll:true});
  }
  const clone=x=>JSON.parse(JSON.stringify(x)),key=()=>lesson+':'+point().id,point=()=>P.groups[lesson][pointIndex],step=()=>L[lesson].steps[pointIndex],record=()=>cache[key()];
  const answerCorrect=(q,a)=>P.correct?P.correct(q,a):a?.choice===q.answer;
+ const wrongCount=q=>{const count=record().wrongCounts?.[q.id],a=record().answers[q.id];return Number.isSafeInteger(count)&&count>=0?count:a?.checked&&!answerCorrect(q,a)||a?.lastCorrect===false?1:0;};
  function questionGroups(questions){
   const groups=[],passages=new Map();
   for(const q of questions){
@@ -181,7 +186,7 @@
  $('question-list').addEventListener('submit',e=>{
   e.preventDefault();if(pending||blocked||!ready)return;const questions=eventQuestions(e),remaining=questions.filter(q=>!record().answers[q.id]?.checked);if(!remaining.length)return;
   if(remaining.some(q=>{const a=record().answers[q.id];return !a||q.type==='fill'&&(a.texts.length!==q.answers.length||a.texts.some(t=>!t.trim()));})){e.target.querySelector('.question-feedback').textContent=questions[0].type==='fill'?'请填写所有空格后再检查。':'请先选择答案。';return;}
-  record().index=point().questions.indexOf(remaining[0]);for(const q of remaining)record().answers[q.id].checked=true;save();renderQuestion();
+  record().index=point().questions.indexOf(remaining[0]);for(const q of remaining){const a=record().answers[q.id],count=wrongCount(q);record().wrongCounts={...record().wrongCounts,[q.id]:count+(answerCorrect(q,a)?0:1)};a.checked=true;}save();renderQuestion();
  });
  $('question-list').addEventListener('click',e=>{
   if(pending||blocked||!ready||e.target.dataset.action!=='retry-question')return;const questions=eventQuestions(e).filter(q=>record().answers[q.id]?.checked);if(!questions.length)return;

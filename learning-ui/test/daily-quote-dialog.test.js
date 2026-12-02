@@ -53,5 +53,21 @@ test('reading acknowledgement survives remount, isolates students and tolerates 
   app.switchTo(store());await tick();
   resolveOld({ok:true,json:async()=>({revision:9,quotes:[{id:'stale',text:'上个账号的迟到响应'}]})});await tick();
   assert.equal(root.querySelector('.daily-quote-text').textContent,'当前账号读取的内容');
+  root.querySelector('.daily-quote-confirm').click();await tick();
+  const content={type:'doc',content:[{type:'heading',attrs:{level:2},content:[{type:'text',text:'每日进步'}]},{type:'paragraph',content:[{type:'text',text:'<img src=x onerror=alert(1)>',marks:[{type:'bold'},{type:'underline'}]}]},{type:'orderedList',attrs:{start:3},content:[{type:'listItem',content:[{type:'paragraph',content:[{type:'text',text:'先思考',marks:[{type:'italic'}]}]}]}]},{type:'blockquote',content:[{type:'paragraph',content:[{type:'text',text:'再练习'}]}]}]};
+  const richStorage=store();
+  w.fetch=async()=>({ok:true,json:async()=>({revision:5,quotes:[{id:'rich',text:'每日进步\n<img src=x onerror=alert(1)>\n先思考\n再练习',content}]})});
+  app.switchTo(richStorage);await tick();
+  assert.equal(root.querySelector('.daily-quote-text h2').textContent,'每日进步');
+  assert.equal(root.querySelector('.daily-quote-text u strong').textContent,'<img src=x onerror=alert(1)>');
+  assert.equal(root.querySelector('.daily-quote-text img'),null,'HTML-like text stays text');
+  assert.equal(root.querySelector('.daily-quote-text ol').getAttribute('start'),'3');
+  assert.equal(root.querySelector('.daily-quote-text li em').textContent,'先思考');
+  assert.equal(root.querySelector('.daily-quote-text blockquote').textContent,'再练习');
+  root.querySelector('.daily-quote-confirm').click();await tick();
+  w.fetch=async()=>{throw Error('offline');};app.destroy();app=w.QuoteTest.mount(root,richStorage);await tick();
+  root.querySelector('.daily-quote-reopen').click();await tick();
+  assert.equal(root.querySelector('.daily-quote-text h2').textContent,'每日进步','offline cache preserves rich formatting');
+  assert.match(root.textContent,/当前离线/);
  }finally{app?.destroy();w.close();}
 });

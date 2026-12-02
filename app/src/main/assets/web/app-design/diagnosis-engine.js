@@ -34,10 +34,16 @@
     if(!Number.isInteger(limit)||limit<1||limit>32)throw Error('题量上限无效');
     return {version:g.data.version,targets:targets.slice(),limit,answers:[],closed:false};
   }
-  function createAssessment(g,targets){
+  function wrongCounts(g,s){
+    if(s?.wrongCounts&&typeof s.wrongCounts==='object'&&!Array.isArray(s.wrongCounts))return Object.fromEntries(Object.entries(s.wrongCounts).filter(([,n])=>Number.isSafeInteger(n)&&n>=0));
+    const counts={},questions=new Map(g.data.questions.map(q=>[q.id,q]));
+    for(const a of s?.answers||[]){const q=questions.get(a.qid);if(q&&Number.isInteger(a.choice)&&a.choice!==q.answer)counts[q.id]=(counts[q.id]||0)+1;}
+    return counts;
+  }
+  function createAssessment(g,targets,previous){
     targets=targets.filter(id=>g.bank.get(id)?.length);
     if(!targets.length)throw Error('当前知识点暂无已核验的选择题，请先完成课堂练习。');
-    return {...create(g,targets,targets.reduce((n,id)=>n+g.bank.get(id).length,0)),protocol:'complete-assessment-v1'};
+    return {...create(g,targets,targets.reduce((n,id)=>n+g.bank.get(id).length,0)),protocol:'complete-assessment-v1',...(previous?{wrongCounts:wrongCounts(g,previous)}:{})};
   }
   function inspect(g,s){
     if(!s||s.version!==g.data.version)throw Error('诊断版本不匹配');
@@ -96,7 +102,10 @@
   function answer(g,s,qid,choice){
     const state=inspect(g,s);
     if(!state.next||state.next.question.id!==qid)throw Error('题目已变化，请重新读取');
-    const updated={...s,answers:[...s.answers,{qid,choice}]};inspect(g,updated);return updated;
+    const counts=wrongCounts(g,s);
+    const updated={...s,answers:[...s.answers,{qid,choice}],wrongCounts:counts};inspect(g,updated);
+    if(choice!==null&&choice!==state.next.question.answer)counts[qid]=(counts[qid]||0)+1;
+    return updated;
   }
   function undo(g,s){const result={...s,closed:false,answers:s.answers.slice(0,-1)};inspect(g,result);return result;}
   function restore(g,text){const value=JSON.parse(text);inspect(g,value);return value;}
@@ -106,5 +115,5 @@
     if(result.canContinue||s.answers.length!==s.limit)return null;
     return Object.fromEntries(s.targets.filter(id=>g.bank.get(id).length).map(id=>[id,result.attempts[id].filter(a=>a.correct).length/g.bank.get(id).length]));
   }
-  return {graph,create,createAssessment,inspect,answer,undo,restore,assessmentCredit};
+  return {graph,create,createAssessment,inspect,answer,undo,restore,assessmentCredit,wrongCounts};
 });

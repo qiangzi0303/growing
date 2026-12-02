@@ -29,7 +29,7 @@
   const progressNotice=()=>progressMessage?`<p role="status">${esc(progressMessage)} ${button('重试保存','save-progress')}</p>`:'';
   function saveProgress(){
     try{
-      let saved=readProgress();for(const item of pending)saved=P.complete(saved,item.sentence,item.result,item.at);
+      let saved=readProgress();for(const item of pending)saved=item.kind==='wrong'?P.wrong(saved,item.taskId):P.complete(saved,item.sentence,item.result,item.at);
       progressStorage.setItem(progressKey,JSON.stringify(saved));pending=[];progressMessage='';
       if(embedded)window.parent.dispatchEvent(new window.parent.CustomEvent('english:sentence-saved'));
     }catch(error){progressMessage='句子完成记录暂未保存：'+error.message+'。请保持页面打开，恢复存储后重试。';}
@@ -49,16 +49,18 @@
   const emptyRecord=()=>({wrong:0,hints:0,revealed:false});
   const touchTyping=window.matchMedia('(pointer: coarse)').matches;
   let round=D.createRound(selectedSentences),phase='preview',words=[],wordIndex=0,draft='',record,task;
-  let phaseDone=false,showResults=false,answerOpen=false,composing=false,credited=false;
+  let phaseDone=false,showResults=false,answerOpen=false,composing=false,credited=false,submittedDraft=null,helpDialog=null;
   let message='',audioStatus='',speechToken=0,combo=0,bestCombo=0,score=0,rating='';
   const current=()=>round.sentences[round.index];
+  const taskId=()=>current().id+':'+phase+(phase==='word'?':'+wordIndex:'');
+  const wrongCount=()=>{try{return readProgress().wrongCounts?.[taskId()]||0;}catch{return 0;}};
   const expected=()=>phase==='word'?words[wordIndex].en:current().en;
   const focusAction=action=>root.querySelector(`[data-action="${action}"]`)?.focus({preventScroll:true});
   function stopSpeech(){speechToken++;if('speechSynthesis' in window)speechSynthesis.cancel();}
-  cleanup=()=>{if(pending.length){saveProgress();if(pending.length){render();return false;}}stopSpeech();lifetime.abort();return true;};
+  cleanup=()=>{if(pending.length){saveProgress();if(pending.length){render();return false;}}helpDialog?.close();stopSpeech();lifetime.abort();return true;};
   listen(window,'sentence:pause',stopSpeech);
   function resetTask(){
-    stopSpeech();draft='';task=emptyRecord();phaseDone=false;answerOpen=false;composing=false;credited=false;message='';audioStatus='';rating='';
+    helpDialog?.close();stopSpeech();draft='';task=emptyRecord();phaseDone=false;answerOpen=false;composing=false;credited=false;submittedDraft=null;message='';audioStatus='';rating='';
   }
   function resetSentence(){record=emptyRecord();words=D.wordPrompts(current());wordIndex=0;phase='preview';resetTask();}
   function header(){
@@ -101,16 +103,16 @@
       document.getElementById('answer-view').innerHTML=preview||solved?grammarMarkup(!preview&&phase==='word'):'';
       document.getElementById('exercise-title').textContent=phase==='word'?words[wordIndex].gloss:current().zh;
       document.getElementById('exercise-title').dataset.pomodoroSentence=current().id;
-      root.querySelector('.guide-hint').innerHTML=!preview&&!solved&&round.index===0&&wordIndex===0&&phase==='word'?`在键盘上输入 <strong lang="en">${esc(expected())}</strong>`:'';
+      root.querySelector('.guide-hint').innerHTML=!preview&&!solved&&!wrongCount()&&round.index===0&&wordIndex===0&&phase==='word'?`在键盘上输入 <strong lang="en">${esc(expected())}</strong>`:'';
       const input=document.getElementById('typing-answer');
       input.value=draft;input.readOnly=solved&&!touchTyping;input.className='typing-input '+(preview?'empty':D.typingState(expected(),draft));
       input.setAttribute('aria-label',phase==='sentence'?'输入完整的英文句子':'输入对应的英文单词');
       if(message&&!solved)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');
       root.querySelector('.typing-mirror').innerHTML=preview?'':mirrorMarkup();
-      root.querySelector('.revealed-answer').textContent=answerOpen&&!solved?expected():'';
+      root.querySelector('.revealed-answer').textContent='';
       root.querySelector('.feedback').textContent=message;
       root.querySelector('.rating').textContent=solved?rating:'';
-      root.querySelector('.support-actions').innerHTML=preview?'':button('播放发音','speak')+(solved?button('下一题','next')+button('重答','redo'):button('提交','submit')+button(answerOpen?'隐藏答案':'显示答案','reveal',`aria-expanded="${answerOpen}"`));
+      root.querySelector('.support-actions').innerHTML=preview?'':button('播放发音','speak')+(solved?button('下一题','next')+button('重答','redo'):button('提交','submit')+button('?','reveal','aria-label="查看题目详情" aria-haspopup="dialog"'));
       root.querySelector('.audio-status').textContent=audioStatus;
     }
     window.dispatchEvent(new Event('english-sentence-rendered'));
@@ -126,11 +128,13 @@
     if(D.next(round)){resetSentence();render();}else{stopSpeech();showResults=true;render('result-title');}
   }
   function submit(){
-    if(phaseDone||showResults||phase==='preview'||composing)return;
+    if(phaseDone||showResults||phase==='preview'||composing||pending.length)return;
     if(!draft.trim()){message='先输入英文';render('typing-answer');return;}
     if(D.typingState(expected(),draft)!=='correct'){
+      if(submittedDraft===draft.trim())return;submittedDraft=draft.trim();
       if(!credited){record.wrong++;task.wrong++;combo=0;}
-      message=phase==='sentence'?D.feedback(current(),draft):'拼写还不正确，请修改后再次提交。';render('typing-answer');return;
+      pending.push({kind:'wrong',taskId:taskId()});saveProgress();
+      message='答错，请修改后再次提交。';render('typing-answer');return;
     }
     phaseDone=true;const independent=!task.wrong&&!task.revealed;
     if(!credited){score+=task.revealed?0:task.wrong?300:1000;combo=independent?combo+1:0;bestCombo=Math.max(bestCombo,combo);credited=true;}
@@ -139,14 +143,20 @@
     render(touchTyping?'typing-answer':undefined);if(!touchTyping)focusAction('next');
   }
   function reveal(){
-    if(phaseDone)return;answerOpen=!answerOpen;
-    if(answerOpen&&!credited){record.revealed=true;task.revealed=true;combo=0;}
-    render('typing-answer');
+    if(phaseDone||pending.length)return;
+    const count=wrongCount(),trigger=root.querySelector('[data-action=reveal]');
+    helpDialog?.close();helpDialog=document.createElement('dialog');helpDialog.className='sentence-question-help';helpDialog.setAttribute('aria-label','题目详情');
+    const title=document.createElement('h2'),close=document.createElement('button');title.textContent='题目详情';close.textContent='×';close.setAttribute('aria-label','关闭题目详情');close.addEventListener('click',()=>helpDialog.close());helpDialog.append(title,close);
+    const section=(label,text)=>{const area=document.createElement('section'),heading=document.createElement('h3'),body=document.createElement('p');heading.textContent=label;body.textContent=text;area.append(heading,body);helpDialog.append(area);};
+    section('考核知识点',practice.topic.title+(phase==='word'?' · '+words[wordIndex].pos+' · '+words[wordIndex].gloss:''));section('错误次数','已做错 '+count+' 次');
+    if(count>=3){section('答案',expected());section('解析',current().explanation);if(!credited){record.revealed=true;task.revealed=true;combo=0;}}
+    const dialog=helpDialog;dialog.addEventListener('close',()=>{dialog.remove();if(helpDialog===dialog)helpDialog=null;trigger?.focus({preventScroll:true});});document.body.append(dialog);dialog.showModal();close.focus({preventScroll:true});
   }
   function redo(){
     if(!phaseDone)return;stopSpeech();phaseDone=false;draft='';answerOpen=false;message='';rating='';audioStatus='';render('typing-answer');
   }
   function speak(){
+    if(wrongCount()>0&&wrongCount()<3){reveal();return;}
     const voice=window.speechSynthesis?.getVoices().find(v=>/^en[-_]/i.test(v.lang));
     if(!voice||!('SpeechSynthesisUtterance' in window)){audioStatus='当前设备没有可用的英语朗读声音。';render();return;}
     stopSpeech();const token=speechToken,utterance=new SpeechSynthesisUtterance(expected());
@@ -170,6 +180,7 @@
   listen(root,'compositionstart',event=>{if(event.target.id==='typing-answer')composing=true;});
   listen(root,'compositionend',event=>{if(event.target.id==='typing-answer'){composing=false;if(phaseDone){event.target.value=draft;return;}draft=event.target.value;updateTyping();}});
   function updateTyping(){
+    if(submittedDraft!==draft.trim())submittedDraft=null;
     const input=document.getElementById('typing-answer');if(!input)return;
     input.className='typing-input '+D.typingState(expected(),draft);input.removeAttribute('aria-invalid');
     root.querySelector('.typing-mirror').innerHTML=mirrorMarkup();root.querySelector('.feedback').textContent='';message='';

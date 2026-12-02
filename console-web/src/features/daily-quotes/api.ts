@@ -1,6 +1,7 @@
 import { api } from '@/service/request';
+import type { JSONContent } from '@tiptap/vue-3';
 
-export interface DailyQuote { id: string; text: string; enabled: boolean }
+export interface DailyQuote { id: string; text: string; enabled: boolean; content?: JSONContent }
 export interface DailyQuoteConfig { revision: number; quotes: DailyQuote[] }
 
 export function loadDailyQuotes(signal?: AbortSignal) {

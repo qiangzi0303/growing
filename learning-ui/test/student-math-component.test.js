@@ -7,7 +7,7 @@ import vue from '@vitejs/plugin-vue';
 import {JSDOM} from 'jsdom';
 test('compiled mathematics and physics classrooms preserve shared practice feedback, details and controller events',async()=>{
  const component=fileURLToPath(new URL('../src/StudentMathCourse.vue',import.meta.url));
- const result=await build({configFile:false,logLevel:'silent',plugins:[vue(),{name:'math-class-test-entry',enforce:'pre',resolveId:id=>id.endsWith('math-class-test-entry')?'\0math-class-test-entry':null,load:id=>id==='\0math-class-test-entry'?`import {createApp} from 'vue';import Component from ${JSON.stringify(component)};export function mount(el,controller){return createApp(Component,{controller});}`:null}],build:{write:false,lib:{entry:'math-class-test-entry',name:'MathClassTest',formats:['iife']},minify:false},define:{'process.env.NODE_ENV':JSON.stringify('production')}});
+ const result=await build({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,logLevel:'silent',plugins:[vue(),{name:'math-class-test-entry',enforce:'pre',resolveId:id=>id.endsWith('math-class-test-entry')?'\0math-class-test-entry':null,load:id=>id==='\0math-class-test-entry'?`import {createApp} from 'vue';import Component from ${JSON.stringify(component)};export function mount(el,controller){return createApp(Component,{controller});}`:null}],build:{write:false,lib:{entry:'math-class-test-entry',name:'MathClassTest',formats:['iife']},minify:false},define:{'process.env.NODE_ENV':JSON.stringify('production')}});
  const code=(Array.isArray(result)?result:[result]).flatMap(item=>item.output).find(item=>item.type==='chunk').code;
  const dom=new JSDOM('<div id="root"></div>',{runScripts:'dangerously',pretendToBeVisual:true,url:'https://example.test'}),w=dom.window;w.matchMedia=()=>({matches:false,addListener(){},removeListener(){}});w.eval(code);
  w.URL.createObjectURL=()=> 'blob:test-photo';w.URL.revokeObjectURL=()=>{};
@@ -34,6 +34,8 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
  state.busy=true;listener({...state});await new Promise(r=>setTimeout(r,30));assert.equal(gradeButton.disabled,true);assert.match(gradeButton.textContent,/正在评分/);
  state.busy=false;state.message='本次有效评分已保存。';state.record.attempts=[{score:9,feedback:'概念准确',criticalErrors:[],gaps:[],answer:draft}];listener({...state});await new Promise(r=>setTimeout(r,30));assert.match(w.document.querySelector('.course-panel').textContent,/最近评分 9 \/ 10/);assert.match(w.document.querySelector('.recall-status').textContent,/已保存/);
  actions.tab('practice');await new Promise(r=>setTimeout(r,30));assert.equal(w.document.querySelectorAll('input[type=file]').length,1);assert.equal(w.document.querySelectorAll('[role=radio]').length,4);assert.equal(w.document.querySelectorAll('[aria-checked=true]').length,0);assert.doesNotMatch(w.document.body.textContent,/基础题|难题|手写作答|重新批改/);w.document.querySelectorAll('[role=radio]')[2].click();await new Promise(r=>setTimeout(r,30));assert.deepEqual(choice,{id:'q0',value:2});assert.equal(w.document.querySelectorAll('[role=radio]')[2].getAttribute('aria-checked'),'true');
+ w.document.querySelectorAll('[role=radio]')[2].click();await new Promise(r=>setTimeout(r,30));assert.deepEqual(choice,{id:'q0',value:null});assert.equal(w.document.querySelectorAll('[role=radio][aria-checked=true]').length,0);
+ w.document.querySelectorAll('[role=radio]')[2].click();await new Promise(r=>setTimeout(r,30));assert.deepEqual(choice,{id:'q0',value:2});
  const submit=[...w.document.querySelectorAll('button')].find(el=>el.textContent.includes('统一提交答案'));assert.equal(submit.disabled,true);state.practice.completed=1;listener({...state});await new Promise(r=>setTimeout(r,30));assert.equal(submit.disabled,false);submit.click();assert.equal(submissions,1);
  const input=w.document.querySelector('input[type=file]');const file=new w.File(['photo'],'answer.png',{type:'image/png'});Object.defineProperty(input,'files',{value:[file]});input.dispatchEvent(new w.Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,30));assert.equal(upload.id,'q1');assert.equal(upload.file,file);
  assert.equal(w.document.querySelector('.application-round>h2'),null,'math has no duplicate practice title');
@@ -45,7 +47,9 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
  assert.equal(w.document.querySelector('[data-question-id=q0]>.practice-feedback-mark'),null);
  assert.equal(w.document.querySelectorAll('.math-submit-summary>p').length,2);
  w.document.querySelector('.question-help-trigger').click();await new Promise(r=>setTimeout(r,30));
- assert.deepEqual([...w.document.querySelectorAll('.question-help-dialog>section h3')].map(e=>e.textContent),['考核知识点','答案','解析','题目来源']);
+ assert.deepEqual([...w.document.querySelectorAll('.question-help-dialog>section h3')].map(e=>e.textContent),['考核知识点'],'math answers require two actual mistakes even when the latest attempt is correct');
+ state.practice.result.items[0].needsReview=true;listener({...state});await new Promise(r=>setTimeout(r,30));
+ assert.equal(w.document.querySelector('.question-help-trigger'),null,'pending review is not an incorrect attempt');
  state.practice.result=null;listener({...state});await new Promise(r=>setTimeout(r,30));
  assert.equal(w.document.querySelector('.question-help-trigger'),null,'edited drafts hide answer help');assert.equal(w.document.querySelector('[aria-label="题目详情"]'),null);
  state.questions[1].history=[{score:60,feedback:'需补充对应边相等的依据',corrections:[{location:'第二步',issue:'缺少条件',correction:'写出对应边相等'}]}];listener({...state});await new Promise(r=>setTimeout(r,30));
@@ -67,7 +71,7 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
   assert.equal(w.document.querySelector('.application-round>h2'),null,chapterId+' has no duplicate practice heading');
   assert.equal(w.document.querySelector('.question-help-trigger'),null,chapterId+' must not reveal answers before submission');
   state.practice.result={score:6,saved:true,items:[{id:'q0',type:'choice',passed:false,choice:2},{id:'q1',type:'solution',unanswered:true,passed:false}]};
-  state.practice.feedback={q0:{passed:false}};listener({...state});await new Promise(r=>setTimeout(r,20));
+  state.questions[0].wrongCount=1;state.practice.feedback={q0:{passed:false}};listener({...state});await new Promise(r=>setTimeout(r,20));
   assert.equal(w.document.querySelectorAll('.question-help-trigger').length,1,chapterId+' must only expose submitted question details');
   assert.match(w.document.querySelector('[aria-checked=true] .inline-feedback-mark').textContent,/答错/);
   assert.equal(w.document.querySelector('[data-question-id=q0]>.practice-feedback-mark'),null);
@@ -75,7 +79,10 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
   assert.equal(w.document.querySelectorAll('.math-submit-summary>p').length,2);
   assert.ok(w.document.querySelector('.math-submit-summary .score-low'));
   w.document.querySelector('.question-help-trigger').click();await new Promise(r=>setTimeout(r,20));
-  assert.equal(viewed.at(-1),'q0','physics must persist assisted-answer intent through the controller');
+  assert.equal(viewed.at(-1),'q0','the controller decides whether the opened detail needs an assistance marker');
+  assert.deepEqual([...w.document.querySelectorAll('.question-help-dialog>section h3')].map(e=>e.textContent),['考核知识点']);
+  assert.match(w.document.querySelector('.question-help-dialog').textContent,/做错\s*1\s*次/);
+  state.questions[0].wrongCount=3;listener({...state});await new Promise(r=>setTimeout(r,20));
   assert.deepEqual([...w.document.querySelectorAll('.question-help-dialog>section h3')].map(e=>e.textContent),['考核知识点','答案','解析','题目来源']);
   state.practice.busy=true;listener({...state});await new Promise(r=>setTimeout(r,20));
   assert.equal(w.document.querySelector('.question-help-trigger'),null,'submitting must hide details');

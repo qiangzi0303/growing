@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="270" viewBox="0 0 460 270" role="img" aria-label="最短路径构图：连接异侧两点，与横轴交于P">
+<rect width="460" height="270" fill="white"/>
+<g stroke="#8893a3" stroke-width="1.5"><path d="M25,125H430 M55,20V240"/><path d="M55,69H391V209" stroke-dasharray="5 4" fill="none"/></g>
+<path d="M55,69L391,209" stroke="#2563eb" stroke-width="3"/>
+<g fill="#172b4d" font-family="Arial,sans-serif" font-size="15"><text x="63" y="60">U(0,2)</text><text x="336" y="232">V(12,-3)</text><text x="198.4" y="116">P(24/5,0)</text><text x="35" y="145">O</text><text x="420" y="147">x</text><text x="223.0" y="60">12</text><text x="399" y="139.0">5</text></g>
+<g fill="#2563eb"><circle cx="55" cy="69" r="4"/><circle cx="391" cy="209" r="4"/><circle cx="189.4" cy="125" r="4"/></g></svg>

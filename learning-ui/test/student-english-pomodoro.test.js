@@ -22,12 +22,12 @@ const targets=[{id:'t1',eventId:'word:w1',title:'friendship',kind:'word',newWord
 const plan={rounds:[{id:'p1',title:'单词',targets},{id:'p2',title:'语法',targets:[{id:'t3',eventId:'grammar:g1',title:'Grammar',kind:'grammar'}]}]};
 const pick=(s,selector)=>s.w.document.querySelector(selector);
 
-test('only the next tomato is visible with a concrete summary and no future targets',async()=>{
+test('compact current tomato opens its complete goals without exposing future targets',async()=>{
  const s=await setup([],{plan,nextPlanId:'p1'});try{
   assert.equal(s.w.document.querySelectorAll('.ep-current-card').length,1);
-  const card=pick(s,'.ep-current-card');assert.match(card.textContent,/第 1 个番茄/);assert.match(card.textContent,/掌握 1 个新词/);assert.match(card.textContent,/复习 1 个词/);assert.match(card.textContent,/0 \/ 2 项目标完成/);
+  const card=pick(s,'.ep-current-card');assert.match(card.textContent,/第 1 个番茄/);assert.match(card.textContent,/25:00/);assert.match(card.getAttribute('aria-label'),/0 \/ 2 项目标完成/);
   assert.equal(pick(s,'[data-round="p2"]'),null);assert.doesNotMatch(s.w.document.body.textContent,/Grammar/);assert.equal(pick(s,'[data-action="history"]'),null);
-  card.click();await s.flush();assert.match(pick(s,'dialog h2').textContent,/第 1 个番茄/);assert.doesNotMatch(pick(s,'dialog h2').textContent,/\//);assert.equal(s.calls.length,0);
+  card.click();await s.flush();assert.match(pick(s,'dialog h2').textContent,/第 1 个番茄/);assert.doesNotMatch(pick(s,'dialog h2').textContent,/\//);assert.equal(s.calls.length,0);assert.match(pick(s,'.ep-goal-summary').textContent,/掌握 1 个新词/);assert.match(pick(s,'.ep-goal-summary').textContent,/复习 1 个词/);
   pick(s,'dialog [data-target="t1"]').click();await s.flush();assert.deepEqual(s.calls.at(-1),['open','t1',false,'p1']);
   card.click();await s.flush();pick(s,'[data-action="begin-round"]').click();await s.flush();assert.deepEqual(s.calls.at(-1),['pomodoroStart','p1']);assert.equal(pick(s,'dialog[open]'),null);
  }finally{s.close();}
@@ -38,7 +38,7 @@ test('active and resting tomatoes hide later rounds until completion',async()=>{
   assert.equal(s.w.document.querySelectorAll('.ep-token').length,1);assert.equal(pick(s,'[data-round="p2"]'),null);assert.equal(pick(s,'.ep-current-clock').textContent,'12:25');assert.equal(pick(s,'[data-action="start"]'),null);
   s.state.rounds[0].phase='break';s.state.rounds[0].restMs=300000;await s.flush();assert.equal(pick(s,'.ep-current-clock').textContent,'05:00');assert.equal(pick(s,'[data-action="start"]'),null);
   s.state.rounds[0].restMs=59000;await s.flush();assert.equal(pick(s,'.ep-current-clock').textContent,'00:59');
-  s.state.rounds[0].phase='finished';await s.flush();assert.equal(s.w.document.querySelectorAll('.ep-token').length,1);assert.equal(pick(s,'.ep-current-card').dataset.round,'p2');assert.match(pick(s,'.ep-current-summary').textContent,/语法 1 项/);
+  s.state.rounds[0].phase='finished';await s.flush();assert.equal(s.w.document.querySelectorAll('.ep-token').length,1);assert.equal(pick(s,'.ep-current-card').dataset.round,'p2');assert.match(pick(s,'.ep-current-card').getAttribute('aria-label'),/语法 1 项/);
   s.state.rounds.push(round({id:'r2',index:1,planId:'p2',phase:'finished'}));s.state.nextPlanId=null;await s.flush();assert.equal(pick(s,'.ep-current-card'),null);assert.match(pick(s,'.ep-plan-done').textContent,/已全部完成/);assert.ok(pick(s,'[data-action="history"]'));
  }finally{s.close();}
 });
@@ -46,7 +46,7 @@ test('active and resting tomatoes hide later rounds until completion',async()=>{
 test('unfinished work continues before the next tomato and preserves the earlier attempt',async()=>{
  const first=round({planId:'p1',phase:'finished',endReason:'manual',targets,items:[{id:'word:w1',newWord:true,title:'friendship',detail:'此前已完成'}]});
  const s=await setup([first],{plan,nextPlanId:'p2',continuationRoundId:'r1'});try{
-  assert.equal(pick(s,'.ep-current-card').dataset.round,'r1');assert.match(pick(s,'.ep-current-card').textContent,/未完成目标待继续/);assert.match(pick(s,'.ep-current-progress').textContent,/1 \/ 2/);assert.equal(pick(s,'[data-round="p2"]'),null);
+  assert.equal(pick(s,'.ep-current-card').dataset.round,'r1');assert.match(pick(s,'.ep-current-card').textContent,/待继续/);assert.match(pick(s,'.ep-current-card').getAttribute('aria-label'),/未完成目标待继续.*1 \/ 2/);assert.equal(pick(s,'[data-round="p2"]'),null);
   pick(s,'.ep-current-card').click();await s.flush();assert.ok(pick(s,'[data-action="continue-round"]'));assert.equal(pick(s,'dialog button[data-target]'),null);
   s.actions.pomodoroContinue=id=>{s.calls.push(['pomodoroContinue',id]);s.state.rounds.push(round({id:'r2',index:1,planId:'p1',retryOf:id,targets:[targets[1]],elapsedMs:0}));s.state.continuationRoundId=null;return true;};
   pick(s,'[data-action="continue-round"]').click();await s.flush();assert.deepEqual(s.calls.at(-1),['pomodoroContinue','r1']);assert.equal(s.state.rounds[0].items[0].detail,'此前已完成');assert.equal(pick(s,'.ep-current-card').dataset.round,'r2');assert.equal(pick(s,'.ep-clock strong').textContent,'25:00');assert.ok(pick(s,'[data-action="pause"]'));
@@ -78,7 +78,7 @@ test('legacy records and relearning remain accessible without listing old tomato
 test('targets retain expansion across ticks, require saved events and close before navigation',async()=>{
  const s=await setup([round({planId:'p1',targets,items:[{id:'record1',eventId:'word:w1',title:'friendship'}]})],{plan,nextPlanId:'p2'});try{
   pick(s,'.ep-current-card').click();await s.flush();assert.doesNotMatch(pick(s,'[data-target="t1"]').textContent,/已完成/);
-  s.state.rounds[0].items[0].newWord=true;await s.flush();const detail=pick(s,'.ep-targets details');detail.open=false;s.state.rounds[0].elapsedMs+=1000;await s.flush();assert.equal(detail.open,false);assert.match(pick(s,'[data-target="t1"]').textContent,/已完成/);assert.match(pick(s,'.ep-current-progress').textContent,/1 \/ 2/);
+  s.state.rounds[0].items[0].newWord=true;await s.flush();const detail=pick(s,'.ep-targets details');detail.open=false;s.state.rounds[0].elapsedMs+=1000;await s.flush();assert.equal(detail.open,false);assert.match(pick(s,'[data-target="t1"]').textContent,/已完成/);assert.match(pick(s,'.ep-goal strong').textContent,/1 \/ 2/);
   pick(s,'dialog [data-target="t2"]').click();await s.flush();assert.deepEqual(s.calls.at(-1),['open','t2',false,'p1']);
   s.state.rounds[0].phase='break';await s.flush();pick(s,'.ep-current-card').click();await s.flush();assert.equal(pick(s,'.ep-targets button[data-target]'),null);
  }finally{s.close();}
@@ -109,7 +109,7 @@ test('manual end keeps its report open and does not call incomplete targets comp
  const s=await setup([round({planId:'p1',targets})],{plan,nextPlanId:'p2'});try{
   pick(s,'.ep-current-card').click();await s.flush();pick(s,'[data-action="end-round"]').click();await s.flush();assert.deepEqual(s.calls.at(-1),['pomodoroEnd','r1']);
   Object.assign(s.state.rounds[0],{phase:'finished',endReason:'manual'});s.state.continuationRoundId='r1';await s.flush();assert.ok(pick(s,'dialog[open]'));assert.ok(pick(s,'[data-action="continue-round"]'));assert.equal(pick(s,'[data-action="end-round"]'),null);assert.equal(pick(s,'dialog button[data-target]'),null);assert.equal(pick(s,'[data-round="p2"]'),null);
-  Object.assign(s.state.rounds[0],{endReason:'timeout',elapsedMs:3000000});await s.flush();assert.match(pick(s,'dialog').textContent,/50 分钟上限/);assert.match(pick(s,'.ep-current-card').textContent,/未完成目标待继续/);
+  Object.assign(s.state.rounds[0],{endReason:'timeout',elapsedMs:3000000});await s.flush();assert.match(pick(s,'dialog').textContent,/50 分钟上限/);assert.match(pick(s,'.ep-current-card').textContent,/待继续/);assert.match(pick(s,'.ep-current-card').getAttribute('aria-label'),/未完成目标待继续/);
  }finally{s.close();}
 });
 

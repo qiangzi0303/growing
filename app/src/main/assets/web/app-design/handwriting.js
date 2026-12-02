@@ -13,7 +13,8 @@
   let importing=false;const photoCache=new Map();
   let doc,key,page=0,tool='pen',redo=[],active=null,job=null,blocked=false,dirty=false,saveTimer;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function writingUrl(){const route=new URLSearchParams({subject,unit:unitId,id:key.slice(C.PREFIX.length)});if(applicationTask)route.set('practice',applicationTask.id);return '?'+route;}
+  const returnKeys=['sourceView','sourceTopic','sourceLevel','sourceResource','plan','task'];
+  function writingUrl(){const route=new URLSearchParams({subject,unit:unitId,id:key.slice(C.PREFIX.length)});if(applicationTask){route.set('practice',applicationTask.id);for(const name of returnKeys)if(params.has(name))route.set(name,params.get(name));}return '?'+route;}
   $('#course-label').textContent=GrowingCurriculum[subject].name+' · '+course.title+' · '+(subject==='english'?'作文 / 书面表达':'解答题 / 推导过程');
   document.title=GrowingCurriculum[subject].name+'拍照'+(essay?'作文':'解答题')+' · '+course.title;
   $('#page-title').textContent=GrowingCurriculum[subject].name+'拍照'+(essay?'作文':'解答题');
@@ -29,7 +30,9 @@
   function matchTask(){const task=tasks.find(t=>t.prompt===doc.prompt);$('#task-choice').value=task?.id||'custom';previewTask();}
   function selectedPrompt(){return tasks.find(t=>t.id===$('#task-choice').value)?.prompt||'';}
   $('#task-choice').onchange=newDoc;
-  $('#back').href=applicationTask?(subject==='physics'?'physics-course.html':'math-course.html')+'?'+new URLSearchParams({chapter:unitId,node:applicationTask.nodeId,practice:'1'}):course.entry||(subject==='english'?'english-course.html?unit=':subject==='physics'?'physics-course.html?chapter=':'math-course.html?chapter=')+unitId;
+  const returnParams=new URLSearchParams(applicationTask?(essay?{unit:unitId,sourceNode:applicationTask.nodeId,practice:applicationTask.id}:{chapter:unitId,node:applicationTask.nodeId,practice:'1'}):{});
+  if(applicationTask)for(const name of returnKeys)if(params.has(name))returnParams.set(name,params.get(name));
+  $('#back').href=applicationTask?(essay?'english-course.html':subject==='physics'?'physics-course.html':'math-course.html')+'?'+returnParams:course.entry||(subject==='english'?'english-course.html?unit=':subject==='physics'?'physics-course.html?chapter=':'math-course.html?chapter=')+unitId;
   $('#back').target='_top';
   function say(id,text,error=false){$(id).textContent=text;$(id).classList.toggle('error',error);}
   function save(){

@@ -1,5 +1,5 @@
 /* Exact, opt-in cleanup for the three approved question-bank trial units. */
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.GrowingTrialQuestionReset=factory();})(globalThis,()=>{
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(()=>require('../app/src/main/assets/web/app-design/jiangnanhui-source-manifest.js'));else root.GrowingTrialQuestionReset=factory(()=>root.GrowingJiangnanhuiManifest);})(globalThis,reviewed=>{
  'use strict';
  const VERSION='jiangnanhui-trial-20261130-v1',HEADER='X-Growing-Question-Bank';
  const UNITS=['math-8a-05','english-8a-01','physics-8a-01'];
@@ -36,6 +36,7 @@
   if(!force&&data.questionBankVersion===VERSION)return {value,changed:false,reasons:[]};
   if(type==='ambiguous-handwriting')throw Error('原稿单元归属不明确，需人工核对：'+key);
   if(type==='handwriting'){
+   if(!force&&reviewed()?.questions.some(q=>q.type==='solution'&&q.id===data.sourceQuestionId&&q.unit===data.unitId&&q.subject===data.subject&&q.revision===data.bankRevision))return {value,changed:false,reasons:[]};
    if(!force&&manifest?.version===VERSION&&data.bankRevision===VERSION&&manifest.questions?.some(q=>q.id===data.sourceQuestionId&&q.unit===data.unitId))return {value,changed:false,reasons:[]};
    if(data.subject&&data.subject!==data.unitId.split('-')[0])throw Error('原稿学科与单元不一致，需人工核对：'+key);
    const ids=Array.isArray(data.unitIds)?data.unitIds:[data.unitId];

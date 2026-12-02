@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, onBeforeUnmount, shallowRef, ref, nextTick, watch } from 'vue';
 import { dailyQuote, fetchDailyQuotes, quoteCacheKey, validateQuoteData } from './daily-quotes.js';
+import { DailyQuoteContent } from './daily-quote-rich-text.js';
 
 const props = defineProps({ storage: { type: Object, required: true } });
 const key = 'growing-daily-quote-read-v1';
@@ -110,7 +111,7 @@ onBeforeUnmount(() => {
     <p v-if="notice" class="daily-quote-notice" role="status">{{ notice }}</p>
   </div>
   <dialog ref="dialog" class="daily-quote-dialog" tabindex="-1" aria-label="每日一句阅读" :data-quote-id="quote?.id" @cancel.prevent>
-    <div ref="reading" class="daily-quote-text" tabindex="0" aria-label="每日一句原文，可上下滚动阅读" @scroll="checkEnd" @mouseenter="pauseScroll" @mouseleave="scrollPaused=false" @pointerdown="pauseScroll" @wheel.passive="pauseScroll" @touchstart.passive="pauseScroll" @keydown="pauseScroll">{{ quote?.text }}</div>
+    <div ref="reading" class="daily-quote-text" tabindex="0" aria-label="每日一句原文，可上下滚动阅读" @scroll="checkEnd" @mouseenter="pauseScroll" @mouseleave="scrollPaused=false" @pointerdown="pauseScroll" @wheel.passive="pauseScroll" @touchstart.passive="pauseScroll" @keydown="pauseScroll"><DailyQuoteContent v-if="quote?.content" :content="quote.content" /><template v-else>{{ quote?.text }}</template></div>
     <footer>
       <p v-if="!canConfirm" class="daily-quote-hint" role="status">向下阅读至末尾</p>
       <button type="button" class="daily-quote-confirm" :disabled="!canConfirm" @click="confirm">开始</button>
@@ -128,6 +129,16 @@ onBeforeUnmount(() => {
 .daily-quote-dialog::backdrop{background:#14251e80}
 .daily-quote-dialog footer{flex-shrink:0}
 .daily-quote-text{min-height:0;max-height:min(200px,36dvh);overflow-y:auto;overscroll-behavior:contain;white-space:pre-wrap;overflow-wrap:anywhere;padding:0 10px 0 0;scrollbar-width:thin;scrollbar-color:#b9cabb transparent}
+.daily-quote-text :deep(.daily-quote-rich){white-space:normal}
+.daily-quote-text :deep(p){margin:0 0 .8em;white-space:pre-wrap;min-height:1em}
+.daily-quote-text :deep(h2),.daily-quote-text :deep(h3){margin:.8em 0 .4em;font-weight:650;line-height:1.5}
+.daily-quote-text :deep(h2){font-size:1.2em}.daily-quote-text :deep(h3){font-size:1.08em}
+.daily-quote-text :deep(ul),.daily-quote-text :deep(ol){margin:.6em 0;padding-left:1.6em}
+.daily-quote-text :deep(ul){list-style:disc}.daily-quote-text :deep(ol){list-style:decimal}
+.daily-quote-text :deep(li > p){margin-bottom:.25em}
+.daily-quote-text :deep(blockquote){margin:.8em 0;padding-left:1em;border-left:3px solid #9cb4a2;color:#4b6254}
+.daily-quote-text :deep(hr){margin:1em 0;border:0;border-top:1px solid #dce4dc}
+.daily-quote-text :deep(.daily-quote-rich > :first-child){margin-top:0}.daily-quote-text :deep(.daily-quote-rich > :last-child){margin-bottom:0}
 .daily-quote-dialog footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding-top:12px;border-top:1px solid #e6ebe4}
 .daily-quote-dialog .daily-quote-confirm{width:100px;flex-shrink:0;min-height:44px;padding:8px 20px;border:0;border-radius:8px;background:#2f694f;color:white;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .daily-quote-dialog .daily-quote-confirm:disabled{background:#e4ebe5;color:#6b7b70;cursor:default}

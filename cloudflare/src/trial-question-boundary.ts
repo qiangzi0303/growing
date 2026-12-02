@@ -6,6 +6,7 @@ import { snapshotStatements } from './analytics';
 import { rankingStatements } from './rankings';
 import oldQuestions from './math-wrong-question-rules.json';
 import practiceProgress from '../../app/src/main/assets/web/app-design/practice-progress.js';
+import reviewedSources from '../../app/src/main/assets/web/app-design/jiangnanhui-source-manifest.js';
 
 export type TrialManifest={version:string;ready:boolean;questions:{id:string;unit:string;topic:string;lesson?:string}[]};
 const units=reset.UNITS;
@@ -13,6 +14,7 @@ const parse=(v:string|null)=>v===null?null:JSON.parse(v);
 const fail=(message:string):never=>{throw new HttpError(409,message);};
 const record=(v:any)=>v&&typeof v==='object'&&!Array.isArray(v);
 export const trialManifest:TrialManifest=manifestFile;
+const currentQuestions=(manifest:TrialManifest)=>[...new Map([...manifest.questions,...reviewedSources.questions.filter(q=>q.revision===manifest.version)].map(q=>[q.unit+':'+q.id,q])).values()];
 export async function trialTableExists(db:Database){return (await db.query("SELECT name FROM sqlite_master WHERE type='table' AND name='GrowingTrialQuestionBanks'")).length>0;}
 export async function activeTrial(db:Database):Promise<TrialManifest|null>{
  if(!await trialTableExists(db))return null;
@@ -21,18 +23,19 @@ export async function activeTrial(db:Database):Promise<TrialManifest|null>{
 }
 export function validateTrialDocument(key:string,value:string|null,manifest:TrialManifest|null){
  if(!manifest||value===null)return;
- const data=parse(value),known=(id:any,unit:string,topic?:string)=>manifest.questions.some(q=>q.id===id&&q.unit===unit&&(!topic||q.topic===topic));
+ const data=parse(value),questions=currentQuestions(manifest),known=(id:any,unit:string,topic?:string)=>questions.some(q=>q.id===id&&q.unit===unit&&(!topic||q.topic===topic));
  const validIds=(ids:any,unit:string,topic?:string)=>Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length&&ids.every(id=>known(id,unit,topic));
  const reject=()=>fail('此单元已更换试卷题库，旧题或旧成绩不能恢复，请刷新课堂。');
  if(key.startsWith('growing-handwriting-v1:')&&units.includes(data?.unitId)){
+  if(reviewedSources.questions.some((q:any)=>q.type==='solution'&&q.id===data.sourceQuestionId&&q.unit===data.unitId&&q.subject===data.subject&&q.revision===data.bankRevision))return;
   if(data.bankRevision!==manifest.version||!known(data.sourceQuestionId,data.unitId))reject();
   return;
  }
  if(/^growing-diagnosis-/.test(key)&&units.some(u=>key.endsWith(':'+u))){
   const unit=units.find(u=>key.endsWith(':'+u))!;
   const nodes=reset.NODES[unit.split('-')[0]],checkSession=(session:any,topic?:string)=>{
-   if(!record(session)||session.version!==manifest.version||session.protocol!=='complete-assessment-v1'||!Array.isArray(session.targets)||!session.targets.length||new Set(session.targets).size!==session.targets.length||session.targets.some((node:string)=>!nodes.includes(node))||topic&&!session.targets.includes(topic)||!Array.isArray(session.answers)||!Number.isSafeInteger(session.limit)||session.limit<=0||session.limit>manifest.questions.filter(q=>q.unit===unit&&session.targets.includes(q.topic)).length)return reject();
-   if(session.answers.some((a:any)=>!manifest.questions.some(q=>q.id===a.qid&&q.unit===unit&&session.targets.includes(q.topic)))||new Set(session.answers.map((a:any)=>a.qid)).size!==session.answers.length||session.answers.length>session.limit)return reject();
+   if(!record(session)||session.version!==manifest.version||session.protocol!=='complete-assessment-v1'||!Array.isArray(session.targets)||!session.targets.length||new Set(session.targets).size!==session.targets.length||session.targets.some((node:string)=>!nodes.includes(node))||topic&&!session.targets.includes(topic)||!Array.isArray(session.answers)||!Number.isSafeInteger(session.limit)||session.limit<=0||session.limit>questions.filter(q=>q.unit===unit&&session.targets.includes(q.topic)).length)return reject();
+   if(session.answers.some((a:any)=>!questions.some(q=>q.id===a.qid&&q.unit===unit&&session.targets.includes(q.topic)))||new Set(session.answers.map((a:any)=>a.qid)).size!==session.answers.length||session.answers.length>session.limit)return reject();
   };
   if(key.startsWith('growing-diagnosis-v1:')){
    if(data?.version!==1||data.bankRevision!==manifest.version||!record(data.records))return reject();
@@ -77,7 +80,7 @@ export function validateTrialDocument(key:string,value:string|null,manifest:Tria
 // Legacy timers do not carry question IDs. Keep their time, vocabulary and
 // concept evidence, but never let their unversioned question summaries revive.
 export function cleanTrialSummary(round:any,unit:string,manifest:TrialManifest){
- const clean=reset.cleanRound(round),isNew=(item:any)=>item?.bankRevision===manifest.version&&manifest.questions.some(q=>q.unit===unit&&q.id===item.questionId);
+ const clean=reset.cleanRound(round),isNew=(item:any)=>item?.bankRevision===manifest.version&&currentQuestions(manifest).some(q=>q.unit===unit&&q.id===item.questionId);
  for(const field of ['items','targets'])if(Array.isArray(round?.[field]))clean[field]=round[field].filter((item:any)=>(!['question','point','lesson'].includes(item?.kind)&&!/^(?:question|point|lesson):/.test(item?.id||''))||isNew(item));
  if(Array.isArray(round?.rounds))clean.rounds=round.rounds.map((r:any)=>cleanTrialSummary(r,unit,manifest));
  return clean;
@@ -94,7 +97,7 @@ export function cleanTrialDocumentSummaries(key:string,value:string|null,manifes
   const day=(at:any)=>{const ms=typeof at==='number'?at:Date.parse(at);return Number.isFinite(ms)?new Date(ms+28800000).toISOString().slice(0,10):null;};
   for(const node of nodes){
    const evidence=new Map<string,{correct:number;total:number;rounds:Set<number>}>();
-   for(const q of manifest.questions.filter(q=>q.unit===unit&&q.topic===node))for(const a of review?.[q.id]?.attempts||[]){
+   for(const q of currentQuestions(manifest).filter(q=>q.unit===unit&&q.topic===node))for(const a of review?.[q.id]?.attempts||[]){
     const date=day(a.at);if(!date||a.mode!=='application'||!['correct','incorrect'].includes(a.verdict))continue;
     const row=evidence.get(date)||{correct:0,total:0,rounds:new Set<number>()};row.total++;row.correct+=Number(a.verdict==='correct');row.rounds.add(a.at);evidence.set(date,row);
    }

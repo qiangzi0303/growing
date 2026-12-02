@@ -17,7 +17,7 @@ const help=q=>props.actions.wrongHelp?props.actions.wrongHelp(q):false;
   <p v-if="!rows.length" role="status">{{items.length?'当前知识点没有待订正的错题。':'本单元暂无有效提交的应用错题。'}}</p>
   <article v-for="(q,i) in rows" :key="q.id+':'+(q.sourceKey||'')" class="wrong-question" :data-question-id="q.id">
    <p class="wrong-topic">{{q.nodeTitle}}</p>
-   <div class="wrong-heading"><QuestionHelp :question="q" :knowledge="q.nodeTitle" :before-open="()=>help(q)" math review-layout/><h3><span>{{i+1}}. </span><span v-html="html(q.prompt)"/></h3></div>
+   <div class="wrong-heading"><QuestionHelp :question="q" :knowledge="q.nodeTitle" incorrect :wrong-count="q.wrongCount" :before-open="()=>help(q)" math review-layout/><h3><span>{{i+1}}. </span><span v-html="html(q.prompt)"/></h3></div>
    <div v-if="q.diagram" class="wrong-figure" v-html="q.diagram"/>
    <ol v-if="q.type==='choice'" class="wrong-options" type="A"><li v-for="(option,j) in q.options" :key="j" :class="{'selected-wrong':q.result.choice===j}"><span v-html="html(option)"/><span v-if="q.result.choice===j" class="wrong-mark">上次答错</span></li></ol>
    <Button @click="actions.wrongQuestion(q)">{{q.sourceKey?'回原题订正':'重新作答'}}</Button>

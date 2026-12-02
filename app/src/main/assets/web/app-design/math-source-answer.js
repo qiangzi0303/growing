@@ -29,7 +29,7 @@
     parsed=values.every(p=>p&&p.every(n=>n!==null));
     passed=parsed&&values.length===rule.values.length&&(rule.unordered?rule.values.every(p=>values.some(v=>samePair(v,p))):rule.values.every((p,i)=>samePair(values[i],p)));
    }
-   else if(rule.kind==='aliases'){passed=rule.values.some(value=>normalize(value)===text);parsed=passed;}
+   else if(rule.kind==='aliases'){passed=rule.values.some(value=>normalize(value)===text);parsed=passed||rule.exhaustive===true;}
    else if(rule.kind==='any-value'){const n=number(text);parsed=n!==null;passed=parsed&&rule.values.some(value=>equal(n,number(value)));}
    else if(rule.kind==='square-free-offset'){
     const n=number(text),value=n===null?null:n-rule.offset;parsed=value!==null&&Math.abs(value)<=10000000;passed=parsed&&Number.isInteger(value)&&value>1;

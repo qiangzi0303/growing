@@ -5,12 +5,15 @@ const path=require('node:path');
 const {JSDOM}=require('../console-web/node_modules/jsdom');
 const assets=path.join(__dirname,'../app/src/main/assets/web/app-design');
 
-function mount(t,mobile=true){
+function mount(t,mobile=true,records={}){
   const dom=new JSDOM(fs.readFileSync(path.join(assets,'english-sentence-demo.html'),'utf8'),{
     url:'https://test.invalid/english-sentence-demo.html?unit=english-8a-02&topic=reading',runScripts:'outside-only'
   });
   t.after(()=>dom.window.close());
   const w=dom.window;
+  for(const [key,value] of Object.entries(records))w.localStorage.setItem(key,value);
+  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
   w.matchMedia=()=>({matches:mobile});
   for(const name of ['english-sentence-units-13','english-sentence-units-2','english-sentence-units-45','english-sentence-units-678','english-sentence-data','english-sentence-progress','english-sentence-demo']){
     w.eval(fs.readFileSync(path.join(assets,name+'.js'),'utf8'));
@@ -33,6 +36,32 @@ function mount(t,mobile=true){
     progress:()=>doc.querySelector('[role=progressbar]').getAttribute('aria-valuenow'),
     points:()=>doc.querySelector('#points').textContent};
 }
+
+test('sentence questions retain wrong counts across reload and only reveal answers on the third mistake',t=>{
+ let h=mount(t),key=h.w.EnglishSentenceProgress.key('english-8a-02');
+ for(let count=1;count<=3;count++){
+  h.fill('wrong'+count);h.key('Enter');h.key('Enter');
+  const counts=JSON.parse(h.w.localStorage.getItem(key)).wrongCounts;assert.equal(Object.values(counts)[0],count);
+  h.doc.querySelector('[data-action=reveal]').click();const dialog=h.doc.querySelector('dialog');
+  assert.match(dialog.textContent,new RegExp('已做错 '+count+' 次'));
+  assert.equal([...dialog.querySelectorAll('h3')].some(el=>el.textContent==='答案'),count===3);
+  if(count<3)assert.equal(dialog.querySelectorAll('section').length,2);
+  assert.equal(h.doc.querySelector('.revealed-answer').textContent,'');
+  h.doc.querySelector('[aria-label="关闭题目详情"]').click();
+  if(count===1)h=mount(t,true,{[key]:h.w.localStorage.getItem(key)});
+ }
+ h.fill(h.words[0].en);h.key('Enter');assert.equal(h.points(),'0','only actually revealing the full answer marks assistance');
+});
+
+test('sentence hint-only views do not mark assistance and failed save retries count once',t=>{
+ const h=mount(t),key=h.w.EnglishSentenceProgress.key('english-8a-02'),write=h.w.Storage.prototype.setItem;
+ h.fill('wrong');h.w.Storage.prototype.setItem=()=>{throw Error('quota');};h.key('Enter');h.key('Enter');
+ assert.equal(h.w.localStorage.getItem(key),null);assert.equal(h.editor.value,'wrong');assert.match(h.doc.querySelector('#practice-header').textContent,/未保存/);
+ h.w.Storage.prototype.setItem=write;h.doc.querySelector('[data-action=save-progress]').click();
+ assert.equal(Object.values(JSON.parse(h.w.localStorage.getItem(key)).wrongCounts)[0],1);
+ h.doc.querySelector('[data-action=reveal]').click();h.doc.querySelector('[aria-label="关闭题目详情"]').click();
+ h.fill(h.words[0].en);h.key('Enter');assert.equal(h.points(),'300');
+});
 
 test('mobile keeps the editor editable and advances once with Space or Enter keydown',t=>{
   const h=mount(t);

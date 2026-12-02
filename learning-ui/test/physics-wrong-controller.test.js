@@ -34,9 +34,13 @@ test('each ordinary physics chapter lists only real submitted mistakes and resto
  }
 });
 
-test('wrong-bank details mark the owning question assisted without touching another node or its original',async()=>{
+test('third wrong-bank answer reveal marks only the owning question assisted; hints do not',async()=>{
  const f=await fixture();try{
-  const q=await wrong(f),first=f.c.snapshot().physicsWrongItems[0],second=f.c.snapshot().chapter.nodes[1];
+  const q=await wrong(f),second=f.c.snapshot().chapter.nodes[1];
+  assert.equal(f.c.actions.wrongHelp(f.c.snapshot().physicsWrongItems[0]),true);
+  assert.equal(f.c.snapshot().record.practiceAssisted?.[q.id],undefined);
+  for(const attempt of [2,3]){f.c.actions.practiceChoice(q.id,(q.answer+attempt)%q.options.length);await f.c.actions.submitPractice();}
+  const first=f.c.snapshot().physicsWrongItems[0];assert.equal(first.wrongCount,3);
   f.c.actions.choose(second.id);f.c.actions.draft('第二个知识点的复述草稿');f.c.actions.open('wrong');
   const key='growing-physics-lessons-v1',before=JSON.parse(f.data.get(key)),originalKey='growing-handwriting-v1:12345678-1234-1234-1234-123456789abc';
   f.data.set(originalKey,JSON.stringify({retained:'旧原稿内容'}));const original=f.data.get(originalKey);

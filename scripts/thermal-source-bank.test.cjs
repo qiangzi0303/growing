@@ -24,10 +24,15 @@ test('thermal pack is additive, traceable to all six originals and reachable fro
  }
  for(const r of bank.resources){
   assert.ok(bank.questions.some(q=>q.source.documentId===r.documentId));
-  const bytes=fs.readFileSync(path.join(web,r.url));
+  assert.equal(r.url,undefined,'original documents must not have a public download URL');
+  const root=path.resolve(__dirname,'../..');
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,'试卷下载/江南汇/20261201-物态变化技能测试/download-manifest.json'),'utf8'));
+  const document=manifest.items.find(item=>item.id===r.documentId).documents[0];
+  const bytes=fs.readFileSync(path.join(root,document.file));
   assert.equal(bytes.subarray(0,2).toString(),'PK');
   assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),r.sha256);
  }
+ assert.equal(fs.existsSync(path.join(web,'thermal-source-documents')),false);
 });
 
 test('all answer forms and media are usable, isolated and complete',()=>{
@@ -36,7 +41,8 @@ test('all answer forms and media are usable, isolated and complete',()=>{
  for(const q of bank.questions){
   assert.equal(q.unitId,bank.unit);assert.equal(q.subject,'physics');
   assert.equal(q.bankRevision,bank.revision);assert.equal(q.application,true);
-  assert.ok(q.source.questionNumber&&q.source.documentUrl&&q.source.title);
+  assert.ok(q.source.questionNumber&&q.source.url&&q.source.title);
+  for(const source of [q.source,...(q.sourceAliases||[])])assert.equal(source.documentUrl,undefined);
   assert.ok(q.knowledgePoints.includes(q.topic));
   assert.ok(q.explanation.trim().length>10,q.id);
   assert.doesNotMatch(q.prompt,/待核对公式|【答案】|【详解】|参考答案/,q.id);
