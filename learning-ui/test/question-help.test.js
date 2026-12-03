@@ -112,7 +112,7 @@ test('English quizzes reveal details only after submission while diagnosis keeps
   }
   w.GrowingKnowledge=require(fileURLToPath(new URL('math-data.js',base)));w.GrowingTrialSourceBank=require(fileURLToPath(new URL('trial-source-bank.js',base)));w.GrowingDiagnosis=require(fileURLToPath(new URL('diagnosis-engine.js',base)));w.GrowingPanoramaLayout=require(fileURLToPath(new URL('panorama-layout.js',base)));
   w.eval(await readFile(new URL('student-knowledge.js',base),'utf8'));
-  const records=new Map();controller=w.GrowingStudentKnowledge.create({params:new w.URLSearchParams({chapter:'math-8a-05'}),storage:{getItem:k=>records.get(k)??null,setItem:(k,v)=>records.set(k,v)},active(){}});
+  const records=new Map();controller=w.GrowingStudentKnowledgePage.create({params:new w.URLSearchParams({chapter:'math-8a-05'}),storage:{getItem:k=>records.get(k)??null,setItem:(k,v)=>records.set(k,v)},active(){}});
   knowledgeApp=w.OtherHelpTest.mount('knowledge',controller);knowledgeApp.config.errorHandler=e=>errors.push(e.message);knowledgeApp.mount(w.document.querySelector('#knowledge'));await tick();controller.actions.prepare(controller.model.targets.find(n=>n.total===2).id);controller.actions.start();await tick();
   const diagnosis=w.document.querySelector('#knowledge');assert.ok(diagnosis.querySelector('[aria-label="查看题目来源、知识点与解析"]'));
   diagnosis.querySelector('[aria-label="查看题目来源、知识点与解析"]').click();await tick();assert.match(w.document.querySelector('[aria-label="题目详情"]').textContent,/考核知识点/);w.document.querySelector('[aria-label="关闭题目详情"]').click();await tick();

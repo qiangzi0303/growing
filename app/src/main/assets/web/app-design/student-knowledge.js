@@ -1,8 +1,9 @@
-/* Vue controller: the original diagnosis engine remains the only scoring authority. */
+/* Vue controller: keep its global separate from bootstrap's GrowingStudentKnowledge archive bridge.
+   The original diagnosis engine remains the only scoring authority. */
 (()=>{
  'use strict';
  const labels={untested:'未测',pending:'待复测',screened:'初筛通过',shaky:'不稳',weak:'薄弱'};
- window.GrowingStudentKnowledge={create({subject='math',params=new URLSearchParams(),storage,active=()=>{},onNavigate}={}){
+ window.GrowingStudentKnowledgePage={create({subject='math',params=new URLSearchParams(),storage,active=()=>{},onNavigate}={}){
   active();const physics=subject==='physics',trial=window.GrowingTrialSourceBank?.bank(params.get('chapter')||(physics?'physics-8a-01':'math-8b-10')),D=trial?{...window.GrowingKnowledge,version:trial.revision}:window.GrowingKnowledge,E=window.GrowingDiagnosis,g=E.graph(D),L=window.GrowingPanoramaLayout;
   const graphFile=physics?'physics-knowledge.html':'knowledge.html',subjectName=physics?'物理':'数学';
   const chapter=D.chapters.find(c=>c.id===(params.get('chapter')||(physics?D.chapters[0].id:'math-8b-10')));

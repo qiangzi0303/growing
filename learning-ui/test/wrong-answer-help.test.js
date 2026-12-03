@@ -41,7 +41,7 @@ test('diagnostic wrong counts survive new rounds and reload, and exclude uncerta
   w.eval(await readFile(new URL('student-knowledge.js',base),'utf8'));
   const chapter=w.GrowingKnowledge.chapters[0],records=new Map();let fail=false;
   const storage={getItem:key=>records.get(key)??null,setItem(key,value){if(fail)throw Error('quota');records.set(key,value);}};
-  const create=()=>w.GrowingStudentKnowledge.create({subject,params:new w.URLSearchParams({chapter:chapter.id}),storage});
+  const create=()=>w.GrowingStudentKnowledgePage.create({subject,params:new w.URLSearchParams({chapter:chapter.id}),storage});
   let c=create();
   try{
    c.actions.prepare(c.model.targets.find(n=>n.total===2).id);c.actions.start();

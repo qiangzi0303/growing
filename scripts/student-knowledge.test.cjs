@@ -7,7 +7,7 @@ function setup(subject='math',initial={}){
  w.GrowingPanoramaLayout=require(path.join(base,'panorama-layout.js'));
  vm.runInContext(fs.readFileSync(path.join(base,'student-knowledge.js'),'utf8'),w);
  let valid=true;const store={getItem:k=>records.get(k)??null,setItem:(k,v)=>records.set(k,v),key:i=>[...records.keys()][i]??null,get length(){return records.size;}};
- const chapter=w.GrowingKnowledge.chapters[0];const c=w.GrowingStudentKnowledge.create({subject,params:new URLSearchParams({chapter:chapter.id}),storage:store,active(){if(!valid)throw Error('expired');}});
+ const chapter=w.GrowingKnowledge.chapters[0];const c=w.GrowingStudentKnowledgePage.create({subject,params:new URLSearchParams({chapter:chapter.id}),storage:store,active(){if(!valid)throw Error('expired');}});
  return {w,c,records,chapter,expire(){valid=false;}};
 }
 test('complete two-question assessment preserves exact engine evidence and original keys',()=>{
@@ -20,7 +20,7 @@ test('complete two-question assessment preserves exact engine evidence and origi
 });
 test('physics and invalid routes retain separate keys and safe route errors',()=>{
  const {c,chapter,records}=setup('physics');c.actions.start();assert.ok(records.has('growing-diagnosis-physics-v1:'+chapter.id));assert.equal(records.has('growing-diagnosis-year8-v1:'+chapter.id),false);
- const {w}=setup();const invalid=w.GrowingStudentKnowledge.create({params:new URLSearchParams('chapter=missing'),storage:{},active(){}});assert.equal(invalid.model.kind,'error');
+ const {w}=setup();const invalid=w.GrowingStudentKnowledgePage.create({params:new URLSearchParams('chapter=missing'),storage:{},active(){}});assert.equal(invalid.model.kind,'error');
 });
 test('corrupt originals remain untouched until explicit new assessment; stale/destroyed actions cannot write',()=>{
  const first=setup(),id=first.chapter.id,key='growing-diagnosis-year8-v1:'+id;first.c.destroy();
@@ -42,5 +42,5 @@ test('malformed ranking evidence is retained and a completed assessment reports 
 test('fraction handwritten weakness overrides diagnosis display and never becomes course mastery',()=>{
  const {w}=setup();w.GrowingHandwriting={KEY:/^original:/,evidence:()=>[{nodeId:'add',score:45,feedback:'需复查',taskId:'paper'}],knowledgeStatus:()=> '薄弱'};w.GrowingFractionPaperTasks={tasks:[]};
  const original='original:one',records=new Map([[original,'{"drawing":"retained"}']]),storage={getItem:k=>records.get(k)??null,key:i=>[...records.keys()][i],get length(){return records.size;},setItem:(k,v)=>records.set(k,v)};
- const c=w.GrowingStudentKnowledge.create({params:new URLSearchParams('chapter=math-8b-10&node=add'),storage,active(){}});assert.equal(c.model.selected.status,'weak');assert.equal(c.model.handwritingStatus,'薄弱');assert.match(c.model.handwritingHref,/task=paper/);assert.equal(records.get(original),'{"drawing":"retained"}');assert.equal(c.model.report,null);
+ const c=w.GrowingStudentKnowledgePage.create({params:new URLSearchParams('chapter=math-8b-10&node=add'),storage,active(){}});assert.equal(c.model.selected.status,'weak');assert.equal(c.model.handwritingStatus,'薄弱');assert.match(c.model.handwritingHref,/task=paper/);assert.equal(records.get(original),'{"drawing":"retained"}');assert.equal(c.model.report,null);
 });
