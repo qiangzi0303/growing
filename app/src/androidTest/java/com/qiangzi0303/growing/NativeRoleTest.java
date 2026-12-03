@@ -4,7 +4,6 @@ import static org.junit.Assert.*;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebView;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import androidx.test.core.app.ActivityScenario;
@@ -36,7 +35,7 @@ public class NativeRoleTest {
     private void ready(ActivityScenario<MainActivity> s,String condition) throws Exception {
         StartupFixtures.webView(s);
         for(int i=0;i<100;i++){if("true".equals(js(s,condition)))return;Thread.sleep(100);}
-        fail("Native identity UI did not reach: "+condition+"; state="+js(s,"JSON.stringify({url:location.href,documentId:window.qaDocumentId,calls:window.qaCalls,message:document.querySelector('#message')?.textContent,role:document.querySelector('#choose-role select')?.value,body:document.body.innerText.slice(0,1000)})"));
+        fail("Native identity UI did not reach: "+condition+"; state="+js(s,"JSON.stringify({url:location.href,documentId:window.qaDocumentId,calls:window.qaCalls,message:document.querySelector('.student-platform-auth [role=alert]')?.textContent,role:document.querySelector('.student-platform-auth [role=radio][aria-checked=true]')?.textContent,body:document.body.innerText.slice(0,1000)})"));
     }
     private void mockCloud(ActivityScenario<MainActivity> s) throws InterruptedException {
         StartupFixtures.webView(s);
@@ -60,16 +59,16 @@ public class NativeRoleTest {
     private void confirmLegacy(String role) throws Exception {
         AccountStore accounts=accounts();accounts.logout();String id=accounts.authenticate("legacy_"+Long.toString(System.nanoTime(),36),"Native-Test-Password".toCharArray(),true);
         try(ActivityScenario<MainActivity> s=ActivityScenario.launch(MainActivity.class)){
-            mockCloud(s);ready(s,"typeof window.qaDocumentId==='number' && !!document.querySelector('#auth')");
+            mockCloud(s);ready(s,"typeof window.qaDocumentId==='number' && !!document.querySelector('.student-platform-auth form input[name=username]')");
             assertNull(accounts.identity(id));
             String before=js(s,"window.qaDocumentId");
-            js(s,"location.href='../app-design/index.html'");ready(s,"window.qaDocumentId!=="+before+" && location.pathname.endsWith('/cloud/index.html') && !!document.querySelector('#auth')");
-            js(s,"document.querySelector('[name=username]').value='qa';document.querySelector('[name=password]').value='Native-Test-Password';document.querySelector('#auth').requestSubmit()");
-            ready(s,"!!document.querySelector('#choose-role')");
+            js(s,"location.href='../app-design/index.html'");ready(s,"window.qaDocumentId!=="+before+" && location.pathname.endsWith('/cloud/index.html') && !!document.querySelector('.student-platform-auth form input[name=username]')");
+            js(s,"for(const [name,value] of [['username','qa'],['password','Native-Test-Password']]){const input=document.querySelector('.student-platform-auth input[name='+name+']');input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));}document.querySelector('.student-platform-auth form').requestSubmit()");
+            ready(s,"document.querySelector('.student-platform-auth h1')?.textContent==='请选择你的身份' && JSON.stringify(Array.from(document.querySelectorAll('.student-platform-auth [role=radio]')).map(r=>[r.textContent.trim(),r.getAttribute('aria-checked')]))===JSON.stringify([['我是学生','false'],['我是家长','false']])");
             assertEquals("true",js(s,"!qaCalls.some(p=>p.startsWith('/student/')||p.startsWith('/parent/'))"));
-            js(s,"document.querySelector('#choose-role select').value='"+role+"';qaFail=true;document.querySelector('#choose-role').requestSubmit()");
-            ready(s,"document.querySelector('#message').textContent.includes('保存失败')");assertNull(accounts.identity(id));
-            js(s,"qaFail=false;document.querySelector('#choose-role').requestSubmit()");
+            js(s,"Array.from(document.querySelectorAll('.student-platform-auth [role=radio]')).find(r=>r.textContent.trim()==='"+(role.equals("Parent")?"我是家长":"我是学生")+"').click();qaFail=true;document.querySelector('.student-platform-auth form').requestSubmit()");
+            ready(s,"document.querySelector('.student-platform-auth [role=alert]')?.textContent.includes('保存失败')");assertNull(accounts.identity(id));
+            js(s,"qaFail=false;document.querySelector('.student-platform-auth form').requestSubmit()");
             ready(s,role.equals("Parent")?"!!document.querySelector('#children')":"!!document.querySelector('.subjects')");
             assertEquals(role,accounts.identity(id).role);
             before=js(s,"window.qaDocumentId");s.onActivity(MainActivity::loadHome);
@@ -90,8 +89,8 @@ public class NativeRoleTest {
         android.content.SharedPreferences records=ApplicationProvider.getApplicationContext().getSharedPreferences("learning-v1-"+id,0);
         assertTrue(records.edit().putString("qa-preserved","original-progress").commit());
         try(ActivityScenario<MainActivity> s=ActivityScenario.launch(MainActivity.class)){
-            ready(s,"!!document.querySelector('#auth')");
-            s.onActivity(a->{View button=find(a.getWindow().getDecorView(),"‹ 返回登录");assertNotNull(button);assertEquals(View.VISIBLE,button.getVisibility());button.performClick();});
+            ready(s,"!!document.querySelector('.student-platform-auth form input[name=username]')");
+            s.onActivity(MainActivity::onBackPressed);
             assertNull(accounts.currentId());assertNull(accounts.identity(id));
             assertEquals("original-progress",records.getString("qa-preserved",""));
             s.onActivity(a->{View v=a.getWindow().getDecorView();assertNotNull(find(v,"登录"));});
@@ -101,13 +100,13 @@ public class NativeRoleTest {
     @Test public void confirmedStudentRestoresBeforeEnteringHome() throws Exception {
         AccountStore accounts=accounts();accounts.logout();accounts.authenticate("home_"+Long.toString(System.nanoTime(),36),"Native-Test-Password".toCharArray(),true);IdentityFixtures.student(accounts);
         try(ActivityScenario<MainActivity> s=ActivityScenario.launch(MainActivity.class)){
-            ready(s,"!!document.querySelector('#auth')");
+            ready(s,"!!document.querySelector('.student-platform-auth form input[name=username]')");
             assertEquals("true",js(s,"location.pathname.endsWith('/cloud/index.html')"));
             IdentityFixtures.enterCache(s);
             ready(s,"!!document.querySelector('.subjects')");
-            js(s,"location.href='../cloud/index.html'");ready(s,"!!document.querySelector('#auth')");
-            s.onActivity(a->{View button=find(a.getWindow().getDecorView(),"‹ 返回主页");assertNotNull(button);assertEquals(View.VISIBLE,button.getVisibility());button.performClick();});
-            ready(s,"!!document.querySelector('#auth')");
+            js(s,"location.href='../cloud/index.html'");ready(s,"!!document.querySelector('.student-platform-auth form input[name=username]')");
+            s.onActivity(MainActivity::onBackPressed);
+            ready(s,"!!document.querySelector('.student-platform-auth form input[name=username]')");
             assertEquals("Student",accounts.identity(accounts.currentId()).role);
         }
     }
