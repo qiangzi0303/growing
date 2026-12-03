@@ -40,6 +40,7 @@ function reviseHtml(path,names){
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
   params.set('jnh','20261202-v1');
+  if(name==='student-pages.js'&&path.endsWith('handwriting.html'))params.set('clearAnswer','20261203-1');
   if(['student-pages.js','math-source-review.js','math-source-session.js','math-source-practice.js','student-handwriting.js'].includes(name))params.set('thirdAttempt','20261203-1');
   if(['student-platform.js','app.js'].includes(name)&&path.endsWith(join('platform-web','index.html'))){params.set('studentUi','20261202-login-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(['student-pages.js','handwriting-ai.js'].includes(name))params.set('answerPages','20261202-1');

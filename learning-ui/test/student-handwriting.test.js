@@ -59,6 +59,52 @@ function writeStroke(c){
  c.actions.pointerDown(e);c.actions.pointerMove({...e,clientX:30});c.actions.pointerEnd(e);
 }
 
+for(const subject of ['math','physics'])test(subject+' clear removes every page, photo and redo, persists and preserves history',async()=>{
+ const unit=subject==='math'?'math-8a-01':'physics-8a-02',seed=await setup({subject,unit});
+ const task=seed.w.GrowingApplicationPractice.tasks(subject,unit).find(t=>!t.question?.bankRevision),C=seed.w.GrowingHandwriting,doc=C.create(subject,unit,task.prompt);seed.controller.destroy();
+ const ink={tool:'pen',width:4,points:[[20,30,.5]]};doc.pages=[[ink],[ink]];
+ doc.photos=['data:image/jpeg;base64,/9j/'+'A'.repeat(120),null];
+ doc.grades=[{revision:0,at:new Date().toISOString(),score:100,parts:[20,30,30,20],feedback:'Previous grade',needsReview:false}];
+ assert.ok(C.validate(doc));
+ const raw=JSON.stringify(doc),otherKey=key.replace('12345678','22345678'),query='practice='+task.id+'&id='+key.split(':')[1];
+ const f=await setup({subject,unit,query,saved:{[key]:raw,[otherKey]:raw}}),c=f.controller;
+ try{
+  c.actions.turn(1);c.actions.undo();assert.equal(c.snapshot().canRedo,true);
+  assert.equal(c.actions.clear(),true);const saved=JSON.parse(f.data.get(key));
+  assert.deepEqual(saved.pages,[[]]);assert.equal(saved.photos,undefined);assert.equal(saved.prompt,doc.prompt);
+  assert.deepEqual(saved.grades,doc.grades);assert.equal(c.snapshot().grades[0].current,false);assert.equal(saved.recognition,null);
+  assert.equal(c.snapshot().page,0);assert.equal(c.snapshot().pageCount,1);assert.equal(c.snapshot().canRedo,false);assert.equal(c.snapshot().hasOriginal,false);
+  c.actions.redo();c.actions.undo();assert.deepEqual(JSON.parse(f.data.get(key)).pages,[[]]);assert.equal(f.data.get(otherKey),raw);
+  const restored=await setup({subject,unit,query,saved:Object.fromEntries(f.data)});
+  try{assert.equal(restored.controller.snapshot().hasOriginal,false);assert.equal(restored.controller.snapshot().pageCount,1);}finally{restored.controller.destroy();}
+ }finally{c.destroy();}
+});
+
+test('clear respects active strokes, grading, revoked sessions and read-only originals',async()=>{
+ let revoked=false,finish;
+ const f=await setup({query:'practice=perp-bisector-application-9',active:()=>{if(revoked)throw Error('revoked');},request:()=>new Promise(r=>finish=r)}),c=f.controller;
+ try{
+  writeStroke(c);const id=c.snapshot().key;
+  const e={pointerId:2,pointerType:'pen',button:0,clientX:20,clientY:25,pressure:.8,preventDefault(){}};
+  c.actions.pointerDown(e);const before=f.data.get(id);c.actions.clear();assert.equal(f.data.get(id),before);c.actions.pointerEnd(e);
+  revoked=true;assert.throws(()=>c.actions.clear(),/revoked/);assert.equal(c.snapshot().hasOriginal,true);revoked=false;
+  const grading=c.actions.grade();await new Promise(r=>setTimeout(r,0));const during=f.data.get(id);c.actions.clear();assert.equal(f.data.get(id),during);
+  finish({score:100,parts:[20,30,30,20],feedback:'Previous grade',needsReview:false});await grading;
+  const ro=await setup({query:'id='+id.split(':')[1],saved:{[id]:f.data.get(id)}});
+  try{const original=ro.data.get(id);ro.controller.actions.clear();assert.equal(ro.data.get(id),original);assert.equal(ro.writes.length,0);}finally{ro.controller.destroy();}
+  c.destroy();const closed=f.data.get(id);c.actions.clear();assert.equal(f.data.get(id),closed);
+ }finally{c.destroy();}
+});
+
+test('failed clear save keeps the empty draft visible and supports retry',async()=>{
+ let fail=false;const f=await setup({query:'practice=perp-bisector-application-9',writeError:()=>fail}),c=f.controller;
+ try{
+  writeStroke(c);const id=c.snapshot().key,original=f.data.get(id);fail=true;
+  assert.equal(c.actions.clear(),false);assert.equal(c.snapshot().hasOriginal,false);assert.equal(c.snapshot().unsaved,true);assert.equal(c.snapshot().saveFailure,true);assert.equal(f.data.get(id),original);
+  fail=false;assert.equal(c.actions.save(),true);assert.deepEqual(JSON.parse(f.data.get(id)).pages,[[]]);assert.equal(c.snapshot().saveFailure,false);
+ }finally{c.destroy();}
+});
+
 test('ordinary math application ink saves, restores, undoes and preserves its task return',async()=>{
  const practice='perp-bisector-application-9',s=await setup({query:'practice='+practice+'&plan=round-plan&task=round-task'}),c=s.controller;
  try{
@@ -177,6 +223,11 @@ test('math bank handwriting unlocks after two wrong originals and one correct or
   const row=JSON.parse(f.data.get(lessonKey)).sourcePractice[unit];assert.equal(row.review.questions[q.id].attempts.length,3);assert.equal(row.scopes[scope].drafts[q.id].assisted,true);
   const restored=await setup({...options,saved:Object.fromEntries(f.data)});
   try{assert.equal(restored.controller.snapshot().questionReview.answerUnlocked,true);assert.equal(restored.controller.snapshot().questionReview.wrongCount,2);}finally{restored.controller.destroy();}
+  const prior=JSON.parse(f.data.get(key)),review=JSON.stringify(JSON.parse(f.data.get(lessonKey)).sourcePractice[unit].review);
+  assert.equal(c.actions.clear(),true);const cleared=JSON.parse(f.data.get(key));
+  for(const field of ['practiceAttempt','bankRevision','sourceQuestionId','prompt'])assert.equal(cleared[field],prior[field]);
+  assert.deepEqual(cleared.grades,prior.grades);assert.ok(c.snapshot().grades.every(g=>!g.current));
+  const after=JSON.parse(f.data.get(lessonKey)).sourcePractice[unit];assert.equal(after.scopes[scope].drafts[q.id].result,null);assert.equal(JSON.stringify(after.review),review);
  }finally{c.destroy();}
 });
 

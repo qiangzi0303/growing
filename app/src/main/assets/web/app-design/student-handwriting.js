@@ -118,6 +118,7 @@
    setTool(value){if(!alive||locked()||!['pen','eraser'].includes(value))return;tool=value;emit();},setWidth(value){if([2,4,7].includes(Number(value))){width=Number(value);emit();}},setFinger(value){finger=!!value;emit();},
    undo(){if(!alive||locked()||!doc.pages[page].length)return;check();redo.push(doc.pages[page].pop());C.change(doc);dirty=true;save();draw();emit();},
    redo(){if(!alive||locked()||!redo.length)return;check();const s=redo.at(-1);if(C.count(doc)+s.points.length>C.MAX_POINTS){say('当前原稿笔迹已达上限，请新建下一份作业。');return;}doc.pages[page].push(redo.pop());C.change(doc);dirty=true;save();draw();emit();},
+   clear(){if(!writable||!alive||locked()||!doc)return;check();C.change(doc);doc.pages=[[]];delete doc.photos;page=0;redo=[];photos.clear();dirty=true;status='已清除当前答案的全部页面内容。';const saved=save();draw();emit();return saved;},
    turn(index){if(!alive||locked())return;page=Math.max(0,Math.min(doc.pages.length-1,index));redo=[];draw();emit();},
    addPage(){if(!alive||locked()||doc.pages.length>=C.MAX_PAGES)return;check();doc.pages.push([]);if(doc.photos)doc.photos.push(null);page=doc.pages.length-1;changed();draw();emit();}
   };
