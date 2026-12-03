@@ -177,10 +177,6 @@ public final class MainActivity extends Activity {
         }
         destroyWeb();
         LinearLayout outer=column();attachRoot(outer);
-        if(resources.enabled()){
-            Button recovery=button("学习内容 · 更新与恢复");recovery.setOnClickListener(v->resources.showMenu());
-            recovery.setContentDescription("查看学习内容版本、检查更新或恢复上一版");outer.addView(recovery);
-        }
         web=new WebView(this);outer.addView(web,new LinearLayout.LayoutParams(-1,0,1));
         if(resources.enabled()){web.clearCache(true);web.getSettings().setCacheMode(android.webkit.WebSettings.LOAD_NO_CACHE);}
         web.setBackgroundColor(getColor(R.color.app_ground));
@@ -296,7 +292,8 @@ public final class MainActivity extends Activity {
         form.addView(text("版本："+BuildConfig.VERSION_NAME+"\n课程和内置练习支持离线使用，英语朗读需安装系统语音数据。",14,Color.rgb(80,100,75)));
         Button voice=button("朗读设置 / 英语试读");voice.setOnClickListener(v->showSpeechSettings());form.addView(voice);
         form.addView(text(resources.versionLabel(),14,Color.rgb(80,100,75)));
-        Button updates=button("更新与恢复");updates.setOnClickListener(v->resources.showMenu());form.addView(updates);
+        Button updates=button("学习内容 · 更新与恢复");updates.setOnClickListener(v->resources.showMenu());
+        updates.setContentDescription("查看学习内容版本、检查更新或恢复上一版");form.addView(updates);
         new AlertDialog.Builder(this).setTitle("设备设置").setView(scrollable(form)).setPositiveButton("关闭",null).show();
     }
     public void logoutAccount(){
