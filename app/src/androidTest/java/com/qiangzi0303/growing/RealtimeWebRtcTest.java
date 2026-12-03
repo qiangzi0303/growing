@@ -87,7 +87,9 @@ public class RealtimeWebRtcTest {
             for(int i=0;i<100&&!"true".equals(js(scenario,"!!window.rtcResult && !!window.GrowingNative"));i++)Thread.sleep(100);
             assertEquals("true",js(scenario,"!!window.rtcResult && !!window.GrowingNative"));
             scenario.onActivity(a->assertEquals("Native URL must match the trusted document",fixtureUrl,find(a.getWindow().getDecorView()).getUrl()));
-            assertEquals("true",js(scenario,"JSON.parse(GrowingNative.saveRealtimeSettings(JSON.stringify({apiKey:'test-native-rtc-key',voice:'Tina',base:'https://dashscope.aliyuncs.com'}))).ok && JSON.parse(GrowingNative.realtimeSettings()).value.voice==='Tina'"));
+            // Voice credentials are managed by the backend; the compatibility bridge must reject personal keys.
+            assertEquals("Managed voice configuration must reject personal credentials without changing preferences", "true",js(scenario,"(()=>{const before=JSON.parse(GrowingNative.realtimeSettings());const saved=JSON.parse(GrowingNative.saveRealtimeSettings(JSON.stringify({apiKey:'test-native-rtc-key',voice:'Other',base:'https://example.invalid'})));const after=JSON.parse(GrowingNative.realtimeSettings());return before.ok===true && saved.ok===false && saved.error.includes('管理后台统一配置') && after.ok===true && JSON.stringify(after.value)===JSON.stringify(before.value) && Object.keys(after.value).join(',')==='voice' && GrowingNative.aiKey()==='';})()"));
+            assertEquals("Native account storage remains writable", "true",js(scenario,"JSON.parse(GrowingNative.put('qa.realtime-storage','rtc-bridge-ok')).ok && JSON.parse(GrowingNative.get('qa.realtime-storage')).value==='rtc-bridge-ok'"));
             // Wait for the visible, focused WebView and use the same input path as a real tap.
             AtomicReference<Boolean> focused=new AtomicReference<>(false);
             for(int i=0;i<100&&!focused.get();i++){
@@ -121,7 +123,7 @@ public class RealtimeWebRtcTest {
             scenario.moveToState(Lifecycle.State.CREATED);scenario.moveToState(Lifecycle.State.RESUMED);
             for(int i=0;i<40&&!"true".equals(js(scenario,"testStream.getTracks().every(t=>t.readyState==='ended')"));i++)Thread.sleep(100);
             assertEquals("true",js(scenario,"testStream.getTracks().every(t=>t.readyState==='ended') && left.connectionState==='closed' && right.connectionState==='closed'"));
-            js(scenario,"GrowingNative.saveRealtimeSettings('null')");
+            assertEquals("true",js(scenario,"JSON.parse(GrowingNative.remove('qa.realtime-storage')).ok && JSON.parse(GrowingNative.get('qa.realtime-storage')).value===null"));
         }
     }
 }
