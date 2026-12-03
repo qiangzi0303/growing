@@ -43,6 +43,7 @@ public class UpgradeTest {
         AccountStore accounts=new AccountStore(context());
         // The real native registration must not create an account without a role.
         try(ActivityScenario<MainActivity> scenario=ActivityScenario.launch(MainActivity.class)){
+            StartupFixtures.login(scenario);
             scenario.onActivity(activity->{View decor=activity.getWindow().getDecorView();find(decor,"还没有账号？注册").performClick();});
             scenario.onActivity(activity->{View decor=activity.getWindow().getDecorView();((EditText)find(decor,"用户名")).setText("ui_student");((EditText)find(decor,"密码")).setText(PASSWORD);((EditText)find(decor,"确认密码")).setText(PASSWORD);find(decor,"注册并保存身份").performClick();});
             assertNull("No role selection must not create a login session",accounts.currentId());

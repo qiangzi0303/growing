@@ -34,16 +34,19 @@ public class NativeRoleTest {
         assertTrue(latch.await(15,TimeUnit.SECONDS));return result.get();
     }
     private void ready(ActivityScenario<MainActivity> s,String condition) throws Exception {
+        StartupFixtures.webView(s);
         for(int i=0;i<100;i++){if("true".equals(js(s,condition)))return;Thread.sleep(100);}
         fail("Native identity UI did not reach: "+condition+"; state="+js(s,"JSON.stringify({url:location.href,documentId:window.qaDocumentId,calls:window.qaCalls,message:document.querySelector('#message')?.textContent,role:document.querySelector('#choose-role select')?.value,body:document.body.innerText.slice(0,1000)})"));
     }
-    private void mockCloud(ActivityScenario<MainActivity> s){
+    private void mockCloud(ActivityScenario<MainActivity> s) throws InterruptedException {
+        StartupFixtures.webView(s);
         String script="(()=>{window.qaDocumentId=Math.random();const original=fetch.bind(window);let p=JSON.parse(localStorage.getItem('growing-cloud-session-v1')||'null')?.user||{id:'00000000-0000-4000-8000-000000000001',username:'qa',displayName:'QA',role:'Student',roleSelectionRequired:true};window.qaFail=false;window.qaCalls=[];window.fetch=async(input,init={})=>{const u=new URL(String(input),location.href);if(!u.pathname.startsWith('/api/'))return original(input,init);const path=u.pathname.slice(4);qaCalls.push(path);let code=200,data={};if(path==='/auth/me'){if(localStorage.getItem('growing-cloud-session-v1'))data=p;else{code=401;data={error:'请登录'};}}else if(path==='/auth/login')data={token:'a'.repeat(64),user:p};else if(path==='/auth/role'){if(qaFail){code=503;data={error:'保存失败，请重试'};}else{p={...p,role:JSON.parse(init.body).role,roleSelectionRequired:false};data=p;}}else if(['/student/state','/student/parents','/parent/children'].includes(path))data=[];else if(path==='/student/rankings')data={boards:[]};return new Response(JSON.stringify(data),{status:code,headers:{'Content-Type':'application/json'}});};})();";
         s.onActivity(a->{WebView w=web(a.getWindow().getDecorView());WebViewCompat.addDocumentStartJavaScript(w,script,Collections.singleton("https://appassets.androidplatform.net"));w.reload();});
     }
     @Test public void nativeRegistrationRequiresAnExplicitRoleAndCloudConsent() throws Exception {
         AccountStore accounts=accounts();accounts.logout();
         try(ActivityScenario<MainActivity> s=ActivityScenario.launch(MainActivity.class)){
+            StartupFixtures.login(s);
             s.onActivity(a->{View v=a.getWindow().getDecorView();find(v,"还没有账号？注册").performClick();});
             s.onActivity(a->{View v=a.getWindow().getDecorView();
                 assertFalse(((RadioButton)find(v,"我是学生")).isChecked());assertFalse(((RadioButton)find(v,"我是家长")).isChecked());

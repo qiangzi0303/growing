@@ -51,6 +51,7 @@ public class TabletTest {
     @Test public void loginDraftAndFormSurviveRotation() throws Exception {
         new AccountStore(ApplicationProvider.getApplicationContext()).logout();
         try(ActivityScenario<MainActivity> scenario=ActivityScenario.launch(MainActivity.class)){
+            StartupFixtures.login(scenario);
             AtomicReference<MainActivity> original=new AtomicReference<>();
             scenario.onActivity(a->{original.set(a);((EditText)find(a.getWindow().getDecorView(),"用户名")).setText("tablet_draft");((EditText)find(a.getWindow().getDecorView(),"密码")).setText("Unsubmitted-password");});
             rotate(scenario,ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE,Configuration.ORIENTATION_LANDSCAPE);

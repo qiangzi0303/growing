@@ -66,6 +66,7 @@ public class RealtimeWebRtcTest {
             html=new String(bytes.toByteArray(),StandardCharsets.UTF_8);
         }
         try(ActivityScenario<MainActivity> scenario=ActivityScenario.launch(MainActivity.class)){
+            StartupFixtures.webView(scenario);
             final String fixture=html;
             // Exercise an actual trusted navigation. loadDataWithBaseURL can expose a data/about:blank
             // native URL even when JavaScript reports the supplied base/history URL.

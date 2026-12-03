@@ -5,9 +5,10 @@ import org.json.JSONObject;
 
 /** Offline storage tests seed a confirmed cloud identity; onboarding is tested separately. */
 final class IdentityFixtures {
-    static void enterCache(androidx.test.core.app.ActivityScenario<MainActivity> scenario) {
+    static void enterCache(androidx.test.core.app.ActivityScenario<MainActivity> scenario) throws InterruptedException {
         // These offline course tests deliberately select the already confirmed cache.
         // Cloud restore and its entry gate are covered by NativeRoleTest and browser/D1 tests.
+        StartupFixtures.webView(scenario);
         scenario.onActivity(activity->{AccountStore accounts=new AccountStore(activity);activity.openLearning(accounts.currentId(),0);});
     }
     static void student(AccountStore accounts) throws Exception {
