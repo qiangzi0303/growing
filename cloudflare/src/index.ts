@@ -5,6 +5,7 @@ import { Pomodoros } from './pomodoros';
 import { buildUnitReports } from "./unit-reports";
 import { Administration } from "./administration";
 import { appRelease, type ReleaseEnv } from "./releases";
+import { resourceRelease, type ResourceReleaseEnv } from './resource-releases';
 import { Rankings } from "./rankings";
 import handwriting from '../../app/src/main/assets/web/app-design/handwriting-core.js';
 import { assess, type VisionEnv } from './handwriting-vision';
@@ -21,7 +22,7 @@ import { ManagedAI, resolveManagedModel, type ManagedAIEnv } from './managed-ai'
 import { TrialQuestionBoundary, activeTrial } from './trial-question-boundary';
 import { DailyQuotes } from './daily-quotes';
 
-export interface Env extends ReleaseEnv, VisionEnv, RealtimeEnv, ManagedAIEnv {
+export interface Env extends ReleaseEnv, ResourceReleaseEnv, VisionEnv, RealtimeEnv, ManagedAIEnv {
   ASSETS: Fetcher;
   DB?: D1Database;
   PHOTO_PROCESSING_QUEUE?: Queue<{id:string;revision:number}>;
@@ -87,6 +88,10 @@ export function createHandler(database: (env: Env) => Database = env => {
       if (request.method === "OPTIONS") return decorate(new Response(null, { status: 204 }), request);
       if (api && ["POST", "PUT", "DELETE"].includes(request.method) && request.headers.get("X-Growing-Client") !== "1") error(400, "请求缺少客户端标识。");
       if (path === "/api/health" && request.method === "GET") return decorate(json({ service: "Growing", framework: "Cloudflare Workers", database: "Cloudflare D1 (SQLite)", status: "running" }), request);
+      if (path.startsWith('/updates/resources/') || path.startsWith('/api/resource-releases/')) {
+        db = database(env);
+        return decorate(await resourceRelease(request, path, db, env), request, true);
+      }
       if (path.startsWith('/downloads/') || path.startsWith('/api/releases/')) {
         db = database(env);
         return decorate(await appRelease(request, path, db, env), request);
@@ -446,9 +451,10 @@ export function createHandler(database: (env: Env) => Database = env => {
     }
   };
 }
-function decorate(response: Response, request: Request) {
+function decorate(response: Response, request: Request, preserveCache = false) {
   const headers = new Headers(response.headers);
-  headers.set("Cache-Control", "no-store"); headers.set("X-Content-Type-Options", "nosniff"); headers.set("Referrer-Policy", "same-origin");
+  if (!preserveCache) headers.set("Cache-Control", "no-store");
+  headers.set("X-Content-Type-Options", "nosniff"); headers.set("Referrer-Policy", "same-origin");
   if (new URL(request.url).protocol === "https:") headers.set("Strict-Transport-Security", "max-age=31536000");
   if (request.headers.get("Origin") === nativeOrigin) {
     headers.set("Access-Control-Allow-Origin", nativeOrigin);

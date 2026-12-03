@@ -33,6 +33,7 @@ const assetUrl=name=>{const url=new URL(name,base);url.searchParams.set('student
   if(file==='math-course.html'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'choiceLayout=20261202-1';
   if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||['math-source-practice.js','student-math-course.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'choiceToggle=20261202-1';
   if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'entryCounts=20261202-1';
+  if(['math-course','handwriting'].includes(page)&&(name.startsWith('vendor/learning-ui/')||['math-source-review.js','math-source-session.js','math-source-practice.js','student-handwriting.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'thirdAttempt=20261203-1';
   if(file==='math-course.html'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'wholeQuestionFeedback=20261202-1';
   if(['math-course','handwriting'].includes(page)&&(name.startsWith('vendor/learning-ui/')||['math-source-session.js','math-source-practice.js','student-handwriting.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'singleGrade=20261202-1';
   if(page==='catalog'&&(name.split('?')[0]==='student-catalog-model.js'||name.startsWith('vendor/learning-ui/')))name+=(name.includes('?')?'&':'?')+'rewards=20261129-cache-fix-2';

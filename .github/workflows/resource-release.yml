@@ -1,0 +1,76 @@
+name: Signed resource release
+run-name: resource-${{ inputs.resource_version }}-${{ inputs.channel }}-${{ inputs.apk_run_id || 'web' }}
+on:
+  workflow_dispatch:
+    inputs:
+      resource_version:
+        required: true
+        type: string
+      channel:
+        required: true
+        type: choice
+        options: [stable, preview]
+      min_apk:
+        required: true
+        type: string
+      max_apk:
+        required: false
+        type: string
+      key_id:
+        required: true
+        type: string
+      apk_run_id:
+        required: false
+        type: string
+      expected_sha:
+        required: true
+        type: string
+      expected_assets_sha256:
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: resource-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m pip install cryptography==44.0.3
+      - run: npm ci
+        if: inputs.apk_run_id == ''
+        working-directory: cloudflare
+      - run: python3 -B scripts/test_resource_bundle.py
+      - name: Sign and publish validated resources
+        run: python3 scripts/resource_ci.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESOURCE_SIGNING_PRIVATE_KEY: ${{ secrets.RESOURCE_SIGNING_PRIVATE_KEY }}
+          RESOURCE_PUBLISH_TOKEN: ${{ secrets.RESOURCE_PUBLISH_TOKEN }}
+          RESOURCE_VERSION: ${{ inputs.resource_version }}
+          RESOURCE_CHANNEL: ${{ inputs.channel }}
+          RESOURCE_MIN_APK: ${{ inputs.min_apk }}
+          RESOURCE_MAX_APK: ${{ inputs.max_apk }}
+          RESOURCE_KEY_ID: ${{ inputs.key_id }}
+          APK_RUN_ID: ${{ inputs.apk_run_id }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EXPECTED_ASSETS_SHA256: ${{ inputs.expected_assets_sha256 }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resource-metadata-${{ inputs.resource_version }}
+          path: resource-release-metadata/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/resource-release/signing.pem"

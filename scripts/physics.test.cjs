@@ -21,7 +21,12 @@ test('upper volume has five chapters, all 22 sections and original lessons',()=>
       for(const q of n.practice){assert(q.prompt&&q.explanation);if(q.type&&q.type!=='choice'){assert.equal(q.options.length,0);assert.equal(typeof q.answer,'string');assert(q.answer.length);continue;}assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);}
     }
   }
-  assert.equal(new Set(D.nodes.flatMap(n=>n.practice).map(q=>q.id)).size,146);
+  const practice=D.nodes.flatMap(n=>n.practice),bank=require('../app/src/main/assets/web/app-design/trial-source-bank.js').bank('physics-8a-01');
+  assert.equal(new Set(practice.map(q=>q.id)).size,practice.length,'practice IDs stay unique after expansion');
+  const sound=D.chapters[0];
+  assert.deepEqual(sound.nodes.flatMap(n=>n.practice).map(q=>q.id).sort(),bank.questions.filter(q=>q.application).map(q=>q.id).sort());
+  for(const q of bank.diagnosticQuestions)assert(practice.some(p=>p.id===q.id),'original practice retained: '+q.id);
+  assert.deepEqual(sound.questions,bank.nodes.flatMap(topic=>bank.diagnosticQuestions.filter(q=>q.topic===topic&&q.application!==false&&q.type==='choice').slice(0,2).map((q,i)=>({...q,difficulty:i?'basic':'standard'}))));
   assert.deepEqual([...new Set(D.nodes.flatMap(n=>n.practice).filter(q=>!q.type||q.type==='choice').map(q=>q.answer))].sort(),[0,1,2,3]);
 });
 test('independent numerical checks for sound, optics, temperature and motion',()=>{

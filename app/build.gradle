@@ -54,7 +54,33 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     buildFeatures { buildConfig true }
     testBuildType 'release'
+    sourceSets.main.assets.setSrcDirs([
+        layout.buildDirectory.dir('generated/canonicalAssets'),
+        layout.buildDirectory.dir('generated/resourceUpdateAssets')
+    ])
 }
+
+def resourcePython = System.getenv('GROWING_RELEASE_PYTHON') ?: (System.getProperty('os.name').toLowerCase().contains('windows') && file('D:/AI/numa/python313/python.exe').exists() ? 'D:/AI/numa/python313/python.exe' : 'python3')
+def canonicalAssets = tasks.register('generateCanonicalAssets', Exec) {
+    def source = file('src/main/assets')
+    def output = layout.buildDirectory.dir('generated/canonicalAssets')
+    inputs.dir(source)
+    inputs.file(rootProject.file('scripts/resource_assets.py'))
+    outputs.dir(output)
+    workingDir rootProject.projectDir
+    commandLine resourcePython, rootProject.file('scripts/resource_assets.py'), '--source', source, '--output', output.get().asFile
+}
+def resourceBase = tasks.register('generateResourceBase', Exec) {
+    dependsOn(canonicalAssets)
+    def source = layout.buildDirectory.dir('generated/canonicalAssets')
+    def output = layout.buildDirectory.file('generated/resourceUpdateAssets/resource-base-manifest.json')
+    inputs.dir(source)
+    inputs.file(rootProject.file('scripts/resource_bundle.py'))
+    outputs.file(output)
+    workingDir rootProject.projectDir
+    commandLine resourcePython, rootProject.file('scripts/resource_bundle.py'), 'base', '--assets', source.get().asFile, '--output', output.get().asFile
+}
+tasks.named('preBuild').configure { dependsOn(resourceBase) }
 tasks.matching { it.name == 'validateSigningRelease' }.configureEach {
     doFirst {
         if (!keyStorePath || !file(keyStorePath).isFile()) throw new GradleException('Fixed release keystore is required. Debug signing is forbidden for releases.')

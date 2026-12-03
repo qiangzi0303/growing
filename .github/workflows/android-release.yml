@@ -1,8 +1,7 @@
 name: Android signed APK
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
+  # The release coordinator dispatches this workflow only for full/native releases.
+  # Keeping APK construction off push avoids producing a full APK for resource updates.
   workflow_dispatch:
     inputs:
       skip_tests:
@@ -45,6 +44,9 @@ jobs:
       - name: Verify native speech adapter behavior
         if: env.FAST_RELEASE != 'true'
         run: node scripts/test-speech.cjs
+      - name: Verify local classroom readiness probe
+        if: env.FAST_RELEASE != 'true'
+        run: node --test scripts/resource-health.test.cjs
       - name: Verify APK distribution protocol without network access
         if: env.FAST_RELEASE != 'true'
         run: python3 -B scripts/test_publish_apk.py
@@ -136,6 +138,12 @@ jobs:
           script: |
             bash scripts/test-upgrade.sh
             bash scripts/test-tablet.sh
+            # The remaining suites use disposable emulator data after upgrade checks.
+            adb shell am force-stop com.qiangzi0303.growing
+            adb shell pm clear com.qiangzi0303.growing
+            adb shell am instrument -w -r -e class com.qiangzi0303.growing.ResourceUpdateControllerTest com.qiangzi0303.growing.test/androidx.test.runner.AndroidJUnitRunner > test-results/resource-lifecycle.txt
+            cat test-results/resource-lifecycle.txt
+            grep -q 'OK (4 tests)' test-results/resource-lifecycle.txt
             # Upgrade/tablet assertions have finished; start voice onboarding with fresh test data.
             adb shell am force-stop com.qiangzi0303.growing
             adb shell pm clear com.qiangzi0303.growing

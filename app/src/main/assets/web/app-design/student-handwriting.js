@@ -27,13 +27,14 @@
   const check=()=>{if(!alive)throw Error('学习页面已关闭');assertActive();};
   const currentTask=()=>tasks.find(t=>t.prompt===doc?.prompt&&t.nodes?.length);
   const answerUnlockCount=()=>['math','physics'].includes(subject)?(doc?.sourceQuestionId&&doc.practiceAttempt?.startsWith('bank:')?3:2):0;
+  const mathBank=()=>subject==='math'&&!!doc?.sourceQuestionId&&doc.practiceAttempt?.startsWith('bank:');
   function records(){const result=[];try{for(let i=0;i<storage.length;i++){const id=storage.key(i);if(!C.KEY.test(id))continue;const saved=JSON.parse(storage.getItem(id));if(C.validate(saved)&&saved.subject===subject&&saved.unitId===unitId&&saved.prompt===doc?.prompt&&(saved.practiceSource||'')===(doc?.practiceSource||'')&&C.hasAnswer(saved))result.push({key:id,at:saved.updatedAt,current:id===key});}}catch{}return result.sort((a,b)=>b.at.localeCompare(a.at));}
   function questionReview(){
    if(!doc?.sourceQuestionId)return {incorrect:false,wrongCount:0};
    try{const lesson=JSON.parse(storage.getItem(lessonKey)||'null'),source=lesson?.sourcePractice?.[unitId],row=source?.review?.questions?.[doc.sourceQuestionId],saved=JSON.parse(storage.getItem(key)||'null');
     if(source?.revision!==doc.bankRevision)throw Error('题库版本已变更');
     const grade=saved?.grades?.filter(g=>g.revision===doc.revision&&g.source==='handwriting'&&!g.needsReview&&C.matchesKnowledge(g,application)&&g.knowledge.every(k=>k.score!==null)).at(-1);
-    return {incorrect:grade?grade.score<80||grade.knowledge.some(k=>k.score<80):row?.lastVerdict==='incorrect',wrongCount:row?.wrongCount||0};
+    return {incorrect:grade?grade.score<80||grade.knowledge.some(k=>k.score<80):row?.lastVerdict==='incorrect',wrongCount:row?.wrongCount||0,answerUnlocked:mathBank()?window.GrowingMathSourceReview.answerUnlocked(row):undefined};
    }catch{return {incorrect:true,wrongCount:0};}
   }
   function snapshot(){return {kind:error?'error':'handwriting',answerUnlockCount:answerUnlockCount(),questionReview:questionReview(),records:records(),cloudPractice:!!questionContext,title:essay?'英语'+(sourceApplication?'作答':'作文'):['math','physics'].includes(subject)&&application?window.GrowingCurriculum[subject].name+'手写答案':window.GrowingCurriculum[subject].name+'拍照解答题',courseLabel:course.title,guide:essay?'直接输入答案，按回车分段。':'根据题目画图、列式，写出推导或证明过程。',backHref,error,key,subject,essay,tasks,task:tasks.find(t=>t.prompt===doc?.prompt)?.id||'custom',prompt:doc?.prompt||'',answerText:doc?.answerText||'',maxAnswerText:C.MAX_ANSWER_TEXT,knowledge:(currentTask()?.nodes||[]).map(id=>C.knowledgeNodes[id]).join('、'),hasOriginal:!!doc?.pages.some((p,i)=>p.length||doc.photos?.[i]),page,pageCount:doc?.pages.length||0,tool,width,finger,blocked,unsaved:dirty,locked:blocked||!!job||importing||!!stroke,busy:!!job,importing,application:!!application,canUndo:!!doc?.pages[page]?.length,canRedo:redo.length>0,status,saveStatus,saveFailure,grades:(doc?.grades||[]).slice().reverse().map(g=>({...g,current:g.revision===doc.revision,details:AI.details(g)}))};}
@@ -45,7 +46,10 @@
    try{check();if(!C.validate(doc))throw Error('原稿超出保存限制');const raw=JSON.stringify(doc);if(raw.length>900000)throw Error('原稿过大');storage.setItem(key,raw);
     if(doc.sourceQuestionId){const lesson=JSON.parse(storage.getItem(lessonKey)||'null'),source=lesson?.sourcePractice?.[unitId],scope=source?.scopes?.[doc.practiceAttempt];if(source?.revision!==doc.bankRevision||!scope?.ids.includes(doc.sourceQuestionId))throw Error('原题组已变更');scope.drafts[doc.sourceQuestionId]={...scope.drafts[doc.sourceQuestionId],key,result:null};
      const grade=doc.grades.filter(g=>g.revision===doc.revision&&g.source==='handwriting').at(-1);
-     if(grade&&!grade.needsReview&&C.matchesKnowledge(grade,application)&&grade.knowledge.every(k=>k.score!==null)&&(grade.score<80||grade.knowledge.some(k=>k.score<80)))source.review=window.GrowingMathSourceReview.applyAttempt(source.review,doc.sourceQuestionId,{id:'original:'+key+':'+doc.revision+(['math','physics'].includes(subject)?'':':'+grade.at),at:Date.parse(grade.at),verdict:'incorrect',mode:'bank',assisted:scope.drafts[doc.sourceQuestionId].assisted});
+     if(grade&&!grade.needsReview&&C.matchesKnowledge(grade,application)&&grade.knowledge.every(k=>k.score!==null)){
+      const incorrect=grade.score<80||grade.knowledge.some(k=>k.score<80);
+      if(incorrect||mathBank())source.review=window.GrowingMathSourceReview.applyAttempt(source.review,doc.sourceQuestionId,{id:'original:'+key+':'+doc.revision+(['math','physics'].includes(subject)?'':':'+grade.at),at:Date.parse(grade.at),verdict:incorrect?'incorrect':'correct',mode:'bank',assisted:scope.drafts[doc.sourceQuestionId].assisted});
+     }
      storage.setItem(lessonKey,JSON.stringify(lesson));}
     dirty=false;saveFailure=false;saveStatus='原稿已保存到当前设备 · '+new Date().toLocaleTimeString();emit();return true;}
    catch{dirty=true;saveFailure=true;saveStatus='原稿尚未保存，当前原稿仍在页面中。请勿关闭或切换作业，恢复设备存储后重试保存。';emit();return false;}
@@ -107,7 +111,7 @@
    finally{clearTimeout(timer);if(alive&&job===controller){job=null;emit();}}
   }
   const actions={attachCanvas(value){canvas=value;draw();},pointerDown,pointerMove,pointerEnd,photo,grade,save,cancel(){job?.abort();},chooseTask,
-   questionHelp(){try{check();const lesson=JSON.parse(storage.getItem(lessonKey)||'null'),scope=lesson?.sourcePractice?.[unitId]?.scopes?.[doc.practiceAttempt];if(!scope?.ids.includes(doc.sourceQuestionId))throw Error('本轮题组不存在');const review=questionReview();if(['math','physics'].includes(subject)?review.wrongCount<answerUnlockCount():review.incorrect&&review.wrongCount<3)return true;scope.drafts[doc.sourceQuestionId]={...scope.drafts[doc.sourceQuestionId],assisted:true};storage.setItem(lessonKey,JSON.stringify(lesson));return true;}catch(e){say('查看解析状态未保存：'+e.message);return false;}},
+   questionHelp(){try{check();const lesson=JSON.parse(storage.getItem(lessonKey)||'null'),scope=lesson?.sourcePractice?.[unitId]?.scopes?.[doc.practiceAttempt];if(!scope?.ids.includes(doc.sourceQuestionId))throw Error('本轮题组不存在');const review=questionReview();if(mathBank()?!review.answerUnlocked:['math','physics'].includes(subject)?review.wrongCount<answerUnlockCount():review.incorrect&&review.wrongCount<3)return true;scope.drafts[doc.sourceQuestionId]={...scope.drafts[doc.sourceQuestionId],assisted:true};storage.setItem(lessonKey,JSON.stringify(lesson));return true;}catch(e){say('查看解析状态未保存：'+e.message);return false;}},
    records,openRecord(id){if(!alive||locked()||dirty&&!save())return;check();try{const saved=JSON.parse(storage.getItem(id));if(!C.KEY.test(id)||!C.validate(saved)||saved.subject!==subject||saved.unitId!==unitId||saved.prompt!==doc.prompt||(saved.practiceSource||'')!==(doc.practiceSource||''))throw Error();doc=saved;key=id;page=0;route();draw();emit();}catch{say('这份记录无法读取，原记录保留。');}},
    setPrompt(value){if(!alive||locked()||application)return;check();C.change(doc);doc.prompt=String(value).slice(0,6000);dirty=true;saveStatus='正在保存…';clearTimeout(saveTimer);saveTimer=setTimeout(save,400);emit();},
    setAnswerText(value){if(!essay||!alive||locked()||typeof value!=='string'||value.length>C.MAX_ANSWER_TEXT||doc.answerText===value)return;check();C.change(doc);doc.answerText=value;dirty=true;saveStatus='正在保存…';clearTimeout(saveTimer);saveTimer=setTimeout(save,400);emit();},

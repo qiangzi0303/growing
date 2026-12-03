@@ -13,6 +13,7 @@
   "triggers": { "crons": ["*/5 * * * *"] },
   "routes": [{ "pattern": "007yx.com/*", "zone_name": "007yx.com" }],
   "kv_namespaces": [{ "binding": "APK_FILES", "id": "d4791757e7614d3f91d25e069610de66" }],
+  "r2_buckets": [{ "binding": "RESOURCE_FILES", "bucket_name": "growing-resource-files" }],
   "d1_databases": [{
     "binding": "DB",
     "database_name": "growing-db",

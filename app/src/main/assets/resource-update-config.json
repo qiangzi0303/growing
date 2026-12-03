@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "origin": "https://007yx.com",
+  "shellContract": 1,
+  "channel": "stable",
+  "publicKeys": {
+    "resource-2026-12-03": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAqGv2wJf50KFFIznsuFJuaqp0S3n+okaBi+dgMMKAHjBxuDci7Zp4GB9zMlP3E99p3COA25t9QBtDUS5kan2feqtNEPNcbk+W0Zx+0ZOAJMc65JtDGy8ZhfJb0uEI2gPHU5dT27+2L7z2Zdnn7izvlmSvaEPv61h9QS09YimowlgXhUAfngz41T32owm5YE+oVJfs3rV4lfhBqhTZ1z+a2iAV3iKxbNpzJwepNIWOWO9HnHAsYU7jRhikUIuJ0PvfFl8tkE8y6lDzLKimu+88wCiuw3v8USeHyUV01qd8Dg5ZRP9/++L1DU8l0d5jeshIvFzvX7IUcEIXk3HWZ/GsNm9+wTqw8g9AeWXRoboW4zYeofnlKIQCetCzUZyGlkce0GxW/32ROI5lQ21L9CX+NTOTHFqmOwXM49EyT+73/w/8HvzWC1czfMgFkriMVg2pM0oCg4VF8sFh+sHbT5fAHCQMk3LFcUxOCKq1PBsrTUuTKOmhbiMM2YiXafvDTNeVAgMBAAE="
+  }
+}

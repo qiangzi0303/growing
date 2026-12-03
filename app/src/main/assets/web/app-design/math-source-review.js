@@ -3,6 +3,17 @@
  'use strict';
  const DAY=86400000;
  const empty=()=>({version:1,questions:{}});
+ function answerUnlocked(row){
+  if(!row)return false;
+  if(row.wrongCount>=3)return true;
+  let wrong=0;
+  for(const attempt of row.attempts||[]){
+   if(!['correct','incorrect'].includes(attempt.verdict))continue;
+   if(wrong>=2)return true;
+   if(attempt.verdict==='incorrect')wrong++;
+  }
+  return false;
+ }
  const isWrong=row=>!!row&&row.wrongCount>0&&(row.independentRounds||[]).length<2;
  function wrongIds(state,questions){return questions.filter(q=>isWrong(state.questions[q.id])).map(q=>q.id);}
  function applyAttempt(state,questionId,event){
@@ -61,5 +72,5 @@
   }
   return true;
  }
- return {empty,isWrong,wrongIds,applyAttempt,selectReview,validateBank};
+ return {empty,isWrong,wrongIds,answerUnlocked,applyAttempt,selectReview,validateBank};
 });

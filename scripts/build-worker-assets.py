@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import runpy
 import os
+from resource_assets import copy_asset
 
 repo = Path(__file__).resolve().parents[1]
 subprocess.run(['node', str(repo / 'scripts/build-learning-ui.mjs')], check=True)
@@ -30,8 +31,7 @@ expected.update(stage_console(repo / 'console-web/dist', target))
 def copy(source, destination):
     expected.add(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    if not destination.exists() or source.read_bytes() != destination.read_bytes():
-        shutil.copyfile(source, destination)
+    copy_asset(source, destination)
 for file in (repo / 'platform-web').iterdir():
     if file.suffix in ('.html', '.css', '.js'):
         copy(file, target / file.name)

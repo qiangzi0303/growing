@@ -46,7 +46,7 @@
    const {value}=state(),t=value.scopes[key];if(!t?.ids.includes(id))throw Error('题目不在当前轮');
    const r=t.drafts[id]?.result,history=value.review.questions[id],incorrect=r&&!r.unanswered&&!r.needsReview&&!(r.type==='solution'&&r.score===null)?!r.passed:history?.lastVerdict==='incorrect';
    const questionInteraction=['math','physics'].includes(bank.subject||'math'),threshold=questionInteraction&&/^(application|review):/.test(key)?2:questionInteraction&&key.startsWith('bank:')?3:0;
-   if(threshold?(history?.wrongCount||0)<threshold:incorrect&&(history?.wrongCount||0)<3)return;
+   if((bank.subject||'math')==='math'&&key.startsWith('bank:')?!R.answerUnlocked(history):threshold?(history?.wrongCount||0)<threshold:incorrect&&(history?.wrongCount||0)<3)return;
    return change(s=>{const t=s.scopes[key];t.drafts[id]={...t.drafts[id],assisted:true};});
   }
   function submit(key,questions,items,{mode='application',roundId=null,partial=false}={}){
@@ -93,7 +93,7 @@
   }
   function select(options){return R.selectReview(bank.questions,state().value.review,options);}
   function reset(){return change((s,data)=>{for(const id of bank.nodes)delete data.topics[id];if(data.tools)data.tools=tools.reset(tools.restore(data.tools),bank.nodes);if(data.pomodoro)delete data.pomodoro[unit];s.review=R.empty();s.scopes={};s.groups={};});}
-  return {scope,draft,patch,help,submit,snapshot,group,select,read,reset};
+  return {scope,draft,patch,help,submit,snapshot,group,select,read,reset,answerUnlocked:(id,review=state().value.review)=>R.answerUnlocked(review.questions[id])};
  }
  return {KEY,create};
 });

@@ -3,6 +3,26 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),R=require('../../app/src/main/assets/web/app-design/math-source-review.js');
 const attempt=(id,at,verdict,extra={})=>({id,at,verdict,mode:'practice',...extra});
+
+test('answers unlock on the next valid attempt after two errors, regardless of its verdict',()=>{
+ for(const final of ['correct','incorrect']){
+  let state=R.empty();
+  for(const [i,verdict] of ['incorrect','incorrect'].entries())state=R.applyAttempt(state,'q',attempt(String(i),i,verdict));
+  assert.equal(R.answerUnlocked(state.questions.q),false,'two errors alone do not unlock');
+  state=R.applyAttempt(state,'q',attempt('pending',3,'pending'));
+  state=R.applyAttempt(state,'q',attempt('blank',4,'unanswered'));
+  assert.equal(R.answerUnlocked(state.questions.q),false);
+  state=R.applyAttempt(state,'q',attempt('2',5,final));
+  assert.equal(R.answerUnlocked(state.questions.q),true);
+  assert.equal(R.answerUnlocked(JSON.parse(JSON.stringify(state.questions.q))),true,'existing saved history is sufficient');
+ }
+ let state=R.empty();
+ for(const [i,verdict] of ['incorrect','correct','incorrect'].entries())state=R.applyAttempt(state,'q',attempt(String(i),i,verdict));
+ assert.equal(R.answerUnlocked(state.questions.q),false,'a correct attempt before the second error does not satisfy the next attempt');
+ state=R.applyAttempt(state,'q',attempt('next',4,'correct'));assert.equal(R.answerUnlocked(state.questions.q),true);
+ assert.equal(R.answerUnlocked({wrongCount:3}),true,'old already-unlocked histories remain unlocked');
+ assert.equal(R.answerUnlocked(undefined),false);
+});
 test('wrong questions are unique and only two independent review sessions establish mastery',()=>{
  let s=R.empty();
  s=R.applyAttempt(s,'q',attempt('a',1,'incorrect'));

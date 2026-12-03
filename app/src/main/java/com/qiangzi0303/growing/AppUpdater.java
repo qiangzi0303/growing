@@ -11,6 +11,7 @@ import android.widget.Toast;
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.BooleanSupplier;
 
 /** Checks on foreground entry, without blocking login or offline lessons. */
 final class AppUpdater implements AutoCloseable {
@@ -21,6 +22,9 @@ final class AppUpdater implements AutoCloseable {
     private long lastCheck = -30000;
     private Runnable deferred;
     private AlertDialog dialog;
+    private BooleanSupplier resourceBusy = () -> false;
+    void setResourceBusy(BooleanSupplier value) { resourceBusy = value; }
+    boolean busy() { return checking || dialog != null; }
 
     AppUpdater(Activity activity) {
         this.activity = activity;
@@ -40,6 +44,7 @@ final class AppUpdater implements AutoCloseable {
 
     void check(boolean manual) {
         if (closed) return;
+        if (resourceBusy.getAsBoolean()) { if (manual) message("正在处理学习内容更新，请稍候。"); return; }
         if (BuildConfig.DEBUG) {
             if (manual) message("开发版不参与正式版更新，请在正式安装版中检查。");
             return;
@@ -79,6 +84,7 @@ final class AppUpdater implements AutoCloseable {
     }
 
     private void present(UpdateClient.Result result, String error, boolean manual) {
+        if (resourceBusy.getAsBoolean()) { deferred = () -> present(result, error, manual); return; }
         if (error != null) { if (manual) message("检查更新失败：" + error); return; }
         UpdateRelease release = result == null ? null : result.release;
         if (release == null || !release.isNewerThan(BuildConfig.VERSION_CODE)) {

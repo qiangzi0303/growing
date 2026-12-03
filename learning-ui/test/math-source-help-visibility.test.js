@@ -31,6 +31,29 @@ async function fixture(props={}){
  return {w,root,state,emit,controller,helped,errors,close(){app.unmount();w.close();},help:()=>root.querySelectorAll('.question-help-trigger'),submit:()=>[...root.querySelectorAll('button')].find(b=>b.textContent==='提交已作答题目')};
 }
 
+test('math bank reveals a third correct answer after two mistakes and keeps it unlocked when the draft changes',async()=>{
+ const f=await fixture({reviewDetails:true});
+ try{
+  f.state.subject='math';f.state.view='bank';
+  const q=f.state.questions[0];Object.assign(q,{wrongCount:2,answerUnlocked:false,incorrect:true,choice:0});f.emit();await tick();
+  f.help()[0].click();await tick();assert.equal(f.w.document.querySelector('.question-help-answer'),null);
+  f.w.document.querySelector('[aria-label="关闭题目详情"]').click();await tick();
+  let checks=0,finish;
+  f.controller.actions.help=async()=>{checks++;await new Promise(resolve=>{finish=resolve;});Object.assign(q,{answerUnlocked:true,incorrect:false,result:{passed:true}});f.emit();};
+  f.root.querySelectorAll('[data-question-id=q0] [role=radio]')[1].click();await tick();
+  assert.equal(checks,0,'changing an option saves the draft without grading');
+  f.help()[0].click();await tick();assert.equal(checks,1);assert.equal(f.w.document.querySelector('[aria-label="题目详情"]'),null);
+  finish();await tick();
+  assert.equal(q.wrongCount,2,'the third correct answer must not be counted as an error');
+  for(const name of ['answer','explanation','source'])assert.ok(f.w.document.querySelector('.question-help-'+name));
+  f.w.document.querySelector('[aria-label="关闭题目详情"]').click();await tick();
+  f.root.querySelectorAll('[data-question-id=q0] [role=radio]')[1].click();await tick();
+  assert.equal(checks,1,'deselecting does not grade or relock');assert.equal(q.answerUnlocked,true);
+  f.controller.actions.help=()=>{};f.help()[0].click();await tick();assert.ok(f.w.document.querySelector('.question-help-answer'));
+  assert.deepEqual(f.errors,[]);
+ }finally{f.close();}
+});
+
 test('review details are available only for answered submissions and close when editing or submitting',async()=>{
  const f=await fixture({reviewDetails:true});
  try{

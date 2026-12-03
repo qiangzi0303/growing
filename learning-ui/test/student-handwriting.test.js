@@ -156,6 +156,30 @@ test('grading only reports completion after its result is saved',async()=>{
  }finally{s.controller.destroy();}
 });
 
+test('math bank handwriting unlocks after two wrong originals and one correct original, preserving history on reload',async()=>{
+ const unit='math-8a-04',initial=await setup({unit,source:true}),bank=initial.w.GrowingMathSourceBank.bank(unit),q=bank.questions.find(q=>q.type==='solution'&&q.application),task=initial.w.GrowingApplicationPractice.tasks('math',unit).find(t=>t.id===q.id),doc=initial.w.GrowingHandwriting.create('math',unit,task.prompt),scope='bank:'+q.topic,lessonKey='growing-math-lessons-v1';initial.controller.destroy();
+ Object.assign(doc,{practiceAttempt:scope,bankRevision:bank.revision,sourceQuestionId:q.id});doc.pages[0].push({tool:'pen',width:4,points:[[5,5,.5]]});
+ const lesson={version:1,topics:{},sourcePractice:{[unit]:{revision:bank.revision,review:{version:1,questions:{}},scopes:{[scope]:{ids:[q.id],drafts:{[q.id]:{key}}}}}}};
+ let score=70;
+ const options={unit,source:true,query:'practice='+q.id+'&id='+key.split(':')[1]};
+ const f=await setup({...options,saved:{[key]:JSON.stringify(doc),[lessonKey]:JSON.stringify(lesson)},request:async()=>({score,parts:score===70?[20,20,20,10]:[20,30,30,20],feedback:'批改反馈',source:'handwriting',needsReview:false,corrections:[],knowledge:[{nodeId:q.topic,score,feedback:'知识点反馈'}]})}),c=f.controller;
+ try{
+  for(let i=0;i<2;i++){
+   if(i)writeStroke(c);
+   await new Promise(r=>setTimeout(r,3));assert.equal(await c.actions.grade(),true);
+   assert.equal(c.snapshot().questionReview.answerUnlocked,false);c.actions.questionHelp();
+  }
+  assert.equal(c.snapshot().questionReview.wrongCount,2);
+  assert.equal(!!JSON.parse(f.data.get(lessonKey)).sourcePractice[unit].scopes[scope].drafts[q.id].assisted,false);
+  score=100;writeStroke(c);await new Promise(r=>setTimeout(r,3));assert.equal(await c.actions.grade(),true);
+  assert.equal(c.snapshot().questionReview.answerUnlocked,true);assert.equal(c.snapshot().questionReview.wrongCount,2);
+  assert.equal(c.actions.questionHelp(),true);c.actions.save();
+  const row=JSON.parse(f.data.get(lessonKey)).sourcePractice[unit];assert.equal(row.review.questions[q.id].attempts.length,3);assert.equal(row.scopes[scope].drafts[q.id].assisted,true);
+  const restored=await setup({...options,saved:Object.fromEntries(f.data)});
+  try{assert.equal(restored.controller.snapshot().questionReview.answerUnlocked,true);assert.equal(restored.controller.snapshot().questionReview.wrongCount,2);}finally{restored.controller.destroy();}
+ }finally{c.destroy();}
+});
+
 for(const scopeMode of ['application','review','bank'])test('native written '+scopeMode+' questions use their saved scope for hints and never recount saved grades',async()=>{
  const unit='math-8a-04',initial=await setup({unit,source:true}),bank=initial.w.GrowingMathSourceBank.bank(unit),q=bank.questions.find(q=>q.type==='solution'&&q.application),task=initial.w.GrowingApplicationPractice.tasks('math',unit).find(t=>t.id===q.id),doc=initial.w.GrowingHandwriting.create('math',unit,task.prompt),scope=scopeMode+':'+q.topic,threshold=scopeMode==='bank'?3:2,lessonKey='growing-math-lessons-v1';initial.controller.destroy();
  Object.assign(doc,{practiceAttempt:scope,bankRevision:bank.revision,sourceQuestionId:q.id});doc.pages[0].push({tool:'pen',width:4,points:[[5,5,.5]]});

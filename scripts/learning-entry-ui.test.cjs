@@ -18,6 +18,44 @@ async function mount({native=true,login=true,role='Student',confirmed=true,bound
  for(const name of ['sync-core.js','legacy-navigation.js','app.js'])w.eval(source(name));await tick();
  return {dom,w,calls,profile,get opened(){return opened;},get rankingsOpened(){return rankingsOpened;},setState:fn=>{state=fn;}};
 }
+test('first anonymous visit shows login without an expired-session warning or obsolete storage copy',async()=>{
+ const s=await mount({native:false,login:false});
+ try{
+  await until(()=>s.w.document.querySelector('#auth'));
+  assert.equal(s.w.document.querySelector('#message').textContent,'');
+  assert.doesNotMatch(s.w.document.querySelector('#app').textContent,/本机记录|AI 密钥/);
+ }finally{s.dom.window.close();}
+});
+
+test('expired saved native session clears credentials and explains how to continue',async()=>{
+ const s=await mount({role:'Parent',me:async()=>Response.json({error:'Login required'},{status:401})});
+ try{
+  await until(()=>s.w.document.querySelector('#auth'));
+  assert.equal(s.w.document.querySelector('#message').textContent,'登录已过期，请重新登录。');
+  assert.equal(s.w.localStorage.getItem('growing-cloud-session-v1'),null);
+ }finally{s.dom.window.close();}
+});
+
+test('session restoration still reports a network failure',async()=>{
+ const s=await mount({native:false,me:async()=>{throw Error('网络暂时不可用');}});
+ try{
+  await until(()=>s.w.document.querySelector('#auth'));
+  assert.equal(s.w.document.querySelector('#message').textContent,'网络暂时不可用');
+ }finally{s.dom.window.close();}
+});
+
+test('active web session expiry returns to login and invalidates account context',async()=>{
+ const s=await mount({native:false,role:'Parent'});
+ try{
+  const context=s.w.GrowingCloud.aiContext();
+  s.w.fetch=async()=>Response.json({error:'登录已过期，请重新登录。'},{status:401});
+  await assert.rejects(context.api('/ai/config'),/登录已过期/);
+  assert.ok(s.w.document.querySelector('#auth'));
+  assert.equal(s.w.document.querySelector('#message').textContent,'登录已过期，请重新登录。');
+  assert.equal(context.current(),false);
+ }finally{s.dom.window.close();}
+});
+
 test('AI context requires a confirmed login and invalidates old callers on logout',async()=>{
  for(const options of [{native:false,login:false},{native:false,confirmed:false}]){
   const s=await mount(options);try{assert.throws(()=>s.w.GrowingCloud.aiContext(),/登录/);}finally{s.dom.window.close();}

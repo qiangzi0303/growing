@@ -34,6 +34,8 @@ class ReleaseTests(unittest.TestCase):
         self.r.run = Mock(return_value='')
         self.r.live_check = Mock()
         self.r.has_config = Mock(return_value=False)
+        # Offline orchestration fixtures must not depend on the live deployment switch.
+        self.r.resource_config = Mock(return_value={'enabled': False})
 
         def git(*args):
             if args[:2] == ('rev-parse', 'HEAD'):
@@ -86,6 +88,10 @@ class ReleaseTests(unittest.TestCase):
         svg.write_bytes(b'<svg>same</svg>\r\n')
         self.assertTrue(asset_matches(svg, b'<svg>same</svg>\n'))
         self.assertFalse(asset_matches(svg, b'<svg>changed</svg>\n'))
+        config = source.with_suffix('.json')
+        config.write_bytes(b'{"enabled":false}\r\n')
+        self.assertTrue(asset_matches(config, b'{"enabled":false}\n'))
+        self.assertFalse(asset_matches(config, b'{"enabled":true}\n'))
         binary = source.with_suffix('.png')
         binary.write_bytes(b'\x89PNG\r\n')
         self.assertTrue(asset_matches(binary, b'\x89PNG\r\n'))
@@ -162,6 +168,19 @@ class ReleaseTests(unittest.TestCase):
         writes = [c for c in request.call_args_list if len(c.args) > 1 and c.args[1] == 'POST']
         self.assertEqual(len(writes), 1)
 
+    def test_resource_dispatch_uses_exact_inputs_and_ignores_other_versions(self):
+        inputs = {'resource_version':'123', 'channel':'stable', 'min_apk':'1', 'max_apk':'',
+                  'key_id':'main', 'apk_run_id':'', 'expected_sha':'abc'}
+        self.r.state['resource_inputs'] = inputs
+        other = {'display_title':'resource-122-stable-web'}
+        success = {'display_title':'resource-123-stable-web', 'id':8, 'run_number':2,
+                   'status':'completed', 'conclusion':'success', 'html_url':'ci'}
+        self.r.runs = Mock(side_effect=[[other], [success]])
+        with patch.object(release.gh, 'request', return_value={'object':{'sha':'abc'}}) as request, patch.object(release.time,'sleep'):
+            self.r.wait_run('resource-release.yml', 'abc')
+        self.assertIn(unittest.mock.call(release.BASE+'/actions/workflows/resource-release.yml/dispatches',
+                          'POST', {'ref':'main','inputs':inputs}), request.call_args_list)
+
     def test_resume_waiting_retry_does_not_dispatch_twice(self):
         self.r.state = {'retry_android-release.yml': '42:1', 'failed_android-release.yml': '42:1'}
         failed = {'id': 42, 'run_number': 8, 'run_attempt': 1, 'status': 'completed',
@@ -195,6 +214,24 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r'exit 7'):
             release.Release.run(self.r, 'Deliberate failure', [sys.executable, '-c', 'raise SystemExit(7)'])
 
+    def test_enabled_full_release_publishes_resources_from_verified_apk_run(self):
+        self.r.state = {'sha': 'abc', 'deployed': True}
+        self.r.resource_config.return_value = {'enabled': True}
+        self.r.resource_preflight = Mock()
+        self.r.wait_run = Mock(side_effect=[{'html_url': 'web-ci'},
+            {'html_url': 'android-ci', 'run_number': 9, 'id': 42}])
+        folder = Path(self.temp.name)
+        self.r.artifact = Mock(return_value=folder)
+        self.r.publish_apk_resources = Mock(return_value={'resourceVersion': 123})
+        with patch.object(release.gh, 'publish', return_value='abc'), \
+                patch.object(release.gh, 'request', return_value={'object': {'sha': 'abc'}}), \
+                patch.object(release.time, 'sleep'), \
+                patch.object(release, 'verify', return_value={'versionName': '1.0.9'}):
+            self.r.execute()
+        self.r.publish_apk_resources.assert_called_once_with('abc', folder, 9, 42)
+        self.assertEqual(self.r.state['report']['resources']['resourceVersion'], 123)
+        self.assertTrue(self.r.state['complete'])
+
     def test_process_lock_prevents_concurrent_release_and_unlocks(self):
         data = Path(self.temp.name) / 'lock-data'
         command = [sys.executable, '-X', 'utf8', '-B', '-c',
@@ -208,6 +245,78 @@ class ReleaseTests(unittest.TestCase):
                 self.assertIn(b'Another release process is running', blocked.stderr)
             unlocked = subprocess.run(command, capture_output=True, timeout=15, check=False)
             self.assertEqual(unlocked.returncode, 0, unlocked.stderr.decode(errors='replace'))
+
+    def test_auto_resource_changes_require_enabled_configuration(self):
+        self.args.mode = 'auto'
+        self.r.state = {'sha': 'base', 'complete': True}
+        self.r.changed_paths = Mock(return_value=['learning-ui/src/QuestionHelp.vue'])
+        self.r.resource_config = Mock(return_value={'enabled': False})
+        with self.assertRaisesRegex(RuntimeError, 'not enabled'):
+            self.r.plan_mode()
+
+    def test_auto_docs_and_backend_do_not_build_apk(self):
+        self.args.mode = 'auto'
+        self.r.state = {'sha': 'base', 'complete': True}
+        self.r.changed_paths = Mock(return_value=['docs/guide.md'])
+        self.assertEqual(self.r.plan_mode(), 'none')
+        self.r.changed_paths.return_value = ['cloudflare/src/index.ts']
+        self.assertEqual(self.r.plan_mode(), 'web')
+
+    def test_resources_mode_cannot_hide_native_changes(self):
+        self.args.mode = 'resources'
+        self.r.changed_paths = Mock(return_value=['app/src/main/java/MainActivity.java'])
+        with self.assertRaisesRegex(RuntimeError, 'full'):
+            self.r.plan_mode()
+
+    def test_resource_resume_keeps_recorded_release_mode(self):
+        self.args.mode = 'auto'
+        self.r.state = {'sha':'abc','mode':'resources','resource_version':123}
+        self.r.changed_paths = Mock(return_value=[])
+        self.r.resource_config = Mock(return_value={'enabled': True})
+        self.assertEqual(self.r.plan_mode(), 'resources')
+
+    def test_resource_publish_without_deployed_fingerprint_does_not_dispatch(self):
+        self.r.resource_config = Mock(return_value={'enabled': True, 'publicKeys': {'test': 'public'},
+                                                    'channel': 'preview'})
+        self.r.wait_run = Mock()
+        with self.assertRaisesRegex(RuntimeError, 'fingerprint'):
+            self.r.publish_resources('a'*40)
+        self.r.wait_run.assert_not_called()
+
+    def test_resource_resume_rejects_changed_dispatch_inputs(self):
+        self.r.resource_config = Mock(return_value={'enabled': True, 'publicKeys': {'test': 'public'},
+                                                    'channel': 'preview'})
+        self.r.state = {'resource_version': 123, 'resource_assets_sha256': 'b'*64,
+                        'resource_inputs': {'channel': 'stable'}}
+        self.r.wait_run = Mock()
+        with self.assertRaisesRegex(RuntimeError, 'inputs changed'):
+            self.r.publish_resources('a'*40)
+        self.r.wait_run.assert_not_called()
+
+    def test_resource_release_never_waits_for_or_downloads_apk(self):
+        self.args.mode='auto'
+        self.r.plan_mode=Mock(return_value='resources')
+        self.r.resource_preflight=Mock()
+        self.r.state={'sha':'abc','mode':'resources','deployed':True}
+        self.r.wait_run=Mock(return_value={'html_url':'web-ci'})
+        self.r.publish_resources=Mock(return_value={'resourceVersion':123})
+        self.r.site_health=Mock()
+        self.r.artifact=Mock()
+        with patch.object(release.gh,'publish',return_value='abc'),patch.object(release.time,'sleep'),patch.object(release.gh,'request',return_value={'object':{'sha':'abc'}}):
+            self.r.execute()
+        self.r.wait_run.assert_called_once_with('platform.yml','abc')
+        self.r.artifact.assert_not_called()
+        self.r.live_check.assert_not_called()
+        self.assertTrue(self.r.state['complete'])
+
+    def test_full_mode_after_resource_release_can_build_apk(self):
+        self.args.mode='full'
+        self.r.state={'sha':'abc','mode':'resources','complete':True,'deployed':True}
+        self.r.wait_run=Mock(side_effect=[{'html_url':'web-ci'},{'html_url':'android-ci','run_number':9}])
+        self.r.artifact=Mock(return_value=Path(self.temp.name))
+        with patch.object(release.gh,'publish',return_value='abc'),patch.object(release.time,'sleep'),patch.object(release.gh,'request',return_value={'object':{'sha':'abc'}}),patch.object(release,'verify',return_value={'versionName':'1.0.9'}):
+            self.r.execute()
+        self.r.artifact.assert_called_once()
 
 
 if __name__ == '__main__':

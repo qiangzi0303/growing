@@ -3,7 +3,8 @@ import SearchablePicker from './SearchablePicker.vue';
 import {usePopupFocus} from './popup-focus.js';
 const popupFocus=usePopupFocus();
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue';
-import { Button, Icon, Popup, Cell, CellGroup, Calendar, Loading } from 'vant';
+import { Button, Icon, Popup, Cell, CellGroup, Calendar, Loading, Switch } from 'vant';
+import 'vant/es/switch/style';
 import 'vant/es/button/style';
 import 'vant/es/icon/style';
 import 'vant/es/popup/style';
@@ -17,6 +18,18 @@ const {adapter,calendarOnly}=defineProps({adapter:{type:Object,required:true},ca
 const menu=ref(false),page=ref(''),message=ref(''),error=ref(''),busy=ref(false),picker=ref('');
 const trigger=ref(),panel=ref(),unit=ref(''),units=ref([]),records=ref({days:{},baseline:0,datedMastery:false});
 const selected=ref(new Date()),calendar=ref();
+const duckKey='growing-duck-visible-v1';
+function duckOwner(){try{return window.GrowingCloudHost?.window||window;}catch{return window;}}
+function readDuck(){try{return duckOwner().localStorage.getItem(duckKey)==='on';}catch{return false;}}
+const duckVisible=ref(readDuck());
+function refreshDuck(){duckVisible.value=readDuck();}
+function setDuck(value){
+ try{const owner=duckOwner();owner.localStorage.setItem(duckKey,value?'on':'off');duckVisible.value=value;owner.dispatchEvent(new owner.CustomEvent('duck:visibility-preference',{detail:{enabled:value}}));error.value='';}
+ catch{error.value='小鸭形象设置保存失败，请重试。';refreshDuck();}
+}
+window.addEventListener('storage',refreshDuck);
+window.addEventListener('duck:visibility-preference',refreshDuck);
+onBeforeUnmount(()=>{window.removeEventListener('storage',refreshDuck);window.removeEventListener('duck:visibility-preference',refreshDuck);});
 let version=0,controller,alive=true;
 const actions=[['rankings','我的排行榜'],['learningSettings','学习设置'],['account','账号设置'],['device','设备设置'],['logout','退出账号']];
 const title=computed(()=>page.value==='calendar'?'学习日历':'设置');
@@ -47,9 +60,10 @@ defineExpose({close,openCalendar,isOpen:()=>!!(page.value||menu.value||picker.va
 <template>
  <div class="growing-vant-home">
   <Button v-if="!calendarOnly" id="vant-menu-trigger" ref="trigger" class="growing-vant-trigger" aria-label="设置菜单" aria-haspopup="dialog" :aria-expanded="menu" @click="menu=true;error=''"><Icon name="wap-nav" size="24" /></Button>
-  <Popup v-model:show="menu" :overlay="false" teleport="body" class="growing-vant-popup growing-vant-menu" position="left" round close-on-popstate @opened="focusPanel" @closed="!page && trigger?.$el?.focus()">
+  <Popup v-model:show="menu" :overlay="false" teleport="body" class="growing-vant-popup growing-vant-menu" position="left" round close-on-popstate @open="refreshDuck" @opened="focusPanel" @closed="!page && trigger?.$el?.focus()">
    <div ref="panel"><header class="growing-vant-header"><h2>设置菜单</h2><Button icon="cross" aria-label="关闭菜单" @click="close" /></header><p class="growing-vant-identity">{{ adapter.identity || '学习空间' }}</p>
     <CellGroup inset><Cell v-if="adapter.calendar" title="学习日历" icon="calendar-o" is-link data-vant-action="calendar" @click="openCalendar"/><template v-for="[action,label] in actions" :key="action"><Cell v-if="adapter.actions?.[action]" :title="label" is-link :data-vant-action="action" @click="perform(action)" /></template></CellGroup><p v-if="error" role="alert" class="growing-vant-error">{{ error }}</p>
+    <CellGroup inset><Cell title="小鸭形象" center><template #right-icon><Switch :model-value="duckVisible" size="24px" aria-label="小鸭形象" @update:model-value="setDuck" /></template></Cell></CellGroup>
    </div>
   </Popup>
   <Popup :show="!!page" teleport="body" class="growing-vant-popup growing-vant-sheet" :class="{'growing-vant-calendar-sheet':page==='calendar'}" position="bottom" round close-on-popstate @update:show="show => !show && close()" @click-overlay="close" @opened="focusPanel">

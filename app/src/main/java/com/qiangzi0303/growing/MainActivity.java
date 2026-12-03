@@ -64,6 +64,7 @@ public final class MainActivity extends Activity {
     private boolean registering=false;
     private volatile boolean learningReady=false;
     private AppUpdater updater;
+    private ResourceUpdateController resources;
     private volatile String pendingRegistration;
     private static final int PHOTO_REQUEST=401;
     private ValueCallback<Uri[]> photoCallback;
@@ -80,10 +81,12 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         updater=new AppUpdater(this);
+        resources=new ResourceUpdateController(this,updater);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         accounts=new AccountStore(this);
         currentId=accounts.currentId();
-        if(currentId==null) showLogin(); else showLearning();
+        LinearLayout loading=column();loading.setGravity(Gravity.CENTER);loading.addView(text("正在准备课堂…",16,getColor(R.color.app_ink)));attachRoot(loading);
+        resources.prepare(()->{if(currentId==null)showLogin();else showLearning();});
     }
     private int dp(float value){return Math.round(value*getResources().getDisplayMetrics().density);}
     private LinearLayout column(){LinearLayout result=new LinearLayout(this);result.setOrientation(LinearLayout.VERTICAL);return result;}
@@ -148,6 +151,7 @@ public final class MainActivity extends Activity {
         TextView error=text("",14,Color.rgb(160,90,60));error.setPadding(0,dp(12),0,dp(8));form.addView(error);
         Button submit=button(registering?"注册并保存身份":"登录");submit.setBackgroundResource(R.drawable.app_button_primary);submit.setTextColor(Color.WHITE);form.addView(submit);
         Button toggle=button(registering?"已有账号？去登录":"还没有账号？注册");form.addView(toggle);
+        if(resources.enabled()){Button recovery=button("更新与恢复");recovery.setOnClickListener(v->resources.showMenu());form.addView(recovery);}
         toggle.setOnClickListener(v->{registering=!registering;showLogin();});
         submit.setOnClickListener(v->{
             if(registering&&roles.getCheckedRadioButtonId()==-1){error.setText("请选择学生或家长身份。");return;}
@@ -173,7 +177,12 @@ public final class MainActivity extends Activity {
         }
         destroyWeb();
         LinearLayout outer=column();attachRoot(outer);
+        if(resources.enabled()){
+            Button recovery=button("学习内容 · 更新与恢复");recovery.setOnClickListener(v->resources.showMenu());
+            recovery.setContentDescription("查看学习内容版本、检查更新或恢复上一版");outer.addView(recovery);
+        }
         web=new WebView(this);outer.addView(web,new LinearLayout.LayoutParams(-1,0,1));
+        if(resources.enabled()){web.clearCache(true);web.getSettings().setCacheMode(android.webkit.WebSettings.LOAD_NO_CACHE);}
         web.setBackgroundColor(getColor(R.color.app_ground));
         web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(true);
@@ -224,9 +233,13 @@ public final class MainActivity extends Activity {
             String script=bytes.toString(StandardCharsets.UTF_8.name());
             WebViewCompat.addDocumentStartJavaScript(web,script,Collections.singleton(ORIGIN));
         }catch(Exception e){new AlertDialog.Builder(this).setMessage("学习环境未能初始化，请重新安装同签名的安装包。").setPositiveButton("关闭",(d,w)->finish()).show();return;}
-        WebViewAssetLoader loader=new WebViewAssetLoader.Builder().addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this)).build();
+        WebViewAssetLoader.AssetsPathHandler bundled=new WebViewAssetLoader.AssetsPathHandler(this);
+        WebViewAssetLoader loader=new WebViewAssetLoader.Builder().addPathHandler("/assets/",path->{
+            WebResourceResponse updated=resources.load(path);return updated!=null?updated:bundled.handle(path);
+        }).build();
         web.setWebViewClient(new WebViewClient(){
             @Override public void onPageStarted(WebView view,String url,android.graphics.Bitmap icon){cancelMicrophone();if(speech!=null)speech.cancel();}
+            @Override public void onPageFinished(WebView view,String url){resources.pageFinished(view,url);}
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){return loader.shouldInterceptRequest(request.getUrl());}
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request){
                 Uri url=request.getUrl();
@@ -238,7 +251,7 @@ public final class MainActivity extends Activity {
                 return true;
             }
         });
-        loadHome();
+        resources.bootStarted();loadHome();
     }
     public void loadHome(){if(web!=null){learningReady=false;web.loadUrl(CLOUD);}}
     void openLearning(String id,long value){
@@ -282,7 +295,8 @@ public final class MainActivity extends Activity {
         LinearLayout form=column();form.setPadding(dp(24),dp(8),dp(24),0);
         form.addView(text("版本："+BuildConfig.VERSION_NAME+"\n课程和内置练习支持离线使用，英语朗读需安装系统语音数据。",14,Color.rgb(80,100,75)));
         Button voice=button("朗读设置 / 英语试读");voice.setOnClickListener(v->showSpeechSettings());form.addView(voice);
-        Button updates=button("检查更新");updates.setOnClickListener(v->updater.check(true));form.addView(updates);
+        form.addView(text(resources.versionLabel(),14,Color.rgb(80,100,75)));
+        Button updates=button("更新与恢复");updates.setOnClickListener(v->resources.showMenu());form.addView(updates);
         new AlertDialog.Builder(this).setTitle("设备设置").setView(scrollable(form)).setPositiveButton("关闭",null).show();
     }
     public void logoutAccount(){
@@ -373,7 +387,7 @@ public final class MainActivity extends Activity {
         super.onResume();foreground=true;if(web!=null)web.onResume();
         if(microphoneRequest!=null&&!microphonePromptActive)completeMicrophone(checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED);
     }
-    @Override protected void onStart(){super.onStart();updater.onStart();}
-    @Override protected void onStop(){cancelMicrophone();stopRealtime();if(web!=null)web.onPause();updater.onStop();super.onStop();}
-    @Override protected void onDestroy(){pendingRegistration=null;if(updater!=null)updater.close();destroyWeb();executor.shutdown();super.onDestroy();}
+    @Override protected void onStart(){super.onStart();updater.onStart();resources.onStart();}
+    @Override protected void onStop(){cancelMicrophone();stopRealtime();if(web!=null)web.onPause();updater.onStop();resources.onStop();super.onStop();}
+    @Override protected void onDestroy(){pendingRegistration=null;if(resources!=null)resources.close();if(updater!=null)updater.close();destroyWeb();executor.shutdown();super.onDestroy();}
 }

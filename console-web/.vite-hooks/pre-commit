@@ -1,1 +1,2 @@
-vp staged
+cd "$(git rev-parse --show-toplevel)/console-web"
+pnpm exec vp staged

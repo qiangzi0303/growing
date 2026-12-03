@@ -4,14 +4,38 @@
 
 默认会把 `growing` 仓库内所有未忽略的改动一起提交，提交说明自动带本地时间。请先保存文件，发布期间不要继续修改源码。
 
+## 资源增量发布模式
+
+入口现在默认 `--mode auto`，依据上次发布提交与当前变更分类：普通网页/课堂资源为 `resources`，仅服务端为 `web`，文档/测试为 `none`，原生、冻结初始化脚本、构建配置和未知路径为 `full`。`web`/`none` 是自动判定结果，不是需要用户记忆的额外命令。
+
+- `--mode full`：保留完整网站和固定签名 APK 发布，首次安装资源更新外壳使用此模式。
+- `--mode resources`：只接受兼容资源变更；出现原生或仅后端变更时明确拒绝，不能用该参数绕过外壳升级。
+- 未配置或尚未启用资源更新时，auto 遇到资源变更会提示先配置服务或明确使用 `--mode full`，不会把未生效资源当成发布成功。
+- 资源发布不启动 Android CI，不生成、不下载完整 APK。Android 工作流取消所有 push 自动构建，只在发布协调器选择 full 后调用 `workflow_dispatch`；仍可在 GitHub 手动触发完整包。
+- `resource-update-config.json` 的 `enabled` 开关、公钥以及 R2/CI 配置共同控制启用状态。首次启用需发布支持资源更新的完整 APK，旧 APK 继续使用完整包升级。
+
+首次启用前配置 `RESOURCE_FILES` R2 绑定、D1 资源目录和 Worker 的 `RESOURCE_PUBLIC_KEYS`、`RESOURCE_PUBLISH_TOKEN`；APK 的 `resource-update-config.json` 配置同一公钥集合、origin、shellContract 与 channel。签名使用独立 RSA 私钥，不复用或导出 APK 签名私钥。
+
+正式资源签名与上传由 `resource-release.yml` 在 CI 完成。GitHub Secrets 配置 `RESOURCE_SIGNING_PRIVATE_KEY` 和 `RESOURCE_PUBLISH_TOKEN`；发布机无需持有这两项，只可用 `RESOURCE_SIGNING_KEY_ID` 选择公开 keyId。CI 检查私钥与已提交客户端公钥一致，临时私钥仅写入 runner 临时目录并在结束后清理。`--check --offline` 检查公开配置，在线预检检查所需 Secret 名称，不读取 Secret 内容。
+
+资源版本默认使用 UTC 毫秒时间作为正安全整数，并在 `.nmai/releases/state.json` 保存；同次失败重试复用原版本及签名包，不能重新生成同版本内容。需要人工协调多发布机时可用 `--resource-version N`；服务端最终拒绝冲突或降级。`--min-apk N` 可明确兼容下限，默认使用最近已知完整包版本；外壳破坏兼容变化必须提升 `shellContract`。
+
+CI 使用同一提交构建并签名；full 模式直接从对应签名 APK 提取资源，resources 模式先核对网站部署时记录的资源集合 SHA-256，字节不一致就拒绝激活。重试使用固定版本、提交时间及参数，生成相同签名字节。本机仅下载并验签小型 metadata artifact，存放在 `.nmai/releases/resource-metadata/<version>/`。CI 先验证上一兼容版本签名以复用对象，只上传缺少内容，并读回新对象核验字节；服务器核验整个目录后激活。资源失败不改变学习记录；服务端回退用更高资源序号发布旧文件集合。
+
+Windows 与 CI 共用 `scripts/resource_assets.py` 生成资源：明确列出的 UTF-8 文本只把 CRLF 换成 LF，二进制字节原样保留。APK 使用独立生成目录，网站 staging 和资源 CI 使用同一规则；不重写课程源文件。资源清单仍对实际生成字节计算 SHA-256，APK 校验同时核对真实 ZIP 条目，不能用换行差异绕过内容校验。
+
+独立构建命令：`python scripts/resource_bundle.py base --assets app/src/main/assets --output <临时目录>/resource-base-manifest.json`。Gradle 自动生成 APK 底包清单，无需人工提交该生成文件。底包清单按实际文件字节计算 SHA-256，APK 发布验证再次对照包内字节，不以本机换行习惯假定一致。
+
+完整 CLI 参数可用 `python scripts/resource_bundle.py --help` 及 `bundle --help`、`publish --help` 查看。单独 publish 要求 `--config` 指向已启用的公开客户端配置，默认发布到 preview，正式推广需显式 `--channel stable`。
+
 ## 自动执行的步骤
 
 1. 核对 main 分支、GitHub 仓库、Cloudflare 账户、数据库与域名，检查已有凭据和 CI 签名配置。
 2. 同步网站/APK 共享资源，检查内嵌凭据，运行客户端、手写、课程、语音、AI、TypeScript 与 Worker 测试，执行本地打包演练。
-3. 自动提交、推送 main，并等待该提交对应的 Web CI；无触发记录时自动补触发。
+3. 自动提交、推送 main，并等待该提交对应的 Web CI；无触发记录时自动补触发。纯文档/测试提交不部署。
 4. 应用尚未执行的 D1 迁移，部署网站与 Worker，保留 `007yx.com` 和旧 workers.dev 地址。
-5. 等待同一提交的 Android CI，由 CI 沿用现有签名、生成递增版本、执行覆盖升级与平板测试、上传 APK 和更新清单。
-6. 将签名 APK 下载到 `apk\build-<构建号>`，校验包名、版本、固定证书指纹、SHA256 和完整内置资源，再校验两个域名的公开下载与健康接口。
+5. full 模式触发并等待同一提交的 Android CI，由 CI 沿用现有签名、生成递增版本、执行覆盖升级与平板测试、上传 APK 和更新清单。resources 模式发布独立签名资源清单，web 模式只部署服务端。
+6. full 模式将签名 APK 下载到 `apk\build-<构建号>`，校验包名、版本、固定证书指纹、SHA256、完整内置资源及生成底包清单，再校验两个域名的公开下载与健康接口。resources 模式校验签名资源及当前版本指针。
 
 任一步失败立即停止，并显示日志位置。已执行的迁移和部署不会回滚；脚本不会自动重置、强制推送或重新生成签名。
 
@@ -42,3 +66,5 @@
 密钥不写入批处理或仓库；GitHub 凭据来自系统凭据管理器或 `GH_TOKEN`/`GITHUB_TOKEN` 环境变量，签名与 APK 发布凭据继续由 GitHub Actions 管理。日志属于项目本地文件，请按项目内部资料保管。
 
 脚本验证发布流程和包的一致性。真实图片 AI 评分效果、实体手写笔兼容性仍需使用实际设备单独验收。
+
+`resource_bundle.py bundle/publish` 保留为离线测试和人工诊断工具；正式一键发布由 CI 签名，不要求发布机保存私钥。

@@ -16,12 +16,15 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 import zipfile
 
 import release_github as gh
 from release_verify import verify
+from resource_release import classify_changes
+import resource_bundle
 
 REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO.parent
@@ -93,6 +96,100 @@ class Release:
                                           str(Path(self.node).parent), self.env.get('PATH', '')])
         self.state_path = DATA / 'state.json'
         self.state = json.loads(self.state_path.read_text(encoding='utf-8')) if self.state_path.exists() else {}
+        self.mode = 'full'
+
+    def resource_config(self):
+        path = REPO / 'app/src/main/assets/resource-update-config.json'
+        return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'enabled': False}
+
+    def changed_paths(self):
+        baseline = self.state.get('sha') if self.state.get('complete') else self.state.get('base_sha')
+        names = set(self.git('diff', '--name-only', '-z', baseline or 'HEAD').split('\0'))
+        names.update(self.git('ls-files', '--others', '--exclude-standard', '-z').split('\0'))
+        return sorted(names - {''})
+
+    def plan_mode(self):
+        requested = getattr(self.args, 'mode', 'full')
+        if requested == 'full':
+            return 'full'
+        paths = self.changed_paths()
+        detected = classify_changes(paths)
+        if not paths and self.state.get('sha') == self.git('rev-parse', 'HEAD'):
+            detected = self.state.get('mode', 'full')
+        elif not self.state.get('sha'):
+            detected = 'full'
+        if requested == 'resources' and detected not in ('resources', 'none'):
+            raise RuntimeError('These changes require --mode full or auto; resources mode cannot hide native/backend changes')
+        result = 'resources' if requested == 'resources' else detected
+        if result == 'resources' and self.resource_config().get('enabled') is not True:
+            raise RuntimeError('Resource updates are not enabled. Configure the signed resource service or use --mode full.')
+        return result
+
+    def resource_preflight(self):
+        config = self.resource_config()
+        if self.mode not in ('resources', 'full') or config.get('enabled') is not True:
+            return
+        if config.get('origin') not in SITES or config.get('channel') not in ('stable', 'preview'):
+            raise RuntimeError('Resource origin or channel is not configured for this project')
+        keys = config.get('publicKeys', {})
+        key_id = self.env.get('RESOURCE_SIGNING_KEY_ID') or next(iter(keys), None)
+        if not key_id or key_id not in keys:
+            raise RuntimeError('Configure a trusted resource public key before publishing')
+        worker = json.loads((REPO / 'cloudflare/wrangler.jsonc').read_text(encoding='utf-8'))
+        if not any(item.get('binding') == 'RESOURCE_FILES' for item in worker.get('r2_buckets', [])):
+            raise RuntimeError('RESOURCE_FILES R2 binding is not configured')
+
+    def publish_resources(self, sha, minimum=None, verify_only=False, apk_run_id=None):
+        config = self.resource_config()
+        if config.get('enabled') is not True:
+            raise RuntimeError('Resource updates are not enabled')
+        version = self.state.get('resource_version') or getattr(self.args, 'resource_version', None) or time.time_ns() // 1_000_000
+        minimum = getattr(self.args, 'min_apk', None) or minimum or self.state.get('last_apk_version') or 1
+        key_id = self.env.get('RESOURCE_SIGNING_KEY_ID') or next(iter(config['publicKeys']))
+        inputs = {'resource_version': str(version), 'channel': config['channel'], 'min_apk': str(minimum),
+                  'max_apk': '', 'key_id': key_id, 'apk_run_id': str(apk_run_id or ''), 'expected_sha': sha,
+                  'expected_assets_sha256': '' if apk_run_id else self.state.get('resource_assets_sha256', '')}
+        if not apk_run_id and not inputs['expected_assets_sha256']:
+            raise RuntimeError('Missing deployed resource fingerprint; cannot activate unverified CI bytes')
+        if self.state.get('resource_inputs') and self.state['resource_inputs'] != inputs:
+            raise RuntimeError('Resource release inputs changed during resume')
+        self.record(resource_version=version, resource_inputs=inputs)
+        run = self.wait_run('resource-release.yml', sha)
+        artifacts = gh.request(BASE + '/actions/runs/' + str(run['id']) + '/artifacts')['artifacts']
+        selected = [a for a in artifacts if a['name'] == 'resource-metadata-' + str(version) and not a['expired']]
+        if len(selected) != 1:
+            raise RuntimeError('Resource metadata artifact missing or expired')
+        folder = DATA / 'resource-metadata' / str(version)
+        folder.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(io.BytesIO(gh.download(selected[0]['archive_download_url']))) as archive:
+            if sorted(archive.namelist()) != ['manifest.json', 'manifest.sig', 'report.json']:
+                raise RuntimeError('Unexpected resource metadata artifact entries')
+            if any(i.file_size > resource_bundle.MAX_MANIFEST for i in archive.infolist()):
+                raise RuntimeError('Resource metadata artifact exceeds size limit')
+            raw, signature = archive.read('manifest.json'), archive.read('manifest.sig')
+            manifest = resource_bundle.signed_manifest(raw, signature, config['publicKeys'])
+            if not apk_run_id and resource_bundle.files_fingerprint(manifest['files']) != inputs['expected_assets_sha256']:
+                raise RuntimeError('Signed CI resources differ from deployed website build')
+            if (manifest['commit'] != sha or manifest['resourceVersion'] != version or
+                    manifest['shellContract'] != config['shellContract'] or manifest['minApkVersionCode'] != minimum or
+                    manifest['keyId'] != key_id or 'maxApkVersionCode' in manifest):
+                raise RuntimeError('Resource CI manifest does not match requested release')
+            report = json.loads(archive.read('report.json'))
+            opener = urllib.request.build_opener(resource_bundle.NoRedirect())
+            for suffix, expected in (('.json', raw), ('.sig', signature)):
+                with opener.open(config['origin'] + '/updates/resources/manifests/' + str(version) + suffix, timeout=60) as response:
+                    if response.read(resource_bundle.MAX_MANIFEST + 1) != expected:
+                        raise RuntimeError('Public resource manifest differs from signed CI artifact')
+            query = '?shellContract=' + str(config['shellContract']) + '&apkVersionCode=' + str(minimum) + '&channel=' + config['channel']
+            with opener.open(config['origin'] + '/updates/resources/latest' + query, timeout=60) as response:
+                if json.loads(response.read(16384)).get('resourceVersion') != version:
+                    raise RuntimeError('Resource release is not the active compatible version')
+            archive.extractall(folder)
+        self.record(resources_published=True, resource_bundle=str(folder), resource_report=report)
+        return report
+
+    def publish_apk_resources(self, sha, folder, run_number, run_id):
+        return self.publish_resources(sha, minimum=run_number, apk_run_id=run_id)
 
     def run(self, title, command, cwd=REPO, timeout=900):
         self.number += 1
@@ -174,7 +271,9 @@ class Release:
         self.git('merge-base', '--is-ancestor', remote, 'HEAD')
         secrets = {item['name'] for item in gh.request(BASE + '/actions/secrets?per_page=100')['secrets']}
         required = {'ANDROID_KEYSTORE_BASE64', 'ANDROID_KEYSTORE_PASSWORD', 'ANDROID_KEY_ALIAS',
-                    'ANDROID_KEY_PASSWORD', 'APK_PUBLISH_TOKEN'}
+                    'ANDROID_KEY_PASSWORD', 'APK_PUBLISH_TOKEN'} if self.mode == 'full' else set()
+        if self.mode in ('full', 'resources') and self.resource_config().get('enabled') is True:
+            required.update({'RESOURCE_SIGNING_PRIVATE_KEY', 'RESOURCE_PUBLISH_TOKEN'})
         if not required.issubset(secrets):
             raise RuntimeError('Missing CI secrets: ' + ', '.join(sorted(required - secrets)))
         who = self.wrangler('Cloudflare authentication (read only)', 'whoami')
@@ -182,6 +281,9 @@ class Release:
             raise RuntimeError('Cloudflare login does not include the configured account')
 
     def validate(self):
+        if self.mode == 'none':
+            self.check_changes()
+            return
         if self.args.skip_tests:
             print('FAST RELEASE: tests skipped by explicit request; building assets only.', flush=True)
             for script in ('sync-platform.py', 'build-worker-assets.py', 'verify-assets.py'):
@@ -189,6 +291,7 @@ class Release:
             self.check_changes()
             return
         self.run('Release orchestration tests (offline)', [sys.executable, '-B', REPO / 'scripts/test_release.py'])
+        self.run('Resource release tests (offline)', [sys.executable, '-B', REPO / 'scripts/test_resource_bundle.py'])
         self.run('APK distribution tests (offline)', [sys.executable, '-B', REPO / 'scripts/test_publish_apk.py'])
         self.run('GitHub transport tests (offline)', [sys.executable, '-B', REPO / 'scripts/test_release_github.py'])
         console = REPO / 'console-web'
@@ -229,6 +332,10 @@ class Release:
         while time.monotonic() < deadline:
             self.unchanged(sha)
             runs = self.runs(workflow, sha)
+            if workflow == 'resource-release.yml':
+                i = self.state['resource_inputs']
+                title = 'resource-' + i['resource_version'] + '-' + i['channel'] + '-' + (i['apk_run_id'] or 'web')
+                runs = [r for r in runs if r.get('display_title') == title]
             if not runs:
                 # Some paths do not trigger Web CI. Dispatch once, bound to main after checking its SHA.
                 key = 'dispatched_' + workflow
@@ -236,7 +343,7 @@ class Release:
                     if gh.request(BASE + '/git/ref/heads/main')['object']['sha'] != sha:
                         raise RuntimeError('Remote main changed during release')
                     gh.request(BASE + '/actions/workflows/' + workflow + '/dispatches', 'POST',
-                               {'ref': 'main', 'inputs': {'skip_tests': self.args.skip_tests}})
+                               {'ref': 'main', 'inputs': self.state['resource_inputs'] if workflow == 'resource-release.yml' else {'skip_tests': self.args.skip_tests}})
                     self.record(**{key: True})
                 status = 'waiting for workflow to start'
             else:
@@ -255,7 +362,7 @@ class Release:
                             if workflow == 'android-release.yml':
                                 # A job rerun could rebuild different APK bytes under an existing immutable version/tag.
                                 gh.request(BASE + '/actions/workflows/' + workflow + '/dispatches', 'POST',
-                                           {'ref': 'main', 'inputs': {'skip_tests': self.args.skip_tests}})
+                                           {'ref': 'main', 'inputs': self.state['resource_inputs'] if workflow == 'resource-release.yml' else {'skip_tests': self.args.skip_tests}})
                             else:
                                 gh.request(BASE + '/actions/runs/' + str(run['id']) + '/rerun-failed-jobs', 'POST')
                             requested_retry = failure
@@ -301,12 +408,40 @@ class Release:
                     if response.status != 200:
                         raise RuntimeError('Site health check failed: ' + site + route)
 
+    def site_health(self):
+        for site in SITES:
+            for route in ('/', '/api/health'):
+                request = urllib.request.Request(site + route, headers={'User-Agent': 'Growing-Release-Check/1.0'})
+                with urllib.request.urlopen(request, timeout=60) as response:
+                    if response.status != 200:
+                        raise RuntimeError('Site health check failed: ' + site + route)
+
+    def complete_non_apk(self, sha, web=None):
+        report = {'commit': sha, 'mode': self.mode, 'sites': SITES, 'logs': str(self.logs)}
+        if self.mode == 'resources':
+            report['resources'] = self.publish_resources(sha, verify_only=self.state.get('complete', False))
+        if self.mode != 'none':
+            self.site_health()
+        self.unchanged(sha)
+        if gh.request(BASE + '/git/ref/heads/main')['object']['sha'] != sha:
+            raise RuntimeError('Remote main changed before final verification')
+        if web:
+            report['webCI'] = web['html_url']
+        report['workerVersion'] = self.state.get('worker_version')
+        save(self.logs / 'release-report.json', report)
+        self.record(complete=True, report=report)
+        print('RELEASE COMPLETE: ' + self.mode + ' (no new APK)\nReport: ' + str(self.logs / 'release-report.json'), flush=True)
+
     def execute(self):
         print('Logs: ' + str(self.logs), flush=True)
         self.local_preflight()
+        self.mode = self.plan_mode()
         if not self.args.offline:
             self.remote_preflight()
         self.validate()
+        self.mode = self.plan_mode()
+        print('Release mode: ' + self.mode, flush=True)
+        self.resource_preflight()
         if self.args.check:
             print('CHECK PASSED. No commit, push, migration, deploy or workflow dispatch was performed.', flush=True)
             return
@@ -323,9 +458,18 @@ class Release:
         sha = self.git('rev-parse', 'HEAD')
         self.unchanged(sha)
         if self.state.get('sha') != sha:
-            self.state = {'sha': sha}
+            previous = self.state
+            self.state = {'sha': sha, 'mode': self.mode,
+                          'base_sha': previous.get('sha') if previous.get('complete') else previous.get('base_sha'),
+                          'last_apk_version': previous.get('android_run_number', previous.get('last_apk_version'))}
             self.record()
+        if self.state.get('mode', 'full') != self.mode:
+            self.record(complete=False, mode=self.mode)
         if self.state.get('complete'):
+            if self.state.get('mode', 'full') != 'full':
+                self.mode = self.state['mode']
+                self.complete_non_apk(sha)
+                return
             folder = Path(self.state['artifact'])
             verify(REPO, folder, self.state['android_run_number'])
             self.live_check(folder)
@@ -334,20 +478,37 @@ class Release:
         print('Publishing commit ' + sha, flush=True)
         if gh.publish(REPO) != sha:
             raise RuntimeError('Published Git SHA mismatch')
+        if self.mode == 'none':
+            self.complete_non_apk(sha)
+            return
         # Allow push-triggered runs to appear before considering workflow_dispatch.
         time.sleep(15)
         web = self.wait_run('platform.yml', sha)
         self.unchanged(sha)
+        before_deploy = resource_bundle.base_manifest(REPO / 'app/src/main/assets', canonical_text=True) if self.mode == 'resources' else None
+        if before_deploy is not None:
+            fingerprint = resource_bundle.files_fingerprint(before_deploy['files'])
+            previous = self.state.get('resource_assets_sha256')
+            if previous and previous != fingerprint:
+                raise RuntimeError('Resource bytes changed since the original deployment; refusing resume')
+            self.record(resource_assets_sha256=fingerprint)
         if not self.state.get('deployed'):
             self.wrangler('Apply production D1 migrations', 'd1', 'migrations', 'apply', 'growing-db', '--remote')
             deploy = self.wrangler('Deploy production Worker and website', 'deploy')
             match = re.search(r'Current Version ID:\s*([0-9a-f-]{36})', deploy)
             self.record(deployed=True, worker_version=match.group(1) if match else 'see deploy log')
+        if before_deploy is not None and before_deploy != resource_bundle.base_manifest(REPO / 'app/src/main/assets', canonical_text=True):
+            raise RuntimeError('Resource build bytes changed during website deployment; resource version was not activated')
+        if self.mode != 'full':
+            self.complete_non_apk(sha, web)
+            return
         android = self.wait_run('android-release.yml', sha)
         self.unchanged(sha)
         folder = self.artifact(android)
         report = verify(REPO, folder, android['run_number'])
         self.live_check(folder)
+        if self.resource_config().get('enabled') is True:
+            report['resources'] = self.publish_apk_resources(sha, folder, android['run_number'], android['id'])
         self.unchanged(sha)
         if gh.request(BASE + '/git/ref/heads/main')['object']['sha'] != sha:
             raise RuntimeError('Remote main changed before final verification')
@@ -369,6 +530,9 @@ def main():
     parser.add_argument('--check', action='store_true', help='Validate without publishing')
     parser.add_argument('--offline', action='store_true', help='Skip remote preflight (requires --check)')
     parser.add_argument('--message', help='Optional Git commit message; default includes local time')
+    parser.add_argument('--mode', choices=('auto', 'resources', 'full'), default='auto', help='Choose resources/web/native changes automatically, or explicitly publish resources/full APK')
+    parser.add_argument('--resource-version', type=int, help='Optional globally increasing resource id; default is current UTC milliseconds, persisted for retries')
+    parser.add_argument('--min-apk', type=int, help='Minimum compatible APK version for the resource manifest')
     parser.add_argument('--skip-tests', action='store_true', help='Build and publish without local or CI tests')
     parser.add_argument('--wait-minutes', type=int, default=60, help='CI wait limit per workflow')
     args = parser.parse_args()

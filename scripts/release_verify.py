@@ -4,15 +4,35 @@ import json
 from pathlib import Path
 import struct
 import zipfile
+from resource_bundle import FROZEN, validate_files, MAX_MANIFEST
+from resource_assets import asset_bytes
+
+
+def verify_base_manifest(archive):
+    """Verify generated metadata against actual APK entries, independent of local Gradle output."""
+    name = 'assets/resource-base-manifest.json'
+    if archive.getinfo(name).file_size > MAX_MANIFEST:
+        raise RuntimeError('APK base resource manifest exceeds size limit')
+    manifest = json.loads(archive.read(name).decode('utf-8'))
+    if manifest.get('schemaVersion') != 1:
+        raise RuntimeError('Unsupported APK base resource manifest schema')
+    validate_files(manifest.get('files'))
+    expected = {entry['path']: entry for entry in manifest['files']}
+    actual = {name[len('assets/'):] for name in archive.namelist()
+              if name.startswith('assets/web/') and not name.endswith('/') and name[len('assets/'):] not in FROZEN}
+    if actual != set(expected):
+        raise RuntimeError('APK base resource file set does not match packaged resources')
+    for path, entry in expected.items():
+        data = archive.read('assets/' + path)
+        if len(data) != entry['sizeBytes'] or hashlib.sha256(data).hexdigest() != entry['sha256']:
+            raise RuntimeError('APK base resource checksum mismatch: ' + path)
+    return len(expected)
 
 
 def asset_matches(source, packaged):
-    local = source.read_bytes()
-    if local == packaged:
-        return True
-    # These text types are checked out as LF on CI by the repository .gitattributes.
-    lf_types = {'.java', '.js', '.gradle', '.xml', '.yml', '.html', '.css', '.py', '.sh', '.svg'}
-    return source.suffix in lf_types and local.replace(b'\r\n', b'\n') == packaged
+    # Verify the actual APK bytes against exactly the generated build convention.
+    # Binary payloads are never normalized, and raw CRLF text is not accepted.
+    return asset_bytes(source) == packaged
 
 
 def manifest_attributes(data, element='manifest'):
@@ -96,7 +116,11 @@ def verify(repo, folder, run_number):
         assets = repo / 'app/src/main/assets'
         expected = {'assets/' + p.relative_to(assets).as_posix(): p for p in assets.rglob('*') if p.is_file()}
         actual = {name for name in archive.namelist() if name.startswith('assets/') and not name.endswith('/')}
-        require(actual == set(expected), 'APK packaged asset file list differs from local source')
+        generated = {'assets/resource-base-manifest.json'} if (assets / 'resource-update-config.json').exists() else set()
+        require(actual == set(expected) | generated, 'APK packaged asset file list differs from local source')
+        if generated:
+            verify_base_manifest(archive)
+            checked += 1
         for name, source in expected.items():
             require(asset_matches(source, archive.read(name)), 'APK asset differs: ' + name)
             checked += 1

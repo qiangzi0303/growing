@@ -19,6 +19,9 @@
     }
   }catch{}
   if(document.getElementById('course-duck-host'))return;
+  const visibilityKey='growing-duck-visible-v1';
+  function readCharacterPreference(){try{return localStorage.getItem(visibilityKey)==='on';}catch{return false;}}
+  let characterEnabled=readCharacterPreference();
   const courseBase=new URL('.',courseSource),navigation=import(new URL('companion-duck/navigation.js?studentUi=20261112-vant-style-4',courseBase)),actions=import(new URL('companion-duck/companion-actions.js?studentUi=20261112-vant-style-4',courseBase));
   navigation.catch(()=>{});actions.catch(()=>{});
   let context=window.GrowingDuckContext||null,frame=null,open=false,ready=false,pendingTeach=false,invisible=false,pendingSummary=null,lastSummary=null,summarySequence=0;
@@ -50,7 +53,7 @@
   }
   const endpoint=new URL('companion-duck/index.html?realtime=1&embed=1&studentUi=20261124-duck-1',new URL(courseSource));
   // Keep the companion on the course origin so it can reuse managed account configuration.
-  const host=make('aside');host.id='course-duck-host';host.setAttribute('aria-label','学习伙伴互动课堂');
+  const host=make('aside');host.id='course-duck-host';host.hidden=!characterEnabled;host.setAttribute('aria-label','学习伙伴互动课堂');
   const launch=make('button');launch.type='button';launch.className='course-duck-launch';launch.setAttribute('aria-label','学习伙伴，可拖动位置，双击打开语音面板');launch.title='拖动调整位置，双击和我说话；方向键也可移动';launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-controls','course-duck-panel');
   const portrait=make('img');portrait.src=new URL('companion-duck/launcher.png',courseBase).href;portrait.alt='';portrait.width=104;portrait.height=120;portrait.draggable=false;launch.append(portrait);
   const panel=make('section');panel.id='course-duck-panel';panel.className='course-duck-panel';panel.hidden=true;
@@ -119,10 +122,12 @@
   function hide(){visible();++summarySequence;pendingSummary=null;pendingTeach=false;if(frame)frame.contentWindow?.postMessage({type:'duck:close'},endpoint.origin);open=false;panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');launch.focus();}
   function ensureFrame(){if(!frame){frame=make('iframe');frame.title='学习伙伴实时语音课堂';frame.src=endpoint.href;frame.allow='microphone; autoplay';frame.addEventListener('load',()=>{send();flushSummary();});panel.append(frame);}}
   function setVisibility(value){
+    if(!characterEnabled)return;
     if(value==='hide'&&open){invisible=true;host.classList.add('duck-invisible');host.inert=true;host.setAttribute('aria-hidden','true');announcement.textContent='伙伴已隐身，语音仍在倾听。说“伙伴出来”可唤回。';}
     else if(value==='show'){visible();announcement.textContent='学习伙伴回来了。';if(open)close.focus();}
   }
   function show(teach=false){
+    if(!characterEnabled)return;
     stopTeaching();
     visible();
     if(!open)panelAnchor=launch.getBoundingClientRect();
@@ -163,12 +168,12 @@
   window.addEventListener('duck:course-audio-start',()=>{if(frame)frame.contentWindow?.postMessage({type:'duck:close'},endpoint.origin);});
   window.addEventListener('message',event=>{if(event.origin!==endpoint.origin||event.source!==frame?.contentWindow)return;if(event.data?.type==='duck:ready'){ready=true;send();flushSummary();if(pendingTeach)startTeaching();else if(open)refreshKnowledge();}if(event.data?.type==='duck:knowledge-query'&&(open||inlineTeaching))refreshKnowledge(String(event.data.query||'').slice(0,150),String(event.data.requestId||'').slice(0,80));if(event.data?.type==='duck:audio-start')stopCourseAudio();if(event.data?.type==='duck:visibility')setVisibility(event.data.value);if(event.data?.type==='duck:voice-stopped'&&invisible){visible();open=false;panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');}if(event.data?.type==='duck:summary-status'&&event.data.id===lastSummary?.id)summary.querySelector('[data-summary-status]').textContent=String(event.data.message||'').slice(0,200);});
   function flushSummary(){if(pendingSummary&&ready&&frame){frame.contentWindow?.postMessage({type:'duck:assessment-summary',summary:pendingSummary,context:context||fallback()},endpoint.origin);pendingSummary=null;}}
-  async function playSummary(){if(!lastSummary||lastSummary.courseId!==(context||fallback()).id)return;pendingSummary=lastSummary;summary.querySelector('[data-summary-status]').textContent='正在准备学习伙伴语音…';stopCourseAudio();ensureFrame();flushSummary();}
+  async function playSummary(){if(!characterEnabled||!lastSummary||lastSummary.courseId!==(context||fallback()).id)return;pendingSummary=lastSummary;summary.querySelector('[data-summary-status]').textContent='正在准备学习伙伴语音…';stopCourseAudio();ensureFrame();flushSummary();}
   window.addEventListener('duck:assessment',async event=>{
     const seq=++summarySequence;
     try{
       const item=(await actions).assessmentSummary(event.detail);
-      if(seq!==summarySequence||!item||document.hidden||item.courseId!==(context||fallback()).id||seenAssessments.has(item.id))return;
+      if(!characterEnabled||seq!==summarySequence||!item||document.hidden||item.courseId!==(context||fallback()).id||seenAssessments.has(item.id))return;
       seenAssessments.add(item.id);if(seenAssessments.size>80)seenAssessments.delete(seenAssessments.values().next().value);
       lastSummary=item;summary.querySelector('[data-summary-text]').textContent=item.text;summary.hidden=false;layoutOverlays();await playSummary();
     }catch{summary.querySelector('[data-summary-status]').textContent='总结语音暂不可用，请查看老师的评分反馈。';}
@@ -260,5 +265,17 @@ const archiveStyle=make('style');archiveStyle.textContent='.duck-knowledge{posit
     try{const provider=cloud();if(!provider?.saveKnowledgeNote)throw Error('请登录学生账号。');await provider.saveKnowledgeNote(draftUnit,draft);noteDrafts.delete(draftKey);if(noteKey===draftKey){noteDraft='';noteMessage='总结已保存。';}await refreshKnowledge();}
     catch(error){if(noteKey===draftKey)noteMessage=error.message;}finally{savingNote=false;drawArchive();}
   });
+  function syncCharacterPreference(){
+    const enabled=readCharacterPreference();
+    if(enabled===characterEnabled)return;
+    characterEnabled=enabled;
+    if(!enabled){stopTeaching();hide();stopSummary();summary.hidden=true;}
+    host.hidden=!enabled;
+    if(enabled){visible();requestAnimationFrame(fit);}
+  }
+  window.addEventListener('duck:visibility-preference',syncCharacterPreference);
+  window.addEventListener('storage',event=>{if(event.key===visibilityKey||event.key===null)syncCharacterPreference();});
+  window.addEventListener('pageshow',syncCharacterPreference);
+  window.addEventListener('focus',syncCharacterPreference);
   activeCourse();
 })();

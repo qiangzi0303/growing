@@ -38,6 +38,28 @@ test('bank question help grades only its answer, counts distinct submissions and
  }finally{h.close();}
 });
 
+test('two wrong submissions followed by a correct one unlock permanently without grading option changes',async()=>{
+ const h=setup();try{
+  const q=h.c.snapshot().questions.find(q=>q.type==='choice'),wrong=q.options.map((_,i)=>i).filter(i=>i!==q.answer);
+  for(const value of wrong.slice(0,2)){
+   h.c.actions.answer(q.id,value);await h.c.actions.help(q.id);
+   assert.equal(h.row(q.id).answerUnlocked,false);assert.equal(h.row(q.id).assisted,false);
+  }
+  await h.c.actions.help(q.id);
+  assert.equal(h.row(q.id).answerUnlocked,false,'reopening the second submission is not a third attempt');
+  h.c.actions.answer(q.id,q.answer);h.c.actions.answer(q.id,wrong[0]);h.c.actions.answer(q.id,q.answer);
+  assert.equal(h.row(q.id).wrongCount,2);assert.equal(h.row(q.id).answerUnlocked,false);
+  assert.equal(h.session.snapshot('').review.questions[q.id].attempts.length,2,'changing options saves drafts only');
+  assert.equal(await h.c.actions.help(q.id),true);
+  assert.equal(h.row(q.id).result.passed,true);assert.equal(h.row(q.id).wrongCount,2);
+  assert.equal(h.row(q.id).answerUnlocked,true);assert.equal(h.row(q.id).assisted,true);
+  h.c.actions.answer(q.id,null);assert.equal(h.row(q.id).answerUnlocked,true);
+  await h.c.actions.help(q.id);assert.equal(h.session.snapshot('').review.questions[q.id].attempts.length,3);
+  h.c.actions.open('wrong');assert.equal(h.row(q.id).answerUnlocked,true);
+  h.c.actions.open('application');h.c.actions.open('bank');assert.equal(h.row(q.id).answerUnlocked,true);
+ }finally{h.close();}
+});
+
 test('fill-in help handles blank, pending, incorrect and correct answers independently',async()=>{
  const h=setup();try{
   const q=h.c.snapshot().questions.find(q=>q.type==='fill'&&Number.isFinite(Number(q.answer)));
