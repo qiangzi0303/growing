@@ -44,3 +44,9 @@ python growing/scripts/check-math-lesson-videos.py
 - 现有组件、课堂控制器、奖励及番茄任务回归：55 项中 46 项通过、9 项失败。对照撤去本次控制器文案变更的隔离基线，同样出现这 9 项失败（54 项中 45 项通过；另 1 项 Vue 组件检查在本次版本通过）。失败涉及既有题量/番茄任务/奖励断言，不是本次新增；未修改相关业务或放宽测试。
 
 本轮证据保存在项目根 `.nmai/tmp/math-video-integration/`：`report.json`、`desktop.png`、`mobile.png`、`mobile-fullscreen.png`、`build.log`、`regression-bounded.log` 和 `baseline-regression.log`。测试进程用 `--test-force-exit` 避免旧失败用例遗留计时器阻塞退出。
+
+## 知识要点常显后的缓存修复
+
+2026-12-05：针对仍显示“视频下方折叠区”的反馈，发现数学入口未更新资源版本，以及小鸭控件会并行加载另一旧缓存键的 UI 包。数学课堂现在将入口、控制器、界面 JS/CSS 标记为 `mathLesson=20261205-notes-above-1`；小鸭控件共用课堂的 UI 加载 Promise，课堂也不再直接复用可能残留的旧全局 UI。构建同步保留这些版本参数。
+
+真实浏览器检查注入旧 UI 对象，再进入课堂及普通刷新，两次均显示四课知识要点常显且位于视频上方；资源请求无旧缓存键、无页面错误。证据：`cache-check.json` 和 `cache-fixed.png`。页面加载的 25 项测试通过；小鸭控件 6 项测试在 `growing/learning-ui` 工作目录下通过（最初从项目根运行因 Vite 找不到包名失败，改正运行目录后通过）。本次仍仅更新本地，未部署线上。
