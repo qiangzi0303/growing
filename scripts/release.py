@@ -392,7 +392,7 @@ class Release:
         with zipfile.ZipFile(io.BytesIO(gh.download(selected[0]['archive_download_url']))) as archive:
             for entry in archive.infolist():
                 target = (folder / entry.filename).resolve()
-                if not target.is_relative_to(folder.resolve()) or entry.file_size > 180 * 1024 * 1024:
+                if not target.is_relative_to(folder.resolve()) or entry.file_size > 198 * 1024 * 1024:
                     raise RuntimeError('Unsafe APK artifact archive entry')
             archive.extractall(folder)
         return folder

@@ -6,8 +6,8 @@ interface StoredRelease { VersionCode: number; Filename: string; Sha256: string;
 interface FilePart { sha256: string; sizeBytes: number }
 interface FileMetadata extends FilePart { parts?: FilePart[] }
 // Nine parts keep the descriptor below KV's 1024-byte metadata limit.
-const maxApk = 180 * 1024 * 1024;
-const maxSingle = 25 * 1024 * 1024, partSize = 20 * 1024 * 1024;
+const maxApk = 198 * 1024 * 1024;
+const maxSingle = 25 * 1024 * 1024, partSize = 22 * 1024 * 1024;
 const key = (sha: string) => 'apk:' + sha;
 const partKey = (sha: string) => 'apk-part:' + sha;
 const digest = (data: Uint8Array) => createHash('sha256').update(data).digest('hex');
@@ -166,15 +166,15 @@ export async function appRelease(request: Request, path: string, db: Database, e
     await file.value.cancel();
     if (file.metadata?.sha256 !== input.sha256 || file.metadata?.sizeBytes !== input.sizeBytes) fail(400, '版本信息与安装包不匹配。');
     const manifest = JSON.stringify({ schemaVersion: 1, packageName: input.packageName, versionCode: input.versionCode, versionName: input.versionName, apkUrl: filename, notes: input.notes, sha256: input.sha256, sizeBytes: input.sizeBytes });
-    await db.query('INSERT INTO "GrowingAppReleasesV4" ("VersionCode","VersionName","Filename","Sha256","SizeBytes","Manifest") VALUES (?1,?2,?3,?4,?5,?6) ON CONFLICT DO NOTHING', [input.versionCode,input.versionName,filename,input.sha256,input.sizeBytes,manifest]);
-    const [saved] = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV4" WHERE "VersionCode"=?1', [input.versionCode]);
+    await db.query('INSERT INTO "GrowingAppReleasesV5" ("VersionCode","VersionName","Filename","Sha256","SizeBytes","Manifest") VALUES (?1,?2,?3,?4,?5,?6) ON CONFLICT DO NOTHING', [input.versionCode,input.versionName,filename,input.sha256,input.sizeBytes,manifest]);
+    const [saved] = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV5" WHERE "VersionCode"=?1', [input.versionCode]);
     if (!saved || saved.Filename !== filename || saved.Sha256 !== input.sha256 || saved.Manifest !== manifest) fail(409, '此版本已发布，不能替换为其他内容；请增加版本号。');
     return Response.json({ published: true, versionCode: saved.VersionCode, apkUrl: '/downloads/' + filename });
   }
   if (publishing) fail(405, '发布请求方法或路径无效。');
   if (!['GET', 'HEAD'].includes(request.method)) fail(405, '不支持的请求方法。');
   if (path === '/downloads/update.json') {
-    const releases = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV4" ORDER BY "VersionCode" DESC LIMIT 5');
+    const releases = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV5" ORDER BY "VersionCode" DESC LIMIT 5');
     // KV propagates across locations eventually. Advertise only a locally available APK.
     for (const release of releases) {
       const file = await openFile(release.Sha256);
@@ -186,7 +186,7 @@ export async function appRelease(request: Request, path: string, db: Database, e
   }
   const download = /^\/downloads\/(growing-[A-Za-z0-9][A-Za-z0-9._-]{0,79}\.apk)$/.exec(path);
   if (download) {
-    const [release] = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV4" WHERE "Filename"=?1', [download[1]]);
+    const [release] = await db.query<StoredRelease>('SELECT * FROM "GrowingAppReleasesV5" WHERE "Filename"=?1', [download[1]]);
     if (!release) fail(404, '未找到安装包。');
     const etag = '"' + release.Sha256 + '"';
     if (request.headers.get('If-None-Match') === etag) return new Response(null, { status: 304, headers: { ETag: etag } });

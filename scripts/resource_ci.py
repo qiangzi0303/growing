@@ -27,7 +27,7 @@ def apk_assets(run_id, sha, scratch):
     filename = 'growing-1.0.' + str(run['run_number']) + '.apk'
     with zipfile.ZipFile(io.BytesIO(gh.download(selected[0]['archive_download_url']))) as archive:
         for entry in archive.infolist():
-            if not (scratch / entry.filename).resolve().is_relative_to(scratch.resolve()) or entry.file_size > 180 * 1024 * 1024:
+            if not (scratch / entry.filename).resolve().is_relative_to(scratch.resolve()) or entry.file_size > 198 * 1024 * 1024:
                 raise ValueError('Unsafe APK artifact entry')
         archive.extractall(scratch)
     verify(REPO, scratch, run['run_number'])
