@@ -69,3 +69,58 @@ test('text limits reject rather than truncate and typed answers never render pri
  await assert.rejects(()=>r.ai.answerPages({...doc,answerText:''},r.loadPhoto),/先输入/);assert.equal(r.loaded.length,0);
  delete doc.answerText;assert.equal((await r.ai.answerPages(doc,r.loadPhoto)).length,1);assert.deepEqual(r.loaded,['old-photo']);assert.equal(r.draws.length,1);
 });
+
+test('reviewed math source text renders the current blanks without including previous ink or photos',async()=>{
+ const bank=require(path.join(web,'jiangnanhui-source-bank.js')).bank('math-8a-03'),q=bank.questions.find(q=>q.originalType==='fill'&&q.type==='solution');
+ const doc={...C.create('math',bank.unit,q.prompt),practiceAttempt:'bank:test',bankRevision:bank.revision,sourceQuestionId:q.id,pages:[[stroke]],photos:['data:image/jpeg;base64,/9j/AAAA'],answerText:'2;10 or 20'};
+ assert.ok(C.validate(doc));const r=renderer();assert.equal((await r.ai.answerPages(doc,r.loadPhoto)).length,1);
+ assert.equal(r.renders[0][0].text,doc.answerText);assert.equal(r.loaded.length,0);assert.equal(r.draws.length,0);
+ await assert.rejects(()=>r.ai.answerPages({...doc,answerText:''},r.loadPhoto),/先输入/);
+ await assert.rejects(()=>r.ai.answerPages({...doc,sourceQuestionId:'unknown'},r.loadPhoto),/来源无效/);
+});
+
+function mixedDoc(){
+ const bank=require(path.join(web,'jiangnanhui-source-bank.js')).bank('math-8a-03'),q=bank.questions.find(q=>q.type==='solution'&&q.originalType!=='fill');
+ assert.ok(q);
+ return {...C.create('math',bank.unit,q.prompt),practiceAttempt:'bank:mixed',bankRevision:bank.revision,sourceQuestionId:q.id,blankText:'2;10',pages:[[stroke],[],[]],photos:[null,'data:image/jpeg;base64,/9j/AAAA',null]};
+}
+
+test('source blanks round-trip with ink and photos and clearing text preserves originals',async()=>{
+ const doc=mixedDoc(),before=JSON.stringify(doc),r=renderer();
+ assert.ok(C.validate(doc));assert.ok(C.hasAnswer(doc));
+ const restored=JSON.parse(before);assert.deepEqual(restored,doc);
+ assert.equal((await r.ai.answerPages(restored,r.loadPhoto)).length,3);
+ assert.deepEqual(r.draws,[[stroke],[]]);assert.deepEqual(r.loaded,[doc.photos[1]]);
+ const text=r.renders.flat().map(l=>l.text).join('');assert.ok(text.includes(doc.blankText));assert.match(text,/题干明确空位按顺序/);assert.match(text,/其他小问按随附笔迹或照片逐项评分/);assert.match(text,/不能用填空替代全部解答/);
+ assert.equal(JSON.stringify(doc),before);
+ C.change(restored);restored.blankText=' \n ';assert.ok(C.validate(restored));assert.ok(C.hasAnswer(restored));
+ assert.deepEqual(restored.pages,doc.pages);assert.deepEqual(restored.photos,doc.photos);
+ const cleared=renderer();assert.equal((await cleared.ai.answerPages(restored,cleared.loadPhoto)).length,2);assert.deepEqual(cleared.draws,[[stroke],[]]);assert.deepEqual(cleared.loaded,[doc.photos[1]]);
+ restored.answerText='';assert.ok(C.hasAnswer(restored));
+});
+
+test('blank-only answers omit empty and eraser-only image pages, and merge labelled typed text',async()=>{
+ const doc={...mixedDoc(),pages:[[],[{...stroke,tool:'eraser'}]],photos:[null,null]},r=renderer();
+ assert.equal((await r.ai.answerPages(doc,r.loadPhoto)).length,1);assert.equal(r.draws.length,0);assert.equal(r.loaded.length,0);
+ doc.blankText='';assert.equal(C.hasAnswer(doc),false);assert.equal((await r.ai.answerPages(doc,r.loadPhoto)).length,0);
+ doc.blankText='2;10';doc.answerText='第（2）问：勾股定理。';
+ const text=C.studentText(doc);assert.ok(text.includes(doc.answerText));assert.ok(text.includes(doc.blankText));assert.match(text,/文字作答/);
+ assert.equal(C.studentText({answerText:' unchanged\n '}),' unchanged\n ');assert.equal(C.studentText(undefined),'');
+ const merged=renderer();await merged.ai.answerPages(doc,merged.loadPhoto);assert.equal(merged.renders.flat().map(l=>l.text).join(''),text.replace(/\n/g,''));
+});
+
+test('blanks require a valid solution source and reject malformed, overlong or overflow content without mutation',async()=>{
+ const doc=mixedDoc();
+ for(const patch of [{blankText:null},{blankText:3},{blankText:'x'.repeat(6001)},{sourceQuestionId:'unknown'},{bankRevision:'forged'},{practiceAttempt:''},{unitId:'math-8a-01'},{mode:'essay'}]){
+  const invalid={...doc,...patch};assert.equal(C.validate(invalid),false);await assert.rejects(()=>renderer().ai.answerPages(invalid),/无效|6000/);
+ }
+ for(const field of ['sourceQuestionId','bankRevision','practiceAttempt']){const invalid={...doc};delete invalid[field];assert.equal(C.validate(invalid),false);}
+ for(const subject of ['math','physics','english']){const invalid={...C.create(subject,C.units(subject)[0]),blankText:'1'};assert.equal(C.validate(invalid),false);}
+ const english=require(path.join(web,'jiangnanhui-source-bank.js')).bank('english-8a-06'),q=english.questions.find(q=>q.type==='solution');
+ const englishDoc={...C.create('english',english.unit,q.prompt),practiceAttempt:'test',bankRevision:english.revision,sourceQuestionId:q.id,blankText:'one',answerText:'The remaining answer.'};
+ assert.equal(C.validate(englishDoc),true);assert.equal((await renderer().ai.answerPages(englishDoc)).length,1);assert.match(C.studentText(englishDoc),/The remaining answer/);
+ const max={...doc,blankText:'x'.repeat(6000)},r=renderer();assert.ok(C.validate(max));await r.ai.answerPages(max,r.loadPhoto);assert.ok(r.renders.flat().map(l=>l.text).join('').includes(max.blankText));
+ for(const overflow of [{...doc,blankText:'line\n'.repeat(250)},{...doc,pages:Array.from({length:8},()=>[stroke]),photos:Array(8).fill(null)}]){
+  const before=JSON.stringify(overflow),r=renderer();await assert.rejects(()=>r.ai.answerPages(overflow,r.loadPhoto),/超过 8 页/);assert.equal(JSON.stringify(overflow),before);assert.equal(r.draws.length,0);assert.equal(r.loaded.length,0);
+ }
+});

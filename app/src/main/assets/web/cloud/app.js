@@ -8,7 +8,7 @@
   const legacyContext=()=>{const query=new URLSearchParams(location.search);if(isNative)query.delete('return');return window.GrowingLegacy.parse(query.toString(),location.hash);};
   function consoleBack(){const context=legacyContext();if(!isNative&&context.legacy&&!context.error){location.assign(context.returnTo);return true;}return false;}
   window.addEventListener('growing:settings-closed',()=>{if(user)consoleBack();});
-  let saveTimer,saveAgain=false,cloudReady=false,restoring=false;
+  let saveTimer,saveAgain=false,cloudReady=false,restoring=false,syncPending=null;
   const courseStores=new Map();
   let trialServerVersion=null;
   const trialClient=window.GrowingTrialQuestionClient?.create({reset:window.GrowingTrialQuestionReset,
@@ -84,7 +84,7 @@
   const paperCache=window.GrowingPaperCache?.create({identity:()=>user?{id:user.id,role:user.role,base,generation}:null,request:networkApi});
   async function api(path,options={}){
     const result=await (paperCache?paperCache.api(path,options):networkApi(path,options));
-    if(['POST','PUT','DELETE'].includes(options.method)&&path.startsWith('/question-bank/')){
+    if(['POST','PUT','DELETE'].includes(options.method)&&path.startsWith('/question-bank/')&&path!=='/question-bank/media/lookup'){
       let body={};try{body=JSON.parse(options.body||'{}');}catch{}
       if(!path.endsWith('/paper-ai')||body.kind==='review')window.dispatchEvent(new CustomEvent('growing:knowledge-changed',{detail:{studentId:body.studentId}}));
     }
@@ -153,7 +153,7 @@
   async function sync(){
     if(!user||needsRole(user)||user.role!=='Student')return false;
     if(syncing){saveAgain=true;return false;}
-    const version=generation,id=user.id;syncing=true;
+    const version=generation,id=user.id;syncing=true;let finishSync;syncPending=new Promise(resolve=>{finishSync=resolve;});
     try{
       if(trialClient&&window.GrowingTrialQuestionManifest?.ready){
         trialServerVersion=(await api('/student/trial-questions')).version;
@@ -190,7 +190,7 @@
       if(deferred)hint(pendingMessage);else if($('#message').textContent===pendingMessage)hint('');
       return !deferred;
     }catch(e){if(version===generation)console.warn('Background save incomplete:',e.name);return false;}
-    finally{syncing=false;if(version===generation){refreshCourses();if(saveAgain){saveAgain=false;clearTimeout(saveTimer);saveTimer=setTimeout(sync,400);}}}
+    finally{syncing=false;syncPending=null;finishSync();if(version===generation){refreshCourses();if(saveAgain){saveAgain=false;clearTimeout(saveTimer);saveTimer=setTimeout(sync,400);}}}
   }
   let lastAction=0,lastTick=Date.now(),currentSubject='';
   function activity(url){lastAction=Date.now();currentSubject=/english|word-ops/.test(url)?'英语':/physics/.test(url)?'物理':/math-course|fraction-ops/.test(url)?'数学':'';}
@@ -358,7 +358,21 @@
   },questionAttempts(){
     if(!user||user.role!=='Student'||needsRole(user))return null;
     const id=user.id,version=generation;
-    return {studentId:id,api:(path,options)=>{if(user?.id!==id||generation!==version)throw Error('学习会话已切换，请重新打开错题。');return api(path,options);}};
+    const active=()=>user?.id===id&&generation===version;
+    const flush=async()=>{
+      let deadline,expired=false;
+      const check=()=>{if(!active())throw Error('学习会话已切换。');if(expired)throw Error('同步等待超时，请稍后重试。');};
+      const waiting=(async()=>{check();while(syncPending){await syncPending;check();}const saved=await sync();check();if(!saved)throw Error('学习记录尚未同步，请稍后重试。');})();
+      try{await Promise.race([waiting,new Promise((_,reject)=>{deadline=setTimeout(()=>{expired=true;reject(Error('同步等待超时，请稍后重试。'));},30000);})]);}finally{clearTimeout(deadline);}
+    };
+    return {studentId:id,active,flush,api:(path,options)=>{if(!active())throw Error('学习会话已切换，请重新打开错题。');return api(path,options);},mediaFile:async(path,{signal}={})=>{
+      if(!/^(?:\/question-bank\/media\/[a-f0-9]{64}\/file|\/physics-media\/[a-f0-9]{64}\/(?:concept|solution))\?/.test(path))throw Error('讲解资源地址无效。');
+      if(!active())throw Error('学习会话已切换。');
+      const response=await fetch(base+'/api'+path,{signal,cache:'no-store',credentials:isNative?'omit':'same-origin',headers:{'X-Growing-Client':'1',...(token?{Authorization:'Bearer '+token}:{})}});
+      if(!active())throw Error('学习会话已切换。');
+      if(!response.ok){const result=await response.json().catch(()=>null);throw Object.assign(Error(result?.error||'讲解暂不可用，请稍后重试。'),{status:response.status});}
+      const blob=await response.blob();if(!active())throw Error('学习会话已切换。');return blob;
+    }};
   }};
   function questionBankRoute(){
     if(!user||needsRole(user))return;

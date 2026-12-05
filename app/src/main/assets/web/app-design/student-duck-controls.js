@@ -44,7 +44,7 @@
   const scope=document.querySelector('#course-duck-host')||document.querySelector('.studio');if(!scope)return;
   const elements=[...scope.querySelectorAll('button,input,textarea,select'),...document.querySelectorAll('#settings-dialog button,#settings-dialog input,#settings-dialog textarea,#settings-dialog select')].filter(el=>!el.closest('[data-duck-vue-control]'));
   if(!elements.length)return;
-  try{loading ||= Promise.all([window.GrowingVantHome||resource('vendor/learning-ui/learning-ui.js'),resource('vendor/learning-ui/learning-ui.css',true)]);await loading;if(disposed)return;
+  try{loading ||= window.GrowingStudentPages?.loadLearningUI?.()||Promise.all([window.GrowingVantHome||resource('vendor/learning-ui/learning-ui.js'),resource('vendor/learning-ui/learning-ui.css',true)]);await loading;if(disposed)return;
    for(const element of elements){if(!element.isConnected)continue;const r=adopt(element);if(r.app||r.dead)continue;const host=document.createElement('span');host.dataset.duckVueControl=r.id;host.className='duck-vue-control';let instance;try{instance=window.GrowingVantHome.mountStudent(host,'duck-control',{controller:r.facade});}catch(error){instance?.destroy();throw error;}element.replaceWith(host);r.host=host;r.app=instance;r.native=null;}
   }catch(error){loading=null;if(!document.querySelector('[data-duck-ui-error]')){const status=document.createElement('p');status.dataset.duckUiError='';status.setAttribute('role','status');status.textContent=error.message;scope.append(status);}}
  }

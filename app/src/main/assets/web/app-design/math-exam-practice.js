@@ -29,12 +29,23 @@ function figure(kind){
  if(kind==='dual'){paths='<path d="M160 35 45 172 275 172Z M45 172 210.3 94.9 M275 172 109.7 94.9"/>';text=labels([[155,25,'A'],[29,190,'B'],[277,190,'C'],[215,90,'D'],[93,90,'E'],[166,126,'F']]);}
  return kind?`<svg class="figure" viewBox="0 0 330 250" role="img" aria-label="题设示意图，尺寸不作为测量依据"><g fill="none" stroke="currentColor" stroke-width="1.6">${paths}${dots}</g>${text}</svg>`:'';
 }
+function fillPrompt(q){
+ // This paper has one printed blank per fill question; keep multi-value answers together.
+ const blank=/_{2,}/.exec(q.prompt),before=blank?q.prompt.slice(0,blank.index):q.prompt,after=blank?q.prompt.slice(blank.index+blank[0].length):'';
+ return format(before)+`<span class="fill-slot"><input type="text" class="fill-answer" data-answer="${q.n}" aria-label="第 ${q.n} 题答案" value="${escape(state.answers[q.n])}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120"></span>`+format(after);
+}
+function syncFill(input){
+ if(!input.matches('.fill-answer'))return;
+ input.parentElement.classList.toggle('is-empty',!input.value.trim());
+ input.style.width=Math.min(22,Math.max(5,[...input.value].reduce((n,c)=>n+(/[\u2e80-\uffff]/.test(c)?2:1),0)+1))+'ch';
+}
 let type='';
 $('#questions').innerHTML=paper.questions.map(q=>{
  const heading=q.type===type?'':`<h2 class="section-heading">${q.type==='choice'?'一、选择题（每题3分，共24分）':q.type==='fill'?'二、填空题（每题3分，共21分）':'三、解答题（共55分，请写出过程）'}</h2>`;type=q.type;
- const control=q.type==='choice'?`<fieldset class="choices"><legend>第 ${q.n} 题答案（单选）</legend>${q.options.map((s,i)=>`<label class="option"><input type="radio" name="q${q.n}" data-answer="${q.n}" value="${'ABCD'[i]}" ${state.answers[q.n]==='ABCD'[i]?'checked':''}><span>${'ABCD'[i]}. ${format(s)}</span></label>`).join('')}</fieldset>`:q.type==='fill'?`<label class="fill-label">第 ${q.n} 题答案<input class="fill-answer" data-answer="${q.n}" value="${escape(state.answers[q.n])}" autocomplete="off" maxlength="120" placeholder="输入答案"></label>`:`<label class="button">拍照上传<input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" data-photo="${q.n}"></label><label class="button">从相册选择<input type="file" accept="image/jpeg,image/png,image/webp" data-photo="${q.n}"></label><details><summary>上传记录</summary><div data-photo-history="${q.n}"></div></details><div class="handwritten-answer" id="answer-${q.n}" hidden aria-label="第${q.n}题作答照片或历史笔迹"></div><div class="print-space"></div>`;
- return heading+`<article class="question" id="question-${q.n}"><h3>第 ${q.n} 题 <span class="points">（${q.points}分）</span></h3><div class="prompt">${format(q.prompt)}</div>${figure(q.figure)}${control}<div class="assessment" id="assessment-${q.n}"></div></article>`;
+ const control=q.type==='choice'?`<fieldset class="choices"><legend>第 ${q.n} 题答案（单选）</legend>${q.options.map((s,i)=>`<label class="option"><input type="radio" name="q${q.n}" data-answer="${q.n}" value="${'ABCD'[i]}" ${state.answers[q.n]==='ABCD'[i]?'checked':''}><span>${'ABCD'[i]}. ${format(s)}</span></label>`).join('')}</fieldset>`:q.type==='fill'?'':`<label class="button">拍照上传<input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" data-photo="${q.n}"></label><label class="button">从相册选择<input type="file" accept="image/jpeg,image/png,image/webp" data-photo="${q.n}"></label><details><summary>上传记录</summary><div data-photo-history="${q.n}"></div></details><div class="handwritten-answer" id="answer-${q.n}" hidden aria-label="第${q.n}题作答照片或历史笔迹"></div><div class="print-space"></div>`;
+ return heading+`<article class="question" id="question-${q.n}"><h3>第 ${q.n} 题 <span class="points">（${q.points}分）</span></h3><div class="prompt">${q.type==='fill'?fillPrompt(q):format(q.prompt)}</div>${figure(q.figure)}${control}<div class="assessment" id="assessment-${q.n}"></div></article>`;
 }).join('');
+document.querySelectorAll('.fill-answer').forEach(syncFill);
 function hasInk(n){return !!state.photoKeys[n]||!state.legacyInactive&&state.writing[n]?.some(page=>page.some(s=>s.tool==='pen'));}
 for(const q of paper.questions.filter(q=>q.type==='solution')){
  const g=state.handGrades[q.n];if(g&&!GrowingHandwriting.grade({...g,revision:0})){delete state.handGrades[q.n];if(state.scoreSources[q.n]==='ai'){delete state.scores[q.n];delete state.scoreSources[q.n];}}
@@ -60,7 +71,7 @@ async function gradeHand(q,batch){
 }
 function endSubmission(){submission=null;for(const job of handJobs.values())job.abort();handJobs.clear();$('#submit').disabled=blocked;$('#submit').textContent='提交核对得分';}
 function invalidate(n){endSubmission();for(const job of aiJobs.values())job.abort();aiJobs.clear();delete state.handGrades[n];delete state.scoreSources[n];delete state.ai[n];state.submitted=false;state.finishedAt=null;paintClock();delete state.scores[n];$('#report').hidden=true;document.querySelectorAll('.question.is-wrong').forEach(el=>el.classList.remove('is-wrong'));document.querySelectorAll('.assessment').forEach(el=>el.replaceChildren());}
-$('#questions').addEventListener('input',e=>{const n=e.target.dataset.answer;if(n){state.answers[n]=e.target.value;invalidate(n);schedule();}});
+$('#questions').addEventListener('input',e=>{const n=e.target.dataset.answer;if(n){state.answers[n]=e.target.value;syncFill(e.target);invalidate(n);schedule();}});
 const normalize=s=>String(s).normalize('NFKC').trim().replace(/[\s$。]/g,'').replace(/[，、；;]/g,',').replace(/[−–]/g,'-').replace(/(?:!=|<>|\\ne(?:q)?)/g,'≠').replace(/\+\//g,'±').replace(/^x=/i,'');
 function correct(q){const v=normalize(state.answers[q.n]||'');return q.type==='choice'?v===q.answer:q.accept.some(x=>normalize(x)===v);}
 function reviewTools(q){
@@ -126,7 +137,7 @@ $('#restart').addEventListener('click',()=>{
  endSubmission();
  for(const job of [...aiJobs.values(),...handJobs.values()])job.abort();aiJobs.clear();handJobs.clear();
  state=fresh;
- document.querySelectorAll('[data-answer]').forEach(input=>{if(input.type==='radio')input.checked=false;else input.value='';});
+ document.querySelectorAll('[data-answer]').forEach(input=>{if(input.type==='radio')input.checked=false;else{input.value='';syncFill(input);}});
  document.querySelectorAll('.assessment,.print-pages,.handwritten-answer').forEach(el=>el.replaceChildren());
  document.querySelectorAll('.handwritten-answer').forEach(el=>el.hidden=true);
  document.querySelectorAll('.question.is-wrong').forEach(el=>el.classList.remove('is-wrong'));

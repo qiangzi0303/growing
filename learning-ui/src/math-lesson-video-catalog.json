@@ -1,0 +1,38 @@
+[
+  {
+    "unitId": "math-8a-04",
+    "id": "coordinates",
+    "title": "认识坐标",
+    "version": "20261205-video-v1",
+    "duration": 143.552,
+    "file": "math-lesson-videos/math-8a-04/20261205-video-v1/coordinates.html",
+    "sha256": "5c55ca686b726d74ad518e2b5be59407537e77394b3dc6a4ed52a1f15504ff3d"
+  },
+  {
+    "unitId": "math-8a-04",
+    "id": "quadrants",
+    "title": "辨认象限",
+    "version": "20261205-video-v1",
+    "duration": 131.342,
+    "file": "math-lesson-videos/math-8a-04/20261205-video-v1/quadrants.html",
+    "sha256": "e5f402c4ba150c29d18ce03cd3268e15d723be0bdb2a5b0d18c481856c0f78dc"
+  },
+  {
+    "unitId": "math-8a-04",
+    "id": "translation",
+    "title": "探索平移",
+    "version": "20261205-video-v1",
+    "duration": 149.574,
+    "file": "math-lesson-videos/math-8a-04/20261205-video-v1/translation.html",
+    "sha256": "bf57a879a369a7cf5b67b449ebb5831dc1cf5c7015a5add5643f12738f10fdbc"
+  },
+  {
+    "unitId": "math-8a-04",
+    "id": "reflection",
+    "title": "理解对称",
+    "version": "20261205-video-v1",
+    "duration": 144.686,
+    "file": "math-lesson-videos/math-8a-04/20261205-video-v1/reflection.html",
+    "sha256": "70f844f57c4642aa375c9414401618ad259c8a5805cd44d9b6d35b58a80b017c"
+  }
+]

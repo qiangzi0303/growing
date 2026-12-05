@@ -2,7 +2,7 @@
 (async()=>{
   'use strict';
   const courseSource=document.currentScript.src;
-  if(new URLSearchParams(location.search).get('ui')!=='legacy'&&!window.GrowingStudentDuckControls){try{await new Promise((resolve,reject)=>{const script=document.createElement('script');const url=new URL('student-duck-controls.js',courseSource);url.searchParams.set('studentUi','20261112-vant-style-4');script.src=url;script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('学习伙伴新版控件未加载'));};document.head.append(script);});}catch{/* The original controls remain an explicit offline fallback. */}}
+  if(new URLSearchParams(location.search).get('ui')!=='legacy'&&!window.GrowingStudentDuckControls){try{await new Promise((resolve,reject)=>{const script=document.createElement('script');const url=new URL('student-duck-controls.js',courseSource);url.searchParams.set('studentUi','20261112-vant-style-4');const mathLesson=new URL(courseSource).searchParams.get('mathLesson');if(mathLesson)url.searchParams.set('mathLesson',mathLesson);script.src=url;script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('学习伙伴新版控件未加载'));};document.head.append(script);});}catch{/* The original controls remain an explicit offline fallback. */}}
   const controls=window.GrowingStudentDuckControls,raw=value=>controls?.unwrap(value)||value,make=tag=>controls?.wrap(document.createElement(tag))||document.createElement(tag);
   // A portal owns one companion; its course documents only forward learning events.
   try{
@@ -119,7 +119,7 @@
     if(event.data?.type==='duck:teaching-state'&&event.data.courseId===context?.id&&['connecting','playing','paused','idle','error'].includes(event.data.state))teachingStatus(event.data.state,String(event.data.message||'').slice(0,200));
   });
   function visible(){invisible=false;host.classList.remove('duck-invisible');host.inert=false;host.removeAttribute('aria-hidden');}
-  function hide(){visible();++summarySequence;pendingSummary=null;pendingTeach=false;if(frame)frame.contentWindow?.postMessage({type:'duck:close'},endpoint.origin);open=false;panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');launch.focus();}
+  function hide(restoreFocus=true){visible();++summarySequence;pendingSummary=null;pendingTeach=false;if(frame)frame.contentWindow?.postMessage({type:'duck:close'},endpoint.origin);open=false;panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');if(restoreFocus)launch.focus();}
   function ensureFrame(){if(!frame){frame=make('iframe');frame.title='学习伙伴实时语音课堂';frame.src=endpoint.href;frame.allow='microphone; autoplay';frame.addEventListener('load',()=>{send();flushSummary();});panel.append(frame);}}
   function setVisibility(value){
     if(!characterEnabled)return;
@@ -269,7 +269,7 @@ const archiveStyle=make('style');archiveStyle.textContent='.duck-knowledge{posit
     const enabled=readCharacterPreference();
     if(enabled===characterEnabled)return;
     characterEnabled=enabled;
-    if(!enabled){stopTeaching();hide();stopSummary();summary.hidden=true;}
+    if(!enabled){stopTeaching();hide(false);stopSummary();summary.hidden=true;}
     host.hidden=!enabled;
     if(enabled){visible();requestAnimationFrame(fit);}
   }

@@ -107,7 +107,7 @@
    if(q.type==='fill'){
     const body=document.createElement('div');body.className='question-passage';options.append(body);
     const blank=(q,i,hint='')=>{
-     const a=r.answers[q.id],wrap=document.createElement('span'),input=document.createElement('input');wrap.className='inline-blank';input.type='text';input.dataset.question=q.id;input.dataset.blank=String(i);input.id='fill-answer-'+q.id+'-'+i;input.value=a?.texts?.[i]||'';input.maxLength=160;input.autocomplete='off';input.spellcheck=false;input.setAttribute('autocapitalize','off');input.setAttribute('aria-label',passage?'第 '+q.blankNumber+' 空':'第 '+(index+1)+' 题第 '+(i+1)+' 空');input.disabled=locked||!!a?.checked;if(hint)input.placeholder=hint+'…';
+     const a=r.answers[q.id],wrap=document.createElement('span'),input=document.createElement('input');wrap.className='inline-blank';input.type='text';input.dataset.question=q.id;input.dataset.blank=String(i);input.id='fill-answer-'+q.id+'-'+i;input.value=a?.texts?.[i]||'';input.maxLength=160;input.autocomplete='off';input.spellcheck=false;input.setAttribute('autocapitalize','off');input.setAttribute('aria-label',passage?'第 '+q.blankNumber+' 空':'第 '+(index+1)+' 题第 '+(i+1)+' 空');input.disabled=locked||!!a?.checked;input.placeholder=hint?hint+'…':' ';
      if(passage){const number=document.createElement('small');number.textContent=String(q.blankNumber);number.className='blank-number';wrap.append(number);}wrap.append(input);
      if(a?.checked){const ok=answerCorrect({...q,answers:[q.answers[i]]},{texts:[a.texts[i]]});input.setAttribute('aria-invalid',String(!ok));wrap.append(verdict(ok));}return wrap;
     };

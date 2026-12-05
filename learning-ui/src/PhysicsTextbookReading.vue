@@ -1,5 +1,5 @@
 <script setup>
-defineProps({reading:{type:Object,required:true},part:{type:String,default:'concepts'}});
+defineProps({reading:{type:Object,required:true},part:{type:String,default:'concepts'},video:Boolean});
 </script>
 
 <template>
@@ -12,7 +12,7 @@ defineProps({reading:{type:Object,required:true},part:{type:String,default:'conc
     <section v-if="reading.examPoints?.length" class="focus-panel exam-focus" aria-label="易考点"><h3>易考点</h3><ol><li v-for="[title,text] in reading.examPoints" :key="title"><strong>{{title}}</strong><p>{{text}}</p></li></ol></section>
     <section v-if="reading.mistakes?.length" class="focus-panel mistake-focus" aria-label="易错点"><h3>易错点</h3><ol><li v-for="[title,text] in reading.mistakes" :key="title"><strong>{{title}}</strong><p>{{text}}</p></li></ol></section>
    </div>
-   <p class="observe-guide"><strong>带着问题看动画</strong>{{reading.observe}}</p>
+   <p class="observe-guide"><strong>带着问题看动画</strong>{{video?'观察视频中的研究对象、变化过程和成立条件，再用一道题检验理解。':reading.observe}}</p>
   </template>
   <template v-else>
    <section v-if="reading.comparison" class="reading-section">

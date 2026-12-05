@@ -1,0 +1,42 @@
+{
+  "phy-temperature": {
+    "unitId": "physics-8a-04",
+    "questionId": "jnhthermal-169813-2",
+    "contentHash": "333616cd59dd9803872c2896586fb5d86556871f3cb3e920ba4df38f5ef7034a"
+  },
+  "phy-cooling": {
+    "unitId": "physics-8a-04",
+    "questionId": "phy-cooling-practice-2",
+    "contentHash": "00698a11f6e577f1c9a1c112ccec66d706e285eade5cb6b57e034e10a460699e"
+  },
+  "phy-evaporation": {
+    "unitId": "physics-8a-04",
+    "questionId": "jnhthermal-171018-focus3-variant3-1",
+    "contentHash": "959771842e83eb9245b8435eaf25737aa76dc9fc9569ce5fcda9e870bc460d63"
+  },
+  "phy-boiling": {
+    "unitId": "physics-8a-04",
+    "questionId": "jnhthermal-156940-20",
+    "contentHash": "601da90c28a949945bb266aca156e5c2996a5d67f4fb9f6c9d9f744b1f788cbf"
+  },
+  "phy-liquid": {
+    "unitId": "physics-8a-04",
+    "questionId": "phy-liquid-practice-2",
+    "contentHash": "f90bb8f747c1e82096393637b723ce8665da38cf436824b9e70a25c882073c0d"
+  },
+  "phy-melting": {
+    "unitId": "physics-8a-04",
+    "questionId": "phy-melting-practice-2",
+    "contentHash": "92e2c567f869ab49a06c2dba85c2bce491a9db3d4b5ed4f04f1f52851403f720"
+  },
+  "phy-sublimation": {
+    "unitId": "physics-8a-04",
+    "questionId": "phy-sublimation-practice-0",
+    "contentHash": "8b87fbc470659046402bc58f0a13f363a11fd3a14f892f0064a31a9cd88c969e"
+  },
+  "phy-water-cycle": {
+    "unitId": "physics-8a-04",
+    "questionId": "phy-water-cycle-practice-0",
+    "contentHash": "7b86d71bc147af7acdd2bbb873dc1fa77b2c1e6a46a7e0f81b00b8153b2ae89c"
+  }
+}

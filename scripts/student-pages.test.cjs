@@ -6,6 +6,7 @@ async function setup({page='index.html',legacy=false,fail=false,delay=false,seco
  const storage=crossOrigin?w.localStorage:{getItem:key=>key==='record'?'{"saved":true}':null,key:()=>null,length:0};
  if(crossOrigin){storage.setItem('record','{"saved":true}');dom.reconfigure({windowTop:new Proxy({},{get(){throw new w.DOMException('Cross-origin parent is not accessible','SecurityError');}})});}
  w.GrowingCloud={storage:()=>storage,activity(){}};w.GrowingCurriculum={};w.GrowingEnglishPointCourses={assets:{}};
+ w.GrowingTrialEnglishBank={installLessons(){}};w.GrowingEnglishLessons={1:{}};
  if(hosted)w.GrowingCloud.navigate=href=>{calls.navigations=(calls.navigations||0)+1;calls.href=href;};
  if(hosted)w.eval(fs.readFileSync(path.join(__dirname,'../platform-web/cloud-storage.js'),'utf8'));
  w.GrowingVantHome={mountStudent:(target,name,model)=>{calls.mount++;calls.name=name;calls.model=model;target.innerHTML=name==='catalog'?'<nav class="term-switch"><a href="units.html?subject=math&term=upper"><span>upper</span></a><a href="units.html?subject=math&term=lower"><span>lower</span></a></nav><a class="chapter" href="study.html?subject=math&unit=math-1">chapter</a>':restoredClasses?'<main id="english-course" class="workspace"><a href="units.html?subject=math">math</a></main>':'<a href="units.html?subject=math">math</a>';return {update(model){calls.updates=(calls.updates||0)+1;calls.model=model;},destroy(){calls.destroy++;}};}};
@@ -13,7 +14,13 @@ async function setup({page='index.html',legacy=false,fail=false,delay=false,seco
  w.GrowingStudentCatalog={create:options=>{calls.creates=(calls.creates||0)+1;calls.read=options.read('record');return delay&&calls.creates===1?new Promise(r=>finish=r):{kind:'catalog',title:'Math',term:options.params.get('term')||'upper'};}};
  w.GrowingStudentSummary={create:options=>{assert.equal(options.storage,storage);return {kind:'summary',title:'Summary'};}};
  w.GrowingStudentEnglishCourse={create:options=>{calls.controllers=(calls.controllers||0)+1;calls.node=options.params.get('node');assert.equal(options.storage,storage);return {model:{title:'English'},actions:{navigate(view){calls.view=view;}},beforeLeave(){options.active();calls.flushed=true;},destroy(){calls.controllerDestroyed=true;}};}};
- const append=w.document.head.append.bind(w.document.head);w.document.head.append=(...nodes)=>{append(...nodes);for(const el of nodes)queueMicrotask(()=>fail?el.onerror?.():el.onload?.());};
+ if(page==='handwriting.html'){
+  w.GrowingTrialSourceBank={bank:()=>null};
+  w.GrowingCloud.questionAttempts=()=>({studentId:'student',api:async()=>({items:[]}),mediaFile:async()=>new w.Blob(['lesson'],{type:'text/html'})});
+  w.GrowingStudentHandwriting={create:()=>{calls.mediaContext=w.GrowingQuestionAttempts.context();return {model:{title:'手写答案'},actions:{},destroy(){}};}};
+ }
+ calls.loaded=[];
+ const append=w.document.head.append.bind(w.document.head);w.document.head.append=(...nodes)=>{append(...nodes);for(const el of nodes)queueMicrotask(()=>{calls.loaded.push(el.src||el.href);if(!fail&&el.src&&new URL(el.src).pathname.endsWith('/question-attempts.js'))w.eval(fs.readFileSync(path.join(__dirname,'../app/src/main/assets/web/app-design/question-attempts.js'),'utf8'));if(fail)el.onerror?.();else el.onload?.();});};
  Object.defineProperty(w.document,'currentScript',{value:{src:'https://learn.test/app-design/student-pages.js',defer:deferScript},configurable:true});
  if(deferScript){Object.defineProperty(w.document,'readyState',{value:'interactive',configurable:true});const add=w.document.addEventListener.bind(w.document);w.document.addEventListener=(name,fn,...args)=>{if(name==='DOMContentLoaded')calls.domReady=fn;else add(name,fn,...args);};}
  w.eval(fs.readFileSync(path.join(__dirname,'../app/src/main/assets/web/app-design/student-pages.js'),'utf8'));
@@ -21,6 +28,15 @@ async function setup({page='index.html',legacy=false,fail=false,delay=false,seco
  return {dom,w,calls,deferred,finish:()=>finish?.({kind:'catalog',title:'late'})};
 }
 const end=s=>{s.w.dispatchEvent(new s.w.Event('pagehide'));s.dom.window.close();};
+for(const hosted of [false,true])test('direct handwriting entry loads its authenticated media context before the controller '+(hosted?'hosted':'standalone'),async()=>{
+ const s=await setup({page:'handwriting.html',hosted});try{
+  assert.equal(s.calls.mount,1);assert.equal(s.calls.name,'handwriting');
+  const context=await s.calls.mediaContext;assert.equal(context.studentId,'student');assert.equal(typeof context.mediaFile,'function');
+  const urls=s.calls.loaded.filter(value=>value&&new URL(value).pathname.endsWith('/question-attempts.js'));
+  assert.equal(urls.length,1);assert.equal(new URL(urls[0]).searchParams.get('questionMedia'),'20261204-1');
+  assert.equal((await context.api('/question-bank/media/lookup')).items.length,0);
+ }finally{end(s);}
+});
 test('a deferred loader waits for the remaining course data scripts before mounting',async()=>{
  const s=await setup({page:'english-course.html',deferScript:true});try{
   assert.equal(s.calls.mount,0);assert.equal(typeof s.calls.domReady,'function');

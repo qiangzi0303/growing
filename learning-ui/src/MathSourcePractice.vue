@@ -2,6 +2,8 @@
 import {computed,nextTick,onMounted,onBeforeUnmount,ref,shallowRef,watch} from 'vue';
 import {Button,Field,Radio,RadioGroup,Checkbox,CheckboxGroup,Uploader,showImagePreview} from 'vant';
 import QuestionHelp from './QuestionHelp.vue';
+import InlineBlankPrompt from './InlineBlankPrompt.vue';
+import {hasPrintedBlanks} from './inline-blanks.js';
 import {courseMathHtml} from './course-math.js';
 import './practice-feedback.css';
 import './math-choice-layout.css';
@@ -17,6 +19,8 @@ onBeforeUnmount(unsubscribe);
 const html=s=>courseMathHtml(s,window.GrowingMathFormat);
 const title=()=>m.value.resourceTitle||({application:'应用练习',bank:'真题题库',wrong:'错题库'}[m.value.view]);
 const verdict=r=>r?.unanswered?'未作答':r?.needsReview||r?.type==='solution'&&r?.score===null?'待复核':r?.passed?'答对':'答错';
+const groupedFill=q=>q.type==='solution'&&q.originalType==='fill';
+const mixedFill=q=>q.type==='solution'&&!groupedFill(q)&&hasPrintedBlanks(q.prompt);
 </script>
 <template>
  <section class="source-practice" :class="{'math-choice-layout':mathExperience,'review-question-feedback':individualReview}" aria-label="原资料练习">
@@ -29,15 +33,14 @@ const verdict=r=>r?.unanswered?'未作答':r?.needsReview||r?.type==='solution'&
   <p v-if="!m.enabled" role="status">开始本轮番茄计时后作答。</p>
   <p v-if="!m.total">{{m.view==='wrong'?'暂时没有未掌握的错题。':'当前筛选没有题目。'}}</p>
   <article v-for="(q,i) in displayed" :key="q.id" :id="'question-'+q.id" class="source-question" :class="{'inline-feedback':reviewDetails}" :data-question-id="q.id" :data-level="q.level" :data-feedback="q.feedback">
-   <p v-if="q.feedback&&(!reviewDetails||['solution','multiple'].includes(q.type))" class="practice-feedback-mark" role="status"><span aria-hidden="true">{{q.feedback==='correct'?'✓':'✕'}}</span> {{q.feedback==='correct'?'答对':'答错'}}</p>
-   <div class="source-heading"><QuestionHelp v-if="!reviewDetails||m.view!=='application'||q.result&&!q.result.unanswered&&!m.busy" :question="q" :knowledge="m.nodes.find(n=>n.id===q.topic)?.title" :incorrect="q.incorrect" :wrong-count="q.wrongCount" :answer-unlocked="q.answerUnlocked" :answer-unlock-count="mathExperience?(individualReview?3:2):0" :disabled="m.busy||!m.enabled" :before-open="()=>a.help(q.id)" :review-layout="reviewDetails" math/><h3><span>{{q.number}}. </span><span v-html="html(q.prompt)"/></h3></div>
+   <p v-if="q.feedback&&q.type!=='fill'&&(!reviewDetails||['solution','multiple'].includes(q.type))" class="practice-feedback-mark" role="status"><span aria-hidden="true">{{q.feedback==='correct'?'✓':'✕'}}</span> {{q.feedback==='correct'?'答对':'答错'}}</p>
+   <div class="source-heading"><QuestionHelp v-if="!reviewDetails||m.view!=='application'||q.result&&!q.result.unanswered&&!m.busy" :question="q" :unit-id="m.unitId" :media-bank-revision="m.bankRevision" :media-context="m.view==='application'?'application':'bank'" :media-scope="m.scope" :knowledge="m.nodes.find(n=>n.id===q.topic)?.title" :incorrect="q.incorrect" :wrong-count="q.wrongCount" :answer-unlocked="q.answerUnlocked" :answer-unlock-count="mathExperience?(individualReview?3:2):0" :disabled="m.busy||!m.enabled" :before-open="()=>a.help(q.id)" :review-layout="reviewDetails" math/><h3><span>{{q.number}}. </span><InlineBlankPrompt v-if="q.type==='fill'||groupedFill(q)||mixedFill(q)" :prompt="q.prompt" :only-printed="mixedFill(q)" :model-value="mixedFill(q)?q.blankText:groupedFill(q)?q.answerText:q.text" :maxlength="q.type==='solution'?6000:300" :disabled="m.busy||!m.enabled" :label="'第 '+q.number+' 题答案'" @update:model-value="value=>a.answer(q.id,value)"/><span v-else v-html="html(q.prompt)"/><span v-if="q.type==='fill'&&q.feedback" class="practice-feedback-mark inline-feedback-mark" role="status"><span aria-hidden="true">{{q.feedback==='correct'?'✓':'✕'}}</span> {{q.feedback==='correct'?'答对':'答错'}}</span></h3></div>
    <p v-if="q.originalType" class="source-question-type">{{q.originalType==='fill'&&q.originalGroup?'填空题（整组作答）':({choice:'单选题',multiple:'多选题（全部选对得分）',fill:'填空题',solution:'解答题',experiment:'实验探究题',drawing:'作图题',writing:'作文','reading-answer':'阅读表达',translation:'翻译题'})[q.originalType]||q.originalType}}</p>
    <div v-if="q.diagram" class="source-figure" v-html="q.diagram"/>
    <CheckboxGroup v-if="q.type==='multiple'" :model-value="Array.isArray(q.choice)?q.choice:[]" :disabled="m.busy||!m.enabled" :aria-label="'第 '+q.number+' 题多选答案'" @update:model-value="value=>a.answer(q.id,value)"><Checkbox v-for="(o,j) in q.options" :key="j" :name="j"><span class="choice-answer"><b>{{String.fromCharCode(65+j)}}.</b> <span v-html="html(o)"/></span></Checkbox></CheckboxGroup>
    <RadioGroup v-else-if="q.type==='choice'" :model-value="q.choice" :disabled="m.busy||!m.enabled" :aria-label="'第 '+q.number+' 题答案'" @update:model-value="value=>a.answer(q.id,mathExperience&&q.choice===value?null:value)"><Radio v-for="(o,j) in q.options" :key="j" :name="j"><span class="choice-answer"><b>{{String.fromCharCode(65+j)}}.</b> <span v-html="html(o)"/></span><span v-if="reviewDetails&&q.feedback&&q.choice===j" class="practice-feedback-mark inline-feedback-mark" role="status"><span aria-hidden="true">{{q.feedback==='correct'?'✓':'✕'}}</span> {{q.feedback==='correct'?'答对':'答错'}}</span></Radio></RadioGroup>
-   <template v-else-if="q.type==='fill'"><div v-if="reviewDetails" class="fill-answer-row"><input class="fill-answer-line" type="text" :value="q.text" :disabled="m.busy||!m.enabled" maxlength="300" :aria-label="'第 '+q.number+' 题答案'" autocomplete="off" @input="a.answer(q.id,$event.target.value)"/><span v-if="q.feedback" class="practice-feedback-mark inline-feedback-mark" role="status"><span aria-hidden="true">{{q.feedback==='correct'?'✓':'✕'}}</span> {{q.feedback==='correct'?'答对':'答错'}}</span></div><Field v-else :model-value="q.text" :disabled="m.busy||!m.enabled" label="填写答案" type="textarea" autosize rows="1" maxlength="300" :aria-label="'第 '+q.number+' 题填写答案'" @update:model-value="value=>a.answer(q.id,value)"/><div v-if="q.text&&!reviewDetails" class="answer-preview" aria-label="答案排版预览" v-html="html(q.text)"/></template>
-   <template v-else>
-    <p v-if="m.subject==='english'&&q.answerText" class="source-typed-preview" aria-label="我的文字答案">{{q.answerText}}</p>
+   <template v-else-if="q.type!=='fill'">
+    <p v-if="m.subject==='english'&&q.answerText&&!groupedFill(q)" class="source-typed-preview" aria-label="我的文字答案">{{q.answerText}}</p>
     <div class="source-actions"><Uploader v-if="m.subject!=='english'" :disabled="m.busy||!m.enabled" accept="image/jpeg,image/png,image/webp" capture="environment" result-type="file" :after-read="file=>a.upload(q.id,file.file)"><Button :disabled="m.busy||!m.enabled">拍照 / 上传答案</Button></Uploader><Button v-if="m.subject==='english'||handwritingEnabled||!reviewDetails" :disabled="m.busy||!m.enabled||q.unsaved" @click="a.handwriting(q.id)">{{m.subject==='english'?'键盘作答':handwritingEnabled?'手写答案':'手写解答'}}</Button><Button v-if="q.unsaved" :disabled="m.busy" @click="a.upload(q.id)">重试保存</Button></div>
     <div class="source-photos"><button v-for="(image,j) in q.photos" :key="j" aria-label="查看我的作答原稿" @click="showImagePreview({images:q.photos,startPosition:j})"><img :src="image" alt="我的作答原稿"/></button></div>
    </template>

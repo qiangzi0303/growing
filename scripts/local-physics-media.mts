@@ -1,0 +1,76 @@
+/** Loopback-only, isolated D1/R2 classroom preview. Never connects to production. */
+import {createServer} from 'node:http';
+import {readFile,readdir,mkdir} from 'node:fs/promises';
+import {resolve,dirname,extname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {randomBytes} from 'node:crypto';
+import {Readable} from 'node:stream';
+import {Miniflare,convertV4MiniflareOptions} from '../cloudflare/node_modules/miniflare/dist/src/index.js';
+import {connect,Store} from '../cloudflare/src/database.ts';
+import {hash} from '../cloudflare/src/auth.ts';
+import {createHandler} from '../cloudflare/src/index.ts';
+import {PhysicsMedia} from '../cloudflare/src/physics-media.ts';
+const questionPreview=process.argv.includes('--questions');
+const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),root=dirname(repo),unit=resolve(root,'物理/知识点视频/physics-8a-04'),assets=resolve(repo,'app/src/main/assets/web'),work=resolve(root,questionPreview?'.nmai/tmp/physics-question-media/classroom':'.nmai/tmp/physics-media-preview');
+await mkdir(work,{recursive:true});
+const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2026-10-22',d1Databases:['DB'],r2Buckets:['MEDIA'],d1Persist:resolve(work,'d1'),r2Persist:resolve(work,'r2')}));
+const db=connect(await mf.getD1Database('DB')),bucket=await mf.getR2Bucket('MEDIA');
+// Migrations are tracked locally, so restarts preserve only this preview's own records.
+await db.query('CREATE TABLE IF NOT EXISTS LocalPreviewMigrations(Name TEXT PRIMARY KEY)');
+for(const name of (await readdir(resolve(repo,'cloudflare/migrations'))).filter(n=>n.endsWith('.sql')).sort()){
+ if((await db.query('SELECT Name FROM LocalPreviewMigrations WHERE Name=?1',[name])).length)continue;
+ for(const sql of (await readFile(resolve(repo,'cloudflare/migrations',name),'utf8')).replace(/^\s*--.*$/gm,'').split(';').map(s=>s.trim()).filter(Boolean))await db.query(sql);
+ await db.query('INSERT INTO LocalPreviewMigrations(Name) VALUES(?1)',[name]);
+}
+const store=new Store(db),students=['30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002'],tokens=[randomBytes(32).toString('hex'),randomBytes(32).toString('hex')];
+for(let i=0;i<2;i++){
+ if(!(await db.query('SELECT Id FROM GrowingUsers WHERE Id=?1',[students[i]])).length)await store.register({id:students[i],username:'local_physics_'+i,displayName:'本地验收'+(i+1),role:'Student',roleConfirmed:1,passwordHash:'isolated-local-preview'});
+ await store.createSession(await hash(tokens[i]),students[i],new Date(Date.now()+86400000).toISOString(),'isolated-local-preview','Student');
+}
+const admin={id:students[0],username:'local-author',displayName:'本地导入',role:'Admin' as const,roleConfirmed:1,passwordHash:''};
+const media=new PhysicsMedia(db,admin,bucket as any);
+for(const node of (await readdir(unit)).filter(n=>n.startsWith('phy-'))){
+ const folder=resolve(unit,node,'v1/packaged'),manifest=JSON.parse(await readFile(resolve(folder,'manifest.json'),'utf8')),row=await media.register(manifest);
+ if(!row.ready){for(const mode of ['concept','solution'] as const)await media.upload(row.id,mode,new Request('http://localhost/upload',{method:'PUT',body:await readFile(resolve(folder,mode+'.html'))}));await media.publish(row.id);}
+ console.log(node+': local media ready');
+}
+if(questionPreview){
+ const imports=JSON.parse(await readFile(resolve(root,'物理/题目讲解/physics-8a-04/imports.json'),'utf8')),receipts=[];
+ for(const item of imports){const manifest=JSON.parse(await readFile(resolve(root,item.manifest),'utf8')),row=await media.register(manifest);if(!row.ready){await media.upload(row.id,'solution',new Request('http://localhost/upload',{method:'PUT',body:await readFile(resolve(root,item.artifact))}));await media.publish(row.id);}receipts.push({questionId:item.questionId,id:row.id,ready:true});}
+ const {writeFile}=await import('node:fs/promises');await writeFile(resolve(work,'receipts.json'),JSON.stringify(receipts,null,2));console.log(receipts.length+' independent question videos ready in local D1/R2');
+}
+const handler=createHandler(()=>db),port=questionPreview?62965:62963;
+const contextScript=`
+// Injected only by the isolated local preview server, never shipped in app assets.
+window.GrowingQuestionAttempts=window.GrowingQuestionAttempts||{};
+window.GrowingQuestionAttempts.context=async()=>{
+ const index=Number(sessionStorage.getItem('physics-preview-account')||0)===1?1:0;
+ const studentId=${JSON.stringify(students)}[index],token=${JSON.stringify(tokens)}[index];
+ const active=()=>((Number(sessionStorage.getItem('physics-preview-account')||0)===1?1:0)===index);
+ const request=async(path,options={})=>{if(!active())throw Error('学习账号已切换。');const response=await fetch('/api'+path,{...options,cache:'no-store',headers:{'X-Growing-Client':'1','Content-Type':'application/json',Authorization:'Bearer '+token}});if(!active())throw Error('学习账号已切换。');if(!response.ok)throw Error((await response.json()).error);return response;};
+ const flush=async()=>{
+  if(!${questionPreview})return;
+  const value=localStorage.getItem('growing-physics-lessons-v1');if(!value)return;
+  const run=async()=>{if(!active())throw Error('账号已切换');const docs=await(await request('/student/state')).json(),previous=docs.find(d=>d.key==='growing-physics-lessons-v1');if(previous?.value===value)return;await request('/student/state/growing-physics-lessons-v1',{method:'PUT',body:JSON.stringify({value,revision:previous?.revision||0})});};
+  const pending=(window.__physicsPreviewSync||Promise.resolve()).then(run,run);window.__physicsPreviewSync=pending;await pending;
+ };
+ return {studentId,active,flush,api:async(path,options)=> (await request(path,options)).json(),mediaFile:async(path,{signal}={})=>(await request(path,{signal})).blob()};
+};`;
+const types:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.mp3':'audio/mpeg'};
+const server=createServer(async(req,res)=>{try{
+ const host=req.headers.host;if(![`127.0.0.1:${port}`,`localhost:${port}`].includes(host||'')||(req.headers.origin&&req.headers.origin!=='http://'+host)||!['same-origin','none',undefined].includes(req.headers['sec-fetch-site'] as any)){res.writeHead(403);res.end();return;}
+ const url=new URL(req.url||'/','http://'+host);
+ if(url.pathname.startsWith('/api/')){
+  const chunks:Buffer[]=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>100000)throw Error('Request too large');chunks.push(chunk);}
+  const request=new Request(url,{method:req.method,headers:req.headers as any,...(chunks.length?{body:Buffer.concat(chunks)}:{})});
+  const response=await handler(request,{RESOURCE_FILES:bucket,AUTH_LIMITER:{limit:async()=>({success:true})}} as any,{waitUntil(){}});
+  res.writeHead(response.status,Object.fromEntries(response.headers));if(response.body)Readable.fromWeb(response.body as any).pipe(res);else res.end();return;
+ }
+ if(url.pathname==='/'){res.writeHead(302,{Location:'/app-design/physics-course.html?chapter=physics-8a-04&node=phy-temperature'});res.end();return;}
+ const relative=decodeURIComponent(url.pathname).replace(/^\//,''),path=resolve(assets,relative);
+ if(!path.startsWith(assets+sep)||relative.split('/').some(p=>p.startsWith('.'))||relative.includes('\\')){res.writeHead(404);res.end();return;}
+ let body=await readFile(path);if(path.endsWith(sep+'question-attempts.js'))body=Buffer.from(body.toString('utf8')+contextScript);
+ res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','Cache-Control':'no-store'});res.end(body);
+ }catch(e:any){res.writeHead(e.code==='ENOENT'?404:500,{'Content-Type':'application/json'});res.end(JSON.stringify({error:e.code==='ENOENT'?'File not found':'Local preview request failed'}));}});
+server.listen(port,'127.0.0.1',()=>console.log('Integrated local classroom: http://127.0.0.1:'+port+'/'));
+process.on('SIGINT',()=>{server.close();mf.dispose().then(()=>process.exit());});

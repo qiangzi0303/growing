@@ -21,6 +21,8 @@ import { consoleAssets } from './console-assets';
 import { ManagedAI, resolveManagedModel, type ManagedAIEnv } from './managed-ai';
 import { TrialQuestionBoundary, activeTrial } from './trial-question-boundary';
 import { DailyQuotes } from './daily-quotes';
+import { QuestionMedia } from './question-media';
+import { PhysicsMedia } from './physics-media';
 
 export interface Env extends ReleaseEnv, ResourceReleaseEnv, VisionEnv, RealtimeEnv, ManagedAIEnv {
   ASSETS: Fetcher;
@@ -152,6 +154,35 @@ export function createHandler(database: (env: Env) => Database = env => {
       let result: Response;
       // Request-scoped identity is carried only to existing server-side vision workflows.
       env={...env,MANAGED_AI_CONTEXT:{db,userId:current.id,feature:path}};
+      if(path==='/api/admin/physics-media'&&request.method==='POST')return decorate(json(await new PhysicsMedia(db,current,env.RESOURCE_FILES).register(await body(request,100000))),request);
+      const physicsAdmin=/^\/api\/admin\/physics-media\/([a-f0-9]{64})\/(concept|solution|publish)$/.exec(path);
+      if(physicsAdmin){const service=new PhysicsMedia(db,current,env.RESOURCE_FILES),id=physicsAdmin[1],mode=physicsAdmin[2];
+        if(mode==='publish'&&request.method==='POST')return decorate(json(await service.publish(id)),request);
+        if(mode!=='publish'&&request.method==='PUT')return decorate(json(await service.upload(id,mode as 'concept'|'solution',request)),request);
+      }
+      if(path==='/api/physics-media/lookup'&&request.method==='POST')return decorate(json(await new PhysicsMedia(db,current,env.RESOURCE_FILES).lookup(await body(request,5000))),request);
+      const physicsFile=/^\/api\/physics-media\/([a-f0-9]{64})\/(concept|solution|attempt)$/.exec(path);
+      if(physicsFile){const service=new PhysicsMedia(db,current,env.RESOURCE_FILES),id=physicsFile[1],mode=physicsFile[2];
+        if(mode==='attempt'&&request.method==='POST')return decorate(json(await service.attempt(id,await body(request,5000))),request);
+        if(mode!=='attempt'&&request.method==='GET')return decorate(await service.file(id,mode as 'concept'|'solution',request),request);
+      }
+      if (path === '/api/admin/question-media') {
+        const media = new QuestionMedia(db,current,env.RESOURCE_FILES);
+        if (request.method === 'GET') return decorate(json(await media.list(url.searchParams)),request);
+        if (request.method === 'POST') return decorate(json(await media.create(await body(request,30000))),request);
+      }
+      const adminMedia = /^\/api\/admin\/question-media\/([a-f0-9]{64})\/(file|publish|disable)$/.exec(path);
+      if (adminMedia) {
+        const media = new QuestionMedia(db,current,env.RESOURCE_FILES),id = adminMedia[1],action = adminMedia[2];
+        if (action === 'file' && request.method === 'PUT') return decorate(json(await media.upload(id,request)),request);
+        if (action === 'file' && request.method === 'GET') return decorate(await media.file(id,request,true),request);
+        if (action === 'publish' && request.method === 'POST') return decorate(json(await media.publish(id)),request);
+        if (action === 'disable' && request.method === 'POST') return decorate(json(await media.disable(id)),request);
+      }
+      if (path === '/api/question-bank/media/lookup' && request.method === 'POST')
+        return decorate(json(await new QuestionMedia(db,current,env.RESOURCE_FILES).lookup(await body(request,100000))),request);
+      const studentMedia = /^\/api\/question-bank\/media\/([a-f0-9]{64})\/file$/.exec(path);
+      if (studentMedia && request.method === 'GET') return decorate(await new QuestionMedia(db,current,env.RESOURCE_FILES).file(studentMedia[1],request),request);
       if (path === '/api/ai/config' && request.method === 'GET') {
         if (!(await env.AI_LIMITER.limit({key:'ai-config:'+current.id})).success) error(429,'请求过于频繁。');
         return decorate(json(await new ManagedAI(db,env).config(),200,{'Cache-Control':'no-store, private'}),request);

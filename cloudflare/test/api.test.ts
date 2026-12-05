@@ -71,6 +71,26 @@ test('thermal originals persist through the real state API and reject invalid ve
  }
 });
 
+test('mixed solution blanks persist with originals and reject illegal sources through the state API',async()=>{
+ const student=await register(),bank=thermalSource.bank('physics-8a-04');
+ assert.ok(bank);const q=bank.questions.find(q=>q.type==='solution');assert.ok(q);
+ const doc={...handwritingCore.create('physics',bank.unit,q.prompt),bankRevision:bank.revision,sourceQuestionId:q.id,practiceAttempt:'application:'+q.topic,blankText:'x'.repeat(6000),pages:[[{tool:'pen',width:4,points:[[20,40,.5]]}],[]],photos:[null,'data:image/jpeg;base64,/9j/AAAA']};
+ const key=handwritingCore.PREFIX+crypto.randomUUID(),path='/api/student/state/'+key;
+ let response=await call(path,'PUT',{revision:0,value:JSON.stringify(doc)},student.token);assert.equal(response.status,200,await response.clone().text());
+ const saved=await response.json() as any;
+ let state=await (await call('/api/student/state','GET',undefined,student.token)).json() as any[];
+ assert.deepEqual(JSON.parse(state.find(d=>d.key===key).value),doc);
+ const cleared={...doc,blankText:'',revision:doc.revision+1};
+ response=await call(path,'PUT',{revision:saved.revision,value:JSON.stringify(cleared)},student.token);assert.equal(response.status,200,await response.clone().text());
+ state=await (await call('/api/student/state','GET',undefined,student.token)).json() as any[];
+ assert.deepEqual(JSON.parse(state.find(d=>d.key===key).value),cleared);
+ for(const patch of [{blankText:'x'.repeat(6001)},{blankText:null},{blankText:7},{sourceQuestionId:'unknown'},{bankRevision:'forged'},{practiceAttempt:''},{mode:'essay'},{subject:'english',unitId:'english-8a-01'}]){
+  response=await call('/api/student/state/'+handwritingCore.PREFIX+crypto.randomUUID(),'PUT',{revision:0,value:JSON.stringify({...doc,...patch})},student.token);assert.equal(response.status,400,await response.text());
+ }
+ const unsourced={...handwritingCore.create('math','math-8a-01'),blankText:'2'};
+ response=await call('/api/student/state/'+handwritingCore.PREFIX+crypto.randomUUID(),'PUT',{revision:0,value:JSON.stringify(unsourced)},student.token);assert.equal(response.status,400,await response.text());
+});
+
 test('English source practice persists through state API and stays student scoped',async()=>{
  const a=await register(),b=await register(),key='growing-english-source-lessons-v1';
  const value=JSON.stringify({version:1,topics:{},sourcePractice:{'english-8a-07':{revision:'jnh-20261202-v1',review:{version:1,questions:{}},scopes:{all:{answers:{'conjunction-1':'but'}}}}}});

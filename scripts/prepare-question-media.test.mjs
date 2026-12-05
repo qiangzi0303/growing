@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,writeFile,readFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+const root=resolve(import.meta.dirname,'../..');
+test('portable authoring creates a real hashed package, is repeatable, and rejects external files',async()=>{
+  const base=join(root,'.nmai/tmp/media-package-test');await mkdir(base,{recursive:true});
+  const dir=await mkdtemp(join(base,'case-'));
+  const q=join(dir,'question.json'),file=join(dir,'lesson.html'),verification=join(dir,'verification.json');
+  await writeFile(q,JSON.stringify({id:'test-only-media',unitId:'math-8a-04',prompt:'测试',answer:1}));
+  await writeFile(verification,JSON.stringify({math:'passed',browser:'passed',portable:'passed',note:'Synthetic test fixture, not a real lesson.'}));
+  await writeFile(file,'<!doctype html><html lang="zh"><body>测试</body></html>');
+  const args=[join(root,'growing/scripts/prepare-question-media.mjs'),'--question',q,'--file',file,'--mode','interactive-2d','--verification',verification,'--out',join(dir,'out')];
+  const run=()=>spawnSync(process.execPath,args,{cwd:root,encoding:'utf8'});
+  const first=run();assert.equal(first.status,0,first.stderr);
+  const result=JSON.parse(first.stdout),manifest=JSON.parse(await readFile(join(root,result.manifest),'utf8'));
+  assert.equal(manifest.status,'pending-upload');assert.equal(manifest.sha256.length,64);
+  assert.equal((await readFile(join(root,result.file))).byteLength,manifest.sizeBytes);
+  assert.equal(run().stdout,first.stdout);
+  const outside=spawnSync(process.execPath,[...args.slice(0,-1),resolve(root,'../media-test-outside')],{cwd:root,encoding:'utf8'});
+  assert.notEqual(outside.status,0);assert.match(outside.stderr,/输出路径越过项目/);
+  await writeFile(file,'<script src="file:///private/local.js"></script>');
+  const rejected=run();assert.notEqual(rejected.status,0);assert.match(rejected.stderr,/本机依赖/);
+});

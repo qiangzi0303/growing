@@ -20,6 +20,7 @@ import StudentPhotoReview from './StudentPhotoReview.vue';
 import StudentMidterm from './StudentMidterm.vue';
 import StudentDuckControl from './StudentDuckControl.vue';
 import './style.css';
+import './apple-ui.css';
 export function mount(target,adapter,options={}){
  const app=createApp(HomeSample,{adapter,...options});
  let instance;try{instance=app.mount(target);}catch(error){try{app.unmount();}catch{}throw error;}let destroyed=false;

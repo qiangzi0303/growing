@@ -1,6 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router';
 import type { RouteKey } from '@elegant-router/types';
 import { businessPages } from '@/features/session/policy';
+
 export function createConsoleRoutes(): RouteRecordRaw[] {
   return [
     { path: '/', name: 'root', redirect: '/home' },
@@ -34,23 +35,42 @@ export function createConsoleRoutes(): RouteRecordRaw[] {
       children: businessPages.map(page => ({
         path: page.path,
         name: page.name,
-        component: page.name === 'home' ? () => import('@/views/home/index.vue')
-          : page.name === 'students' ? () => import('@/views/students/index.vue')
-          : page.name === 'student-detail' ? () => import('@/views/students/[id].vue')
-          : page.name === 'reports' ? () => import('@/views/reports/index.vue')
-          : page.name === 'members' ? () => import('@/views/members/index.vue')
-          : page.name === 'member-detail' ? () => import('@/views/members/[id].vue')
-          : page.name === 'rewards' ? () => import('@/views/rewards/index.vue')
-          : page.name === 'account' ? () => import('@/views/account/index.vue')
-          : page.name === 'ai-models' ? () => import('@/views/ai-models/index.vue')
-          : page.name === 'ai-usage' ? () => import('@/views/ai-usage/index.vue')
-          : page.name === 'daily-quotes' ? () => import('@/views/daily-quotes/index.vue')
-          : () => import('@/views/console/pending.vue'),
+        component:
+          page.name === 'home'
+            ? () => import('@/views/home/index.vue')
+            : page.name === 'students'
+              ? () => import('@/views/students/index.vue')
+              : page.name === 'student-detail'
+                ? () => import('@/views/students/[id].vue')
+                : page.name === 'reports'
+                  ? () => import('@/views/reports/index.vue')
+                  : page.name === 'members'
+                    ? () => import('@/views/members/index.vue')
+                    : page.name === 'member-detail'
+                      ? () => import('@/views/members/[id].vue')
+                      : page.name === 'rewards'
+                        ? () => import('@/views/rewards/index.vue')
+                        : page.name === 'account'
+                          ? () => import('@/views/account/index.vue')
+                          : page.name === 'ai-models'
+                            ? () => import('@/views/ai-models/index.vue')
+                            : page.name === 'ai-usage'
+                              ? () => import('@/views/ai-usage/index.vue')
+                              : page.name === 'daily-quotes'
+                                ? () => import('@/views/daily-quotes/index.vue')
+                                : page.name === 'question-media'
+                                  ? () => import('@/views/question-media/index.vue')
+                                  : () => import('@/views/console/pending.vue'),
         meta: {
           title: page.title,
           localIcon: page.icon,
           adminOnly: page.adminOnly,
-          ...('hidden' in page ? { hideInMenu: true, activeMenu: (page.path.startsWith('/students/') ? 'students' : 'members') as RouteKey } : {})
+          ...('hidden' in page
+            ? {
+                hideInMenu: true,
+                activeMenu: (page.path.startsWith('/students/') ? 'students' : 'members') as RouteKey
+              }
+            : {})
         }
       }))
     },

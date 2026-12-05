@@ -42,9 +42,15 @@ const assetUrl=name=>{const url=new URL(name,base);url.searchParams.set('student
   if(name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'formulaOverflow=20261202-1';
   if(['math-source-session.js','math-source-review.js','math-source-practice.js','student-math-course.js','student-handwriting.js'].includes(name.split('?')[0])||name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'physicsInteraction=20261202-1';
   if(page==='handwriting'&&(name.split('?')[0]==='student-handwriting.js'||name.startsWith('vendor/learning-ui/')))name+=(name.includes('?')?'&':'?')+'clearAnswer=20261203-1';
+  if(name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'hig=20261204-1';
+  if(name.startsWith('vendor/learning-ui/')||['math-source-practice.js','handwriting-core.js','handwriting-ai.js','student-handwriting.js'].includes(name.split('?')[0]))name+=(name.includes('?')?'&':'?')+'inlineFill=20261204-2';
+  if(['math-course','handwriting'].includes(page)&&(name.startsWith('vendor/learning-ui/')||['question-attempts.js','math-source-practice.js','student-math-course.js','student-handwriting.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'questionMedia=20261204-1';
+  if(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='question-attempts.js')name+=(name.includes('?')?'&':'?')+'physicsMedia=20261205-1';
+  if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'mathLesson=20261205-notes-above-1';
   if(loads.has(name))return loads.get(name);
   const promise=new Promise((resolve,reject)=>{const el=document.createElement(css?'link':'script'),url=assetUrl(name);if(name==='student-catalog-model.js'||(['catalog','english-course'].includes(page)&&name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261126-review-dot-1');if(page==='math-course'&&(['math-pomodoro.js','math-pomodoro-session.js','course-pomodoro-plan.js','student-math-course.js'].includes(name)||name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261127-course-markers-1');if(page==='english-course'&&name.startsWith('vendor/learning-ui/'))url.searchParams.set('studentUi','20261127-english-balanced-1');if(name.split('?')[0]==='english-vocabulary.js')url.searchParams.set('studentUi','20261127-english-balanced-1');if(page==='english-course'&&(name==='english-pomodoro.js'||name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261127-english-25min-1');if(file==='physics-course.html'&&name.startsWith('vendor/learning-ui/'))url.searchParams.set('studentUi','20261201-physics-experience-1');if(file==='math-course.html'&&(['student-math-course.js','math-study-focus.js','math-lab-models.js'].includes(name)||name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261128-math-study-focus-2');url.searchParams.set('trial','20261130-v1');url.searchParams.set('jnh','20261202-v1');if(css){el.rel='stylesheet';el.href=url;}else el.src=url;el.onload=()=>resolve(!css&&name.startsWith('vendor/learning-ui/')?window.GrowingVantHome:undefined);el.onerror=()=>{el.remove();loads.delete(name);reject(Error('新版学习页面资源暂不可用，已保留原页面。'));};document.head.append(el);});loads.set(name,promise);return promise;
  }
+ if(file==='math-course.html')window.GrowingStudentPages.loadLearningUI=async()=>{const [ui]=await Promise.all([load('vendor/learning-ui/learning-ui.js'),load('vendor/learning-ui/learning-ui.css',true)]);return ui;};
  const nativeId=window.GrowingNative?.identityAccount?.();
  const active=()=>{if(disposed||nativeId&&window.GrowingNative.identityAccount()!==nativeId)throw Error('学习会话已变更，请重新打开课程。');};
  function hide(el){if(!el||root?.contains(el))return;hidden.push([el,el.style.display]);el.style.display='none';}
@@ -64,7 +70,7 @@ const assetUrl=name=>{const url=new URL(name,base);url.searchParams.set('student
   const read=key=>{sessionActive();const raw=storage.getItem(key);return raw===null?null:JSON.parse(raw);};
   try{
    // Keep this page's renderer: companion controls may load another cached bundle later.
-   const [learningUI]=await Promise.all([page!=='home'&&file!=='physics-course.html'&&window.GrowingVantHome||load('vendor/learning-ui/learning-ui.js'),load('vendor/learning-ui/learning-ui.css',true)]);sessionActive();
+   const [learningUI]=await Promise.all([file==='math-course.html'?window.GrowingStudentPages.loadLearningUI():page!=='home'&&file!=='physics-course.html'&&window.GrowingVantHome||load('vendor/learning-ui/learning-ui.js'),load('vendor/learning-ui/learning-ui.css',true)]);sessionActive();
    if(!learningUI?.mountStudent)throw Error('新版学习页面版本不完整，已保留原页面。');
    if(page!=='home'){
     await load('math-source-bank.js');await load('jiangnanhui-source-data.js');await load('jiangnanhui-source-manifest.js');await load('jiangnanhui-source-bank.js');await load('thermal-source-bank.js?v=20261201-thermal-1');await load('trial-source-bank.js');await load('trial-source-adapter.js');
@@ -93,11 +99,12 @@ const assetUrl=name=>{const url=new URL(name,base);url.searchParams.set('student
      if(['math-course','math-resources-workbench'].includes(page))await Promise.all([load('math-chapter-score.js'),load('math-wrong-index.js')]);
      if(page==='math-course'&&!window.GrowingPracticeFigures)await load('practice-figures.js');
      if(page==='math-course'&&file==='math-course.html')await Promise.all([load('math-study-focus.js'),load('math-lab-models.js')]);
+     if(['math-course','handwriting'].includes(page))await load('question-attempts.js');
      if(page==='math-course'){
       await load('physics-wrong-bank.js');
       if(file==='physics-course.html'){await load('student-physics-labs.js?v=all-units-20261128');}
       await load('math-pomodoro.js');await load('math-pomodoro-session.js');await load('course-pomodoro-plan.js');
-      await Promise.all([load('question-attempts.js'),load('../cloud/question-drawing.js'),window.katex||load('../cloud/vendor/katex/katex.min.js'),load('../cloud/vendor/katex/katex.min.css',true)]);
+      await Promise.all([load('../cloud/question-drawing.js'),window.katex||load('../cloud/vendor/katex/katex.min.js'),load('../cloud/vendor/katex/katex.min.css',true)]);
       await load('../cloud/math-format.js');
      }
      if(page==='unit3-course'){await load('course-ai.js');}

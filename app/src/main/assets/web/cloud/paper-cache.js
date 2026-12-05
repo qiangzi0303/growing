@@ -32,7 +32,8 @@ window.GrowingPaperCache={create({identity,request,store=persistent(),now=()=>Da
  const student=body.studentId??url.searchParams.get('studentId')??(i?.role==='Student'?i.id:null);
  const eligible=/^\/question-bank\/(papers(?:\/[^/]+)?|questions(?:\/[^/]+(?:\/(?:review|figures))?)?|paper-graph|unit-summary|attempt-stats)$/.test(url.pathname);
  if(method==='GET'&&eligible&&student!==null){const key=i?scope(i,student)+':'+i.generation+':'+epoch(scope(i,student))+':'+epoch('request:'+scope(i,student)+'GET:'+path)+':'+path:'';const run=()=>cached(student,'GET:'+path,()=>request(path,options),{signal:options.signal,force:options.cache==='reload'||options.cache==='no-store'});if(options.signal||options.cache||!i)return run();if(!pending.has(key)){const task=run().finally(()=>pending.delete(key));pending.set(key,task);}return clone(await pending.get(key));}
- const mutation=method!=='GET'&&path.startsWith('/question-bank/');if(mutation)await invalidate(student,url.pathname.endsWith('/paper-ai'),i);
+ const mediaLookup=method==='POST'&&url.pathname==='/question-bank/media/lookup';
+ const mutation=method!=='GET'&&!mediaLookup&&path.startsWith('/question-bank/');if(mutation)await invalidate(student,url.pathname.endsWith('/paper-ai'),i);
  try{const result=await request(path,options);if(i)check(i,options.signal);return result;}catch(e){if([401,403,404].includes(e.status))await denied(i);throw e;}finally{if(mutation)await invalidate(student,url.pathname.endsWith('/paper-ai'),i);}
  }
  return {api,invalidate,ai(student,q,kind,producer,options={}){const fingerprint=JSON.stringify([q.id,q.revision,q.questionType,q.text,q.figureVersion,q.drawingRevision,q.figures,q.hasDrawing,q.hasFigureImage]);return cached(student,'AI:'+fingerprint+':'+kind,producer,{...options,life:86400000});}};
