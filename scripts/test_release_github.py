@@ -1,6 +1,7 @@
 """Offline transport tests for safe retries and interrupted object uploads."""
 from contextlib import redirect_stdout
 import io
+import http.client
 import json
 from pathlib import Path
 import tempfile
@@ -12,6 +13,30 @@ import release_github as gh
 
 
 class TransportTests(unittest.TestCase):
+    def test_artifact_download_retries_disconnect_and_incomplete_body(self):
+        with patch.object(gh, 'token', return_value='fixture-only'), \
+                patch.object(gh.opener, 'open', side_effect=[http.client.RemoteDisconnected(),
+                    http.client.IncompleteRead(b'partial'), io.BytesIO(b'complete-zip')]) as request, \
+                patch.object(gh.time, 'sleep'), redirect_stdout(io.StringIO()):
+            self.assertEqual(gh.download(gh.API+'artifact'), b'complete-zip')
+        self.assertEqual(request.call_count, 3)
+
+    def test_artifact_permission_failure_is_not_retried(self):
+        error = urllib.error.HTTPError(gh.API+'artifact', 403, 'Forbidden', {}, None)
+        with patch.object(gh, 'token', return_value='fixture-only'), \
+                patch.object(gh.opener, 'open', side_effect=error) as request:
+            with self.assertRaisesRegex(RuntimeError, 'artifact HTTP 403'):
+                gh.download(gh.API+'artifact')
+        self.assertEqual(request.call_count, 1)
+
+    def test_artifact_network_retries_are_bounded(self):
+        with patch.object(gh, 'token', return_value='fixture-only'), \
+                patch.object(gh.opener, 'open', side_effect=TimeoutError()) as request, \
+                patch.object(gh.time, 'sleep'), redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError, 'four attempts'):
+                gh.download(gh.API+'artifact')
+        self.assertEqual(request.call_count, 4)
+
     def test_idempotent_git_object_request_retries_network_timeout(self):
         with patch.object(gh,'token',return_value='fixture-only'), \
                 patch.object(gh.opener,'open',side_effect=[TimeoutError(),io.BytesIO(b'{"sha":"ok"}')]) as request, \

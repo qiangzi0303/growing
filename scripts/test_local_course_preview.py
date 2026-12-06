@@ -72,6 +72,28 @@ class LocalPreviewTests(unittest.TestCase):
         self.assertIn('授权已过期', body)
         self.assertNotIn('private authorization detail', body)
 
+    def test_media_proxy_rejects_foreign_origins_and_admin_routes(self):
+        key={'X-Local-Classroom-Key':'a'*64}
+        for path,headers in [('/physics-media/lookup',{}),('/admin/physics-media',key),
+                             ('/physics-media/lookup',{**key,'Origin':'https://other.test'})]:
+            self.assertEqual(self.get(preview.MEDIA_PREFIX+path,headers)[0],403)
+
+    def test_media_proxy_preserves_resource_status_and_browser_context_is_uncached(self):
+        previous=preview.MEDIA['request'];calls=[]
+        def fake(path,method,body,key):
+            calls.append((path,method,key));return 403,'application/json',b'{"error":"locked"}'
+        preview.MEDIA['request']=fake
+        try:
+            status,headers,body=self.get(preview.MEDIA_PREFIX+'/physics-media/test/solution',{'X-Local-Classroom-Key':'a'*64})
+            self.assertEqual(status,403);self.assertEqual(json.loads(body)['error'],'locked')
+            self.assertEqual(calls,[('/physics-media/test/solution','GET','a'*64)])
+            self.assertEqual(headers['Cache-Control'],'no-store, private')
+            status,headers,body=self.get('/app-design/question-attempts.js')
+            self.assertEqual(status,200);self.assertEqual(headers['Cache-Control'],'no-store')
+            self.assertIn('growing-local-course-media-key-v1',body)
+        finally:
+            preview.MEDIA['request']=previous
+
 
 if __name__ == '__main__':
     unittest.main()

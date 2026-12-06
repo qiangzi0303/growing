@@ -19,7 +19,11 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
  const actions=new Proxy({tab:value=>{tab=value;state.tab=value;listener({...state});},draft:value=>draft=value,uploadPhoto:(id,file)=>upload={id,file},practiceChoice:(id,value)=>{choice={id,value};state.practice.choices[id]=value;listener({...state});},submitPractice:()=>submissions++}, {get:(target,key)=>target[key]||(()=>{})});
  const controller={snapshot:()=>state,actions,subscribe:fn=>(listener=fn,()=>{}),destroy:()=>destroyed=true};
  const app=w.MathClassTest.mount(null,controller);app.config.errorHandler=error=>componentErrors.push(error.message);app.mount(w.document.querySelector('#root'));await new Promise(r=>setTimeout(r,30));
- assert.equal(w.document.querySelectorAll('.lesson-tabs .van-button').length,3);assert.equal(w.document.querySelectorAll('select').length,0);
+ assert.equal(w.document.querySelectorAll('.lesson-tabs .van-button').length,4);assert.equal(w.document.querySelectorAll('select').length,0);
+ const lessonButtons=[...w.document.querySelectorAll('.lesson-tabs button')];
+ assert.deepEqual(lessonButtons.slice(-2).map(el=>el.textContent),['应用练习','我有疑问']);
+ let opened;actions.open=value=>opened=value;lessonButtons.at(-1).click();assert.equal(opened,'doubts');
+ assert.equal(w.document.querySelector('.course-more'),null);
  assert.equal(w.document.querySelectorAll('[data-pomodoro-target]').length,0);
  state.sourceCounts={bank:{correct:3,incorrect:9,total:99},training:{correct:4,incorrect:8,total:100},wrong:{remaining:3,total:10}};
  listener({...state});await new Promise(r=>setTimeout(r,30));

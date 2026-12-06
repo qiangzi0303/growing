@@ -2,11 +2,13 @@
 import argparse
 from contextlib import redirect_stdout
 import io
+import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import Mock, patch
 
 import release
@@ -45,6 +47,70 @@ class ReleaseTests(unittest.TestCase):
             return 'existing-author'
 
         self.r.git = Mock(side_effect=git)
+
+    def test_resource_verification_identifies_the_public_client(self):
+        self.r.state = {'resource_version':123}
+        self.r.resource_config.return_value = dict(enabled=True, channel='stable',
+            publicKeys={'main':'fixture-key'}, shellContract=1, origin='https://learn.test')
+        self.r.wait_run = Mock(return_value={'id':42})
+        manifest = dict(commit='abc', resourceVersion=123, shellContract=1,
+                        minApkVersionCode=9, keyId='main')
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w') as archive:
+            for name, body in [('manifest.json', b'manifest'), ('manifest.sig', b'signature'),
+                               ('report.json', b'{"resourceVersion":123}')]:
+                archive.writestr(name, body)
+        opener = Mock()
+        def opened(url, timeout):
+            headers = dict(opener.addheaders)
+            self.assertEqual(headers['User-Agent'], 'Growing-Resource-Publisher/1.0')
+            self.assertEqual(headers['X-Growing-Client'], '1')
+            return io.BytesIO(b'manifest' if url.endswith('.json') else b'signature'
+                             if url.endswith('.sig') else b'{"resourceVersion":123}')
+        opener.open.side_effect = opened
+        with patch.object(release, 'DATA', Path(self.temp.name)), \
+                patch.object(release.gh, 'request', return_value={'artifacts':[dict(
+                    name='resource-metadata-123', expired=False, archive_download_url='artifact')]}), \
+                patch.object(release.gh, 'download', return_value=buffer.getvalue()), \
+                patch.object(release.resource_bundle, 'signed_manifest', return_value=manifest), \
+                patch.object(release.urllib.request, 'build_opener', return_value=opener):
+            self.r.publish_resources('abc', minimum=9, apk_run_id=42)
+        self.assertEqual(opener.open.call_count, 3)
+        self.assertTrue(self.r.state['resources_published'])
+
+    def test_existing_apk_is_verified_before_reuse_without_network(self):
+        root = Path(self.temp.name)
+        folder = root/'apk/build-9'
+        folder.mkdir(parents=True)
+        for name in ['update.json','release-identity.json','signature.txt','SHA256SUMS.txt','growing-1.0.9.apk']:
+            (folder/name).write_bytes(b'fixture')
+        with patch.object(release, 'ROOT', root), patch.object(release, 'verify') as verify, \
+                patch.object(release.gh, 'request') as request:
+            self.assertEqual(self.r.artifact({'run_number':9}), folder)
+            verify.assert_called_once_with(release.REPO, folder, 9)
+            request.assert_not_called()
+            verify.side_effect = RuntimeError('corrupt APK')
+            with self.assertRaisesRegex(RuntimeError, 'corrupt APK'):
+                self.r.artifact({'run_number':9})
+
+    def test_preflight_uses_structured_cloudflare_identity(self):
+        self.r.wrangler = Mock(return_value=json.dumps({'account':release.ACCOUNT}))
+        self.r.mode = 'web'
+        with patch.object(release.gh, 'request', side_effect=[
+                {'full_name':release.gh.REPO,'permissions':{'push':True}},
+                {'object':{'sha':'abc'}}, {'secrets':[]}]):
+            release.Release.remote_preflight(self.r)
+        self.r.wrangler.assert_called_once_with('Cloudflare authentication (read only)', 'whoami', '--json')
+
+    def test_default_commit_message_obeys_repository_hook(self):
+        self.r.git.side_effect = lambda *a: 'M file' if a == ('status','--porcelain') else 'abc'
+        self.r.mode = 'none'
+        self.r.plan_mode = Mock(return_value='none')
+        self.r.complete_non_apk = Mock()
+        with patch.object(release.gh, 'publish', return_value='abc'):
+            self.r.execute()
+        command = next(c.args[1] for c in self.r.run.call_args_list if c.args[0]=='Commit project changes')
+        self.assertTrue(command[-1].startswith('chore(release): publish '))
 
     def test_check_does_not_publish_or_record_release(self):
         self.args.check = True

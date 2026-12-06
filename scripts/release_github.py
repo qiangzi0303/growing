@@ -1,6 +1,7 @@
 """GitHub release transport. Credentials stay in memory, outside command lines/logs."""
 import base64
 import datetime
+import http.client
 import json
 import os
 from pathlib import Path
@@ -49,8 +50,18 @@ def download(url):
         raise RuntimeError('Unexpected GitHub API download origin')
     req = urllib.request.Request(url, headers={
         'Authorization': 'Bearer ' + token(), 'User-Agent': 'Growing-Release/1.0'})
-    with opener.open(req, timeout=120) as response:
-        return response.read()
+    for attempt in range(4):
+        try:
+            with opener.open(req, timeout=120) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise RuntimeError(f'GitHub artifact HTTP {error.code}; check credentials and artifact availability') from None
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):
+            if attempt == 3:
+                raise RuntimeError('GitHub artifact download interrupted after four attempts; rerun to resume') from None
+        print('GitHub artifact download interrupted; retrying read-only download.', flush=True)
+        time.sleep((2, 5, 10)[attempt])
 
 
 def request(path, method='GET', body=None):
@@ -70,7 +81,7 @@ def request(path, method='GET', body=None):
         except urllib.error.HTTPError as error:
             if not retryable or error.code not in (429, 500, 502, 503, 504) or attempt == 3:
                 raise RuntimeError(f'GitHub HTTP {error.code}: {method} {path.split("?")[0]}') from None
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):
             if not retryable or attempt == 3:
                 raise RuntimeError('GitHub network request failed: ' + method + ' ' + path.split('?')[0]) from None
         print('GitHub connection interrupted; retrying the same content-addressed request.', flush=True)

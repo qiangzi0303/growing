@@ -4,6 +4,8 @@
 
 默认会把 `growing` 仓库内所有未忽略的改动一起提交，提交说明自动带本地时间。请先保存文件，发布期间不要继续修改源码。
 
+双击默认沿用快速发布：自动选择发布范围，跳过本机及 CI 全量测试和 Android 模拟器；仍执行生产构建、TypeScript CI 检查、签名、资源完整性与公开下载校验。根目录批处理固定调用正式的 `growing/release.bat` 和 `scripts/release.py`，不依赖 `.nmai/tmp` 中的临时恢复脚本，也不固定某个提交或版本号。
+
 ## 资源增量发布模式
 
 入口现在默认 `--mode auto`，依据上次发布提交与当前变更分类：普通网页/课堂资源为 `resources`，仅服务端为 `web`，文档/测试为 `none`，原生、冻结初始化脚本、构建配置和未知路径为 `full`。`web`/`none` 是自动判定结果，不是需要用户记忆的额外命令。
@@ -31,10 +33,10 @@ Windows 与 CI 共用 `scripts/resource_assets.py` 生成资源：明确列出�
 ## 自动执行的步骤
 
 1. 核对 main 分支、GitHub 仓库、Cloudflare 账户、数据库与域名，检查已有凭据和 CI 签名配置。
-2. 同步网站/APK 共享资源，检查内嵌凭据，运行客户端、手写、课程、语音、AI、TypeScript 与 Worker 测试，执行本地打包演练。
+2. 同步网站/APK 共享资源，检查内嵌凭据，执行生产构建和资源检查；完整测试模式还运行客户端、手写、课程、语音、AI、TypeScript 与 Worker 测试以及本地打包演练。
 3. 自动提交、推送 main，并等待该提交对应的 Web CI；无触发记录时自动补触发。纯文档/测试提交不部署。
 4. 应用尚未执行的 D1 迁移，部署网站与 Worker，保留 `007yx.com` 和旧 workers.dev 地址。
-5. full 模式触发并等待同一提交的 Android CI，由 CI 沿用现有签名、生成递增版本、执行覆盖升级与平板测试、上传 APK 和更新清单。resources 模式发布独立签名资源清单，web 模式只部署服务端。
+5. full 模式触发并等待同一提交的 Android CI，由 CI 沿用现有签名、生成递增版本、上传 APK 和更新清单；完整测试模式还执行覆盖升级与平板测试。resources 模式发布独立签名资源清单，web 模式只部署服务端。
 6. full 模式将签名 APK 下载到 `apk\build-<构建号>`，校验包名、版本、固定证书指纹、SHA256、完整内置资源及生成底包清单，再校验两个域名的公开下载与健康接口。resources 模式校验签名资源及当前版本指针。
 
 任一步失败立即停止，并显示日志位置。已执行的迁移和部署不会回滚；脚本不会自动重置、强制推送或重新生成签名。
@@ -43,9 +45,10 @@ Windows 与 CI 共用 `scripts/resource_assets.py` 生成资源：明确列出�
 
 - 双击 **仅检查发布.bat**：运行本地检查和远端只读检查，不提交、不推送、不迁移、不部署、不触发 CI。
 - 无网络时：`growing\release.bat --check --offline`，只验证本机。
-- 自定义提交说明：`growing\release.bat --message "更新手写作答功能"`。
+- 自定义提交说明：`growing\release.bat --message "feat(learning): update handwriting"`，需符合仓库 Conventional Commits 约定。
+- 完整测试后发布：`一键提交发布.bat --mode auto`。根入口带参数时原样透传，不自动追加快速模式；`growing\release.bat` 无参数也保留完整测试默认值。
 - CI 默认每个工作流最多等待 60 分钟；可用 `--wait-minutes 90` 调整。
-- 用户明确要求快速发布时：`growing\release.bat --skip-tests --message "发布说明"`。跳过本机与 CI 测试及 Android 模拟器，直接构建、部署并签名打包，保留固定签名、版本与公开下载校验；提交说明自动带 `[skip tests]`。默认发布仍运行测试。
+- 显式快速发布：`growing\release.bat --skip-tests --message "chore(release): publish updates"`，与根入口双击相同；提交说明自动带 `[skip tests]`。
 
 检查模式会同步生成资源、生成本地打包输出和日志；不改变线上服务。源码改动尚未保存到 Git 时，检查也可以运行。
 
@@ -60,6 +63,9 @@ Windows 与 CI 共用 `scripts/resource_assets.py` 生成资源：明确列出�
 - CI 等待超时：再次运行继续等待当前提交。
 - 同一提交已完整发布：重新校验已有 APK 与公开下载，不重复生成版本。
 - 同时运行两个窗口：后启动的进程会停止，避免重复发布。
+- 下载断线：GitHub 验收附件最多尝试四次，权限错误不重试；已完整下载的 APK 重新验签后复用，不重复拉取。
+- Cloudflare 身份检查使用 `whoami --json`，资源验收使用与正式资源发布器一致的客户端标识，避免默认 Python 标识触发 1010。APK 继续使用九块、每块最多 22 MiB，总上限 198 MiB。
+- 运行期间源码发生变化：停止，先保存并结束其他编辑工作，再重新运行；不会自动忽略、丢弃或强制覆盖其他改动。
 
 首次使用本机已有 Python、Node、Git、Git Credential Manager、Wrangler 登录和 `cloudflare\node_modules`。脚本会说明缺失项，不自动改账户或覆盖签名。依赖缺失时先在 `growing\cloudflare` 运行 `npm ci`。若 Python 路径变化，可通过环境变量 `GROWING_RELEASE_PYTHON` 指向实际的 `python.exe`。
 

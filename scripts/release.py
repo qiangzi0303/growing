@@ -176,6 +176,8 @@ class Release:
                 raise RuntimeError('Resource CI manifest does not match requested release')
             report = json.loads(archive.read('report.json'))
             opener = urllib.request.build_opener(resource_bundle.NoRedirect())
+            opener.addheaders = [('User-Agent', 'Growing-Resource-Publisher/1.0'),
+                                 ('X-Growing-Client', '1'), ('Cache-Control', 'no-cache')]
             for suffix, expected in (('.json', raw), ('.sig', signature)):
                 with opener.open(config['origin'] + '/updates/resources/manifests/' + str(version) + suffix, timeout=60) as response:
                     if response.read(resource_bundle.MAX_MANIFEST + 1) != expected:
@@ -276,7 +278,7 @@ class Release:
             required.update({'RESOURCE_SIGNING_PRIVATE_KEY', 'RESOURCE_PUBLISH_TOKEN'})
         if not required.issubset(secrets):
             raise RuntimeError('Missing CI secrets: ' + ', '.join(sorted(required - secrets)))
-        who = self.wrangler('Cloudflare authentication (read only)', 'whoami')
+        who = self.wrangler('Cloudflare authentication (read only)', 'whoami', '--json')
         if ACCOUNT not in who:
             raise RuntimeError('Cloudflare login does not include the configured account')
 
@@ -382,12 +384,18 @@ class Release:
         raise RuntimeError('CI wait timed out. Rerun the batch to resume the same commit.')
 
     def artifact(self, run):
+        folder = ROOT / 'apk' / ('build-' + str(run['run_number']))
+        required = ['update.json', 'release-identity.json', 'signature.txt', 'SHA256SUMS.txt',
+                    'growing-1.0.' + str(run['run_number']) + '.apk']
+        if all((folder / name).is_file() for name in required):
+            verify(REPO, folder, run['run_number'])
+            print('Reusing verified local APK artifact: ' + str(folder), flush=True)
+            return folder
         artifacts = gh.request(BASE + '/actions/runs/' + str(run['id']) + '/artifacts')['artifacts']
         wanted = 'growing-signed-apk-' + str(run['run_number'])
         selected = [a for a in artifacts if a['name'] == wanted and not a['expired']]
         if len(selected) != 1:
             raise RuntimeError('Signed APK artifact missing/expired: ' + run['html_url'])
-        folder = ROOT / 'apk' / ('build-' + str(run['run_number']))
         folder.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(io.BytesIO(gh.download(selected[0]['archive_download_url']))) as archive:
             for entry in archive.infolist():
@@ -450,7 +458,7 @@ class Release:
             # Use existing repository identity without modifying local/global Git configuration.
             name = self.git('config', '--get', 'user.name') if self.has_config('user.name') else self.git('log', '-1', '--format=%an')
             email = self.git('config', '--get', 'user.email') if self.has_config('user.email') else self.git('log', '-1', '--format=%ae')
-            message = self.args.message or 'Release ' + dt.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+            message = self.args.message or 'chore(release): publish ' + dt.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
             if self.args.skip_tests and '[skip tests]' not in message:
                 message += ' [skip tests]'
             self.run('Commit project changes', ['git', '-C', REPO, '-c', 'user.name=' + name,

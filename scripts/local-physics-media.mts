@@ -3,15 +3,15 @@ import {createServer} from 'node:http';
 import {readFile,readdir,mkdir} from 'node:fs/promises';
 import {resolve,dirname,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {randomBytes} from 'node:crypto';
+import {randomBytes,createHash} from 'node:crypto';
 import {Readable} from 'node:stream';
 import {Miniflare,convertV4MiniflareOptions} from '../cloudflare/node_modules/miniflare/dist/src/index.js';
 import {connect,Store} from '../cloudflare/src/database.ts';
 import {hash} from '../cloudflare/src/auth.ts';
 import {createHandler} from '../cloudflare/src/index.ts';
 import {PhysicsMedia} from '../cloudflare/src/physics-media.ts';
-const questionPreview=process.argv.includes('--questions');
-const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),root=dirname(repo),unit=resolve(root,'物理/知识点视频/physics-8a-04'),assets=resolve(repo,'app/src/main/assets/web'),work=resolve(root,questionPreview?'.nmai/tmp/physics-question-media/classroom':'.nmai/tmp/physics-media-preview');
+const classroom=process.argv.includes('--classroom'),questionPreview=classroom||process.argv.includes('--questions');
+const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),root=dirname(repo),unit=resolve(root,'物理/知识点视频/physics-8a-04'),assets=resolve(repo,'app/src/main/assets/web'),work=resolve(root,classroom?'.nmai/local-course-media':questionPreview?'.nmai/tmp/physics-question-media/classroom':'.nmai/tmp/physics-media-preview');
 await mkdir(work,{recursive:true});
 const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2026-10-22',d1Databases:['DB'],r2Buckets:['MEDIA'],d1Persist:resolve(work,'d1'),r2Persist:resolve(work,'r2')}));
 const db=connect(await mf.getD1Database('DB')),bucket=await mf.getR2Bucket('MEDIA');
@@ -39,7 +39,16 @@ if(questionPreview){
  for(const item of imports){const manifest=JSON.parse(await readFile(resolve(root,item.manifest),'utf8')),row=await media.register(manifest);if(!row.ready){await media.upload(row.id,'solution',new Request('http://localhost/upload',{method:'PUT',body:await readFile(resolve(root,item.artifact))}));await media.publish(row.id);}receipts.push({questionId:item.questionId,id:row.id,ready:true});}
  const {writeFile}=await import('node:fs/promises');await writeFile(resolve(work,'receipts.json'),JSON.stringify(receipts,null,2));console.log(receipts.length+' independent question videos ready in local D1/R2');
 }
-const handler=createHandler(()=>db),port=questionPreview?62965:62963;
+const handler=createHandler(()=>db),port=classroom?62966:questionPreview?62965:62963;
+const localSessions=new Map<string,Promise<void>>();
+async function classroomSession(key:string){
+ const digest=createHash('sha256').update(key).digest('hex'),id=[digest.slice(0,8),digest.slice(8,12),'4'+digest.slice(13,16),'8'+digest.slice(17,20),digest.slice(20,32)].join('-');
+ if(!localSessions.has(digest)){
+  const pending=(async()=>{if(!(await db.query('SELECT Id FROM GrowingUsers WHERE Id=?1',[id])).length)await store.register({id,username:'local_'+digest.slice(0,18),displayName:'本机学习',role:'Student',roleConfirmed:1,passwordHash:'local-only'});await db.query('INSERT INTO GrowingSessions(TokenHash,UserId,ExpiresAt) VALUES(?1,?2,?3) ON CONFLICT(TokenHash) DO UPDATE SET ExpiresAt=excluded.ExpiresAt WHERE UserId=excluded.UserId',[await hash(key),id,new Date(Date.now()+86400000*30).toISOString()]);})();
+  localSessions.set(digest,pending);pending.catch(()=>localSessions.delete(digest));
+ }
+ await localSessions.get(digest);
+}
 const contextScript=`
 // Injected only by the isolated local preview server, never shipped in app assets.
 window.GrowingQuestionAttempts=window.GrowingQuestionAttempts||{};
@@ -60,17 +69,24 @@ const types:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'tex
 const server=createServer(async(req,res)=>{try{
  const host=req.headers.host;if(![`127.0.0.1:${port}`,`localhost:${port}`].includes(host||'')||(req.headers.origin&&req.headers.origin!=='http://'+host)||!['same-origin','none',undefined].includes(req.headers['sec-fetch-site'] as any)){res.writeHead(403);res.end();return;}
  const url=new URL(req.url||'/','http://'+host);
+ if(classroom&&url.pathname==='/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({service:'growing-local-course-media',version:1}));return;}
  if(url.pathname.startsWith('/api/')){
+  if(classroom){
+   const key=req.headers['x-local-classroom-key'];
+   if(typeof key!=='string'||! /^[a-f0-9]{64}$/.test(key)||!/^\/api\/(?:physics-media(?:\/|$)|student\/state(?:\/|$))/.test(url.pathname)){res.writeHead(403,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'本机课堂身份或资源地址无效。'}));return;}
+   await classroomSession(key);req.headers.authorization='Bearer '+key;delete req.headers['x-local-classroom-key'];
+  }
   const chunks:Buffer[]=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>100000)throw Error('Request too large');chunks.push(chunk);}
   const request=new Request(url,{method:req.method,headers:req.headers as any,...(chunks.length?{body:Buffer.concat(chunks)}:{})});
   const response=await handler(request,{RESOURCE_FILES:bucket,AUTH_LIMITER:{limit:async()=>({success:true})}} as any,{waitUntil(){}});
   res.writeHead(response.status,Object.fromEntries(response.headers));if(response.body)Readable.fromWeb(response.body as any).pipe(res);else res.end();return;
  }
+ if(classroom){res.writeHead(404);res.end();return;}
  if(url.pathname==='/'){res.writeHead(302,{Location:'/app-design/physics-course.html?chapter=physics-8a-04&node=phy-temperature'});res.end();return;}
  const relative=decodeURIComponent(url.pathname).replace(/^\//,''),path=resolve(assets,relative);
  if(!path.startsWith(assets+sep)||relative.split('/').some(p=>p.startsWith('.'))||relative.includes('\\')){res.writeHead(404);res.end();return;}
  let body=await readFile(path);if(path.endsWith(sep+'question-attempts.js'))body=Buffer.from(body.toString('utf8')+contextScript);
  res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','Cache-Control':'no-store'});res.end(body);
- }catch(e:any){res.writeHead(e.code==='ENOENT'?404:500,{'Content-Type':'application/json'});res.end(JSON.stringify({error:e.code==='ENOENT'?'File not found':'Local preview request failed'}));}});
+ }catch(e:any){if(classroom)console.error(String(e?.message||'Local media error').replace(/[a-f0-9]{32,}/gi,'[redacted]'));res.writeHead(e.code==='ENOENT'?404:500,{'Content-Type':'application/json'});res.end(JSON.stringify({error:e.code==='ENOENT'?'File not found':'Local preview request failed'}));}});
 server.listen(port,'127.0.0.1',()=>console.log('Integrated local classroom: http://127.0.0.1:'+port+'/'));
 process.on('SIGINT',()=>{server.close();mf.dispose().then(()=>process.exit());});

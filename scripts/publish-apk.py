@@ -1,6 +1,7 @@
 """Upload a verified CI APK to the site's private publish API, then verify public bytes."""
 import argparse
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -54,7 +55,7 @@ def main():
             except urllib.error.HTTPError as error:
                 if error.code not in (429,500,502,503,504) or not delay:
                     raise RuntimeError(f'Publish site returned HTTP {error.code} for {path}; credentials were not logged') from None
-            except urllib.error.URLError:
+            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):
                 if not delay: raise RuntimeError('Publish site network request failed: '+path) from None
             print('Site distribution is not ready; retrying ('+str(attempt+1)+').',flush=True)
             time.sleep(delay)

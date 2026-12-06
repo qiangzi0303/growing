@@ -10,12 +10,16 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
 import subprocess
+import runpy
+import re
 from urllib.parse import unquote, urlsplit
 from urllib.request import getproxies
 
 REPO = Path(__file__).resolve().parents[1]
 PUBLIC = REPO / 'app/src/main/assets/web'
 CONFIG_ROUTE = '/api/local-course-ai/config'
+MEDIA = runpy.run_path(str(Path(__file__).with_name('local-course-media.py')))
+MEDIA_PREFIX = '/api/local-course-media'
 
 
 def load_config():
@@ -65,8 +69,10 @@ class Handler(SimpleHTTPRequestHandler):
         if not self.local_request():
             return self.json_response(403, {'error': '请从本机课堂页面访问。'})
         path = urlsplit(self.path).path
+        if path.startswith(MEDIA_PREFIX+'/'):
+            return self.media_request()
         if path == '/api/local-course-ai/health':
-            return self.json_response(200, {'service': 'growing-local-course', 'version': 1})
+            return self.json_response(200, {'service': 'growing-local-course', 'version': 2, 'physicsMedia': True})
         if path == CONFIG_ROUTE:
             if self.headers.get('X-Growing-Local') != '1':
                 return self.json_response(403, {'error': '请从本机课堂页面读取 AI 配置。'})
@@ -83,6 +89,31 @@ class Handler(SimpleHTTPRequestHandler):
             return
         super().do_GET()
 
+    def media_request(self):
+        key=self.headers.get('X-Local-Classroom-Key','')
+        path=self.path[len(MEDIA_PREFIX):]
+        if (not self.local_request() or not re.fullmatch('[a-f0-9]{64}',key)
+                or not re.match(r'^/(physics-media(?:/|\?|$)|student/state(?:/|\?|$))',path)):
+            return self.json_response(403,{'error':'请从本机课堂访问视频。'})
+        try:
+            size=int(self.headers.get('Content-Length','0'))
+            if size<0 or size>100000:return self.json_response(413,{'error':'请求过大。'})
+            body=self.rfile.read(size) if size else None
+            status,kind,data=MEDIA['request'](path,self.command,body,key)
+            self.send_response(status)
+            self.send_header('Content-Type',kind)
+            self.send_header('Cache-Control','no-store, private')
+            self.send_header('Content-Length',str(len(data)))
+            self.end_headers();self.wfile.write(data)
+        except (OSError,ValueError,RuntimeError,subprocess.SubprocessError):
+            self.json_response(503,{'error':'本机视频服务暂不可用，请重试；原有学习记录已保留。'})
+
+    def do_POST(self):
+        if urlsplit(self.path).path.startswith(MEDIA_PREFIX+'/'):return self.media_request()
+        self.json_response(404,{'error':'接口不存在。'})
+
+    do_PUT=do_POST
+
     def send_head(self):
         relative = unquote(urlsplit(self.path).path).lstrip('/')
         parts = Path(relative).parts
@@ -92,6 +123,15 @@ class Handler(SimpleHTTPRequestHandler):
                 or not file.is_relative_to(PUBLIC.resolve()) or not file.is_file()):
             self.send_error(404)
             return None
+        if file.name=='question-attempts.js':
+            import io
+            data=file.read_bytes()+b'\n'+Path(__file__).with_name('local-course-media-context.js').read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type','application/javascript; charset=utf-8')
+            self.send_header('Cache-Control','no-store')
+            self.send_header('Content-Length',str(len(data)))
+            self.end_headers()
+            return io.BytesIO(data)
         return super().send_head()
 
     def log_message(self, *_):

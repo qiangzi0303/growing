@@ -132,6 +132,22 @@ html.student-vue-active .student-catalog .list-heading p { font-size:.875rem }
   html.student-vue-active .student-catalog .list-heading { align-items:flex-start;gap:8px;flex-wrap:wrap }
   html.student-vue-active .student-vue-root :is(.lesson-tabs,.student-english-links,.course-tools-nav) .van-button { padding:9px 12px;font-size:.875rem }
 }
+html.student-vue-active .student-vue-root .student-math-course :is(.course-tools-nav,.lesson-tabs) {
+  display:flex;flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;
+}
+html.student-vue-active .student-vue-root .student-math-course :is(.course-tools-nav,.lesson-tabs) .van-button {
+  flex:0 0 auto;white-space:nowrap;
+}
+@media(max-width:760px) {
+  html.student-vue-active .student-vue-root .student-math-course :is(.course-tools-nav,.lesson-tabs) { gap:4px;align-items:stretch }
+  html.student-vue-active .student-vue-root .student-math-course :is(.course-tools-nav,.lesson-tabs) .van-button {
+    flex:1 0 64px;padding:9px 4px;font-size:12px;
+  }
+  html.student-vue-active .student-vue-root .student-math-course .course-tools-nav .van-button__text {
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  html.student-vue-active .student-vue-root .student-math-course .course-tools-nav .course-entry-counts { margin:0 }
+}
 @media(max-width:360px) {
   html.student-vue-active body .home { padding-inline:16px }
   html.student-vue-active body .home .student-subject.van-cell { padding:20px;gap:12px }

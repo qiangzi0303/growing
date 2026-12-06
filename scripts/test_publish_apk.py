@@ -1,6 +1,7 @@
 """Exercise both APK upload paths and checksum rejection without network access."""
 from contextlib import redirect_stdout
 import hashlib
+import http.client
 import io
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ spec.loader.exec_module(publisher)
 
 
 class PublisherTests(unittest.TestCase):
-    def run_publish(self, *, large=False, verify_only=False, corrupt=False):
+    def run_publish(self, *, large=False, verify_only=False, corrupt=False, interrupted=False):
         payload = b'PK\x03\x04test-installation-bytes'
         manifest = dict(versionName='1.0.12', versionCode=12, apkUrl='growing-1.0.12.apk',
                         sizeBytes=len(payload), sha256=hashlib.sha256(payload).hexdigest())
@@ -28,6 +29,8 @@ class PublisherTests(unittest.TestCase):
         class Opener:
             def open(self, request, timeout):
                 calls.append(request)
+                if interrupted and len(calls) == 1:
+                    raise http.client.RemoteDisconnected()
                 if request.full_url.endswith('/downloads/update.json'):
                     return Response(json.dumps(manifest).encode())
                 if '/downloads/' in request.full_url:
@@ -47,7 +50,7 @@ class PublisherTests(unittest.TestCase):
             with patch.object(sys,'argv',args), patch.object(publisher.urllib.request,'build_opener',return_value=Opener()), \
                     patch.dict(publisher.os.environ, {'APK_PUBLISH_TOKEN':'test-only-publisher'}), \
                     patch.object(publisher,'SINGLE_FILE_BYTES',8 if large else 100), \
-                    patch.object(publisher,'PART_BYTES',8), redirect_stdout(io.StringIO()):
+                    patch.object(publisher,'PART_BYTES',8), patch.object(publisher.time,'sleep'), redirect_stdout(io.StringIO()):
                 publisher.main()
         return payload, manifest, calls
 
@@ -80,6 +83,12 @@ class PublisherTests(unittest.TestCase):
     def test_downloaded_bytes_must_match_local_signed_apk(self):
         with self.assertRaisesRegex(RuntimeError,'checksum mismatch'):
             self.run_publish(large=True,corrupt=True)
+
+    def test_disconnected_upload_retries_identical_content_before_public_verification(self):
+        _, _, calls = self.run_publish(large=True, interrupted=True)
+        self.assertEqual(calls[0].full_url, calls[1].full_url)
+        self.assertEqual(calls[0].data, calls[1].data)
+        self.assertTrue(calls[-1].full_url.endswith('/downloads/growing-1.0.12.apk'))
 
 
 if __name__ == '__main__':
