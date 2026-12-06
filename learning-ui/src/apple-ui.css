@@ -100,11 +100,12 @@ html.student-vue-active .student-catalog .subject-stamp { width:auto;height:auto
 html.student-vue-active .student-catalog .term-switch { border:0;border-radius:16px;background:#e9eceb;padding:5px }
 html.student-vue-active .student-catalog .term-switch .van-button { border-radius:12px;min-height:48px }
 html.student-vue-active .student-catalog .unit-list { overflow:hidden;border:1px solid var(--ui-line);border-radius:24px;background:var(--ui-surface) }
-html.student-vue-active .student-catalog .unit-row { padding:24px;min-height:108px }
+html.student-vue-active .student-catalog .unit-row { padding:24px;min-height:108px;align-items:flex-start }
+html.student-vue-active .student-catalog .unit-copy>.unit-actions { flex-wrap:nowrap;max-width:none }
 html.student-vue-active .student-catalog .unit-title h3 { font-size:1.0625rem;line-height:1.5;font-weight:600 }
 html.student-vue-active .student-catalog .unit-title .van-cell { min-height:44px;display:flex;align-items:center }
 html.student-vue-active .student-catalog .unit-row .unit-actions .unit-reward-trigger { min-height:44px;font-size:.875rem;padding:8px 12px;border-radius:10px }
-html.student-vue-active .student-catalog .unit-number { width:44px;min-height:44px;border-radius:12px;font-size:1.25rem;display:grid;place-items:center }
+html.student-vue-active .student-catalog .unit-number { width:44px;min-height:44px;flex-shrink:0;border-radius:12px;font-size:1.25rem;display:grid;place-items:center }
 html.student-vue-active .student-catalog .list-heading h2 { font-size:1.125rem;font-weight:600 }
 html.student-vue-active .student-catalog .list-heading p { font-size:.875rem }
 
@@ -125,10 +126,13 @@ html.student-vue-active .student-catalog .list-heading p { font-size:.875rem }
   html.student-vue-active body .home .student-subject.van-cell { display:grid;grid-template-columns:48px minmax(0,1fr);min-height:152px;gap:12px 20px;padding:24px;border-radius:20px }
   .home .student-subject .subject-copy h3 { font-size:1.375rem }
   .home .subject-enter { grid-column:2;font-size:.875rem }
-  html.student-vue-active .student-catalog .unit-row { padding:20px 16px;gap:12px }
-  html.student-vue-active .student-catalog .unit-copy { grid-template-columns:minmax(0,1fr);gap:6px }
-  html.student-vue-active .student-catalog .unit-copy>.unit-actions { grid-column:1;grid-row:auto;justify-content:flex-start;max-width:none;gap:4px;margin-left:-12px }
-  html.student-vue-active .student-catalog .unit-copy>.unit-progress { grid-row:auto }
+  html.student-vue-active .student-catalog .unit-row { padding:16px 10px;gap:8px }
+  html.student-vue-active .student-catalog .unit-number { width:32px;font-size:1rem }
+  html.student-vue-active .student-catalog .unit-copy { grid-template-columns:minmax(0,1fr) auto;gap:6px }
+  html.student-vue-active .student-catalog .unit-title h3 { font-size:14px }
+  html.student-vue-active .student-catalog .unit-copy>.unit-actions { grid-column:2;grid-row:1;justify-content:flex-end;gap:4px;margin:0 }
+  html.student-vue-active .student-catalog .unit-row .unit-actions .unit-reward-trigger { font-size:12px;padding:8px 4px;white-space:nowrap }
+  html.student-vue-active .student-catalog .unit-copy>.unit-progress { grid-row:2 }
   html.student-vue-active .student-catalog .list-heading { align-items:flex-start;gap:8px;flex-wrap:wrap }
   html.student-vue-active .student-vue-root :is(.lesson-tabs,.student-english-links,.course-tools-nav) .van-button { padding:9px 12px;font-size:.875rem }
 }
