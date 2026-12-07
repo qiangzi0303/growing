@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
-import { NAlert, NButton, NModal } from 'naive-ui';
+import { computed, h, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
+import { NAlert, NButton, NCard, NDataTable, NForm, NFormItem, NInput, NModal, NSelect, NSpace, NTag } from 'naive-ui';
+import type { DataTableColumns } from 'naive-ui';
 import { useAuthStore } from '@/store/modules/auth';
 import {
   isolatedHtml,
@@ -27,6 +28,19 @@ const artifact = shallowRef<File | null>(null),
 const error = ref(''),
   message = ref(''),
   preview = ref<{ title: string; html?: string; url?: string } | null>(null);
+const query = ref(''),
+  status = ref('');
+const statusOptions = [
+  { label: '全部状态', value: '' },
+  ...Object.entries(statusLabel).map(([value, label]) => ({ value, label }))
+];
+const filteredRows = computed(() =>
+  rows.value.filter(
+    row =>
+      (!status.value || row.status === status.value) &&
+      `${row.title} ${row.identity.unitId} ${row.identity.questionId}`.includes(query.value.trim())
+  )
+);
 const busy = computed(() => loading.value || saving.value || Boolean(activeId.value));
 const selected = computed(() => {
   try {
@@ -48,6 +62,8 @@ function clear() {
   controller = new AbortController();
   closePreview();
   rows.value = [];
+  query.value = '';
+  status.value = '';
   manifestText.value = '';
   manifestName.value = '';
   artifact.value = null;
@@ -160,6 +176,76 @@ async function showPreview(row: QuestionMedia) {
     if (current === generation) activeId.value = '';
   }
 }
+function rowKey(row: QuestionMedia): string {
+  return row.id;
+}
+function rowProps(row: QuestionMedia) {
+  return { class: 'media-row', 'data-media-id': row.id };
+}
+const columns = computed<DataTableColumns<QuestionMedia>>(() => [
+  { title: '题目讲解', key: 'title', minWidth: 200, ellipsis: { tooltip: true } },
+  {
+    title: '单元 / 题目',
+    key: 'identity',
+    minWidth: 210,
+    render: row => `${row.identity.unitId} · ${row.identity.questionId}${row.identity.studentId ? ' · 个人题目' : ''}`
+  },
+  { title: '类型', key: 'mode', width: 120, render: row => modeLabel[row.mode] },
+  {
+    title: '状态',
+    key: 'status',
+    width: 110,
+    render: row =>
+      h(
+        NTag,
+        { size: 'small', bordered: false, type: row.status === 'ready' ? 'success' : 'default' },
+        { default: () => statusLabel[row.status] }
+      )
+  },
+  {
+    title: '文件',
+    key: 'sizeBytes',
+    width: 130,
+    render: row => `${(row.sizeBytes / 1024 / 1024).toFixed(2)} MB · ${row.mime === 'video/mp4' ? 'MP4' : 'HTML'}`
+  },
+  {
+    title: '操作',
+    key: 'actions',
+    width: 170,
+    fixed: 'right',
+    render: row =>
+      h(
+        NSpace,
+        { size: 'small', wrap: false },
+        {
+          default: () => [
+            h(
+              NButton,
+              {
+                size: 'small',
+                disabled: busy.value || row.status === 'draft' || row.status === 'disabled',
+                'data-action': 'preview',
+                onClick: () => showPreview(row)
+              },
+              { default: () => '预览' }
+            ),
+            h(
+              NButton,
+              {
+                size: 'small',
+                type: row.status === 'ready' ? 'default' : 'primary',
+                ghost: true,
+                disabled: busy.value || row.status === 'draft',
+                'data-action': row.status === 'ready' ? 'disable' : 'publish',
+                onClick: () => changeStatus(row, row.status === 'ready' ? 'disable' : 'publish')
+              },
+              { default: () => (row.status === 'ready' ? '停用' : '发布') }
+            )
+          ]
+        }
+      )
+  }
+]);
 watch(() => [auth.profile?.id, auth.profile?.role, auth.sessionRevision], clear, { flush: 'sync' });
 onMounted(load);
 onUnmounted(clear);
@@ -169,15 +255,13 @@ onUnmounted(clear);
   <main class="console-page media-admin">
     <header class="page-head">
       <h1>题目讲解</h1>
-      <p class="page-description">保存视频与交互成品，供学生解锁后按需查看。</p>
     </header>
     <NAlert v-if="auth.profile?.role !== 'Admin'" type="warning">仅管理员可管理题目讲解。</NAlert>
     <template v-else>
       <NAlert v-if="error" type="error" role="alert">{{ error }}</NAlert>
       <NAlert v-if="message" type="success" role="status">{{ message }}</NAlert>
-      <section class="media-import" aria-labelledby="import-heading" :aria-busy="saving">
-        <h2 id="import-heading">导入成品</h2>
-        <div class="import-controls">
+      <NCard title="导入成品" :bordered="false" size="small" class="card-wrapper" :aria-busy="saving">
+        <NForm class="import-controls" :show-feedback="false">
           <label class="file-pick">
             <span>题目清单</span>
             <input
@@ -187,7 +271,7 @@ onUnmounted(clear);
               :disabled="busy"
               @change="selectManifest"
             />
-            <small>{{ manifestName || '选择制作时生成的 JSON 清单' }}</small>
+            <span v-if="manifestName">{{ manifestName }}</span>
           </label>
           <label class="file-pick">
             <span>讲解文件</span>
@@ -198,7 +282,7 @@ onUnmounted(clear);
               :disabled="busy"
               @change="selectArtifact"
             />
-            <small>{{ artifact?.name || '自包含 HTML 或 MP4' }}</small>
+            <span v-if="artifact">{{ artifact.name }}</span>
           </label>
           <NButton
             type="primary"
@@ -209,58 +293,43 @@ onUnmounted(clear);
           >
             保存成品
           </NButton>
-        </div>
+        </NForm>
         <p v-if="selected" class="selection-summary">
           {{ selected.identity.unitId }} · {{ selected.identity.questionId }} · {{ modeLabel[selected.mode] }}
           <span v-if="selected.identity.studentId">· 个人题目</span>
         </p>
-      </section>
-      <section class="media-list" aria-labelledby="list-heading" :aria-busy="loading">
-        <div class="list-toolbar">
-          <h2 id="list-heading">
-            已保存讲解
-            <span>{{ rows.length }} 项 · {{ readyCount }} 项已发布</span>
-          </h2>
+      </NCard>
+      <NCard title="已保存讲解" :bordered="false" size="small" class="card-wrapper" :aria-busy="loading">
+        <template #header-extra>
           <NButton :loading="loading" :disabled="busy" data-action="reload" @click="load">刷新</NButton>
-        </div>
-        <p v-if="!rows.length" class="empty-state">{{ loading ? '正在加载…' : '暂无已保存讲解' }}</p>
-        <article v-for="row in rows" :key="row.id" class="media-row" :data-media-id="row.id">
-          <div class="media-description">
-            <div class="media-heading">
-              <h3>{{ row.title }}</h3>
-              <span class="mode-label">{{ modeLabel[row.mode] }}</span>
-              <span class="status-label" :data-status="row.status">{{ statusLabel[row.status] }}</span>
-            </div>
-            <p>
-              {{ row.identity.unitId }} · {{ row.identity.questionId }}
-              <span v-if="row.identity.studentId">· 个人题目</span>
-            </p>
-            <small>
-              {{ (row.sizeBytes / 1024 / 1024).toFixed(2) }} MB · {{ row.mime === 'video/mp4' ? 'MP4' : 'HTML' }}
-            </small>
-          </div>
-          <div class="row-actions">
-            <NButton
-              :disabled="busy || row.status === 'draft' || row.status === 'disabled'"
-              data-action="preview"
-              @click="showPreview(row)"
-            >
-              预览
-            </NButton>
-            <NButton
-              v-if="row.status !== 'ready'"
-              type="primary"
-              secondary
-              :disabled="busy || row.status === 'draft'"
-              data-action="publish"
-              @click="changeStatus(row, 'publish')"
-            >
-              发布
-            </NButton>
-            <NButton v-else :disabled="busy" data-action="disable" @click="changeStatus(row, 'disable')">停用</NButton>
-          </div>
-        </article>
-      </section>
+        </template>
+        <NForm class="list-filters mb-16px" :show-feedback="false">
+          <NFormItem label="题目或单元">
+            <NInput
+              v-model:value="query"
+              clearable
+              placeholder="搜索讲解"
+              :input-props="{ 'aria-label': '搜索讲解' }"
+            />
+          </NFormItem>
+          <NFormItem label="状态">
+            <NSelect v-model:value="status" :options="statusOptions" aria-label="讲解状态" />
+          </NFormItem>
+        </NForm>
+        <p class="list-total">{{ rows.length }} 项 · {{ readyCount }} 项已发布</p>
+        <NDataTable
+          :data="filteredRows"
+          :columns="columns"
+          :row-key="rowKey"
+          :row-props="rowProps"
+          :loading="loading"
+          :bordered="false"
+          :scroll-x="940"
+          :pagination="{ pageSize: 10 }"
+        >
+          <template #empty>暂无匹配的已保存讲解</template>
+        </NDataTable>
+      </NCard>
       <NModal
         v-if="preview"
         :show="true"
@@ -284,118 +353,31 @@ onUnmounted(clear);
 </template>
 
 <style scoped>
-.media-admin {
-  max-width: 1120px;
-  gap: 20px;
-}
-.media-import,
-.media-list {
-  border: 1px solid var(--console-border, #dfe7e1);
-  border-radius: 10px;
-  background: var(--console-surface, #fff);
-  padding: 20px;
-}
-.media-admin h2 {
-  font-size: 16px;
-  margin: 0;
-  font-weight: 600;
-}
 .import-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   gap: 16px;
-  margin-top: 18px;
 }
 .file-pick {
   display: flex;
   flex: 1;
-  min-width: 220px;
+  min-width: min(220px, 100%);
   flex-direction: column;
   gap: 8px;
-  font-size: 14px;
 }
 .file-pick input {
   max-width: 100%;
   font: inherit;
   min-height: 36px;
 }
-.file-pick small,
-.selection-summary,
-.media-description p,
-.media-description small {
-  color: #67796c;
+.file-pick > span,
+.selection-summary {
+  color: var(--workspace-muted);
   overflow-wrap: anywhere;
 }
 .selection-summary {
-  margin: 16px 0 0;
-  font-size: 13px;
-}
-.list-toolbar,
-.media-row,
-.media-heading,
-.row-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.list-toolbar {
-  justify-content: space-between;
-  padding-bottom: 10px;
-}
-.list-toolbar h2 span {
-  font-size: 13px;
-  font-weight: 400;
-  margin-left: 8px;
-  color: #67796c;
-}
-.media-row {
-  padding: 18px 0;
-  border-top: 1px solid #e8ede9;
-  justify-content: space-between;
-}
-.media-description {
-  min-width: 0;
-  flex: 1;
-}
-.media-heading {
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.media-heading h3 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.media-description p {
-  margin: 7px 0 4px;
-  font-size: 13px;
-}
-.mode-label,
-.status-label {
-  font-size: 12px;
-  white-space: nowrap;
-  border-radius: 4px;
-  background: #edf2ef;
-  color: #4d6657;
-  padding: 3px 7px;
-}
-.status-label[data-status='ready'] {
-  color: #1c673d;
-  background: #e5f3e9;
-}
-.status-label[data-status='disabled'] {
-  color: #757575;
-  background: #eee;
-}
-.row-actions {
-  flex-shrink: 0;
-}
-.empty-state {
-  padding: 24px 0;
-  text-align: center;
-  color: #67796c;
+  margin-top: 16px;
 }
 :global(.question-media-preview) {
   width: min(1100px, calc(100vw - 24px));
@@ -415,41 +397,12 @@ onUnmounted(clear);
   max-height: 70dvh;
   background: #111;
 }
-:global(html.dark) .media-import,
-:global(html.dark) .media-list {
-  background: #202b24;
-  border-color: #3e4d43;
-}
-:global(html.dark) .media-row {
-  border-color: #3e4d43;
-}
-:global(html.dark) .media-description p,
-:global(html.dark) .media-description small,
-:global(html.dark) .file-pick small,
-:global(html.dark) .selection-summary {
-  color: #a9bbb0;
-}
 @media (max-width: 600px) {
-  .media-import,
-  .media-list {
-    padding: 14px;
-  }
   .file-pick {
-    min-width: 100%;
+    flex-basis: 100%;
   }
   .import-controls > .n-button {
     width: 100%;
-  }
-  .media-row {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .row-actions {
-    align-self: flex-end;
-  }
-  .list-toolbar h2 span {
-    display: block;
-    margin: 4px 0 0;
   }
 }
 </style>

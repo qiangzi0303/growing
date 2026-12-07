@@ -11,6 +11,7 @@
   }
   if(!cloud){location.replace('/');throw Error('请从学习中心进入课程');}
   window.GrowingCloudHost={window:owner,cloud};
+  cloud.learningAttach?.(window);
   Object.defineProperty(window,'localStorage',{value:cloud.storage(window),configurable:false});
   document.addEventListener('DOMContentLoaded',()=>{
     let back=document.querySelector('.course-return-nav [data-growing-back],a#catalog-back,a#back,a#course-back,a.back-link');

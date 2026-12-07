@@ -20,7 +20,7 @@ MAX_MANIFEST = 4 * 1024 * 1024
 MAX_FILES = 10000
 MAX_NUMBER = 9007199254740991
 FROZEN = frozenset('web/cloud/' + name for name in (
-    'sync-core.js', 'pomodoro-sync.js', 'trial-question-manifest.js',
+    'sync-core.js', 'pomodoro-sync.js', 'learning-events.js', 'trial-question-manifest.js',
     'trial-question-reset.js', 'trial-question-client.js', 'cloud-agent.js'))
 ENTRIES = {'web/app-design/index.html', 'web/cloud/index.html'}
 

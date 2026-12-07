@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -222,6 +223,44 @@ class Release:
         self.state.update(values)
         save(self.state_path, self.state)
 
+    def prepare_media(self):
+        self.run('Prepare verified knowledge/question media and classroom catalogs',
+                 [self.node, REPO / 'cloudflare/node_modules/tsx/dist/cli.mjs',
+                  REPO / 'scripts/media-release.mts', '--prepare'], timeout=1800)
+
+    def publish_media(self):
+        # Runs even when Git HEAD was already released: media lives outside growing/.
+        self.ensure_media_auth()
+        self.record(media_pending=True)
+        self.run('Publish incremental knowledge/question media with read-back verification',
+                 [self.node, REPO / 'cloudflare/node_modules/tsx/dist/cli.mjs',
+                  REPO / 'scripts/media-release.mts', '--publish'], timeout=14400)
+        report = json.loads((ROOT / '.nmai/releases/media/report.json').read_text(encoding='utf-8'))
+        self.record(media_report=report, media_pending=False)
+        return report
+
+    def ensure_media_auth(self):
+        path = ROOT / '.nmai/releases/media/auth.json'
+        value = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'token': secrets.token_hex(32)}
+        if not re.fullmatch('[a-f0-9]{64}', value.get('token', '')):
+            raise RuntimeError('Invalid local media publishing credential')
+        if value.get('configured'):
+            return
+        # Save before remote setup so an interrupted setup retries the same credential.
+        save(path, value)
+        log = self.logs / 'media-credential-setup.log'
+        with log.open('wb') as output:
+            result = subprocess.run([self.node, 'node_modules/wrangler/bin/wrangler.js',
+                                     'secret', 'put', 'MEDIA_PUBLISH_TOKEN'],
+                                    input=(value['token'] + '\n').encode(), cwd=REPO / 'cloudflare',
+                                    env=self.env, stdout=output, stderr=subprocess.STDOUT,
+                                    timeout=120, check=False)
+        if result.returncode:
+            raise RuntimeError('Media credential setup failed; see ' + str(log))
+        value['configured'] = True
+        save(path, value)
+        print('Media publisher credential configured (not printed).', flush=True)
+
     def local_preflight(self):
         if not (REPO / '.git').exists() or Path(self.git('rev-parse', '--show-toplevel')).resolve() != REPO:
             raise RuntimeError('Unexpected repository directory')
@@ -425,6 +464,7 @@ class Release:
                         raise RuntimeError('Site health check failed: ' + site + route)
 
     def complete_non_apk(self, sha, web=None):
+        media = self.publish_media()
         report = {'commit': sha, 'mode': self.mode, 'sites': SITES, 'logs': str(self.logs)}
         if self.mode == 'resources':
             report['resources'] = self.publish_resources(sha, verify_only=self.state.get('complete', False))
@@ -436,6 +476,7 @@ class Release:
         if web:
             report['webCI'] = web['html_url']
         report['workerVersion'] = self.state.get('worker_version')
+        report['media'] = media
         save(self.logs / 'release-report.json', report)
         self.record(complete=True, report=report)
         print('RELEASE COMPLETE: ' + self.mode + ' (no new APK)\nReport: ' + str(self.logs / 'release-report.json'), flush=True)
@@ -443,6 +484,7 @@ class Release:
     def execute(self):
         print('Logs: ' + str(self.logs), flush=True)
         self.local_preflight()
+        self.prepare_media()
         self.mode = self.plan_mode()
         if not self.args.offline:
             self.remote_preflight()
@@ -481,6 +523,7 @@ class Release:
             folder = Path(self.state['artifact'])
             verify(REPO, folder, self.state['android_run_number'])
             self.live_check(folder)
+            self.publish_media()
             print('Already released this commit; public checks passed. No new APK version created.', flush=True)
             return
         print('Publishing commit ' + sha, flush=True)
@@ -502,6 +545,7 @@ class Release:
             self.record(resource_assets_sha256=fingerprint)
         if not self.state.get('deployed'):
             self.wrangler('Apply production D1 migrations', 'd1', 'migrations', 'apply', 'growing-db', '--remote')
+            self.ensure_media_auth()
             deploy = self.wrangler('Deploy production Worker and website', 'deploy')
             match = re.search(r'Current Version ID:\s*([0-9a-f-]{36})', deploy)
             self.record(deployed=True, worker_version=match.group(1) if match else 'see deploy log')
@@ -510,6 +554,7 @@ class Release:
         if self.mode != 'full':
             self.complete_non_apk(sha, web)
             return
+        media = self.publish_media()
         android = self.wait_run('android-release.yml', sha)
         self.unchanged(sha)
         folder = self.artifact(android)
@@ -522,6 +567,7 @@ class Release:
             raise RuntimeError('Remote main changed before final verification')
         report.update(commit=sha, webCI=web['html_url'], androidCI=android['html_url'],
                       workerVersion=self.state.get('worker_version'), sites=SITES, logs=str(self.logs))
+        report['media'] = media
         save(self.logs / 'release-report.json', report)
         self.record(complete=True, artifact=str(folder), android_run_number=android['run_number'], report=report)
         print('RELEASE COMPLETE: ' + report['versionName'] + '\nWebsite: ' + SITES[0] +

@@ -8,12 +8,12 @@ function setup(value=documentValue){
  let remote=[],offline=true,writeFails=false;
  const ctx={console,crypto:require('node:crypto').webcrypto,TextEncoder,Date,CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail;}},
   user:{id,role:'Student'},generation:1,isNative:false,cloudReady:false,restoring:false,syncing:false,saveAgain:false,saveTimer:null,
-  courseStores:new Map(),needsRole:()=>false,queueSave(){},clearTimeout(){},setTimeout(){},$:()=>null,
+  courseStores:new Map(),trialClient:null,needsRole:()=>false,queueSave(){},clearTimeout(){},setTimeout(){},$:selector=>selector==='#message'?{textContent:''}:null,
   raw:{getItem:k=>data.get(k)??null,setItem(k,v){if(writeFails&&k.startsWith('growing-pomodoro-outbox'))throw Error('quota');data.set(k,v);},removeItem:k=>data.delete(k),key:i=>[...data.keys()][i],get length(){return data.size;}},
   metaKey:id=>'growing-cloud-meta-v1:'+id,read:(k,d)=>JSON.parse(data.get(k)||JSON.stringify(d)),dispatchEvent:e=>events.push(e),
   api:async(p,o)=>{calls.push({p,o});if(p==='/student/pomodoros'){if(offline)throw Error('offline');return {accepted:JSON.parse(o.body).records.map(r=>r.unitId+'/'+r.round.id)};}if(o?.method==='PUT')return {...JSON.parse(o.body),revision:1};return remote;}};
  ctx.window=ctx;vm.createContext(ctx);
- vm.runInContext(source('platform-web/sync-core.js'),ctx);vm.runInContext(source('platform-web/pomodoro-sync.js'),ctx);
+ vm.runInContext(source('platform-web/sync-core.js'),ctx);vm.runInContext(source('platform-web/pomodoro-sync.js'),ctx);vm.runInContext(source('platform-web/learning-events.js'),ctx);data.set('growing-learning-account-v1',id);
  const app=source('platform-web/app.js');vm.runInContext(app.slice(app.indexOf('  const prefix='),app.indexOf('  let lastAction='))+';this.runSync=sync;this.courseStorage=storage;',ctx);
  return {ctx,data,calls,events,setRemote:rows=>remote=rows,setOnline:()=>offline=false,failWrites:()=>writeFails=true,allowWrites:()=>writeFails=false};
 }

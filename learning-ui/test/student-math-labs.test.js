@@ -5,6 +5,12 @@ import {JSDOM} from 'jsdom';
 import {fileURLToPath} from 'node:url';
 import {build} from 'vite';
 import vue from '@vitejs/plugin-vue';
+import learningClient from '../../scripts/learning-test-client.cjs';
+
+test('all math experiments attribute real quiz submissions to their actual chapter',async()=>{
+ const f=await fixture(),client=learningClient();f.w.GrowingLearning=client.learning;
+ try{for(const experiment of f.w.GrowingMathLab.experiments){f.controller.actions.experiment(experiment.id);f.controller.actions.answer(experiment.answer);f.controller.actions.answer(experiment.answer);}assert.equal(client.events().length,f.w.GrowingMathLab.experiments.length);assert.ok(client.events().every(e=>e.verdict==='correct'&&e.subject==='math'&&e.source==='math-lab'));}finally{f.close();}
+});
 async function fixture(kind='experiment'){
  const dom=new JSDOM('',{url:'https://learn.test/app-design/math-explore-lab.html',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
  for(const file of ['knowledge-data.js','math-builder.js','math-upper.js','math-lower.js','math-data.js','math-lab-models.js','geometry-models-data.js','geometry-models-more.js','geometry-models-advanced.js','student-math-labs.js'])w.eval(await readFile(new URL('../../app/src/main/assets/web/app-design/'+file,import.meta.url),'utf8'));

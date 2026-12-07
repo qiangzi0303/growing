@@ -1,18 +1,27 @@
 <script setup>
-import {ref,shallowRef,watch,nextTick,onBeforeUnmount,onMounted} from 'vue';
+import {computed,ref,shallowRef,watch,nextTick,onBeforeUnmount,onMounted} from 'vue';
 import {Button} from 'vant';
-import {lookupPhysics,submitPhysics,loadPhysics} from './physics-media-client.js';
+import {hasPhysicsLesson,lookupPhysics,submitPhysics,loadPhysics} from './physics-media-client.js';
 import {isolatedMediaHtml} from './question-media-client.js';
 const props=defineProps({unitId:String,nodeId:String,question:Object,solutionOnly:Boolean});
 const emit=defineEmits(['ready','recall']);
 const record=shallowRef(null),error=ref(''),loading=ref(false),busy=ref(false),html=ref(''),mode=ref('concept'),answer=ref(null),feedback=ref(''),frame=ref(),panel=ref(),height=ref(480);
-let sequence=0,controller=null,alive=true,timer,pending=null,focusPending=false;
+const discovering=ref(false);
+const lessonAvailable=computed(()=>!props.question&&hasPhysicsLesson(props.unitId,props.nodeId));
+let sequence=0,controller=null,alive=true,timer,pending=null,focusPending=false,discovery=null,openSequence=0;
 const valid=r=>alive&&r?.context.active?.()!==false;
 function destroyPlayer(){controller?.abort();controller=null;html.value='';loading.value=false;}
-async function discover(){
+function discover(){
+ const request=discoverRecord();discovery=request;
+ request.finally(()=>{if(discovery===request)discovery=null;});
+ return request;
+}
+async function discoverRecord(){
  const token=++sequence;destroyPlayer();record.value=null;feedback.value='';answer.value=null;error.value='';emit('ready',false);
- try{const r=await lookupPhysics(props);if(!alive||token!==sequence)return;record.value=r;emit('ready',!!r);if(r?.state.lastAnswer!=null)answer.value=r.question.type==='choice'?Number(r.state.lastAnswer):r.state.lastAnswer;if(focusPending){await nextTick();focus();}}
+ discovering.value=true;let timeout;
+ try{const r=await Promise.race([lookupPhysics(props),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('视频服务连接超时，请重试。')),20000);})]);if(!alive||token!==sequence)return;record.value=r;emit('ready',!!r);if(!r)error.value='当前学习身份未取得本知识点的视频资源，请重试。';if(r?.state.lastAnswer!=null)answer.value=r.question.type==='choice'?Number(r.state.lastAnswer):r.state.lastAnswer;if(focusPending){await nextTick();focus();}}
  catch(e){if(alive&&token===sequence)error.value=e.message;}
+ finally{clearTimeout(timeout);if(alive&&token===sequence)discovering.value=false;}
 }
 async function play(next){
  const r=record.value;if(!r||!valid(r)||next==='solution'&&!r.state.unlocked)return;
@@ -32,8 +41,15 @@ async function submit(){
  finally{if(token===sequence)busy.value=false;}
 }
 function focus(){focusPending=!panel.value;panel.value?.scrollIntoView({block:'start',behavior:'smooth'});panel.value?.focus({preventScroll:true});}
-defineExpose({focus,ready:()=>!!record.value});
-function stop(){destroyPlayer();}
+async function open(){
+ const ticket=++openSequence;focus();
+ if(!record.value)await(discovery||discover());
+ if(!alive||ticket!==openSequence)return;
+ await nextTick();focus();
+ if(record.value&&!props.solutionOnly&&!(html.value&&mode.value==='concept'))await play('concept');
+}
+defineExpose({focus,open,ready:()=>!!record.value});
+function stop(){openSequence++;destroyPlayer();}
 function hidden(){if(document.hidden)stop();}
 function message(e){const r=record.value;if(e.source!==frame.value?.contentWindow||e.origin!=='null'||!r||e.data?.type!=='physics-lesson'||e.data.nodeId!==r.nodeId||e.data.contentHash!==r.contentHash||e.data.mode!==mode.value)return;
  if(e.data.event==='resize'&&Number.isFinite(e.data.height))height.value=Math.max(320,Math.min(1800,e.data.height));
@@ -44,7 +60,13 @@ onMounted(()=>{timer=setInterval(()=>{if(record.value&&!valid(record.value)){seq
 onBeforeUnmount(()=>{alive=false;sequence++;clearInterval(timer);stop();window.removeEventListener('duck:stop-course-audio',stop);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('message',message);window.removeEventListener('pagehide',stop);});
 </script>
 <template>
- <section v-if="record" ref="panel" tabindex="-1" class="physics-lesson-media" aria-label="知识点视频讲练">
+ <section v-if="record||lessonAvailable" ref="panel" tabindex="-1" class="physics-lesson-media" aria-label="知识点视频讲练" :aria-busy="discovering||loading">
+  <template v-if="!record">
+   <h3>概念视频</h3>
+   <p v-if="discovering" role="status">正在连接视频服务…</p>
+   <p v-else role="alert">{{error||'视频暂未读取，请重试。'}} <Button size="small" @click="open">重试</Button></p>
+  </template>
+  <template v-else>
   <nav aria-label="视频讲练步骤"><Button v-if="!solutionOnly" @click="play('concept')">概念视频</Button><Button v-if="!solutionOnly" @click="destroyPlayer();mode='question'">做一道题</Button><Button :disabled="!record.state.unlocked" @click="play('solution')">{{record.state.unlocked?'观看精讲':'精讲待解锁'}}</Button><Button v-if="!solutionOnly" @click="destroyPlayer();emit('recall')">自己复述</Button></nav>
   <p v-if="!html&&!loading&&mode==='concept'&&!solutionOnly">先看概念，再用一道题检验理解。</p>
   <p v-if="loading" role="status">正在加载讲解…</p>
@@ -59,6 +81,7 @@ onBeforeUnmount(()=>{alive=false;sequence++;clearInterval(timer);stop();window.r
   </form>
   <p v-if="solutionOnly&&!record.state.unlocked">精讲尚未解锁，请完成当前题目的有效提交。<Button size="small" @click="discover">刷新状态</Button></p>
   <p v-if="error" role="alert">{{error}} <Button size="small" @click="play(mode==='solution'?'solution':'concept')">重试加载</Button></p>
+  </template>
  </section>
  <template v-else><slot/><p v-if="error" class="media-retry" role="status">视频暂未读取。<Button size="small" @click="discover">重试</Button></p></template>
 </template>

@@ -16,7 +16,7 @@ test('point practice first two wrong submissions show only knowledge and count, 
     s.form(q).querySelector('.question-help-trigger').click();const dialog=s.w.document.querySelector('dialog');
     assert.match(dialog.textContent,new RegExp('已做错 '+count+' 次'));
     assert.equal(!!dialog.querySelector('.question-help-answer'),count>=3);assert.equal(!!dialog.querySelector('.question-help-explanation'),count>=3);
-    if(count<3){assert.equal(dialog.querySelectorAll('section').length,2);assert.ok(!dialog.textContent.includes(q.explanation));}
+    if(count<3){assert.deepEqual([...dialog.querySelectorAll('section h3')].map(el=>el.textContent),['考核知识点']);assert.ok(dialog.querySelector('.question-help-knowledge .question-help-wrong-count'));assert.ok(!dialog.textContent.includes(q.explanation));}
     s.w.document.querySelector('[aria-label="关闭题目详情"]').click();
     if(count===1){const records=clone(s.records);s.close();s=setup(unit,records);assert.equal(s.saved().wrongCounts[q.id],1);}
    }

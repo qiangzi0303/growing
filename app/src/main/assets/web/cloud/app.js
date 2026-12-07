@@ -25,14 +25,14 @@
   const ui=()=>window.GrowingStudentPlatform;
   function paperCanLeave(root){const handle=root?.__studentPapers;if(!handle?.canLeave||handle.canLeave())return true;hint('本次原稿尚未保存，请先在工作台保存后再返回。');return false;}
   function papersCanLeave(){return ['#photo-content','#photo-bank-page','#question-bank-page'].every(selector=>paperCanLeave($(selector)));}
-  function clearAiConfig(){window.GrowingCourseAI?.clear?.();window.GrowingPomodoroSyncStatus=null;window.GrowingPomodoroFlush=null;window.dispatchEvent(new CustomEvent('growing:pomodoro-sync',{detail:null}));try{$('#course')?.contentWindow?.GrowingCourseAI?.clear?.();}catch{}}
+  function clearAiConfig(){if(raw.getItem('growing-learning-account-v1')===user?.id)raw.removeItem('growing-learning-account-v1');window.GrowingCourseAI?.clear?.();window.GrowingPomodoroSyncStatus=null;window.GrowingPomodoroFlush=null;window.dispatchEvent(new CustomEvent('growing:pomodoro-sync',{detail:null}));try{$('#course')?.contentWindow?.GrowingCourseAI?.clear?.();}catch{}}
   function disposeMain(){ui()?.dispose($('#app'));}
   async function authenticate(values){
     const attempt=++authAttempt,mode=authMode;
     const operation=authPending.catch(()=>{}).then(async()=>{if(attempt!==authAttempt)return;const result=await api('/auth/'+mode,{method:'POST',body:JSON.stringify(values)});if(attempt!==authAttempt){await api('/auth/logout',{method:'POST'});return;}if(isNative)token=result.token;await enter(result.user);});authPending=operation;return operation;
   }
   async function confirmRole(values){const version=generation;if(!['Student','Parent'].includes(values.role))throw Error('请选择学生或家长。');if(!native?.confirmCloudSession)checkNativeBinding({...user,role:values.role});const profile=await api('/auth/role',{method:'POST',body:JSON.stringify({role:values.role})});if(version===generation)await enter(profile);}
-  async function logout(){if(!papersCanLeave())return;authAttempt++;if(user?.role==='Student'&&!await sync())throw Error('暂时无法退出，请检查网络后重试。');await api('/auth/logout',{method:'POST'});management?.dispose();management=null;generation++;clearAiConfig();clearInterval(timer);clearTimeout(saveTimer);user=null;token='';raw.removeItem(sessionKey);if(native?.logout){native.logout();return;}auth();hint('已退出云账号。');}
+  async function logout(){if(!papersCanLeave())return;const learning=learningEvents();if(learning?.status().unsaved){await learning.flush();if(learning.status().unsaved)throw Error('学习记录尚未存盘，请恢复存储并点击同步后再退出。');}authAttempt++;if(user?.role==='Student'&&!await sync())throw Error('暂时无法退出，请检查网络后重试。');await api('/auth/logout',{method:'POST'});management?.dispose();management=null;generation++;clearAiConfig();clearInterval(timer);clearTimeout(saveTimer);user=null;token='';raw.removeItem(sessionKey);if(native?.logout){native.logout();return;}auth();hint('已退出云账号。');}
   function removeStudentNav(){if(studentNav){ui()?.dispose(studentNav);studentNav.remove();studentNav=null;studentNavModel=null;}if(ui())ui().navigationActive=false;const bar=$('.bar');if(bar)bar.style.display='';}
   async function showStudentNav(){
     if(user?.role!=='Student'||needsRole(user)||!ui())return;const version=generation,id=user.id;removeStudentNav();const active=()=>{if(user?.id!==id||generation!==version)throw Error('账号已切换，请重新打开菜单。');};
@@ -109,6 +109,17 @@
   const keys=()=>{const result=[];for(let i=0;i<raw.length;i++){const key=raw.key(i);if(key?.startsWith(prefix())){const name=key.slice(prefix().length);if(GrowingSync.allowed(name))result.push(name);}}return result;};
   const get=key=>raw.getItem(prefix()+key);
   let pomodoroQueue=null,pomodoroSession='';
+  let learningQueue=null,learningSession='';
+  function learningEvents(){
+    if(user?.role!=='Student'||needsRole(user))return null;
+    const id=user.id,version=generation,identity=id+':'+version;
+    if(learningSession===identity)return learningQueue;
+    const active=()=>user?.id===id&&generation===version&&raw.getItem('growing-learning-account-v1')===id;
+    learningQueue=window.GrowingLearningEvents.create({storage:raw,accountId:id,active,
+      send:events=>api('/student/learning-events',{method:'POST',body:JSON.stringify({events}),headers:{'X-Growing-Learning-Account':id},background:true})});
+    learningSession=identity;return learningQueue;
+  }
+  function learningAttach(view){const queue=learningEvents();if(!queue)return;const id=user.id,version=generation;return window.GrowingLearningEvents.attach(view,queue,()=>user?.id===id&&generation===version&&raw.getItem('growing-learning-account-v1')===id);}
   function pomodoros(){
     if(user?.role!=='Student'||needsRole(user))return null;
     const id=user.id,version=generation,identity=id+':'+version;
@@ -143,7 +154,7 @@
     for(const [view,record] of courseStores){if(view.document!==record.document||!view.frameElement?.isConnected)courseStores.delete(view);else if(record.stale)changed=true;}
     const frame=$('#course');if(changed&&frame){const top=frame.contentWindow,y=top.scrollY;frame.addEventListener('load',()=>top.scrollTo(0,y),{once:true});top.location.reload();}
   }
-  function storage(view){const id=user?.id,version=generation;if(!id)throw Error('请先登录学生账号');const record={document:view?.document,keys:new Set(),stale:false};if(view)courseStores.set(view,record);const requireSession=()=>{if(user?.id!==id||generation!==version)throw Error('学习会话已退出');};const write=(key,value)=>{requireSession();if(!record.stale||!GrowingSync.allowed(key))put(key,value);};const methods={
+  function storage(view){if(view)learningAttach(view);const id=user?.id,version=generation;if(!id)throw Error('请先登录学生账号');const record={document:view?.document,keys:new Set(),stale:false};if(view)courseStores.set(view,record);const requireSession=()=>{if(user?.id!==id||generation!==version)throw Error('学习会话已退出');};const write=(key,value)=>{requireSession();if(record.stale&&key.startsWith('growing-unit-chat-v1:'))throw Error('对话已同步更新，请重新打开课堂。');if(!record.stale||!GrowingSync.allowed(key))put(key,value);};const methods={
     getItem:key=>{requireSession();key=String(key);record.keys.add(key);return get(key);},setItem:(key,value)=>write(String(key),String(value)),
     removeItem:key=>write(String(key),null),clear:()=>{requireSession();for(const key of keys())write(key,null);},
     key:index=>{requireSession();return keys()[index]??null;}
@@ -162,6 +173,7 @@
         if(prepared.changed)for(const view of courseStores.values())view.stale=true;
       }
       try{const queue=pomodoros();if(queue){queue.scan(keys().map(key=>[key,get(key)]));void queue.flush();}}catch{/* Supplementary uploads must not block course saves. */}
+      void learningEvents()?.flush();
       const rows=await api('/student/state');if(version!==generation)return;
       const remote=Object.fromEntries(rows.map(r=>[r.key,r])),local=Object.fromEntries(keys().map(k=>[k,GrowingSync.clean(k,get(k))])),meta=currentMeta();
       let deferred=false;
@@ -310,7 +322,7 @@
   $('#photo-dialog').addEventListener('cancel',event=>{if(!paperCanLeave($('#photo-content')))event.preventDefault();});
   document.addEventListener('click',event=>{if(!event.target.closest('#account-menu'))$('#account-menu').open=false;});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#account-menu').open){$('#account-menu').open=false;$('#account-menu>summary').focus();}});
-  window.GrowingCloud={storage,activity,back:courseBack,pageReady:courseReady,openQuestionBank,openPapers,
+  window.GrowingCloud={storage,activity,learningAttach,back:courseBack,pageReady:courseReady,openQuestionBank,openPapers,
   aiContext(){
     if(!user||needsRole(user))throw Error('请先登录并选择身份后使用 AI。');
     const id=user.id,version=generation,sessionToken=token;
@@ -398,6 +410,7 @@
     view=view||(context.action==='classroom'?'student':context.action==='settings'||context.action==='voice-settings'?'settings':context.action||'management');
     management?.dispose();clearInterval(timer);clearTimeout(saveTimer);cloudReady=false;hideRankings();courseTrail.length=0;$('#photo-dialog').close();user=null;generation++;clearAiConfig();const version=generation;if(await rememberNativeSession(profile)===false||version!==generation)return;user=profile;$('#account-menu').hidden=false;$('#account-menu').open=false;$('#account-identity').textContent=user.username||'当前账号';$('#logout').hidden=false;$('#learning-reports').hidden=true;$('#question-bank').hidden=needsRole(user)||user.role==='Student';hint('');
     const back=$('#console-return');back.hidden=isNative||!context.legacy||!!context.error;back.href=context.returnTo||'/console/home';
+    raw.setItem('growing-learning-account-v1',profile.id);
     questionBankPage=null;document.body.classList.toggle('admin-console',user.role==='Admin'&&view==='management');
     window.GrowingDuckCourse?.reset();
     if(['Student','Admin'].includes(user.role)&&!needsRole(user))mountDuck();

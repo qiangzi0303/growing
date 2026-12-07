@@ -5,6 +5,12 @@ import {readFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
+const learningClient=require('../../scripts/learning-test-client.cjs');
+
+test('a saved valid handwritten/typed grade produces one event; failed storage waits for retry',async()=>{
+ let fail=false;const f=await setup({subject:'english',unit:'english-8a-07',query:'prompt=Compare+seasons',writeError:()=>fail,request:async()=>{fail=true;return {score:100,parts:[25,20,35,20],feedback:'核验完成',needsReview:false};}}),client=learningClient();f.w.GrowingLearning=client.learning;
+ try{f.controller.actions.setAnswerText('Spring is warm.');await f.controller.actions.grade();assert.equal(client.events().length,0);assert.equal(f.controller.snapshot().saveFailure,true);fail=false;assert.equal(f.controller.actions.save(),true);assert.equal(client.events().length,1);assert.equal(client.events()[0].answer,'Spring is warm.');assert.equal(client.events()[0].verdict,'correct');f.controller.actions.save();assert.equal(client.events().length,1);}finally{f.controller.destroy();}
+});
 const base=new URL('../../app/src/main/assets/web/app-design/',import.meta.url);
 async function setup({query='',saved={},request,active=()=>{},writeError=()=>false,unit='math-8a-01',source=false,subject='math'}={}){
  const data=new Map(Object.entries(saved)),writes=[];

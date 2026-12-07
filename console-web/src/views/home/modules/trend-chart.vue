@@ -6,8 +6,16 @@ import { useEcharts } from '@/hooks/common/echarts';
 
 defineOptions({ name: 'TrendChart' });
 
-interface TrendPoint { day: string; syncedStudents: number; newMembers: number; confirmations: number }
-interface Trend { days: number; points: TrendPoint[] }
+interface TrendPoint {
+  day: string;
+  syncedStudents: number;
+  newMembers: number;
+  confirmations: number;
+}
+interface Trend {
+  days: number;
+  points: TrendPoint[];
+}
 type SeriesKey = Exclude<keyof TrendPoint, 'day'>;
 
 const ranges = [7, 30, 90];
@@ -33,7 +41,9 @@ const totals = computed(() =>
   legend.map(item => ({ ...item, total: points.value.reduce((sum, point) => sum + (Number(point[item.key]) || 0), 0) }))
 );
 const empty = computed(() => !loading.value && !error.value && totals.value.every(item => item.total === 0));
-const summary = computed(() => `近 ${days.value} 天：${totals.value.map(item => `${item.name}累计 ${item.total} ${item.unit}`).join('，')}`);
+const summary = computed(
+  () => `近 ${days.value} 天：${totals.value.map(item => `${item.name}累计 ${item.total} ${item.unit}`).join('，')}`
+);
 
 const { domRef, updateOptions } = useEcharts(() => ({
   animation: !reducedMotion,
@@ -65,8 +75,25 @@ const { domRef, updateOptions } = useEcharts(() => ({
       },
       data: [] as number[]
     },
-    { name: '新注册会员', type: 'line', smooth: true, showSymbol: true, symbolSize: dot, color: '#d9a441', data: [] as number[] },
-    { name: '奖励确认', type: 'line', smooth: true, showSymbol: true, symbolSize: dot, color: '#8a9890', lineStyle: { type: 'dashed' }, data: [] as number[] }
+    {
+      name: '新注册会员',
+      type: 'line',
+      smooth: true,
+      showSymbol: true,
+      symbolSize: dot,
+      color: '#d9a441',
+      data: [] as number[]
+    },
+    {
+      name: '奖励确认',
+      type: 'line',
+      smooth: true,
+      showSymbol: true,
+      symbolSize: dot,
+      color: '#8a9890',
+      lineStyle: { type: 'dashed' },
+      data: [] as number[]
+    }
   ]
 }));
 
@@ -132,22 +159,50 @@ onUnmounted(() => {
       </ul>
       <div ref="domRef" class="trend-chart" :class="{ 'is-loading': loading }" role="img" :aria-label="summary"></div>
     </div>
-    <p class="trend-note">
-      <template v-if="empty">所选时间内暂无记录。</template>
-      按北京时间逐日统计，同步学生指当天上传过学习记录的学生。
-    </p>
+    <p v-if="empty">所选时间内暂无记录。</p>
   </NCard>
 </template>
 
 <style scoped>
-.trend-totals { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.trend-totals li { display: inline-flex; align-items: baseline; gap: 6px; font-size: 13px; color: #4a5a51; }
-.trend-dot { align-self: center; width: 8px; height: 8px; border-radius: 50%; }
-.trend-totals strong { font-size: 18px; font-weight: 600; color: #1f2d26; }
-.trend-totals small { font-size: 12px; color: #7a877f; }
-.trend-chart { height: 240px; overflow: hidden; transition: opacity 0.2s; }
-.trend-chart.is-loading { opacity: 0.45; }
-.trend-note { margin-top: 4px; font-size: 12px; color: #7a877f; }
-html.dark .trend-totals li { color: #b5c0b9; }
-html.dark .trend-totals strong { color: #e6ece8; }
+.trend-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.trend-totals li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  color: #4a5a51;
+}
+.trend-dot {
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.trend-totals strong {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2d26;
+}
+.trend-totals small {
+  font-size: 12px;
+  color: #7a877f;
+}
+.trend-chart {
+  height: 240px;
+  overflow: hidden;
+  transition: opacity 0.2s;
+}
+.trend-chart.is-loading {
+  opacity: 0.45;
+}
+html.dark .trend-totals li {
+  color: #b5c0b9;
+}
+html.dark .trend-totals strong {
+  color: #e6ece8;
+}
 </style>

@@ -1142,7 +1142,7 @@ body:not(.pv) #bigplay{display:none}
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }</style><style>#style{display:none}body.pv .ctrl{flex-wrap:wrap}#bar{min-width:100px}#play{min-width:34px}</style><style>.video-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;color:#eee;font:600 18px/1.6 "Microsoft YaHei",sans-serif}.video-heading span{font-size:13px;color:#a9b3be;font-weight:400}.unit-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}.unit-nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#c4ccd5;text-decoration:none;padding:12px 16px;border:1px solid #3b424a;border-radius:10px;font:14px/1.5 "Microsoft YaHei",sans-serif;min-height:48px}.unit-nav a[aria-current=page]{background:#e9efe8;color:#1d3935;border-color:#e9efe8}.unit-nav small{font:12px/1.5 monospace}.unit-nav a:focus-visible,button:focus-visible,select:focus-visible,#bar:focus-visible{outline:3px solid #7ee4d7;outline-offset:3px}.video-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font:14px/1.5 "Microsoft YaHei",sans-serif}.video-tools button,.chapters button{border:1px solid #454e59;border-radius:8px;padding:10px 14px;background:#20252a;color:#e1e5e8;min-height:44px;font:inherit;cursor:pointer}.video-tools label{margin-left:auto}.video-tools select{min-height:44px;background:#20252a;color:white;border:1px solid #454e59;border-radius:8px;padding:6px;font:inherit}.chapters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font:13px/1.5 "Microsoft YaHei",sans-serif}.chapters button{color:#bac9cd}.viewing-hint{font:13px/1.7 "Microsoft YaHei",sans-serif;color:#a4b1b9;margin:18px 0 6px}.ctrl #bar{min-width:130px;touch-action:none}body.pv .ctrl{font-size:13px}body.pv .ctrl #play{min-height:44px;min-width:44px}#exit-fullscreen{display:none;position:fixed;z-index:120;right:14px;top:14px;border:1px solid #aab8c4;border-radius:8px;background:#17232bd9;color:white;padding:10px 16px;font:14px sans-serif;cursor:pointer}#vp:fullscreen{background:#111!important;height:100vh!important;width:100vw!important;border-radius:0!important}#vp:fullscreen #exit-fullscreen{display:block}body:not(.pv) .video-heading,body:not(.pv) .unit-nav{display:none}
 @media(max-width:600px){body.pv{padding:16px 12px}.video-heading{display:block;font-size:17px}.video-heading span{display:block;margin-top:4px}.unit-nav{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}.unit-nav a{padding:10px 12px;font-size:13px}body.pv h1{font-size:16px;line-height:1.6}body.pv .ctrl{gap:10px}.video-tools{gap:8px;font-size:13px}.video-tools button{padding:9px 10px}.video-tools label{margin-left:0}.chapters button{padding:9px 10px}.chapters{gap:7px;font-size:12px}}
-</style><style>body.pv{margin:0;padding:12px;min-height:0;height:auto;overflow:hidden}.shell{width:100%;max-width:100%;margin:0}body.pv h1,.video-heading,.unit-nav,.viewing-hint{display:none!important}.video-tools,.chapters{margin-top:10px}.chapters{gap:6px}body.pv .ctrl{flex-wrap:wrap}body.pv .ctrl #bar{flex:1;min-width:100px}body.pv .video-tools label{margin-left:0}</style></head>
+</style><style>body.pv{margin:0;padding:12px;min-height:0;height:auto;overflow:hidden}.shell{width:100%;max-width:100%;margin:0}body.pv h1,.video-heading,.unit-nav,.viewing-hint{display:none!important}.video-tools{margin-top:10px;justify-content:space-between}body.pv .ctrl{flex-wrap:wrap}body.pv .ctrl #bar{flex:1;min-width:100px}body.pv .video-tools label{margin-left:0}body.pv.lesson-fullscreen{padding:0}body.pv.lesson-fullscreen #vp{position:fixed;inset:0;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;background:#111;z-index:100}body.lesson-fullscreen #exit-fullscreen{display:block;min-height:44px}body.lesson-fullscreen .ctrl,body.lesson-fullscreen .video-tools{visibility:hidden}</style></head>
 <body>
 <div class="shell"><h1 class="ctrl" style="display:block">认识象限：先查零，再看正负</h1>
 <div id="vp"><div id="stage" class="stage"></div><button id="bigplay" aria-label="播放">▶</button></div>
@@ -1971,11 +1971,42 @@ else SV.preview(LESSON);
  const identity={"type":"math-lesson-embed","nodeId":"quadrants","version":"20261205-video-v1"};
  const audio=document.getElementById('audio');
  const send=(event,extra={})=>parent.postMessage({...identity,event,...extra},'*');
+ // Classroom controls stay compact; the progress bar still supports seeking.
+ document.getElementById('back5')?.remove();document.getElementById('forward5')?.remove();
+ document.querySelector('.chapters')?.remove();
+ const vp=document.getElementById('vp'),stage=document.getElementById('stage');
+ const fullscreen=document.getElementById('fullscreen'),exit=document.getElementById('exit-fullscreen');
+ let expanded=false;
+ const fit=()=>{
+  if(!expanded)return;
+  const k=Math.min(innerWidth/1280,innerHeight/720);
+  stage.style.transform='translate('+((innerWidth-1280*k)/2)+'px,'+((innerHeight-720*k)/2)+'px) scale('+k+')';
+  if(SV.state())SV.state().k=k;
+ };
+ const expand=value=>{
+  expanded=value;document.body.classList.toggle('lesson-fullscreen',value);
+  send('fullscreen',{active:value});dispatchEvent(new Event('resize'));
+  (value?exit:fullscreen).focus({preventScroll:true});
+ };
+ const leave=()=>{
+  expand(false);
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ };
+ fullscreen.onclick=async()=>{
+  // Always provide page fullscreen, including WebViews that cannot enter native fullscreen.
+  expand(true);
+  try{if(document.fullscreenEnabled&&vp.requestFullscreen)await vp.requestFullscreen();}catch{/* Page fullscreen remains usable. */}
+ };
+ exit.onclick=e=>{e.stopPropagation();leave();};
+ addEventListener('resize',fit);
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&expanded)expand(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded){e.preventDefault();leave();}});
+ addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='math-lesson-control'&&e.data.event==='exit-fullscreen')leave();});
  const pause=()=>{if(!audio.paused)document.getElementById('play').click();};
  addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='math-lesson-control'&&e.data.event==='pause')pause();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
  audio.addEventListener('play',()=>send('playing'));
- const resize=()=>{if(!document.fullscreenElement)send('resize',{height:Math.ceil(document.querySelector('.shell').getBoundingClientRect().height+24)});};
+ const resize=()=>{if(!expanded&&!document.fullscreenElement)send('resize',{height:Math.ceil(document.querySelector('.shell').getBoundingClientRect().height+24)});};
  new ResizeObserver(resize).observe(document.querySelector('.shell'));
  addEventListener('load',resize);document.fonts.ready.then(resize);
  document.addEventListener('fullscreenchange',()=>requestAnimationFrame(resize));

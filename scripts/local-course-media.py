@@ -1,6 +1,8 @@
 """Start the persistent, loopback-only physics resource backend on demand."""
 from pathlib import Path
 import json
+import hashlib
+import re
 import shutil
 import subprocess
 import threading
@@ -35,6 +37,19 @@ def ensure():
         raise RuntimeError('物理媒体服务未就绪，请查看 .nmai/tmp/local-course-media.log。')
 
 def request(path,method,body,key):
+    # Concepts prepared for the next release remain previewable without uploading.
+    match=re.fullmatch(r'/lesson-media/([a-f0-9]{64})',path)
+    if match and method=='GET' and re.fullmatch('[a-f0-9]{64}',key):
+        plan=ROOT/'.nmai/releases/media/plan.json'
+        items=json.loads(plan.read_text(encoding='utf-8'))['items'] if plan.exists() else []
+        entry=next((x for x in items if x['type']=='math-lesson' and x['manifest']['mediaId']==match[1]),None)
+        if entry:
+            file=(ROOT/entry['files']['concept']['path']).resolve()
+            if not file.is_relative_to(ROOT):raise RuntimeError('知识点视频路径无效。')
+            data=file.read_bytes()
+            if hashlib.sha256(data).hexdigest()!=match[1]:raise RuntimeError('知识点视频校验失败。')
+            return 200,'text/html; charset=utf-8',data
+        return 404,'application/json',json.dumps({'error':'知识点视频尚未准备。'}).encode('utf-8')
     ensure()
     req=Request(ORIGIN+'/api'+path,data=body or None,method=method,headers={'X-Local-Classroom-Key':key,'X-Growing-Client':'1','Content-Type':'application/json'})
     try:

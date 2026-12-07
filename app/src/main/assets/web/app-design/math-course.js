@@ -184,7 +184,7 @@
     if(b.id==='cancel-doubt'){doubtRequest?.abort();return;}
     if(b.dataset.lesson){choose(b.dataset.lesson);return;}
     if(b.dataset.tab){stop();tab=b.dataset.tab;message='';render();return;}
-    if(b.id==='mark-read'){store({seen:true},selected,{kind:'read'});tab='recall';message='先把理解写下来，草稿会自动保存。';stop();render();}
+    if(b.id==='mark-read'){store({seen:true},selected,{kind:'read'});tab='recall';message='';stop();render();}
     else if(b.id==='ai-grade')grade();
     else if(b.id==='retry-practice'){submitted=null;render();}
     else if(b.id==='prev'||b.id==='next'){const i=chapter.nodes.findIndex(n=>n.id===selected);const n=chapter.nodes[i+(b.id==='next'?1:-1)];if(n)choose(n.id);}

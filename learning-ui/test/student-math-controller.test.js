@@ -4,6 +4,21 @@ import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {JSDOM} from 'jsdom';
 const require=createRequire(import.meta.url),folder='../../app/src/main/assets/web/app-design/';
+const learningClient=require('../../scripts/learning-test-client.cjs');
+
+for(const subject of ['math','physics'])test(subject+' actual application submission creates immutable learning events and duplicate clicks do not',async()=>{
+ const f=await fixture({subject,chapterId:subject==='math'?'math-8a-01':'physics-8a-02'}),client=learningClient();f.w.GrowingLearning=client.learning;
+ try{const c=f.controller,q=c.snapshot().questions.find(q=>q.type==='choice');assert.equal(client.events().length,0);
+  c.actions.practiceChoice(q.id,(q.answer+1)%q.options.length);await c.actions.submitPractice();await c.actions.submitPractice();
+  assert.equal(client.events().length,1);assert.equal(client.events()[0].subject,subject);assert.equal(client.events()[0].verdict,'incorrect');assert.equal(client.events()[0].answer,q.options[(q.answer+1)%q.options.length]);
+  const before=JSON.stringify(client.events()[0]);c.actions.practiceChoice(q.id,q.answer);await c.actions.submitPractice();assert.equal(client.events().length,2);assert.equal(client.events()[1].verdict,'correct');assert.equal(JSON.stringify(client.events()[0]),before);
+ }finally{f.controller.destroy();f.w.close();}
+});
+
+test('source bank real submissions record question revision and answers without importing history',async()=>{
+ const f=await fixture({chapterId:'math-8a-04'}),client=learningClient();f.w.GrowingLearning=client.learning;
+ try{const c=f.controller;c.actions.openBank();const q=c.sourcePractice.snapshot().questions.find(q=>q.type==='choice');assert.equal(client.events().length,0);c.sourcePractice.actions.answer(q.id,q.answer);await c.sourcePractice.actions.help(q.id);await c.sourcePractice.actions.help(q.id);assert.equal(client.events().length,1);assert.equal(client.events()[0].questionRevision,q.bankRevision);assert.equal(client.events()[0].contentId,q.id);assert.equal(client.events()[0].verdict,'correct');}finally{f.controller.destroy();f.w.close();}
+});
 test('practice feedback survives edits and reloads, only a new graded answer changes it',async()=>{
  for(const subject of ['math','physics']){
   const chapterId=subject==='physics'?'physics-8a-02':'math-8a-01';

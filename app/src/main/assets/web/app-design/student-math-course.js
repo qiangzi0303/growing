@@ -172,7 +172,7 @@
   const node=()=>chapter?.nodes.find(n=>n.id===selected);
   const section=n=>n.section.replace(/\s*p\s*\d+\s*起/gi,'').trim();
   function listen(target,event,fn,options){target.addEventListener(event,fn,options);cleanups.push(()=>target.removeEventListener(event,fn,options));}
-  function notify(){if(!valid())return;const state=snapshot();for(const listener of listeners)listener(state);}
+  function notify(){if(!valid())return;W.GrowingLearning?.context(chapter&&node()?{subject,unitId:chapter.id,contentId:selected,title:node().title,source:'course'}:null);const state=snapshot();for(const listener of listeners)listener(state);}
   function saveBundle(nextRecords,nextLearning){
    if(!valid())return false;
    if(unreadable){storageError='原存档无法读取，已停止覆盖。请先备份并修复记录。';return false;}
@@ -316,6 +316,7 @@
     if(!valid()||request!==controller||controller.signal.aborted)return;
     const clearDraft=value.score<8&&record(id).draft.trim()===answer;
     const saved=store({...clearDraft?{draft:''}:{},attempts:[...record(id).attempts,{...value,answer,at:new Date().toISOString()}].slice(-20)},id,{kind:'grade',score:value.score});
+    if(saved)W.GrowingLearning?.question({subject,unitId:chapter.id,q:{id:'recall:'+id,prompt:n.title,reference:n.review},source:'feynman',answer,correct:value.score>=8&&!value.criticalErrors.length,score:value.score*10,feedback:value.feedback});
     if(saved)pomoRecord({id:'recall:'+id,kind:'recall',nodeId:id,title:n.title+' · 闭卷复述',detail:'有效评分 '+value.score+'/10；'+String(value.feedback||value.comment||'').slice(0,500),status:'graded',score:value.score,passed:value.score>=8&&!value.criticalErrors.length},pomoRound);
     if(selected===id)message=saved?(clearDraft?'本次评分低于 8 分，复述已清空，请重新录入。':'本次有效评分已保存。'):'本次评分未保存，请恢复存储后重试。';
     if(saved&&selected===id)W.dispatchEvent(new CustomEvent('duck:assessment',{detail:{id:'grade-'+Date.now()+'-'+Math.random().toString(36).slice(2),courseId:subject+':'+chapter.id+':'+id,title:n.title,grade:value}}));
@@ -398,6 +399,7 @@
    const latest=JSON.parse(storeApi.getItem(key)||'null');if(!C.validate(latest)||latest.revision!==revision||latest.prompt!==doc.prompt||latest.updatedAt!==doc.updatedAt||results([q])[q.id]?.key!==key)throw Error('原稿已更新，请按最新作答重新提交');
    const value={...response,revision,at:new Date().toISOString()};if(!value.needsReview&&!C.matchesKnowledge(value,{nodes:[q.topic]}))throw Error('本题知识点评分不完整，请重试');
    latest.grades=[...latest.grades,value].slice(-10);latest.updatedAt=value.at;persistPhoto(key,latest);
+   W.GrowingLearning?.handwriting({subject,unitId:chapter.id,q,doc:latest,key,grade:value,assisted:!!record(q.topic).practiceAssisted?.[q.id]?.value});
    return {key,revision,at:value.at};
   }
   async function submitPractice(){
@@ -439,6 +441,7 @@
     if(!current())return;const score=P.result({practiceRound:round}).score;
     const saved=store({practiceRound:round,practiceFeedback:practiceFeedback(qs,record(id),round),practiceMistakes:P.mistakes(record(id),round.items)},id,{kind:'practice',correct:score,total:10});
     if(saved)round.items.forEach((item,i)=>{if(item.unanswered)return;const pending=item.needsReview||item.type==='solution'&&item.score===null;pomoRecord({...pomoQuestion(qs[i],i,pending?'pending':item.passed?'correct':'incorrect',pending?'已提交，批改结果待复核。':item.passed?'本次作答已通过批改。':'本次作答未通过，请订正。'),...(adaptive?{assisted:!!item.assisted}:{})},pomoTargets[item.id]);});
+    if(saved){const found=results(qs);for(const item of round.items){const q=qs.find(q=>q.id===item.id);if(item.unanswered||q.sourcePhoto)continue;const assisted=!!(item.assisted||record(id).practiceAssisted?.[q.id]?.value);if(q.type==='choice')W.GrowingLearning?.question({subject,unitId:chapter.id,q,source:'application',answer:q.options[item.choice],correct:item.passed,assisted,feedback:q.explanation},'round:'+chapter.id+':'+round.at+':'+q.id);else if(found[q.id]?.grade)W.GrowingLearning?.handwriting({subject,unitId:chapter.id,q,doc:found[q.id].doc,key:found[q.id].key,grade:found[q.id].grade,assisted});}}
     if(saved)roundDrafts.delete(id);practiceMessage=saved?(round.items.some(q=>q.needsReview||q.type==='solution'&&!q.unanswered&&q.score===null)?'统一评分已保存，待复核题暂不计分，请补充清晰照片后提交。':'统一评分已保存。'):'本轮评分未保存，答案保留；恢复存储后再次提交即可保存。';
    }catch(error){if(valid()&&practiceJob===controller)practiceMessage=(error.name==='AbortError'?'提交已取消或批改超时':error.message)+'；本轮未完成评分，答案和已保存原稿保留，请重新提交。';}
    finally{clearTimeout(timer);if(practiceJob===controller){practiceJob=null;notify();}}
@@ -481,10 +484,11 @@
    tab(next){if(!valid()||!['learn','recall','practice'].includes(next))return;if(lessonTask()?.tab!==next)lessonTaskId=null;stop();tab=next;message='';route();notify();},
    draft(value){if(!valid())return;const draft=String(value);if(!store({draft}))records[selected]={...record(),draft};notify();},
    self(values){if(valid()){store({self:values.filter(Number.isInteger)});notify();}},
-   markRead(mode){if(!valid())return;const saved=store({seen:true},selected,{kind:'read'});if(saved)pomoRecord({id:'read:'+selected,kind:'read',nodeId:selected,title:node().title+(mode==='video'?' · 视频讲解':' · 图文讲解'),detail:mode==='video'?'已进入复述；观看视频不代表已经掌握。':'已确认阅读并进入复述；阅读完成不代表已经掌握。',status:'read'});tab='recall';message='先把理解写下来，草稿会自动保存。';stop();route();notify();},
+   markRead(mode){if(!valid())return;const saved=store({seen:true},selected,{kind:'read'});if(saved)pomoRecord({id:'read:'+selected,kind:'read',nodeId:selected,title:node().title+(mode==='video'?' · 视频讲解':' · 图文讲解'),detail:mode==='video'?'已进入复述；观看视频不代表已经掌握。':'已确认阅读并进入复述；阅读完成不代表已经掌握。',status:'read'});tab='recall';message='';stop();route();notify();},
    previous(){const i=chapter.nodes.findIndex(n=>n.id===selected);if(i>0)choose(chapter.nodes[i-1].id);},next(){const i=chapter.nodes.findIndex(n=>n.id===selected);if(i<chapter.nodes.length-1)choose(chapter.nodes[i+1].id);},
    doubtDraft(value){if(!valid())return;const next=T.restore(learning);next.doubts[selected]={...(next.doubts[selected]||{messages:[]}),draft:String(value).slice(0,2000)};if(!saveBundle(records,next)){learning=next;doubtMessage=storageError;}notify();},
    doubtTopic(id){if(!valid()||doubtBusy||!chapter.nodes.some(n=>n.id===id))return;flushTime();cancelPractice();practiceMessage='';selected=id;timeTopic=id;route();notify();},
+   chatStart(){if(!valid())return;const id=selected,n=node(),round=capturePomo();return turn=>{if(valid())pomoRecord({id:'doubt:'+turn.id,kind:'doubt',nodeId:id,title:n.title+' · 答疑',detail:turn.question.slice(0,500)+'（已获得解答，尚未确认理解）',status:'answered'},round);};},
    cancelGrade(){request?.abort();},cancelDoubt(){doubtRequest?.abort();},
    cancelPhoto(id){photoMessages.set(id,'批改已取消，原稿保留');photoJobs.get(id)?.abort();notify();},
    calendarDay(value){calendarDay=T.day(value);notify();},

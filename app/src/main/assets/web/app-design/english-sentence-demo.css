@@ -22,3 +22,10 @@
 
 .sentence-embedded .app-header,.sentence-embedded .course-return-nav{display:none!important}.sentence-embedded .sheet{margin:0;width:100%;max-width:none}.sentence-embedded .topic-picker{padding:20px}.sentence-embedded .practice-nav:empty{display:none}
 .sentence-question-help{box-sizing:border-box;width:min(92vw,640px);max-height:85dvh;overflow:auto;border:1px solid #dde5df;border-radius:14px;padding:20px 24px;background:#fff;color:#263c32}.sentence-question-help>h2{display:inline-block;margin:0;font-size:20px}.sentence-question-help>button{float:right;min-width:44px;min-height:44px}.sentence-question-help section{border-top:1px solid #dde5df;margin-top:16px;padding-top:14px}.sentence-question-help h3{font-size:15px;margin:0 0 8px}.sentence-question-help p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}.sentence-question-help section:first-of-type{color:#245a91}.sentence-question-help::backdrop{background:#0006}@media(max-width:600px){.sentence-question-help{padding:16px}}
+.sentence-question-help .question-help-knowledge>p:first-of-type{font-weight:700}
+.sentence-question-help .question-help-wrong-count{margin-top:12px;color:#b42318;font-size:14px;font-weight:600}
+.sentence-question-help .question-help-answer{color:#22634b}
+.sentence-question-help .question-help-explanation{color:#8a4b24}
+.sentence-question-help .question-help-explanation p+p{margin-top:12px}
+.sentence-question-help .question-help-source,.sentence-question-help .question-help-source h3,.sentence-question-help .question-help-source a{color:#66736c;font-size:12px;line-height:1.7}
+.sentence-question-help .question-help-source h3{font-weight:500}

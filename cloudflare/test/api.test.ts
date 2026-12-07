@@ -91,6 +91,28 @@ test('mixed solution blanks persist with originals and reject illegal sources th
  response=await call('/api/student/state/'+handwritingCore.PREFIX+crypto.randomUUID(),'PUT',{revision:0,value:JSON.stringify(unsourced)},student.token);assert.equal(response.status,400,await response.text());
 });
 
+test('unit chat persists images and drafts per student and unit; rejects malformed documents and stale revisions',async()=>{
+ const a=await register(),b=await register();
+ const at=Date.now(),id=crypto.randomUUID(),image={id:crypto.randomUUID(),name:'question.jpg',data:'data:image/jpeg;base64,YQ=='};
+ const turn={version:1,id,at,question:'图片问题',images:[image],answer:'解释',context:'课堂',status:'done',error:''};
+ for(const unit of ['math-8a-04','physics-8a-04','english-8a-04']){
+  const key='growing-unit-chat-v1:'+unit+':'+at+'-'+id;
+  const response=await call('/api/student/state/'+key,'PUT',{revision:0,value:JSON.stringify(turn)},a.token);
+  assert.equal(response.status,200,await response.clone().text());
+  const conflict=await call('/api/student/state/'+key,'PUT',{revision:0,value:JSON.stringify({...turn,answer:'stale'})},a.token);assert.equal(conflict.status,409);
+ }
+ const draftKey='growing-unit-chat-v1:english-8a-04:draft';
+ assert.equal((await call('/api/student/state/'+draftKey,'PUT',{revision:0,value:JSON.stringify({id,at,text:'未发送',images:[image]})},a.token)).status,200);
+ const rows=await (await call('/api/student/state','GET',undefined,a.token)).json() as any[];
+ assert.equal(rows.filter(row=>row.key.startsWith('growing-unit-chat-v1:')).length,4);
+ assert.equal(JSON.parse(rows.find(row=>row.key===draftKey).value).images[0].data,image.data);
+ const other=await (await call('/api/student/state','GET',undefined,b.token)).json() as any[];assert.equal(other.some(row=>row.key.startsWith('growing-unit-chat-v1:')),false);
+ for(const patch of [{images:[{...image,data:'https://tracker.test/a'}]},{images:Array(5).fill(image)},{question:'a'.repeat(8001)},{status:'fake'}]){
+  const uid=crypto.randomUUID(),key='growing-unit-chat-v1:math-8a-04:'+at+'-'+uid;
+  assert.equal((await call('/api/student/state/'+key,'PUT',{revision:0,value:JSON.stringify({...turn,...patch,id:uid})},a.token)).status,400);
+ }
+});
+
 test('English source practice persists through state API and stays student scoped',async()=>{
  const a=await register(),b=await register(),key='growing-english-source-lessons-v1';
  const value=JSON.stringify({version:1,topics:{},sourcePractice:{'english-8a-07':{revision:'jnh-20261202-v1',review:{version:1,questions:{}},scopes:{all:{answers:{'conjunction-1':'but'}}}}}});
@@ -226,7 +248,7 @@ before(async () => {
   await db.batch(subjectMigration.split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql})));
   const classificationMigration=await readFile(new URL('../migrations/0016_paper_classification.sql',import.meta.url),'utf8');
   await db.batch(classificationMigration.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql})));
-  for(const migration of ['0017_paper_import_jobs.sql','0018_photo_question_type.sql','0019_photo_practice.sql','0020_managed_ai.sql','0021_english_score_version.sql','0022_photo_processing_agent.sql']){
+  for(const migration of ['0017_paper_import_jobs.sql','0018_photo_question_type.sql','0019_photo_practice.sql','0020_managed_ai.sql','0021_english_score_version.sql','0022_photo_processing_agent.sql','0023_pomodoro_records.sql','0033_learning_events.sql']){
     const sql=await readFile(new URL('../migrations/'+migration,import.meta.url),'utf8');
     await db.batch(sql.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql})));
   }

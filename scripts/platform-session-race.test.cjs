@@ -34,7 +34,7 @@ function lifecycleFixture({native=false,logoutFails=false}={}){
  const dom=new JSDOM('<main id="app"><section id="report"></section></main>',{runScripts:'outside-only',url:'https://test.invalid'}),w=dom.window;
  let reportSignal,nativeSawAbort=false;
  Object.assign(w,{base:'https://test.invalid',isNative:native,user:{id:'parent',role:'Parent'},token:'parent-token',generation:1,authAttempt:0,
-  timer:null,saveTimer:null,sessionKey:'session',raw:{removeItem(){}},papersCanLeave:()=>true,sync:async()=>true,clearAiConfig(){},hint(){},disposeMain(){},removeStudentNav(){},hideRankings(){},courseTrail:[],questionBankPage:null,authMode:'login',ui:()=>null,
+  timer:null,saveTimer:null,sessionKey:'session',raw:{removeItem(){}},papersCanLeave:()=>true,learningEvents:()=>null,sync:async()=>true,clearAiConfig(){},hint(){},disposeMain(){},removeStudentNav(){},hideRankings(){},courseTrail:[],questionBankPage:null,authMode:'login',ui:()=>null,
   native:native?{logout(){nativeSawAbort=reportSignal.aborted;}}:null,
   $:selector=>{let el=w.document.querySelector(selector);if(!el){el=w.document.createElement('div');el.id=selector.slice(1);w.document.body.append(el);}el.close=()=>{};return el;},
   fetch:(url,opts)=>url.includes('/pomodoros?')?new Promise((resolve,reject)=>{reportSignal=opts.signal;opts.signal.addEventListener('abort',()=>reject(new w.DOMException('Aborted','AbortError')),{once:true});}):Promise.resolve({ok:!logoutFails&&!url.endsWith('/expired'),status:logoutFails?503:url.endsWith('/expired')?401:204,text:async()=>'{"error":"expired"}'})

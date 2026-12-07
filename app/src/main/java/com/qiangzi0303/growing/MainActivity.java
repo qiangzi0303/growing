@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.media.AudioManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
 import android.text.InputType;
@@ -85,8 +86,24 @@ public final class MainActivity extends Activity {
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         accounts=new AccountStore(this);
         currentId=accounts.currentId();
-        LinearLayout loading=column();loading.setGravity(Gravity.CENTER);loading.addView(text("正在准备课堂…",16,getColor(R.color.app_ink)));attachRoot(loading);
-        resources.prepare(()->{if(currentId==null)showLogin();else showLearning();});
+        LinearLayout loading=column();
+        ImageView artwork=new ImageView(this){
+            @Override protected void onSizeChanged(int width,int height,int oldWidth,int oldHeight){
+                super.onSizeChanged(width,height,oldWidth,oldHeight);
+                setScaleType(width>height?ScaleType.FIT_CENTER:ScaleType.CENTER_CROP);
+            }
+        };
+        artwork.setImageResource(R.drawable.launch_artwork);
+        artwork.setContentDescription("逆流，正在准备课堂");
+        artwork.setBackground(new android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+            new int[]{Color.rgb(0,126,230),Color.rgb(48,220,188)}));
+        loading.addView(artwork,new LinearLayout.LayoutParams(-1,-1));attachRoot(loading);
+        long shownAt=SystemClock.uptimeMillis();
+        resources.prepare(()->loading.postDelayed(()->{
+            if(isFinishing()||isDestroyed())return;
+            if(currentId==null)showLogin();else showLearning();
+        },Math.max(0,800-(SystemClock.uptimeMillis()-shownAt))));
     }
     private int dp(float value){return Math.round(value*getResources().getDisplayMetrics().density);}
     private LinearLayout column(){LinearLayout result=new LinearLayout(this);result.setOrientation(LinearLayout.VERTICAL);return result;}
@@ -220,7 +237,7 @@ public final class MainActivity extends Activity {
         web.addJavascriptInterface(speech,"GrowingSpeech");
         try{
             java.io.ByteArrayOutputStream bytes=new java.io.ByteArrayOutputStream();
-            for(String asset:new String[]{"speech-bootstrap.js","bootstrap.js","web/cloud/sync-core.js","web/cloud/pomodoro-sync.js","web/cloud/trial-question-manifest.js","web/cloud/trial-question-reset.js","web/cloud/trial-question-client.js","web/cloud/cloud-agent.js"}){
+            for(String asset:new String[]{"speech-bootstrap.js","bootstrap.js","web/cloud/sync-core.js","web/cloud/pomodoro-sync.js","web/cloud/learning-events.js","web/cloud/trial-question-manifest.js","web/cloud/trial-question-reset.js","web/cloud/trial-question-client.js","web/cloud/cloud-agent.js"}){
                 try(InputStream stream=getAssets().open(asset)){
                     byte[] buffer=new byte[8192];int count;while((count=stream.read(buffer))!=-1)bytes.write(buffer,0,count);
                     bytes.write('\n');

@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { NDataTable, NEmpty } from 'naive-ui';
+import { NCard, NDataTable, NEmpty } from 'naive-ui';
 import type { DataTableColumns } from 'naive-ui';
 import type { StudyReport } from '@/features/students/api';
 import { formatBeijing, formatDuration } from '../api';
+
 defineProps<{ report: StudyReport }>();
+function rowKey(row: StudyReport['subjects'][number]) {
+  return row.subject;
+}
 const columns: DataTableColumns<StudyReport['subjects'][number]> = [
   { title: '学科', key: 'subject', width: 120 },
   { title: '今日学习', key: 'todayMinutes', render: row => formatDuration(row.todayMinutes) },
@@ -14,18 +18,34 @@ const columns: DataTableColumns<StudyReport['subjects'][number]> = [
 </script>
 
 <template>
-  <section class="study-summary" aria-label="学习时长汇总">
+  <NCard
+    title="历史学习汇总"
+    :bordered="false"
+    size="small"
+    class="card-wrapper study-summary"
+    aria-label="学习时长汇总"
+  >
     <div v-if="report.subjects.length" class="table-scroll" role="region" aria-label="学科学习汇总表" tabindex="0">
-      <NDataTable size="small" :bordered="false" :columns="columns" :data="report.subjects" :row-key="row => row.subject" :scroll-x="640" />
+      <NDataTable
+        size="small"
+        :bordered="false"
+        :columns="columns"
+        :data="report.subjects"
+        :row-key="rowKey"
+        :scroll-x="640"
+      />
     </div>
     <NEmpty v-if="!report.subjects.length" description="暂无学习记录" />
-    <p>{{ report.timeNote }}</p><p v-if="report.note">{{ report.note }}</p>
     <p>最近同步（北京时间）：{{ formatBeijing(report.lastSyncedAt) }}</p>
-    <p v-for="warning in report.warnings" :key="warning">{{ warning }}</p>
-  </section>
+  </NCard>
 </template>
 
 <style scoped>
-.study-summary { min-width: 0; }
-p { color: #617268; }
+.study-summary {
+  min-width: 0;
+}
+p {
+  color: var(--workspace-muted);
+  margin-top: 8px;
+}
 </style>

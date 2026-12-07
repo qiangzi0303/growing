@@ -57,6 +57,13 @@ class LocalPreviewTests(unittest.TestCase):
         for path in ['/.nmai/duck-realtime.json', '/growing/cloudflare/.dev.vars', '/%2e%2e/%2e%2e/.dev.vars', '/app-design/tests/course-ai.test.cjs']:
             self.assertEqual(self.get(path)[0], 404)
 
+    def test_classroom_scripts_refresh_even_with_old_conditional_cache_headers(self):
+        for path in ['/app-design/physics-course.html?practice=1','/app-design/student-pages.js','/app-design/vendor/learning-ui/learning-ui.js']:
+            status,headers,body=self.get(path,{'If-Modified-Since':'Wed, 31 Dec 2099 23:59:59 GMT'})
+            self.assertEqual(status,200)
+            self.assertEqual(headers['Cache-Control'],'no-store')
+            self.assertTrue(body)
+
     def test_failure_is_safe_and_auth_expiry_is_actionable(self):
         def failure():
             raise RuntimeError('fixture-secret')

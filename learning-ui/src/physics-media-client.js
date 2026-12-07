@@ -1,7 +1,8 @@
 import {physicsHash} from '../../shared/physics-media.mjs';
 import catalog from './physics-media-catalog.json' with {type:'json'};
 import questionCatalog from './physics-question-media-catalog.json' with {type:'json'};
-export const physicsNodes=['phy-temperature','phy-cooling','phy-evaporation','phy-boiling','phy-liquid','phy-melting','phy-sublimation','phy-water-cycle'];
+export const physicsNodes=Object.keys(catalog);
+export const hasPhysicsLesson=(unitId,nodeId)=>catalog[nodeId]?.unitId===unitId;
 export async function lookupPhysics({unitId,nodeId,question}){
  const q=question?.mediaQuestion||question;
  const candidate=q?(questionCatalog[q.id]||Object.values(catalog).find(r=>r.unitId===unitId&&r.questionId===q.id)):catalog[nodeId];

@@ -31,6 +31,30 @@ async function fixture(props={}){
  return {w,root,state,emit,controller,helped,errors,close(){app.unmount();w.close();},help:()=>root.querySelectorAll('.question-help-trigger'),submit:()=>[...root.querySelectorAll('button')].find(b=>b.textContent==='提交已作答题目')};
 }
 
+test('English source help uses review sections with readable safe text and preserves submission behavior',async()=>{
+ const f=await fixture();
+ try{
+  f.state.subject='english';f.state.view='bank';
+  Object.assign(f.state.questions[0],{prompt:'Choose the season.',source:{title:'英语单元卷',url:'https://example.test/paper',questionNumber:2},sourceAliases:[{title:'英语复习卷',questionNumber:2}],explanation:'先定位季节。再核对语境；保留 Dr. Smith 和 3.5。\n<img src=x onerror=alert(1)>'});
+  f.emit();await tick();
+  const radios=f.root.querySelectorAll('[data-question-id=q0] [role=radio]');radios[1].click();await tick();
+  f.help()[0].focus();f.help()[0].click();await tick();
+  const popup=f.w.document.querySelector('[aria-label="题目详情"]');
+  assert.deepEqual([...popup.querySelectorAll('section h3')].map(e=>e.textContent),['考核知识点','答案','解析','题目来源']);
+  assert.ok(popup.classList.contains('review-details'));assert.match(popup.textContent,/英语复习卷/);
+  assert.equal(popup.querySelector('.question-help-source a').href,'https://example.test/paper');
+  assert.deepEqual([...popup.querySelectorAll('.solution-paragraph')].map(e=>e.textContent),['先定位季节。','再核对语境；','保留 Dr. Smith 和 3.5。','<img src=x onerror=alert(1)>']);
+  assert.equal(popup.querySelector('img'),null);assert.equal(f.state.questions[0].choice,1);assert.ok(f.submit());
+  popup.querySelector('[aria-label="关闭题目详情"]').click();await tick();assert.equal(f.w.document.activeElement,f.help()[0]);
+  for(const count of [1,2,3]){
+   Object.assign(f.state.questions[0],{incorrect:true,wrongCount:count});f.emit();await tick();f.help()[0].click();await tick();
+   assert.equal(!!f.w.document.querySelector('.question-help-answer'),count===3,'English retains its existing three-error review gate');
+   f.w.document.querySelector('[aria-label="关闭题目详情"]').click();await tick();
+  }
+  assert.deepEqual(f.errors,[]);
+ }finally{f.close();}
+});
+
 test('math bank reveals a third correct answer after two mistakes and keeps it unlocked when the draft changes',async()=>{
  const f=await fixture({reviewDetails:true});
  try{

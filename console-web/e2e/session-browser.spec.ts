@@ -1,10 +1,12 @@
-import { expect, test } from '@playwright/test';
-import { password, users } from './fixtures/local-users';
-import { authenticate, capture, trackProblems, selectControl, choose } from './fixtures/browser-helpers';
 import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve as resolvePath } from 'node:path';
+import { expect, test } from '@playwright/test';
+import { authenticate, capture, trackProblems, selectControl, choose } from './fixtures/browser-helpers';
+import { password, users } from './fixtures/local-users';
 
-test('real browser rejects unbound child and parent management navigation without leaking originals', async ({ page }) => {
+test('real browser rejects unbound child and parent management navigation without leaking originals', async ({
+  page
+}) => {
   const verify = trackProblems(page);
   await authenticate(page, 'parentB');
   await page.goto(`/console/students/${users.childA.id}`);
@@ -33,48 +35,73 @@ test('real browser parent child switch ignores a delayed true response from the 
   await authenticate(page, 'parentA');
   await page.goto('/console/home');
   const picker = selectControl(page, '选择孩子');
-  await expect(page.getByRole('heading', { name: users.childA.displayName + '的学习概况' })).toBeVisible();
+  await choose(page, '选择孩子', users.childA.displayName);
+  await expect(page.getByText(`${users.childA.displayName}的学习概况`, { exact: true })).toBeVisible();
   await choose(page, '选择孩子', users.childB.displayName);
-  await expect(page.getByRole('heading', { name: users.childB.displayName + '的学习概况' })).toBeVisible();
+  await expect(page.getByText(`${users.childB.displayName}的学习概况`, { exact: true })).toBeVisible();
   let ready!: () => void;
   let release!: () => void;
   let complete!: () => void;
   let transportError: string | undefined;
-  const waiting = new Promise<void>(resolve => { ready = resolve; });
-  const released = new Promise<void>(resolve => { release = resolve; });
-  const completed = new Promise<void>(resolve => { complete = resolve; });
-  await page.route(`**/api/parent/children/${users.childA.id}/report`, async route => {
-    const response = await route.fetch(); ready(); await released;
-    try { await route.fulfill({ response }); }
-    catch { if (!route.request().failure()) transportError = 'Delayed transport failed without a recorded browser cancellation'; }
-    finally { complete(); }
+  const waiting = new Promise<void>(resolve => {
+    ready = resolve;
+  });
+  const released = new Promise<void>(resolve => {
+    release = resolve;
+  });
+  const completed = new Promise<void>(resolve => {
+    complete = resolve;
+  });
+  await page.route(`**/api/parent/children/${users.childA.id}/daily-learning?**`, async route => {
+    const response = await route.fetch();
+    ready();
+    await released;
+    try {
+      await route.fulfill({ response });
+    } catch {
+      if (!route.request().failure())
+        transportError = 'Delayed transport failed without a recorded browser cancellation';
+    } finally {
+      complete();
+    }
   });
   try {
     await choose(page, '选择孩子', users.childA.displayName);
     await waiting;
     await choose(page, '选择孩子', users.childB.displayName);
-    await expect(page.getByRole('heading', { name: users.childB.displayName + '的学习概况' })).toBeVisible();
+    await expect(page.getByText(`${users.childB.displayName}的学习概况`, { exact: true })).toBeVisible();
     release();
     await completed;
     expect(transportError).toBeUndefined();
     await expect(picker).toContainText(users.childB.displayName);
-    await expect(page.getByRole('heading', { name: users.childA.displayName + '的学习概况' })).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: users.childB.displayName + '的学习概况' })).toBeVisible();
-  } finally { release(); }
+    await expect(page.getByText(`${users.childA.displayName}的学习概况`, { exact: true })).toHaveCount(0);
+    await expect(page.getByText(`${users.childB.displayName}的学习概况`, { exact: true })).toBeVisible();
+  } finally {
+    release();
+  }
 });
 
 test('real Worker logout response delay cannot clear a newly logged-in browser Cookie', async ({ page }) => {
   await authenticate(page, 'parentA');
   await page.goto('/console/home');
-  let ready!: () => void; let release!: () => void;
-  const waiting = new Promise<void>(resolve => { ready = resolve; });
-  const released = new Promise<void>(resolve => { release = resolve; });
+  let ready!: () => void;
+  let release!: () => void;
+  const waiting = new Promise<void>(resolve => {
+    ready = resolve;
+  });
+  const released = new Promise<void>(resolve => {
+    release = resolve;
+  });
   let loginRequests = 0;
-  page.on('request', request => { if (new URL(request.url()).pathname === '/api/auth/login') loginRequests++; });
+  page.on('request', request => {
+    if (new URL(request.url()).pathname === '/api/auth/login') loginRequests++;
+  });
   // Only transport timing changes: both auth operations still reach the real Worker
   // and D1. We forward its exact status/body/headers, including Set-Cookie.
   await page.route('**/api/auth/logout', async route => {
-    const response = await route.fetch(); ready(); await released;
+    const response = await route.fetch();
+    ready();
+    await released;
     await route.fulfill({ response });
   });
   try {
@@ -101,11 +128,24 @@ test('real Worker logout response delay cannot clear a newly logged-in browser C
     const profile = await response.json();
     const native = await page.evaluate(async () => {
       const result = await fetch('/api/auth/me', { credentials: 'same-origin' });
-      const body = await result.json(); return { status: result.status, id: body.id, role: body.role };
+      const body = await result.json();
+      return { status: result.status, id: body.id, role: body.role };
     });
     const cookies = await page.context().cookies();
-    writeFileSync(resolve(process.cwd(), '../../.nmai/tmp/console-cookie-diagnostic.json'), JSON.stringify({ api: { status: response.status(), id: profile.id, role: profile.role }, native, cookies: cookies.map(({ name, expires, httpOnly, sameSite }) => ({ name, expires, httpOnly, sameSite })) }, null, 2));
-    expect(native.status).toBe(200); expect(native.id).toBe(users.parentB.id);
+    writeFileSync(
+      resolvePath(process.cwd(), '../../.nmai/tmp/console-cookie-diagnostic.json'),
+      JSON.stringify(
+        {
+          api: { status: response.status(), id: profile.id, role: profile.role },
+          native,
+          cookies: cookies.map(({ name, expires, httpOnly, sameSite }) => ({ name, expires, httpOnly, sameSite }))
+        },
+        null,
+        2
+      )
+    );
+    expect(native.status).toBe(200);
+    expect(native.id).toBe(users.parentB.id);
     // route.fetch uses Playwright's API cookie jar, whose view after interception
     // differs from Chrome's in this timing experiment. Keep its diagnostic above;
     // the browser's own fetch and a real document reload are the authority here.
@@ -113,8 +153,12 @@ test('real Worker logout response delay cannot clear a newly logged-in browser C
     await expect(page.getByRole('button', { name: users.parentB.displayName, exact: true })).toBeVisible();
     const restored = await page.evaluate(async () => {
       const result = await fetch('/api/auth/me', { credentials: 'same-origin' });
-      const body = await result.json(); return { status: result.status, id: body.id };
+      const body = await result.json();
+      return { status: result.status, id: body.id };
     });
-    expect(restored.status).toBe(200); expect(restored.id).toBe(users.parentB.id);
-  } finally { release(); }
+    expect(restored.status).toBe(200);
+    expect(restored.id).toBe(users.parentB.id);
+  } finally {
+    release();
+  }
 });

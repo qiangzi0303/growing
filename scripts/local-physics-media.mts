@@ -10,8 +10,9 @@ import {connect,Store} from '../cloudflare/src/database.ts';
 import {hash} from '../cloudflare/src/auth.ts';
 import {createHandler} from '../cloudflare/src/index.ts';
 import {PhysicsMedia} from '../cloudflare/src/physics-media.ts';
+import {trialManifest} from '../cloudflare/src/trial-question-boundary.ts';
 const classroom=process.argv.includes('--classroom'),questionPreview=classroom||process.argv.includes('--questions');
-const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),root=dirname(repo),unit=resolve(root,'物理/知识点视频/physics-8a-04'),assets=resolve(repo,'app/src/main/assets/web'),work=resolve(root,classroom?'.nmai/local-course-media':questionPreview?'.nmai/tmp/physics-question-media/classroom':'.nmai/tmp/physics-media-preview');
+const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),root=dirname(repo),lessons=resolve(root,'物理/知识点视频'),assets=resolve(repo,'app/src/main/assets/web'),work=resolve(root,classroom?'.nmai/local-course-media':questionPreview?'.nmai/tmp/physics-question-media/classroom':'.nmai/tmp/physics-media-preview');
 await mkdir(work,{recursive:true});
 const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2026-10-22',d1Databases:['DB'],r2Buckets:['MEDIA'],d1Persist:resolve(work,'d1'),r2Persist:resolve(work,'r2')}));
 const db=connect(await mf.getD1Database('DB')),bucket=await mf.getR2Bucket('MEDIA');
@@ -22,6 +23,14 @@ for(const name of (await readdir(resolve(repo,'cloudflare/migrations'))).filter(
  for(const sql of (await readFile(resolve(repo,'cloudflare/migrations',name),'utf8')).replace(/^\s*--.*$/gm,'').split(';').map(s=>s.trim()).filter(Boolean))await db.query(sql);
  await db.query('INSERT INTO LocalPreviewMigrations(Name) VALUES(?1)',[name]);
 }
+// This isolated preview uses the current classroom bank, including records from
+// other physics chapters. Install its validation manifest without running the
+// production reset/migration, which would rewrite existing student records.
+if(questionPreview){
+ if(!trialManifest.ready)throw Error('本地课堂试点题库清单尚未就绪。');
+ const manifest=JSON.stringify(trialManifest);
+ await db.query('INSERT INTO GrowingTrialQuestionBanks(Version,Manifest,Fingerprint,ActivatedAt,ActorId) VALUES(?1,?2,?3,?4,?5) ON CONFLICT(Version) DO NOTHING',[trialManifest.version,manifest,createHash('sha256').update(manifest).digest('hex'),new Date().toISOString(),'local-media-preview']);
+}
 const store=new Store(db),students=['30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002'],tokens=[randomBytes(32).toString('hex'),randomBytes(32).toString('hex')];
 for(let i=0;i<2;i++){
  if(!(await db.query('SELECT Id FROM GrowingUsers WHERE Id=?1',[students[i]])).length)await store.register({id:students[i],username:'local_physics_'+i,displayName:'本地验收'+(i+1),role:'Student',roleConfirmed:1,passwordHash:'isolated-local-preview'});
@@ -29,13 +38,30 @@ for(let i=0;i<2;i++){
 }
 const admin={id:students[0],username:'local-author',displayName:'本地导入',role:'Admin' as const,roleConfirmed:1,passwordHash:''};
 const media=new PhysicsMedia(db,admin,bucket as any);
-for(const node of (await readdir(unit)).filter(n=>n.startsWith('phy-'))){
+const lessonReceipts=[];
+for(const unitId of (await readdir(lessons)).filter(n=>/^physics-8[ab]-\d{2}$/.test(n))){
+ const unit=resolve(lessons,unitId);
+ for(const node of (await readdir(unit)).filter(n=>n.startsWith('phy-'))){
+ // Thermal lessons predate per-node verification files and were already accepted.
+ if(unitId!=='physics-8a-04'){
+  let verification;try{verification=JSON.parse(await readFile(resolve(unit,node,'v1/verification.json'),'utf8'));}catch(e:any){if(e.code==='ENOENT')continue;throw e;}
+  if(verification.status!=='verified-local')continue;
+ }
  const folder=resolve(unit,node,'v1/packaged'),manifest=JSON.parse(await readFile(resolve(folder,'manifest.json'),'utf8')),row=await media.register(manifest);
  if(!row.ready){for(const mode of ['concept','solution'] as const)await media.upload(row.id,mode,new Request('http://localhost/upload',{method:'PUT',body:await readFile(resolve(folder,mode+'.html'))}));await media.publish(row.id);}
+ lessonReceipts.push({unitId,nodeId:node,questionId:manifest.question.id,id:row.id,ready:true});
  console.log(node+': local media ready');
+ }
 }
+const {writeFile}=await import('node:fs/promises');await writeFile(resolve(work,'lesson-receipts.json'),JSON.stringify(lessonReceipts,null,2));
 if(questionPreview){
  const imports=JSON.parse(await readFile(resolve(root,'物理/题目讲解/physics-8a-04/imports.json'),'utf8')),receipts=[];
+ // Import additional question artifacts only after their individual local checks.
+ let additional=[];try{additional=JSON.parse(await readFile(resolve(root,'物理/题目讲解/remaining-units/imports.json'),'utf8'));}catch(e:any){if(e.code!=='ENOENT')throw e;}
+ for(const item of additional){
+  const verification=JSON.parse(await readFile(resolve(root,item.verificationManifest),'utf8'));
+  if(verification.status==='verified-local'&&verification.questionId===item.questionId&&verification.artifact===item.artifact)imports.push(item);
+ }
  for(const item of imports){const manifest=JSON.parse(await readFile(resolve(root,item.manifest),'utf8')),row=await media.register(manifest);if(!row.ready){await media.upload(row.id,'solution',new Request('http://localhost/upload',{method:'PUT',body:await readFile(resolve(root,item.artifact))}));await media.publish(row.id);}receipts.push({questionId:item.questionId,id:row.id,ready:true});}
  const {writeFile}=await import('node:fs/promises');await writeFile(resolve(work,'receipts.json'),JSON.stringify(receipts,null,2));console.log(receipts.length+' independent question videos ready in local D1/R2');
 }

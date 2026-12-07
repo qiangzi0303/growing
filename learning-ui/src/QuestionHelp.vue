@@ -39,9 +39,10 @@ async function show(){
 const open=ref(false),trigger=ref(null),popupFocus=usePopupFocus();
 function close(){open.value=false;nextTick(()=>trigger.value?.$el?.focus());}
 const source=computed(()=>props.question.source||props.question.origin||props.question.sourcePhoto&&{title:props.question.sourcePhoto.paperTitle,questionNumber:props.question.sourcePhoto.number}||null);
-const sourceKey=s=>[s?.documentId||s?.file||'',s?.questionNumber??s?.paragraph??''].join(':');
+const sourceKey=s=>[s?.documentId||s?.file||s?.url||s?.title||(typeof s==='string'?s:''),s?.questionNumber??s?.paragraph??''].join(':');
 const otherSources=computed(()=>[...(props.question.sources||[]),...(props.question.sourceAliases||[])].filter((s,i,list)=>sourceKey(s)!==sourceKey(source.value)&&list.findIndex(x=>sourceKey(x)===sourceKey(s))===i));
-const sourceLabel=computed(()=>typeof source.value==='string'?source.value:[source.value?.title,source.value?.year,source.value?.page!=null?'第 '+source.value.page+' 页':'',source.value?.questionNumber!=null?'第 '+source.value.questionNumber+' 题':''].filter(Boolean).join(' · ')||'未提供题目来源');
+const sourceLabelFor=s=>typeof s==='string'?s:[s?.title,s?.year,s?.page!=null?'第 '+s.page+' 页':'',s?.questionNumber!=null?(/\d/.test(String(s.questionNumber))?'第 '+s.questionNumber+' 题':s.questionNumber):''].filter(Boolean).join(' · ')||'未提供题目来源';
+const sourceLabel=computed(()=>sourceLabelFor(source.value));
 const sourceUrl=computed(()=>{try{const url=new URL(source.value?.url);return ['https:','http:'].includes(url.protocol)?url.href:null;}catch{return null;}});
 const points=computed(()=>{const list=props.question.knowledgePoints?.map(point=>typeof point==='string'?(window.GrowingHandwriting?.knowledgeNodes?.[point]||point):point.title).filter(Boolean);return list?.length?list:[props.knowledge||'未提供考核知识点'];});
 const answer=computed(()=>{
@@ -52,6 +53,7 @@ const answer=computed(()=>{
  return String(q.answer??'').trim()?q.answer:'未提供答案';
 });
 const explanation=computed(()=>props.question.explanation||props.question.explain||'未提供解析');
+const explanationParagraphs=computed(()=>String(explanation.value).split(/(?<=[。；])\s*|\n+/).map(text=>text.trim()).filter(Boolean));
 const mathHtml=value=>courseMathHtml(String(value??''),window.GrowingMathFormat);
 const solutionHtml=computed(()=>courseSolutionHtml(explanation.value,window.GrowingMathFormat));
 watch(()=>props.question.id||props.question.qid||props.question.prompt,()=>{open.value=false;});
@@ -63,10 +65,10 @@ watch(open,value=>{clearInterval(sessionTimer);if(value)sessionTimer=setInterval
  <Popup v-if="open" v-bind="popupFocus('question-help',close)" :show="open" @update:show="close" teleport="body" round class="question-help-dialog" :class="{'review-details':reviewLayout}" role="dialog" aria-modal="true" aria-label="题目详情">
   <header><h2>题目详情</h2><Button icon="cross" aria-label="关闭题目详情" @click="close"/></header>
   <template v-for="part in sections" :key="part">
-   <section v-if="part==='source'" class="question-help-source"><h3>题目来源</h3><a v-if="sourceUrl" :href="sourceUrl" target="_blank" rel="noopener noreferrer">{{sourceLabel}}</a><p v-else>{{sourceLabel}}</p><p v-if="source?.section">{{source.section}}</p><p v-if="source?.note">{{source.note}}</p><p v-for="s in otherSources" :key="sourceKey(s)">{{s.title}} · 第 {{s.questionNumber}} 题</p></section>
+   <section v-if="part==='source'" class="question-help-source"><h3>题目来源</h3><a v-if="sourceUrl" :href="sourceUrl" target="_blank" rel="noopener noreferrer">{{sourceLabel}}</a><p v-else>{{sourceLabel}}</p><p v-if="source?.section">{{source.section}}</p><p v-if="source?.note">{{source.note}}</p><p v-for="s in otherSources" :key="sourceKey(s)">{{sourceLabelFor(s)}}</p></section>
    <section v-else-if="part==='knowledge'" class="question-help-knowledge"><h3>考核知识点</h3><ul><li v-for="(point,index) in points" :key="index">{{point}}</li></ul><p v-if="incorrect||answerUnlockCount>0" class="question-help-wrong-count">已做错 {{wrongCount}} 次</p><p v-if="hintOnly&&badge" class="question-media-locked">本题有{{badge}}强化讲解，随答案解析一起解锁。</p></section>
    <section v-else-if="part==='answer'" class="question-help-answer"><h3>答案</h3><div v-if="math" class="question-help-copy" v-html="mathHtml(answer)"/><p v-else class="question-help-copy">{{answer}}</p></section>
-   <section v-else class="question-help-explanation"><h3>解析</h3><div v-if="math" class="question-help-copy question-help-solution" v-html="solutionHtml"/><p v-else class="question-help-copy">{{explanation}}</p><div v-if="question.explanationDiagram" class="question-help-copy source-explanation-figure" v-html="question.explanationDiagram"/><QuestionMediaPlayer v-if="media?.resources.length" :record="media" :context="mediaContext" :scope="mediaScope"/></section>
+   <section v-else class="question-help-explanation"><h3>解析</h3><div v-if="math" class="question-help-copy question-help-solution" v-html="solutionHtml"/><div v-else class="question-help-copy question-help-solution"><p v-for="(paragraph,i) in explanationParagraphs" :key="i" class="solution-paragraph">{{paragraph}}</p></div><div v-if="question.explanationDiagram" class="question-help-copy source-explanation-figure" v-html="question.explanationDiagram"/><QuestionMediaPlayer v-if="media?.resources.length" :record="media" :context="mediaContext" :scope="mediaScope"/></section>
   </template>
   <p v-if="mediaError" role="status" class="question-media-status">{{mediaError}} <Button size="small" @click="loadMedia(true)">重试</Button></p>
  </Popup>

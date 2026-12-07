@@ -1,10 +1,12 @@
-import { loginPost } from './fixtures/login-pacing';
-import { expect, test, type APIRequestContext } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import type { APIRequestContext } from '@playwright/test';
 import { password, users } from './fixtures/local-users';
+import { loginPost } from './fixtures/login-pacing';
 
 async function login(request: APIRequestContext, account: keyof typeof users) {
   const response = await loginPost(request, {
-    headers: { 'X-Growing-Client': '1' }, data: { username: users[account].username, password }
+    headers: { 'X-Growing-Client': '1' },
+    data: { username: users[account].username, password }
   });
   expect(response.status()).toBe(200);
 }
@@ -13,7 +15,9 @@ test('real D1: parent bindings, management denial and logout invalidation', asyn
   await login(request, 'parentA');
   const children = await request.get('/api/parent/children');
   expect(children.status()).toBe(200);
-  expect((await children.json()).map((child: {id: string}) => child.id).sort()).toEqual([users.childA.id, users.childB.id].sort());
+  expect((await children.json()).map((child: { id: string }) => child.id).sort()).toEqual(
+    [users.childA.id, users.childB.id].sort()
+  );
   expect((await request.get('/api/admin/members')).status()).toBe(403);
   expect((await request.get(`/api/parent/children/${users.childA.id}/handwriting`)).status()).toBe(200);
   await request.post('/api/auth/logout', { headers: { 'X-Growing-Client': '1' } });
@@ -47,9 +51,9 @@ test('parent browser login restores session on direct child detail refresh', asy
   await page.getByRole('button', { name: '登录', exact: true }).click();
   await expect(page).toHaveURL(/\/console\/home$/);
   await page.goto(`/console/students/${users.childB.id}`);
-  await expect(page.getByRole('heading', { name: users.childB.displayName + '的学习概况', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: users.childB.displayName, exact: true })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('heading', { name: users.childB.displayName + '的学习概况', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: users.childB.displayName, exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

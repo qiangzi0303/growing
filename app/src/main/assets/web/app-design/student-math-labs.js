@@ -10,6 +10,8 @@
   const emit=()=>{if(alive)for(const fn of listeners)fn({...state});};
   function stop(){running=false;cancelAnimationFrame(frame);previous=0;}
   function update(){
+   const unitId=chapter?.id||D.nodes.find(n=>n.id===current?.nodes?.[0])?.chapter;
+   window.GrowingLearning?.context(current&&unitId?{subject:'math',unitId,contentId:'lab:'+current.id,title:current.title||current.name,source:'math-lab'}:null);
    Object.assign(state,{current,chapter,values:{...values},progress,running,speed,animateKey,feedback,quizHidden,answer});
    if(geometry){
     state.filtered=G.models.filter(m=>(!filters.group||m.group===filters.group)&&(!filters.level||(filters.level==='advanced')===m.advanced)&&(!filters.search||[m.id,m.title,m.given,m.result,...m.nodes.map(id=>D.nodes.find(n=>n.id===id)?.title||id)].join(' ').toLowerCase().includes(filters.search.trim().toLowerCase())));
@@ -42,7 +44,7 @@
    step(direction=1){guard();stop();if(geometry)progress=Math.max(0,Math.min(3,direction<0?Math.ceil(progress)-1:Math.floor(progress)+1));else{const c=current.controls.find(c=>c.key===animateKey);adjust(c.key,values[c.key]>=c.max?c.min:values[c.key]+c.step);}update();},
    reset(){guard();stop();if(geometry)progress=0;else values=M.defaults(current);update();},
    random(){guard();stop();if(geometry){if(state.filtered.length)select(state.filtered[Math.floor(Math.random()*state.filtered.length)].id);}else{for(const c of current.controls)adjust(c.key,c.min+Math.random()*(c.max-c.min));update();}},
-   answer(index){guard();answer=Number(index);feedback=(answer===current.answer?'预测正确。':'再观察一下。')+current.explain;update();},
+   answer(index){guard();const selected=Number(index);if(!geometry&&answer!==selected)window.GrowingLearning?.question({subject:'math',unitId:chapter.id,q:{id:'lab:'+current.id,prompt:current.question||current.name,options:current.options,answer:current.answer},source:'math-lab',answer:current.options?.[selected]??String(selected),correct:selected===current.answer,assisted:answer!==null,feedback:current.explain});answer=selected;feedback=(answer===current.answer?'预测正确。':'再观察一下。')+current.explain;update();},
    quiz(show){guard();quizHidden=!show;update();},
    filter(key,value){guard();if(!(key in filters))return;filters[key]=String(value);update();if(!state.filtered.some(m=>m.id===current?.id)){if(state.filtered.length)select(state.filtered[0].id);else{stop();current=null;update();}}},
    neighbour(delta){guard();const index=G.models.findIndex(m=>m.id===current?.id)+delta;if(!G.models[index])return;Object.assign(filters,{search:'',group:'',level:''});select(G.models[index].id);},

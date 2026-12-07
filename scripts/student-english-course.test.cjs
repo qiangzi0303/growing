@@ -1,5 +1,68 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const web=path.join(__dirname,'../app/src/main/assets/web/app-design');
+const learningClient=require('./learning-test-client.cjs');
+
+for(const review of [true,false])for(const passed of [true,false])test(`oral save retry captures original evidence once (review=${review}, passed=${passed})`,async()=>{
+ const s=setup({},async()=>'', 'unit=english-8a-01',review),client=learningClient(),captured=[],question=client.learning.question;
+ s.w.GrowingLearning={...client.learning,question(event,evidence){captured.push({event,evidence});return question(event,evidence);}};
+ try{
+  const c=s.controller,w=c.model.words.find(w=>w.word==='patient');c.actions.word(w.id);c.actions.recall();for(let i=0;i<7;i++)submit(c,w.word);
+  const answer=passed?'形容词，耐心的':'名词，耐心的';c.actions.oralDraft(answer);
+  const write=s.storage.setItem;s.storage.setItem=()=>{throw Error('quota');};await c.actions.gradeOral();
+  const oral=JSON.parse(JSON.stringify(c.model.run.oral));assert.equal(client.events().filter(e=>e.source==='word-oral').length,0);
+  c.actions.retryOralSave();assert.equal(client.events().filter(e=>e.source==='word-oral').length,0);
+  s.storage.setItem=write;if(review&&passed)c.actions.retryReviewSave();else c.actions.retryOralSave();
+  assert.equal(client.events().filter(e=>e.source==='word-oral').length,1);
+  c.actions.retryOralSave();c.actions.retryOralSave();c.actions.retryReviewSave();
+  const events=client.events().filter(e=>e.source==='word-oral');assert.equal(events.length,1);assert.equal(events[0].answer,answer);assert.equal(events[0].feedback,oral.feedback);assert.equal(events[0].verdict,passed?'correct':'incorrect');assert.equal(c.model.completed,passed);assert.deepEqual(JSON.parse(JSON.stringify(c.model.run.oral)),oral);
+  const capture=captured.find(e=>e.event.source==='word-oral');assert.ok(capture.evidence);question(capture.event,capture.evidence);assert.equal(client.events().filter(e=>e.source==='word-oral').length,1,'stable evidence is deduplicated by the real queue');
+  const restored=setup(s.records,async()=>'', 'unit=english-8a-01',review);restored.w.GrowingLearning=client.learning;
+  try{restored.controller.actions.word(w.id);restored.controller.actions.recall();restored.controller.actions.retryOralSave();assert.equal(client.events().filter(e=>e.source==='word-oral').length,1);}finally{restored.close();}
+ }finally{s.close();}
+});
+
+test('unconfirmed oral meaning is review unless POS is wrong, without changing mastery gates',async()=>{
+ const s=setup({},async()=>'', 'unit=english-8a-01',true),client=learningClient();s.w.GrowingLearning=client.learning;
+ try{const c=s.controller,w=c.model.words.find(w=>w.word==='patient');c.actions.word(w.id);c.actions.recall();for(let i=0;i<7;i++)submit(c,w.word);
+  for(const [answer,verdict] of [['形容词，愿意等别人把话讲完','review'],['名词，愿意等别人把话讲完','incorrect'],['形容词，耐心的','correct']]){
+   c.actions.oralDraft(answer);await c.actions.gradeOral();const e=client.events().filter(e=>e.source==='word-oral').at(-1);assert.equal(e.verdict,verdict);assert.equal(e.answer,answer);assert.equal(c.model.completed,verdict==='correct');
+  }
+  assert.equal(client.events().filter(e=>e.source==='word-oral').length,3);
+ }finally{s.close();}
+});
+
+test('English point bridge captures newly checked answers only, including assisted retry',()=>{
+ const s=setup({},async()=>'', 'unit=english-8a-05'),client=learningClient();s.w.GrowingLearning=client.learning;
+ try{vm.runInContext(fs.readFileSync(path.join(web,'grammar-scenes/unit5-practice.js'),'utf8'),s.w);const c=s.controller,P=s.w.GrowingUnit5Practice,lessonId=Object.keys(P.groups)[0],p=P.groups[lessonId][0],q=p.questions[0];c.actions.lesson(lessonId);const record=P.empty();record.answers[q.id]={choice:q.answer,checked:false};let saved=c.actions.pointSave(lessonId,p.id,record,null);assert.equal(client.events().length,0);record.answers[q.id].checked=true;saved=c.actions.pointSave(lessonId,p.id,record,saved);assert.equal(client.events().length,1);saved=c.actions.pointSave(lessonId,p.id,record,saved);assert.equal(client.events().length,1);record.answers[q.id].checked=false;saved=c.actions.pointSave(lessonId,p.id,record,saved);record.answers[q.id].checked=true;record.answers[q.id].assisted=true;c.actions.pointSave(lessonId,p.id,record,saved);assert.equal(client.events().length,2);assert.equal(client.events()[1].assisted,true);assert.equal(client.events()[0].verdict,'correct');}finally{s.close();}
+});
+
+test('learning events capture actual English quiz submissions, never historical load, duplicates or failed saves',()=>{
+ const s=setup({},async()=>'', 'unit=english-8a-02'),client=learningClient();s.w.GrowingLearning=client.learning;
+ try{const c=s.controller,l=c.model.lesson;c.actions.refresh();assert.equal(client.events().length,0);
+  c.actions.quiz();const answers=l.questions.map(q=>q.answer);c.actions.submitQuiz(answers);c.actions.submitQuiz(answers);
+  assert.equal(client.events().length,l.questions.length);assert.ok(client.events().every(e=>e.kind==='attempt'&&e.verdict==='correct'&&e.subject==='english'&&e.unitId==='english-8a-02'));
+  assert.equal(client.events()[0].answer,answers[0]);assert.ok(client.events()[0].questionRevision);
+  c.actions.quiz();s.storage.setItem=()=>{throw Error('quota');};c.actions.submitQuiz(answers);assert.equal(client.events().length,l.questions.length);
+ }finally{s.close();}
+});
+test('word review uploads the real submitted wrong/hinted answer and ignores empty or duplicate review',()=>{
+ const s=setup({},async()=>'', 'unit=english-8a-01',true),client=learningClient();s.w.GrowingLearning=client.learning;
+ try{const c=s.controller;c.actions.startWordReview();c.actions.submitReview();assert.equal(client.events().length,0);c.actions.reviewHint();c.actions.reviewInput('incorrect-spelling');c.actions.submitReview();c.actions.submitReview();
+  assert.equal(client.events().length,1);const [e]=client.events();assert.equal(e.answer,'incorrect-spelling');assert.equal(e.verdict,'incorrect');assert.equal(e.assisted,true);assert.equal(e.source,'word-review');
+ }finally{s.close();}
+});
+
+test('daily word review and seven-spelling recall share one stable question revision',()=>{
+ const s=setup({},async()=>'', 'unit=english-8a-01',true),client=learningClient();s.w.GrowingLearning=client.learning;
+ try{const c=s.controller,word=c.model.word;c.actions.startWordReview();c.actions.reviewInput('incorrect-spelling');c.actions.submitReview();c.actions.navigate('words');c.actions.word(word.id);c.actions.recall();c.actions.recallInput(word.word);c.actions.submitRecall();
+  const events=client.events();assert.equal(events.length,2);assert.equal(events[0].contentId,events[1].contentId);assert.equal(events[0].questionRevision,events[1].questionRevision);assert.equal(events[0].verdict,'incorrect');assert.equal(events[1].verdict,'correct');
+ }finally{s.close();}
+});
+test('only valid saved feynman grades produce events',async()=>{
+ for(const valid of [true,false]){const s=setup({},async()=>JSON.stringify(valid?{score:9,feedback:'有依据',criticalErrors:[]}:{score:9}), 'unit=english-8a-02'),client=learningClient();s.w.GrowingLearning=client.learning;
+  try{const c=s.controller;c.actions.navigate('feynman');c.actions.feynmanDraft('这是我的解释和具体例子');await c.actions.gradeFeynman();assert.equal(client.events().length,valid?1:0);if(valid){assert.equal(client.events()[0].score,90);assert.equal(client.events()[0].source,'feynman');}}finally{s.close();}
+ }
+});
 test('lesson quiz wrong counts persist per question, ignore duplicate or failed submits and preserve best evidence',()=>{
  const records={},s=setup(records,async()=>'', 'unit=english-8a-02');
  try{

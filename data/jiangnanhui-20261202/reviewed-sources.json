@@ -18363,7 +18363,7 @@
           "originalType": "fill",
           "options": [],
           "answer": "21.10",
-          "explanation": "千分位9使百分位9进位，21.0975精确至百分位为21.10，末尾0必须保留以表示精度。",
+          "explanation": "千分位是7，应使百分位9进位；21.0975精确至百分位为21.10，末尾0必须保留以表示精度。",
           "application": true,
           "reviewStatus": "verified",
           "minutes": 4,
@@ -21241,8 +21241,8 @@
           "type": "solution",
           "originalType": "solution",
           "options": [],
-          "answer": "（1）15.6；158；-0.152。（2）±4；15。（3）长约23.0 dm，宽约15.3 dm。",
-          "explanation": "平方根与小数点移动对应核算：158²=24964，0.152²=0.023104。宽²=351÷1.5=234，宽≈15.297，长≈22.946，分别四舍五入。",
+          "answer": "（1）15.6；158；-0.152。（2）±4；15。（3）长约22.9 dm，宽约15.3 dm。",
+          "explanation": "平方根与小数点移动对应核算：158²=24964，0.152²=0.023104。宽²=351÷1.5=234，宽=√234≈15.29705854，长=1.5√234≈22.94558781。分别从未舍入值精确到0.1 dm，得宽15.3 dm、长22.9 dm。不能先把宽取15.3再乘1.5；中间舍入会把长误算为23.0 dm。",
           "application": true,
           "reviewStatus": "verified",
           "minutes": 8,
@@ -21455,7 +21455,7 @@
           "unitId": "math-8a-02",
           "topic": "cube-root",
           "level": "improved",
-          "prompt": "（25-26七年级下·云南曲靖·期末）若\\(\\sqrt[3] { 2.37 }≈1.333\\)，\\(\\sqrt[3] { 21.4 }≈2.872\\)，则\\(\\sqrt[3] { 2370 }≈\\)（     ）",
+          "prompt": "（25-26七年级下·云南曲靖·期末）若\\(\\sqrt[3] { 2.37 }≈1.333\\)，\\(\\sqrt[3] { 21.4 }≈2.776\\)，则\\(\\sqrt[3] { 2370 }≈\\)（     ）",
           "type": "choice",
           "originalType": "choice",
           "options": [
@@ -21465,7 +21465,7 @@
             "287.2"
           ],
           "answer": 0,
-          "explanation": "2370=2.37×1000，立方根扩大10倍为13.33，选A。",
+          "explanation": "2370=2.37×1000，立方根扩大10倍为13.33，选A。原资料把∛21.4约写为2.872有误，已更正为2.776；这条无关条件不参与本题计算。",
           "application": true,
           "reviewStatus": "verified",
           "minutes": 4,
@@ -28388,7 +28388,7 @@
             "6个（点的位置如图，∠ACB>∠ABC。）"
           ],
           "answer": 2,
-          "explanation": "①仅AB=AC等特殊情形OD才平分∠BOC，并非必然。②A=60°时，取BI=BF于BC，SAS判△OBI≌△OBF；角和给∠CIO=∠CEO，结合CO公共、C角平分，ASA判△CIO≌△CEO，CI=CE，故BC=BF+CE。③按图C>B，∠DOH=90°-(A/2+B)=(C-B)/2。④∠BOC=90°+A/2，旁心角M=90°-A/2；△BNC中∠N=A/2，故差为2∠N。⑤O到三边距离相等，三面积相加为r周长/2。⑥从O向AB、AC作垂线，由HL得到同顶点的切线式等长段，2BH=AB+BC-AC。共五项。",
+          "explanation": "①仅AB=AC等特殊情形OD才平分∠BOC，并非必然。②A=60°时，取BI=BF于BC，SAS判△OBI≌△OBF；角和给∠CIO=∠CEO，C角平分给∠ICO=∠ECO，再结合公共边CO，以AAS判△CIO≌△CEO，CI=CE，故BC=BF+CE。注意CO不是上述两角的夹边，不能将此处判据写为ASA。③按图C>B，∠DOH=90°-(A/2+B)=(C-B)/2。④∠BOC=90°+A/2，旁心角M=90°-A/2；△BNC中∠N=A/2，故差为2∠N。⑤O到三边距离相等，三面积相加为r周长/2。⑥从O向AB、AC作垂线，由HL得到同顶点的切线式等长段，2BH=AB+BC-AC。共五项。",
           "application": true,
           "reviewStatus": "verified",
           "minutes": 4,
@@ -28400,7 +28400,7 @@
             "url": "https://szzx100.cn/Item/154158.aspx"
           },
           "diagram": "<img src=\"jiangnanhui-source-assets/math/a6443ce83165e9b96d75ca79.png\" alt=\"原题示意图\" style=\"max-width:100%;height:auto\">",
-          "signature": "fc23a4a4645e22364e852200eefc9a5a33afac9da7fb6dceb40742b98394fd09",
+          "signature": "e0a0b55cdc3ce714e2289c705bc94d29fcd606d917cfcc925554da996715cc4a",
           "subject": "math"
         },
         {
@@ -29200,8 +29200,8 @@
           "type": "fill",
           "originalType": "fill",
           "options": [],
-          "answer": "AB=DC",
-          "explanation": "例如补AB=DC。已有∠A=∠D、公共对边BC=CB，以AAS可判△ABC≌△DCB。也可补AC=DB或一组对应角相等，答案不唯一。",
+          "answer": "∠ABC=∠DCB（答案不唯一）",
+          "explanation": "一种直接的补充条件是∠ABC=∠DCB。结合已知∠A=∠D及公共对应边BC=CB，以AAS可判△ABC≌△DCB；也可补∠ACB=∠DBC。答案不唯一。若填写AB=DC或AC=DB，需要结合图中相交位置另行论证，不能仅凭一个角和两条边便声称使用AAS，SSA不是通用全等判据。",
           "application": true,
           "reviewStatus": "verified",
           "minutes": 3,
@@ -29226,7 +29226,7 @@
             ],
             "exhaustive": false
           },
-          "signature": "a9b80b49dda8893216180b29d2e9ed145944ac94f1d2cad74422fbabf9459804",
+          "signature": "e71fb62b59a362abfeffc7e03645e846a6f647a01728c7221928e87cebb96d35",
           "subject": "math"
         },
         {

@@ -2,7 +2,7 @@
 (()=>{
   'use strict';
   if(!window.GrowingNative)return;
-  if(window.top!==window){for(const name of ['pointerdown','keydown','touchstart'])document.addEventListener(name,()=>window.top.GrowingCloudActivity?.(location.href),{passive:true});window.addEventListener('growing-storage-change',event=>window.top.dispatchEvent(new window.top.CustomEvent('growing-storage-change',{detail:event.detail})));return;}
+  if(window.top!==window){window.top.GrowingLearningAttach?.(window);for(const name of ['pointerdown','keydown','touchstart'])document.addEventListener(name,()=>window.top.GrowingCloudActivity?.(location.href),{passive:true});window.addEventListener('growing-storage-change',event=>window.top.dispatchEvent(new window.top.CustomEvent('growing-storage-change',{detail:event.detail})));return;}
   if(location.pathname.includes('/cloud/'))return;
   const call=(method,...args)=>{const result=JSON.parse(GrowingNative[method](...args));if(!result.ok)throw Error(result.error||'存储未完成');return result.value;};
   // Internal reads and restores bypass course observers and do not queue another upload.
@@ -10,7 +10,7 @@
   const cache=window.GrowingCloudStorageState,base=String(GrowingNative.cloudApiUrl?.()||'').replace(/\/$/,'');
   if(!base)return;
   let session;try{session=JSON.parse(raw.getItem('growing-cloud-session-v1')||'null');}catch{return;}
-  if(!session?.token||session.user?.role!=='Student'||raw.getItem('growing-cloud-binding-v1')!==session.user.id)return;
+  if(!session?.token||session.user?.role!=='Student'||session.user.roleSelectionRequired!==false||raw.getItem('growing-cloud-binding-v1')!==session.user.id)return;
   const id=session.user.id,metaKey='growing-cloud-meta-v1:'+id;
   let busy=false,again=false,saveTimer,lastAction=Date.now(),lastTick=Date.now(),subject='',refreshing=false;
   let trialServerVersion=null;
@@ -19,6 +19,10 @@
     installedManifest:()=>window.GrowingTrialQuestionManifest,activeVersion:()=>trialServerVersion,
     identity:()=>valid()?{id,role:'Student',generation:session.token}:null,storage:()=>raw});
   function valid(){try{const current=JSON.parse(raw.getItem('growing-cloud-session-v1')||'null');return current?.token===session.token&&current?.user?.id===id&&raw.getItem('growing-cloud-binding-v1')===id;}catch{return false;}}
+  const learning=window.GrowingLearningEvents?.create({storage:raw,accountId:id,active:valid,send:events=>api('/student/learning-events',{method:'POST',body:JSON.stringify({events}),headers:{'X-Growing-Learning-Account':id}})});
+  window.GrowingLearningAttach=view=>learning&&window.GrowingLearningEvents.attach(view,learning,valid);
+  window.GrowingLearningFlush=()=>learning?learning.flush():Promise.resolve(false);
+  window.GrowingLearningAttach(window);
   const pomodoro=GrowingPomodoroSync.create({storage:raw,accountId:id,active:valid,send:records=>api('/student/pomodoros',{method:'POST',body:JSON.stringify({records})}),onChange:status=>{if(!valid())return;window.GrowingPomodoroSyncStatus=status;window.dispatchEvent(new CustomEvent('growing:pomodoro-sync',{detail:status}));}});
   function captureAll(){return pomodoro.scan(call('keys').map(key=>[key,raw.getItem(key)]));}
   window.GrowingPomodoroCapture=(key,value)=>pomodoro.capture(key,value);
@@ -50,7 +54,7 @@
   }
   async function api(path,options={}){
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
-    try{const response=await fetch(base+'/api'+path,{...options,signal:controller.signal,keepalive:!options.body||new TextEncoder().encode(options.body).length<60000,credentials:'omit',headers:{'Content-Type':'application/json','X-Growing-Client':'1',Authorization:'Bearer '+session.token}});
+    try{const response=await fetch(base+'/api'+path,{...options,signal:controller.signal,keepalive:!options.body||new TextEncoder().encode(options.body).length<60000,credentials:'omit',headers:{...options.headers,'Content-Type':'application/json','X-Growing-Client':'1',Authorization:'Bearer '+session.token}});
     const result=await response.json();
     if(!response.ok){const error=Error(response.status===401?'云登录已失效，请重新登录':'请求未完成（'+response.status+'）');error.status=response.status;error.current=result?.current;throw error;}
     return result;}finally{clearTimeout(timeout);}
@@ -60,6 +64,7 @@
     if(refreshing)return false;if(busy){again=true;return false;}busy=true;
     try{
       if(!valid())return false;
+      void learning?.flush();
       if(trialClient&&window.GrowingTrialQuestionManifest?.ready){
         trialServerVersion=(await api('/student/trial-questions')).version;if(!valid())return false;
         const prepared=trialClient.prepare();if(prepared.changed)for(const view of cache?.views||[])view.stale=true;

@@ -4,6 +4,28 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {JSDOM}=require('../console-web/node_modules/jsdom');
 const assets=path.join(__dirname,'../app/src/main/assets/web/app-design');
+const learningClient=require('./learning-test-client.cjs');
+
+test('visible full-answer guide marks first word and retries assisted while later words stay independent',t=>{
+ const h=mount(t),client=learningClient();h.w.GrowingLearning=client.learning;
+ assert.ok(h.doc.querySelector('.guide-hint').textContent.includes(h.words[0].en));
+ h.fill('wrong');h.key('Enter');assert.equal(h.doc.querySelector('.guide-hint').textContent,'');
+ h.fill(h.words[0].en);h.key('Enter');h.key('Enter');
+ assert.equal(h.doc.querySelector('.guide-hint').textContent,'');h.fill(h.words[1].en);h.key('Enter');
+ assert.deepEqual(client.events().map(e=>e.assisted),[true,true,false]);
+});
+
+test('copying the first visible guide answer is assisted on the first submission',t=>{
+ const h=mount(t),client=learningClient();h.w.GrowingLearning=client.learning;
+ assert.ok(h.doc.querySelector('.guide-hint').textContent.includes(h.words[0].en));h.fill(h.words[0].en);h.key('Enter');
+ assert.equal(client.events()[0].assisted,true);assert.equal(client.events()[0].verdict,'correct');
+});
+
+test('sentence typing captures genuine submissions and suppresses repeated unchanged wrong answers',t=>{
+ const h=mount(t),client=learningClient();h.w.GrowingLearning=client.learning;
+ h.fill('wrong-spelling');h.key('Enter');h.key('Enter');assert.equal(client.events().length,1);assert.equal(client.events()[0].verdict,'incorrect');assert.equal(client.events()[0].unitId,'english-8a-02');
+ h.fill(h.words[0].en);h.key('Enter');assert.equal(client.events().length,2);assert.equal(client.events()[1].verdict,'correct');assert.equal(client.events()[1].expectedAnswer,h.words[0].en);assert.equal(client.events()[1].source,'english-sentence');
+});
 
 function mount(t,mobile=true,records={}){
   const dom=new JSDOM(fs.readFileSync(path.join(assets,'english-sentence-demo.html'),'utf8'),{
@@ -45,7 +67,8 @@ test('sentence questions retain wrong counts across reload and only reveal answe
   h.doc.querySelector('[data-action=reveal]').click();const dialog=h.doc.querySelector('dialog');
   assert.match(dialog.textContent,new RegExp('已做错 '+count+' 次'));
   assert.equal([...dialog.querySelectorAll('h3')].some(el=>el.textContent==='答案'),count===3);
-  if(count<3)assert.equal(dialog.querySelectorAll('section').length,2);
+  assert.deepEqual([...dialog.querySelectorAll('section h3')].map(el=>el.textContent),count<3?['考核知识点']:['考核知识点','答案','解析','题目来源']);
+  assert.ok(dialog.querySelector('.question-help-knowledge .question-help-wrong-count'));
   assert.equal(h.doc.querySelector('.revealed-answer').textContent,'');
   h.doc.querySelector('[aria-label="关闭题目详情"]').click();
   if(count===1)h=mount(t,true,{[key]:h.w.localStorage.getItem(key)});

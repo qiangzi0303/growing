@@ -4,6 +4,27 @@ import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {JSDOM} from 'jsdom';
 const require=createRequire(import.meta.url),base=new URL('../../app/src/main/assets/web/',import.meta.url),KEY='wordops_8A_unit3';
+const learningClient=require('../../scripts/learning-test-client.cjs');
+
+for(const passed of [true,false])test(`Unit3 oral result storage retry captures original event once (passed=${passed})`,async()=>{
+ const saved={wordRuns:{w1:{phase:'verify',answers:Array(7).fill('learner'),mastery:{answers:Array(7).fill('learner'),pluralAnswer:'learners',draft:'名词，学习者'},seconds:15}}};
+ const f=await fixture({saved,request:async()=>JSON.stringify({meaningPassed:passed,posPassed:true,feedback:passed?'准确':'词义不完整',errors:passed?[]:['补充词义']})}),client=learningClient();f.w.GrowingLearning=client.learning;
+ try{const c=f.c;c.actions.word('w1');const write=f.w.Storage.prototype.setItem;
+  f.w.Storage.prototype.setItem=function(key,value){if(key===KEY&&JSON.parse(value).wordRuns.w1?.mastery?.oral)throw Error('quota');return write.call(this,key,value);};
+  await c.studyActions.gradeOral();const oral=c.snapshot().verification.oral;assert.ok(c.snapshot().storageError);assert.equal(client.events().length,0);
+  c.studyActions.retryReviewSave();assert.equal(client.events().length,0);f.w.Storage.prototype.setItem=write;c.studyActions.retryOralSave();c.studyActions.retryReviewSave();c.actions.retrySave();
+  assert.equal(client.events().length,1);assert.equal(client.events()[0].source,'word-oral');assert.equal(client.events()[0].answer,oral.answer);assert.equal(client.events()[0].verdict,passed?'correct':'incorrect');assert.equal(!!c.snapshot().mastered.w1,passed);
+  const restored=await fixture({saved:JSON.parse(f.w.localStorage.getItem(KEY))});restored.w.GrowingLearning=client.learning;
+  try{restored.c.actions.word('w1');restored.c.actions.retrySave();assert.equal(client.events().length,1);}finally{restored.close();}
+ }finally{f.close();}
+});
+
+test('Unit3 actual recall and quiz produce separate answer snapshots; opening old mastery emits nothing',async()=>{
+ const f=await fixture({saved:{mastered:{w2:{protocol:'seven-recalls',answers:Array(7).fill('feed'),at:1000}}}}),client=learningClient();f.w.GrowingLearning=client.learning;
+ try{const c=f.c;c.actions.word('w1');assert.equal(client.events().length,0);c.actions.startWord();c.actions.finishMemory();c.actions.recallInput('wrong');c.actions.submitRecall();c.actions.submitRecall();assert.equal(client.events().length,1);assert.equal(client.events()[0].answer,'wrong');assert.equal(client.events()[0].verdict,'incorrect');
+  c.actions.startQuiz('word','w1');const q=c.snapshot().quiz.items[0];if(q.type==='choice')c.actions.pick(q.answer);else c.actions.quizInput(q.answer[0]);c.actions.submitQuiz();assert.equal(client.events().length,2);assert.equal(client.events()[1].source,'unit3-quiz');assert.equal(client.events()[1].verdict,'correct');
+ }finally{f.close();}
+});
 test('Unit3 consecutive recall clears errors immediately and shared study preserves old mastery',async()=>{
  const f=await fixture({saved:{mastered:{w2:{protocol:'seven-recalls',answers:Array(7).fill('feed'),at:1000}}}});
  try{const c=f.c;c.actions.word('w1');c.actions.startWord();c.actions.finishMemory();c.actions.recallInput('learner');c.actions.submitRecall();assert.equal(c.snapshot().wordRun.answers.length,1);c.actions.recallInput('wrong');c.actions.submitRecall();assert.equal(c.snapshot().wordRun.answers.length,0);assert.equal(c.snapshot().wordRun.phase,'recall');assert.equal(c.snapshot().study.wordPassed.w2,true);assert.equal(c.snapshot().study.words[0].id,'w1');}finally{f.close();}

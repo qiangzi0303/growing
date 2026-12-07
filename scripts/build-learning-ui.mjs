@@ -40,7 +40,9 @@ function reviseHtml(path,names){
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
   params.set('jnh','20261202-v1');
-  if(['student-pages.js','question-attempts.js','app.js'].includes(name))params.set('physicsMedia','20261205-1');
+  if(['student-pages.js','app.js','cloud-storage.js','student-math-course.js','student-english-course.js','student-unit3-course.js','student-handwriting.js','math-source-practice.js','english-sentence-demo.js','unit5-study.js','student-math-labs.js','student-physics-labs.js','student-math-resources.js'].includes(name))params.set('learningEvents','20261207-1');
+  if(['student-pages.js','app.js','sync-core.js'].includes(name))params.set('unitChat','20261207-1');
+  if(['student-pages.js','question-attempts.js','app.js'].includes(name))params.set('physicsMedia','20261206-3');
   if(['student-pages.js','course-duck.js','student-duck-controls.js'].includes(name)&&path.endsWith('math-course.html'))params.set('mathLesson','20261205-notes-above-1');
   if(['student-pages.js','question-attempts.js','math-source-practice.js','student-math-course.js','student-handwriting.js','app.js'].includes(name))params.set('questionMedia','20261204-1');
   if(['student-pages.js','math-source-practice.js','math-exam-practice.js','handwriting-core.js','handwriting-ai.js','student-handwriting.js'].includes(name))params.set('inlineFill','20261204-2');
@@ -104,7 +106,7 @@ for(const target of targets.filter(existsSync))for(const name of readdirSync(tar
 }
 for(const target of [course,join(project,'app-design')])for(const name of migratedAssets.filter(name=>name.endsWith('.html')))reviseHtml(join(target,name),revisedNames);
 for(const target of [join(repo,'app/src/main/assets/web'),project])for(const name of ['word-ops-unit3/index.html'])reviseHtml(join(target,name),revisedNames);
-reviseHtml(join(repo,'platform-web/index.html'),new Set(['student-platform.js','student-photo-review.js','student-paper-pages.js','student-paper-ai.js','paper-ai.js','paper-cache.js','question-attempts.js','vant-home.js','app.js','photo-review.js','my-papers.js','grading-progress.js','question-bank.js','course-ai.js','api-settings.js']));
+reviseHtml(join(repo,'platform-web/index.html'),new Set(['sync-core.js','student-platform.js','student-photo-review.js','student-paper-pages.js','student-paper-ai.js','paper-ai.js','paper-cache.js','question-attempts.js','vant-home.js','app.js','photo-review.js','my-papers.js','grading-progress.js','question-bank.js','course-ai.js','api-settings.js']));
 for(const target of targets){
   const vendor=join(target,'vendor/learning-ui');mkdirSync(vendor,{recursive:true});
   for(const name of ['learning-ui.js','learning-ui.css'])copyFileSync(join(ui,'dist',name),join(vendor,name));
@@ -133,7 +135,7 @@ for(const name of ['word-ops-unit3/index.html']){
 for(const target of ['app/src/main/assets/web/cloud','cloudflare/public','cloudflare/public/learn/cloud','../cloud']){
   for(const name of ['jiangnanhui-source-manifest.js','handwriting-core.js','sync-core.js'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
   for(const name of ['management.js','pomodoro-report.js','pomodoro-report.css'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
-  for(const name of ['student-platform.js','student-photo-review.js','student-paper-pages.js','photo-review.js','my-papers.js','grading-progress.js','question-bank.js','question-figures.js','question-drawing.js','paper-cache.js','paper-ai.js','question-attempts.js','app.js','index.html','cloud-storage.js','api-settings.js','pomodoro-sync.js','trial-question-manifest.js','trial-question-reset.js','trial-question-client.js','cloud-agent.js'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
+  for(const name of ['student-platform.js','student-photo-review.js','student-paper-pages.js','photo-review.js','my-papers.js','grading-progress.js','question-bank.js','question-figures.js','question-drawing.js','paper-cache.js','paper-ai.js','question-attempts.js','app.js','index.html','cloud-storage.js','api-settings.js','pomodoro-sync.js','learning-events.js','trial-question-manifest.js','trial-question-reset.js','trial-question-client.js','cloud-agent.js'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
 }
 for(const target of [course,join(project,'app-design'),join(repo,'cloudflare/public/learn/app-design')])copyFileSync(join(repo,'platform-web/student-photo-review.js'),join(target,'student-photo-review.js'));
 for(const target of ['platform-web','app/src/main/assets/web/cloud','cloudflare/public','cloudflare/public/learn/cloud','../cloud']){

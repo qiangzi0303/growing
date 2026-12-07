@@ -11,13 +11,36 @@ async function setup(records={},server=[],trial=false){
   fetch:async(url,options)=>{calls.push({url,options});return fetcher(url,options);},
   GrowingNative:{cloudApiUrl:()=> 'https://learn.test',get:k=>ok(data.get(k)??null),put:(k,v)=>{data.set(k,v);return ok();},remove:k=>{data.delete(k);return ok();},keys:()=>ok([...data.keys()]),identityAccount:()=>id}};
  context.window=context;context.top=context;vm.createContext(context);
- for(const p of ['app/src/main/assets/bootstrap.js','platform-web/sync-core.js','platform-web/pomodoro-sync.js',...(trial?['platform-web/trial-question-manifest.js','platform-web/trial-question-reset.js','platform-web/trial-question-client.js']:[]),'platform-web/cloud-agent.js'])vm.runInContext(source(p),context);
+ for(const p of ['app/src/main/assets/bootstrap.js','platform-web/sync-core.js','platform-web/pomodoro-sync.js','platform-web/learning-events.js',...(trial?['platform-web/trial-question-manifest.js','platform-web/trial-question-reset.js','platform-web/trial-question-client.js']:[]),'platform-web/cloud-agent.js'])vm.runInContext(source(p),context);
  await new Promise(resolve=>setImmediate(resolve));
  return {context,data,calls,navigations,get reloads(){return reloads;},setServer(fn){fetcher=fn;},close(){for(const timer of timers)clearTimeout(timer);}};
 }
 
 const pomKey='growing-math-lessons-v1',outboxKey='growing-pomodoro-outbox-v1:'+id;
 const pomDoc=JSON.stringify({pomodoro:{'math-8a-01':{rounds:[{id:'round-1',phase:'finished',createdAt:1000,lastAt:2000,elapsedMs:1000,items:[]}]}}});
+
+test('native lesson hook persists offline and retries the same event through authenticated learning endpoint',async()=>{
+ const s=await setup();try{const seen=[];let online=false;s.setServer(async(url,options)=>{assert.ok(url.endsWith('/student/learning-events'));seen.push(JSON.parse(options.body).events);assert.equal(options.headers.Authorization,'Bearer fixture');assert.equal(options.headers['X-Growing-Learning-Account'],id);if(!online)return Response.json({error:'offline'},{status:503});return Response.json({accepted:seen.at(-1).map(e=>e.id),receivedAt:new Date().toISOString()});});
+  s.context.GrowingLearning.question({subject:'physics',unitId:'physics-8a-01',q:{id:'q-test',prompt:'声源',answer:'振动'},answer:'振动',correct:true});assert.equal(await s.context.GrowingLearningFlush(),false);online=true;assert.equal(await s.context.GrowingLearningFlush(),true);assert.deepEqual(seen[0],seen[1]);
+  s.data.set('growing-cloud-binding-v1','another-account');assert.equal(s.context.GrowingLearning.question({subject:'physics',unitId:'physics-8a-01',q:{id:'q-test',prompt:'声源',answer:'振动'},answer:'振动',correct:true}),false);assert.equal(await s.context.GrowingLearningFlush(),false);assert.equal(seen.length,2);
+ }finally{s.close();}
+});
+
+test('unit chat documents and image drafts upload through native sync and restore on another device',async()=>{
+ const s=await setup(),remote=new Map();let second;
+ try{
+  s.setServer(async(url,options)=>{if(options.method==='PUT'){const key=decodeURIComponent(url.split('/').at(-1)),body=JSON.parse(options.body),row={key,value:body.value,revision:body.revision+1};remote.set(key,row);return Response.json(row);}return Response.json([...remote.values()]);});
+  const at=Date.now(),uuid=require('node:crypto').randomUUID(),image={id:uuid,name:'question.jpg',data:'data:image/jpeg;base64,YQ=='};
+  for(const unit of ['math-8a-04','physics-8a-04','english-8a-04']){
+   s.context.localStorage.setItem('growing-unit-chat-v1:'+unit+':'+at+'-'+uuid,JSON.stringify({version:1,id:uuid,at,question:'question',images:[image],answer:'answer',context:'lesson',status:'done',error:''}));
+  }
+  const draftKey='growing-unit-chat-v1:math-8a-04:draft';s.context.localStorage.setItem(draftKey,JSON.stringify({id:uuid,at,text:'draft',images:[image]}));
+  assert.equal(await s.context.GrowingCloudFlush(),true);assert.equal(remote.size,4);
+  second=await setup({},[...remote.values()]);await second.context.GrowingCloudFlush();
+  assert.equal(JSON.parse(second.context.localStorage.getItem(draftKey)).images[0].data,image.data);
+  for(const [key,row] of remote)assert.equal(second.context.localStorage.getItem(key),row.value);
+ }finally{s.close();second?.close();}
+});
 test('native independent flush posts rounds and exposes acknowledged status',async()=>{
  const s=await setup();try{
   s.context.localStorage.setItem(pomKey,pomDoc);

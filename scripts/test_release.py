@@ -32,6 +32,9 @@ class ReleaseTests(unittest.TestCase):
         self.r.local_preflight = Mock()
         self.r.remote_preflight = Mock()
         self.r.validate = Mock()
+        self.r.prepare_media = Mock()
+        self.r.publish_media = Mock(return_value={'uploaded': 0, 'reused': 1})
+        self.r.ensure_media_auth = Mock()
         self.r.unchanged = Mock()
         self.r.run = Mock(return_value='')
         self.r.live_check = Mock()
@@ -122,6 +125,8 @@ class ReleaseTests(unittest.TestCase):
         request.assert_not_called()
         self.r.run.assert_not_called()
         self.assertFalse(self.r.state_path.exists())
+        self.r.prepare_media.assert_called_once()
+        self.r.publish_media.assert_not_called()
 
     def test_only_reviewed_public_console_env_contents_are_allowed(self):
         for name in release.PUBLIC_CONSOLE_ENV:
@@ -206,7 +211,26 @@ class ReleaseTests(unittest.TestCase):
             self.r.execute()
         verify.assert_called_once()
         self.r.live_check.assert_called_once()
+        self.r.publish_media.assert_called_once()
         publish.assert_not_called()
+
+    def test_media_failure_prevents_success_even_for_completed_commit(self):
+        self.r.state = {'sha': 'abc', 'complete': True, 'artifact': self.temp.name, 'android_run_number': 8}
+        self.r.publish_media.side_effect = RuntimeError('media read-back failed')
+        with patch.object(release, 'verify'), self.assertRaisesRegex(RuntimeError, 'media read-back failed'):
+            self.r.execute()
+
+    def test_media_credential_is_piped_and_reused_without_printing(self):
+        root = Path(self.temp.name)
+        with patch.object(release, 'ROOT', root), patch.object(release.subprocess, 'run', return_value=Mock(returncode=0)) as run:
+            release.Release.ensure_media_auth(self.r)
+            credential = json.loads((root / '.nmai/releases/media/auth.json').read_text())
+            self.assertTrue(credential['configured'])
+            self.assertEqual(len(credential['token']), 64)
+            self.assertNotIn(credential['token'], str(run.call_args.args))
+            self.assertEqual(run.call_args.kwargs['input'], (credential['token'] + '\n').encode())
+            release.Release.ensure_media_auth(self.r)
+            self.assertEqual(run.call_count, 1)
 
     def test_failed_android_ci_stops_then_dispatches_new_version(self):
         run = {'id': 42, 'run_number': 8, 'run_attempt': 1, 'status': 'completed',

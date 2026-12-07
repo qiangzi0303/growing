@@ -108,7 +108,7 @@
    const qs=partial?ctx.qs.filter(q=>q.id===id):ctx.qs;
    if(!ctx.enabled){message='请开始本轮复习计时，再作答提交。';emit();return false;}
    if(!qs.length||!(partial?s.questions.some(q=>q.id===id&&answered(q)):s.completed))return false;
-   const origin=ctx.roundId||round()?.id||null,previous=outcomePlanning?session.snapshot(ctx.key).scope.drafts:null;
+   const origin=ctx.roundId||round()?.id||null,previous=session.snapshot(ctx.key).scope.drafts;
    busy=true;job=new AbortController();const controller=job,timer=setTimeout(()=>controller.abort(),235000);let success=false;message=partial?'正在核验本题…':'正在批改已作答题目…';emit();
    try{
     const items=[];
@@ -127,13 +127,19 @@
       const latest=docFor(q,ctx);if(latest?.key!==saved.key||latest.doc.revision!==revision||latest.doc.updatedAt!==doc.updatedAt)throw Error('本题原稿已更新，请重新提交');
       grade={...response,revision,at:new Date(now()).toISOString()};if(!C.grade(grade)||!grade.needsReview&&!C.matchesKnowledge(grade,{nodes:[q.topic]}))throw Error('批改结果不完整，本次不计分');
       latest.doc.grades=[...latest.doc.grades,grade].slice(-10);latest.doc.updatedAt=grade.at;persist(saved.key,latest.doc);
+      W.GrowingLearning?.handwriting({subject,unitId:unit,q,doc:latest.doc,key:saved.key,grade,assisted:!!draft.assisted});
      }
      const evaluated=!grade.needsReview&&C.matchesKnowledge(grade,{nodes:[q.topic]})&&grade.knowledge.every(k=>k.score!==null);
      items.push({id:q.id,type:q.type,key:saved.key,revision,at:grade.at,score:evaluated?grade.score:null,needsReview:!evaluated,passed:!!(evaluated&&grade.score>=80&&grade.knowledge.every(k=>k.score>=80))});
     }
     guard();if(controller.signal.aborted)throw Error('提交已取消');
     const saved=session.submit(ctx.key,qs,items,{mode:ctx.mode,roundId:outcomePlanning?origin:ctx.roundId,partial});
-    const drafts=outcomePlanning?session.snapshot(ctx.key).scope.drafts:null;
+    const currentDrafts=session.snapshot(ctx.key).scope.drafts;
+    for(const item of saved.items){const q=qs.find(q=>q.id===item.id),signature=currentDrafts[item.id]?.submittedSignature;const unchanged=[signature,signature?.slice(0,-1)+',true]',signature?.slice(0,-1)+',false]'].includes(previous[item.id]?.submittedSignature);if(!q||item.unanswered||unchanged)continue;const assisted=!!currentDrafts[item.id]?.assisted;
+     if(q.type==='solution'){const original=docFor(q,ctx),grade=original?.doc.grades.find(g=>g.at===item.at&&g.revision===item.revision);if(grade)W.GrowingLearning?.handwriting({subject,unitId:unit,q,doc:original.doc,key:original.key,grade,assisted});}
+     else W.GrowingLearning?.question({subject,unitId:unit,q,source:'source-practice',questionRevision:bank.revision,answer:item.text??(Array.isArray(item.choice)?item.choice.map(i=>q.options[i]):q.options?.[item.choice]??item.choice),correct:item.passed,verdict:item.needsReview?'review':undefined,assisted,feedback:q.explanation});
+    }
+    const drafts=outcomePlanning?currentDrafts:null;
     for(const item of saved.items)if(!item.unanswered&&(!outcomePlanning||drafts[item.id].submittedSignature!==previous[item.id]?.submittedSignature))recordPomodoro(ctx.qs.find(q=>q.id===item.id),item,outcomePlanning?origin:ctx.roundId);
     message=items.some(i=>i.needsReview)?'已保存；待复核题暂不计分。':'评分已保存。';
     success=true;

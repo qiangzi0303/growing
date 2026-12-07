@@ -103,7 +103,9 @@
       document.getElementById('answer-view').innerHTML=preview||solved?grammarMarkup(!preview&&phase==='word'):'';
       document.getElementById('exercise-title').textContent=phase==='word'?words[wordIndex].gloss:current().zh;
       document.getElementById('exercise-title').dataset.pomodoroSentence=current().id;
-      root.querySelector('.guide-hint').innerHTML=!preview&&!solved&&!wrongCount()&&round.index===0&&wordIndex===0&&phase==='word'?`在键盘上输入 <strong lang="en">${esc(expected())}</strong>`:'';
+      const guided=!preview&&!solved&&!wrongCount()&&round.index===0&&wordIndex===0&&phase==='word';
+      root.querySelector('.guide-hint').innerHTML=guided?`在键盘上输入 <strong lang="en">${esc(expected())}</strong>`:'';
+      if(guided)task.assisted=true;
       const input=document.getElementById('typing-answer');
       input.value=draft;input.readOnly=solved&&!touchTyping;input.className='typing-input '+(preview?'empty':D.typingState(expected(),draft));
       input.setAttribute('aria-label',phase==='sentence'?'输入完整的英文句子':'输入对应的英文单词');
@@ -130,6 +132,7 @@
   function submit(){
     if(phaseDone||showResults||phase==='preview'||composing||pending.length)return;
     if(!draft.trim()){message='先输入英文';render('typing-answer');return;}
+    if(submittedDraft!==draft.trim())window.GrowingLearning?.question({subject:'english',unitId:practice.unit.id,q:{id:taskId(),prompt:current().zh||current().cn||current().en,answer:expected()},source:'english-sentence',answer:draft.trim(),correct:D.typingState(expected(),draft)==='correct',assisted:!!(task.revealed||task.assisted)});
     if(D.typingState(expected(),draft)!=='correct'){
       if(submittedDraft===draft.trim())return;submittedDraft=draft.trim();
       if(!credited){record.wrong++;task.wrong++;combo=0;}
@@ -147,9 +150,16 @@
     const count=wrongCount(),trigger=root.querySelector('[data-action=reveal]');
     helpDialog?.close();helpDialog=document.createElement('dialog');helpDialog.className='sentence-question-help';helpDialog.setAttribute('aria-label','题目详情');
     const title=document.createElement('h2'),close=document.createElement('button');title.textContent='题目详情';close.textContent='×';close.setAttribute('aria-label','关闭题目详情');close.addEventListener('click',()=>helpDialog.close());helpDialog.append(title,close);
-    const section=(label,text)=>{const area=document.createElement('section'),heading=document.createElement('h3'),body=document.createElement('p');heading.textContent=label;body.textContent=text;area.append(heading,body);helpDialog.append(area);};
-    section('考核知识点',practice.topic.title+(phase==='word'?' · '+words[wordIndex].pos+' · '+words[wordIndex].gloss:''));section('错误次数','已做错 '+count+' 次');
-    if(count>=3){section('答案',expected());section('解析',current().explanation);if(!credited){record.revealed=true;task.revealed=true;combo=0;}}
+    const section=(label,text,kind)=>{const area=document.createElement('section'),heading=document.createElement('h3'),body=document.createElement('p');area.className='question-help-'+kind;heading.textContent=label;body.textContent=text;area.append(heading,body);helpDialog.append(area);return body;};
+    const knowledge=section('考核知识点',practice.topic.title+(phase==='word'?' · '+words[wordIndex].pos+' · '+words[wordIndex].gloss:''),'knowledge'),mistakes=document.createElement('p');mistakes.className='question-help-wrong-count';mistakes.textContent='已做错 '+count+' 次';knowledge.after(mistakes);
+    if(count>=3){
+      section('答案',expected(),'answer');
+      const explanation=section('解析','','explanation');
+      for(const text of String(current().explanation||'未提供解析').split(/(?<=[。；])\s*|\n+/).map(text=>text.trim()).filter(Boolean)){const paragraph=document.createElement('p');paragraph.textContent=text;explanation.before(paragraph);}explanation.remove();
+      const source=current().source||current().origin,label=typeof source==='string'?source:[source?.title,source?.year,source?.questionNumber!=null?'第 '+source.questionNumber+' 题':''].filter(Boolean).join(' · '),origin=section('题目来源',label||'未提供题目来源','source');
+      try{const url=new URL(source?.url);if(['https:','http:'].includes(url.protocol)){const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=origin.textContent;origin.replaceChildren(link);}}catch{}
+      if(!credited){record.revealed=true;task.revealed=true;combo=0;}
+    }
     const dialog=helpDialog;dialog.addEventListener('close',()=>{dialog.remove();if(helpDialog===dialog)helpDialog=null;trigger?.focus({preventScroll:true});});document.body.append(dialog);dialog.showModal();close.focus({preventScroll:true});
   }
   function redo(){

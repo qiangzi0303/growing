@@ -16,7 +16,7 @@
   const active=()=>localStorage.getItem(identityKey)===key&&!window.GrowingNative&&!window.GrowingCloud&&!window.GrowingCloudHost?.cloud;
   const request=async(path,options={})=>{
    if(!active())throw Error('学习身份已切换，请重新打开课堂。');
-   if(!/^\/(?:physics-media(?:\/|$)|student\/state(?:\/|$))/.test(path))throw Error('此功能需要登录学习账号。');
+   if(!/^\/(?:physics-media(?:\/|$)|lesson-media\/[a-f0-9]{64}$|student\/state(?:\/|$))/.test(path))throw Error('此功能需要登录学习账号。');
    const response=await fetch('/api/local-course-media'+path,{...options,cache:'no-store',headers:{'Content-Type':'application/json','X-Growing-Client':'1','X-Local-Classroom-Key':key}});
    if(!active())throw Error('学习身份已切换，请重新打开课堂。');
    if(!response.ok)throw Error((await response.json()).error||'视频服务暂不可用，请重试。');

@@ -19,7 +19,10 @@ export function studyTimeStatements(student: string, docs: Document[], previous:
 export async function studyReport(db: Database, student: string, docs: Document[], now = new Date()) {
   const report=buildReport(docs,now),today=shanghaiDay(now);
   const rows=await db.query<{day:string;subject:string;seconds:number}>('SELECT "Day" AS day,"Subject" AS subject,"Seconds" AS seconds FROM "GrowingStudyTime" WHERE "StudentId"=?1 AND "Day"<=?2',[student,today]);
-  for(const row of rows){
+  const eventRows=await db.query<{day:string;subject:string;seconds:number}>(`SELECT Day AS day,CASE Subject WHEN 'math' THEN '数学' WHEN 'english' THEN '英语' ELSE '物理' END AS subject,Minutes*60 AS seconds FROM GrowingLearningDailyTime WHERE StudentId=?1 AND Day<=?2`,[student,today]);
+  const [eventSync]=await db.query<{at:string|null}>('SELECT max(ReceivedAt) AS at FROM GrowingLearningEvents WHERE StudentId=?1',[student]);
+  if(eventSync?.at&&(!report.lastSyncedAt||eventSync.at>report.lastSyncedAt))report.lastSyncedAt=eventSync.at;
+  for(const row of [...rows,...eventRows]){
     const subject=report.subjects.find(s=>s.subject===row.subject);
     if(subject&&validStudyDay(row.day,today))subject.dailyMinutes[row.day]=Math.max(subject.dailyMinutes[row.day]??0,Math.min(86400,row.seconds)/60);
   }

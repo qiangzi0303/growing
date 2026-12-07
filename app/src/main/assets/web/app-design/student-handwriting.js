@@ -18,7 +18,7 @@
   const writable=!essay&&(sourceApplication||['math','physics'].includes(subject)&&!!application);
   const tasks=[...(application?[application]:[]),...window.GrowingHandwritingTasks.forUnit(subject,unitId)];
   let alive=true,doc,key,page=0,tool='pen',width=4,finger=false,redo=[],stroke=null,canvas=null,job=null,importing=false,blocked=false,dirty=false,saveFailure=false,saveTimer,status='',saveStatus='';
-  const photos=new Map();
+  const photos=new Map();let pendingLearningGrade=null;
   const returnParams=new URLSearchParams(application?(essay?{unit:unitId,sourceNode:application.nodeId,practice:application.id}:{chapter:unitId,node:application.nodeId,practice:'1'}):{});
   const returnKeys=['sourceView','sourceTopic','sourceLevel','sourceResource','plan','task'];
   if(application)for(const name of returnKeys)if(params.has(name))returnParams.set(name,params.get(name));
@@ -40,7 +40,7 @@
     return {incorrect:grade?grade.score<80||grade.knowledge.some(k=>k.score<80):row?.lastVerdict==='incorrect',wrongCount:row?.wrongCount||0,answerUnlocked:mathBank()?window.GrowingMathSourceReview.answerUnlocked(row):undefined};
    }catch{return {incorrect:true,wrongCount:0};}
   }
-  function snapshot(){return {unitId,mediaScope:doc?.practiceAttempt||'',kind:error?'error':'handwriting',typed:typedAnswer(),inlineFill:inlineFill(),mixedBlanks:mixedBlanks(),blankText:doc?.blankText||'',answerUnlockCount:answerUnlockCount(),questionReview:questionReview(),records:records(),cloudPractice:!!questionContext,title:essay?'英语'+(sourceApplication?'作答':'作文'):['math','physics'].includes(subject)&&application?window.GrowingCurriculum[subject].name+'手写答案':window.GrowingCurriculum[subject].name+'拍照解答题',courseLabel:course.title,guide:essay?'直接输入答案，按回车分段。':'根据题目画图、列式，写出推导或证明过程。',backHref,error,key,subject,essay,tasks,task:tasks.find(t=>t.prompt===doc?.prompt)?.id||'custom',prompt:doc?.prompt||'',answerText:doc?.answerText||'',maxAnswerText:C.MAX_ANSWER_TEXT,knowledge:(currentTask()?.nodes||[]).map(id=>C.knowledgeNodes[id]).join('、'),hasOriginal:!!doc?.pages.some((p,i)=>p.length||doc.photos?.[i]),page,pageCount:doc?.pages.length||0,tool,width,finger,blocked,unsaved:dirty,locked:blocked||!!job||importing||!!stroke,busy:!!job,importing,application:!!application,canUndo:!!doc?.pages[page]?.length,canRedo:redo.length>0,status,saveStatus,saveFailure,grades:(doc?.grades||[]).slice().reverse().map(g=>({...g,current:g.revision===doc.revision,details:AI.details(g)}))};}
+  function snapshot(){window.GrowingLearning?.context(doc?{subject,unitId,contentId:application?.id||'handwriting:'+window.GrowingLearning.fingerprint(doc.prompt),title:doc.prompt.slice(0,2000)||'手写作答',source:'handwriting'}:null);return {unitId,mediaScope:doc?.practiceAttempt||'',kind:error?'error':'handwriting',typed:typedAnswer(),inlineFill:inlineFill(),mixedBlanks:mixedBlanks(),blankText:doc?.blankText||'',answerUnlockCount:answerUnlockCount(),questionReview:questionReview(),records:records(),cloudPractice:!!questionContext,title:essay?'英语'+(sourceApplication?'作答':'作文'):['math','physics'].includes(subject)&&application?window.GrowingCurriculum[subject].name+'手写答案':window.GrowingCurriculum[subject].name+'拍照解答题',courseLabel:course.title,guide:essay?'直接输入答案，按回车分段。':'根据题目画图、列式，写出推导或证明过程。',backHref,error,key,subject,essay,tasks,task:tasks.find(t=>t.prompt===doc?.prompt)?.id||'custom',prompt:doc?.prompt||'',answerText:doc?.answerText||'',maxAnswerText:C.MAX_ANSWER_TEXT,knowledge:(currentTask()?.nodes||[]).map(id=>C.knowledgeNodes[id]).join('、'),hasOriginal:!!doc?.pages.some((p,i)=>p.length||doc.photos?.[i]),page,pageCount:doc?.pages.length||0,tool,width,finger,blocked,unsaved:dirty,locked:blocked||!!job||importing||!!stroke,busy:!!job,importing,application:!!application,canUndo:!!doc?.pages[page]?.length,canRedo:redo.length>0,status,saveStatus,saveFailure,grades:(doc?.grades||[]).slice().reverse().map(g=>({...g,current:g.revision===doc.revision,details:AI.details(g)}))};}
   const emit=()=>{if(alive)for(const fn of listeners)fn(snapshot());};
   function say(text){if(alive){status=text;emit();}}
   function route(){const q=new URLSearchParams({subject,unit:unitId,id:key.slice(C.PREFIX.length)});if(application)q.set('practice',application.id);if(questionContext)q.set('context',contextId);if(application)for(const name of returnKeys)if(returnParams.has(name))q.set(name,returnParams.get(name));window.history.replaceState(null,'','?'+q);}
@@ -54,6 +54,7 @@
       if(incorrect||mathBank())source.review=window.GrowingMathSourceReview.applyAttempt(source.review,doc.sourceQuestionId,{id:'original:'+key+':'+doc.revision+(['math','physics'].includes(subject)?'':':'+grade.at),at:Date.parse(grade.at),verdict:incorrect?'incorrect':'correct',mode:'bank',assisted:scope.drafts[doc.sourceQuestionId].assisted});
      }
      storage.setItem(lessonKey,JSON.stringify(lesson));}
+    if(pendingLearningGrade){window.GrowingLearning?.handwriting(pendingLearningGrade);pendingLearningGrade=null;}
     dirty=false;saveFailure=false;saveStatus='原稿已保存到当前设备 · '+new Date().toLocaleTimeString();emit();return true;}
    catch{dirty=true;saveFailure=true;saveStatus='原稿尚未保存，当前原稿仍在页面中。请勿关闭或切换作业，恢复设备存储后重试保存。';emit();return false;}
   }
@@ -109,7 +110,7 @@
     if(controller.signal.aborted||job!==controller||key!==documentKey||doc.revision!==revision)return;
     const g={...result,revision,at:new Date().toISOString()};
     if(!C.grade(g)||task&&!g.needsReview&&!C.matchesKnowledge(g,task))throw Error('知识点评估或分数不完整，本次不计分，请重新批改。');
-    doc.grades=[...doc.grades,g].slice(-10);doc.updatedAt=new Date().toISOString();dirty=true;if(!save()){status='批改结果未保存，请重试保存原稿；当前结果仍保留在页面中。';return false;}status=g.needsReview?'原稿部分内容需要复核，未生成分数。':'作答原稿批改完成，可查看错误订正与关联知识点。';return true;
+    pendingLearningGrade={subject,unitId,q:task?.question||{id:task?.id,prompt:doc.prompt,reference:task?.reference},doc:JSON.parse(JSON.stringify(doc)),key,grade:g,assisted:!!JSON.parse(storage.getItem(lessonKey)||'null')?.sourcePractice?.[unitId]?.scopes?.[doc.practiceAttempt]?.drafts?.[doc.sourceQuestionId]?.assisted};doc.grades=[...doc.grades,g].slice(-10);doc.updatedAt=new Date().toISOString();dirty=true;if(!save()){status='批改结果未保存，请重试保存原稿；当前结果仍保留在页面中。';return false;}status=g.needsReview?'原稿部分内容需要复核，未生成分数。':'作答原稿批改完成，可查看错误订正与关联知识点。';return true;
    }catch(error){if(alive)status=error.name==='AbortError'?'批改已取消或超时，原稿已保留，本次不计分。':error.message;}
    finally{clearTimeout(timer);if(alive&&job===controller){job=null;emit();}}
   }

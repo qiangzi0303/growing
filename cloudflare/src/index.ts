@@ -2,6 +2,9 @@ import { connect, Store, HttpError, profile, requiresRoleSelection, type Databas
 import { hash, passwordHash, random, sessionCookie, sessionToken, verifyPassword } from "./auth";
 import { studyReport } from './study-time';
 import { Pomodoros } from './pomodoros';
+import { dailyLearning, dailyLearningRange } from './daily-learning';
+import { uploadLearningEvents } from './learning-events';
+import { learningOverview } from './learning-overview';
 import { buildUnitReports } from "./unit-reports";
 import { Administration } from "./administration";
 import { appRelease, type ReleaseEnv } from "./releases";
@@ -23,8 +26,11 @@ import { TrialQuestionBoundary, activeTrial } from './trial-question-boundary';
 import { DailyQuotes } from './daily-quotes';
 import { QuestionMedia } from './question-media';
 import { PhysicsMedia } from './physics-media';
+import { lessonMedia } from './lesson-media';
+import { mediaRelease, type MediaReleaseEnv } from './media-releases';
+import {chatKey,validChatDocument} from './unit-chat';
 
-export interface Env extends ReleaseEnv, ResourceReleaseEnv, VisionEnv, RealtimeEnv, ManagedAIEnv {
+export interface Env extends ReleaseEnv, ResourceReleaseEnv, MediaReleaseEnv, VisionEnv, RealtimeEnv, ManagedAIEnv {
   ASSETS: Fetcher;
   DB?: D1Database;
   PHOTO_PROCESSING_QUEUE?: Queue<{id:string;revision:number}>;
@@ -38,7 +44,7 @@ export const allowedKey = (key: string) => ["growing-math-lessons-v1", "growing-
   /^growing-diagnosis-(?:year8|physics)-v1:(?:math-8a-0[1-5]|math-8b-(?:0[6-9]|1[01])|physics-8a-0[1-5])$/.test(key) ||
   /^growing-diagnosis-v1:(math-8a-0[1-5]|math-8b-(?:0[6-9]|1[01])|physics-8a-0[1-5])$/.test(key) ||
   /^growing-(english-course|unit-rewards)-v1:(english-8a-0[1-8]|math-8[ab]-\d{2}|physics-8a-0[1-5])$/.test(key) ||
-  (key.startsWith("growing-activity-v1:") && uuid.test(key.slice("growing-activity-v1:".length))) || handwriting.KEY.test(key);
+  (key.startsWith("growing-activity-v1:") && uuid.test(key.slice("growing-activity-v1:".length))) || handwriting.KEY.test(key) || chatKey.test(key);
 const json = (data: unknown, status = 200, headers?: HeadersInit) => Response.json(data, { status, headers });
 const error = (status: number, message: string): never => { throw new HttpError(status, message); };
 async function body(request: Request, limit = 2_200_000): Promise<Record<string, unknown>> {
@@ -73,6 +79,7 @@ function validateDocument(key: string, value: unknown, revision: unknown) {
   }
   if (key === "fraction-minute-v1" && Object.hasOwn(data, "connection")) error(400, "请移除本机 AI 连接配置后再同步。");
   if (handwriting.KEY.test(key) && ((value as string).length > 900000 || !handwriting.validate(data))) error(400, '手写原稿格式无效或超过限制。');
+  if (chatKey.test(key) && ((value as string).length > 900000 || !validChatDocument(key,data))) error(400,'单元对话格式无效或超过限制。');
 }
 export function createHandler(database: (env: Env) => Database = env => {
   if (!env.DB) error(503, "数据库尚未配置。");
@@ -90,6 +97,7 @@ export function createHandler(database: (env: Env) => Database = env => {
       if (request.method === "OPTIONS") return decorate(new Response(null, { status: 204 }), request);
       if (api && ["POST", "PUT", "DELETE"].includes(request.method) && request.headers.get("X-Growing-Client") !== "1") error(400, "请求缺少客户端标识。");
       if (path === "/api/health" && request.method === "GET") return decorate(json({ service: "Growing", framework: "Cloudflare Workers", database: "Cloudflare D1 (SQLite)", status: "running" }), request);
+      if(path.startsWith('/api/media-releases/'))return decorate(await mediaRelease(request,path,database(env),env),request,true);
       if (path.startsWith('/updates/resources/') || path.startsWith('/api/resource-releases/')) {
         db = database(env);
         return decorate(await resourceRelease(request, path, db, env), request, true);
@@ -152,6 +160,7 @@ export function createHandler(database: (env: Env) => Database = env => {
       if (path.startsWith("/learn/") && current.role !== "Student" && current.role !== "Admin") error(403, "当前账号没有权限。");
       if (path.startsWith("/api/parent/") && current.role !== "Parent" && !(current.role === "Admin" && (request.method === "GET" || ["/api/parent/children", "/api/parent/children/account"].includes(path) && request.method === "POST"))) error(403, "当前账号没有权限。");
       let result: Response;
+      if(path.startsWith('/api/lesson-media/')&&request.method==='GET')return decorate(await lessonMedia(path.slice('/api/lesson-media/'.length),env.RESOURCE_FILES),request);
       // Request-scoped identity is carried only to existing server-side vision workflows.
       env={...env,MANAGED_AI_CONTEXT:{db,userId:current.id,feature:path}};
       if(path==='/api/admin/physics-media'&&request.method==='POST')return decorate(json(await new PhysicsMedia(db,current,env.RESOURCE_FILES).register(await body(request,100000))),request);
@@ -343,6 +352,18 @@ export function createHandler(database: (env: Env) => Database = env => {
       };
       const days = () => { const n = Number(url.searchParams.get('days') ?? 30); if (![7,30,90].includes(n)) error(400, '请选择 7、30 或 90 天。'); return n; };
       if(path==='/api/student/pomodoros'&&request.method==='POST') return decorate(json(await new Pomodoros(db).upload(current.id,await body(request,1_000_000))),request);
+      if(path==='/api/student/learning-events'&&request.method==='POST') {
+        // The browser cookie may change in another tab after this queue was created.
+        if(request.headers.get('X-Growing-Learning-Account')!==current.id) error(409,'学习账号已变更，原账号记录已保留；请登录对应账号后补传。');
+        return decorate(json(await uploadLearningEvents(db,current.id,await body(request,1_000_000))),request);
+      }
+      if(['/api/admin/learning-overview','/api/parent/learning-overview'].includes(path)&&request.method==='GET') return decorate(json(await learningOverview(db,current,url.searchParams)),request);
+      if(/^\/api\/(parent\/children|admin\/students)\/[^/]+\/daily-learning$/.test(path)&&request.method==='GET') {
+        const id=path.split('/')[4];if(!uuid.test(id))error(404,'未找到学生。');
+        const docs=await childState(id);
+        const range=dailyLearningRange(url.searchParams.get('from'),url.searchParams.get('to'),url.searchParams.get('subject'));
+        return decorate(json(await dailyLearning(db,id,docs,range)),request);
+      }
       if(/^\/api\/(parent\/children|admin\/students)\/[^/]+\/pomodoros$/.test(path)&&request.method==='GET') {
         const id=path.split('/')[4];if(!uuid.test(id))error(404,'未找到学生。');
         await childState(id);
@@ -489,7 +510,7 @@ function decorate(response: Response, request: Request, preserveCache = false) {
   if (new URL(request.url).protocol === "https:") headers.set("Strict-Transport-Security", "max-age=31536000");
   if (request.headers.get("Origin") === nativeOrigin) {
     headers.set("Access-Control-Allow-Origin", nativeOrigin);
-    headers.set("Access-Control-Allow-Headers", "Content-Type,Authorization,X-Growing-Client,X-Duck-Client");
+    headers.set("Access-Control-Allow-Headers", "Content-Type,Authorization,X-Growing-Client,X-Duck-Client,X-Growing-Learning-Account");
     headers.set("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
     headers.append("Vary", "Origin");
   }

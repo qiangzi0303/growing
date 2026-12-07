@@ -93,7 +93,7 @@ class Handler(SimpleHTTPRequestHandler):
         key=self.headers.get('X-Local-Classroom-Key','')
         path=self.path[len(MEDIA_PREFIX):]
         if (not self.local_request() or not re.fullmatch('[a-f0-9]{64}',key)
-                or not re.match(r'^/(physics-media(?:/|\?|$)|student/state(?:/|\?|$))',path)):
+                or not re.match(r'^/(physics-media(?:/|\?|$)|lesson-media/[a-f0-9]{64}$|student/state(?:/|\?|$))',path)):
             return self.json_response(403,{'error':'请从本机课堂访问视频。'})
         try:
             size=int(self.headers.get('Content-Length','0'))
@@ -123,11 +123,13 @@ class Handler(SimpleHTTPRequestHandler):
                 or not file.is_relative_to(PUBLIC.resolve()) or not file.is_file()):
             self.send_error(404)
             return None
-        if file.name=='question-attempts.js':
+        if file.suffix in ('.html','.js','.css'):
             import io
-            data=file.read_bytes()+b'\n'+Path(__file__).with_name('local-course-media-context.js').read_bytes()
+            data=file.read_bytes()
+            if file.name=='question-attempts.js':
+                data+=b'\n'+Path(__file__).with_name('local-course-media-context.js').read_bytes()
             self.send_response(200)
-            self.send_header('Content-Type','application/javascript; charset=utf-8')
+            self.send_header('Content-Type',self.guess_type(str(file))+'; charset=utf-8')
             self.send_header('Cache-Control','no-store')
             self.send_header('Content-Length',str(len(data)))
             self.end_headers()
