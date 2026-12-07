@@ -8,6 +8,27 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const stateDir=resolve(root,'.nmai/releases/media');
 function save(file:string,value:unknown){mkdirSync(dirname(file),{recursive:true});writeFileSync(file+'.tmp',JSON.stringify(value,null,2)+'\n');renameSync(file+'.tmp',file);}
 type Send=(path:string,init?:RequestInit)=>Promise<Response>;
+export function retryingSend(send:Send,wait:(ms:number)=>Promise<void>=ms=>new Promise(done=>setTimeout(done,ms))):Send{
+ return async(path,init={})=>{
+  for(let attempt=1;attempt<=4;attempt++){
+   try{
+    const response=await send(path,init);
+    // Buffer inside the retry boundary: a disconnected read-back is also a transport failure.
+    const body=init.method==='HEAD'||[204,205,304].includes(response.status)?null:await response.arrayBuffer();
+    if(![408,429,500,502,503,504].includes(response.status)||attempt===4)
+     return new Response(body,{status:response.status,statusText:response.statusText,headers:response.headers});
+   }catch(error){
+    if(attempt===4){
+     const code=(error as any)?.cause?.code||(error as any)?.code||(error as any)?.name||'network error';
+     throw new Error(`Media transport failed after 4 attempts: ${init.method||'GET'} ${path} (${code})`,{cause:error});
+    }
+   }
+   console.log(`Media transport retry ${attempt}/3: ${init.method||'GET'} ${path}`);
+   await wait(2000*2**(attempt-1));
+  }
+  throw new Error('Media transport retries exhausted');
+ };
+}
 async function json(send:Send,path:string,init?:RequestInit){const r=await send(path,init);if(!r.ok)throw Error(`Media API ${r.status}: ${path}`);return r.json() as Promise<any>;}
 export async function publishItems(project:string,plan:any,send:Send,receipts:any={},record:(r:any)=>void=()=>{}){
  for(const item of plan.items)for(const f of Object.values(item.files) as any[])checkedFile(project,f.path,f);
@@ -55,7 +76,7 @@ async function main(){
  const token=read(authFile).token;if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))throw Error('Invalid local media publisher credential');
  const require=createRequire(import.meta.url),{fetch,EnvHttpProxyAgent}=require('../cloudflare/node_modules/undici');
  const dispatcher=new EnvHttpProxyAgent();
- const send:Send=async(path,init={})=>fetch('https://007yx.com/api/media-releases'+path,{...init,headers:{...init.headers,Authorization:'Bearer '+token,'X-Growing-Client':'1'},redirect:'error',signal:AbortSignal.timeout(120000),dispatcher});
+ const send=retryingSend(async(path,init={})=>fetch('https://007yx.com/api/media-releases'+path,{...init,headers:{...init.headers,Authorization:'Bearer '+token,'X-Growing-Client':'1'},redirect:'error',signal:AbortSignal.timeout(120000),dispatcher}));
  try{
   const status=await json(send,'/status');if(status.version!==1)throw Error('Unsupported media publisher API version');
   if(action==='--remote-check'){console.log(JSON.stringify({readOnly:true,...status}));return;}

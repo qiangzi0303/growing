@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
 import {connect,type Database} from '../src/database';
-import {publishItems} from '../../scripts/media-release.mjs';
+import {publishItems,retryingSend} from '../../scripts/media-release.mjs';
 import {digest,checkedFile,embedLesson,collect} from '../../scripts/media-release-plan.mjs';
 import {lessonMedia} from '../src/lesson-media';
 import {mediaRelease} from '../src/media-releases';
@@ -57,6 +57,38 @@ test('changed local bytes stop before creating any row; path escapes rejected',a
  await assert.rejects(()=>publishItems(temp,{items:[item]},send),/hash mismatch/);
  assert.equal((await db.query<any>("SELECT COUNT(*) AS n FROM GrowingQuestionMedia WHERE QuestionId='bad'"))[0].n,0);
  assert.throws(()=>checkedFile(temp,path.join(root,'growing/package.json'),meta));
+});
+
+test('transport retries recover a committed upload and interrupted read-back without duplicate rows',async()=>{
+ let lostUpload=true,lostRead=true;const delays:number[]=[];
+ const flaky=retryingSend(async(url,init={})=>{
+  const response=await send(url,init);
+  if(init.method==='PUT'&&lostUpload){lostUpload=false;await response.arrayBuffer();throw new TypeError('fetch failed');}
+  if(url.endsWith('/file')&&!init.method&&lostRead){
+   lostRead=false;await response.arrayBuffer();
+   return new Response(new ReadableStream({start(controller){controller.error(new TypeError('terminated'));}}));
+  }
+  return response;
+ },async ms=>{delays.push(ms);});
+ const receipts:any={};await publishItems(temp,{items:[math('transport-retry')]},flaky,receipts);
+ assert.deepEqual(delays,[2000,2000]);assert.equal(Object.keys(receipts).length,1);
+ const rows=await db.query<any>("SELECT Status AS status FROM GrowingQuestionMedia WHERE QuestionId='transport-retry'");
+ assert.equal(rows.length,1);assert.equal(rows[0].status,'ready');
+});
+
+test('transport retries are bounded and permanent HTTP errors are returned immediately',async()=>{
+ let calls=0;const delays:number[]=[];
+ const unavailable=retryingSend(async()=>{calls++;throw new TypeError('fetch failed');},async ms=>{delays.push(ms);});
+ await assert.rejects(()=>unavailable('/status'),/after 4 attempts/);
+ assert.equal(calls,4);assert.deepEqual(delays,[2000,4000,8000]);
+ for(const status of [401,403,409]){
+  calls=0;
+  const denied=retryingSend(async()=>{calls++;return new Response(null,{status});},async()=>{assert.fail('must not retry');});
+  assert.equal((await denied('/math')).status,status);assert.equal(calls,1);
+ }
+ calls=0;
+ const temporary=retryingSend(async()=>new Response('ok',{status:++calls===1?503:200}),async()=>{});
+ assert.equal(await (await temporary('/status')).text(),'ok');assert.equal(calls,2);
 });
 test('a remotely disabled item is not silently re-enabled by release',async()=>{
  const plan={items:[math('disabled')]};await publishItems(temp,plan,send);
