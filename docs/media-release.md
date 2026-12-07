@@ -30,6 +30,8 @@
 
 ## 状态与诊断
 
+需要快速上传时运行 `一键提交发布.bat --mode auto --skip-tests --fast-media`：4路并行上传，跳过重复扫描和上传后的整文件下载校验。仍根据后台元数据跳过已有文件，并保留上传接口的文件哈希检查。快速上传回执仅记录uploadedFiles/ uploadedAt，不冒充读回验证；以后使用普通模式仍可补做读回校验。
+
 - `.nmai/releases/media/plan.json`：本次准备的清单、指纹、跳过原因。
 - `.nmai/releases/media/receipts.json`：按远程媒体ID保存的读回成功回执。
 - `.nmai/releases/media/report.json`：本次新增上传、复用、启用结果。

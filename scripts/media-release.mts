@@ -30,10 +30,10 @@ export function retryingSend(send:Send,wait:(ms:number)=>Promise<void>=ms=>new P
  };
 }
 async function json(send:Send,path:string,init?:RequestInit){const r=await send(path,init);if(!r.ok)throw Error(`Media API ${r.status}: ${path}`);return r.json() as Promise<any>;}
-export async function publishItems(project:string,plan:any,send:Send,receipts:any={},record:(r:any)=>void=()=>{}){
- for(const item of plan.items)for(const f of Object.values(item.files) as any[])checkedFile(project,f.path,f);
- const report={uploaded:0,reused:0,items:[] as any[]};
- for(const item of plan.items){
+export async function publishItems(project:string,plan:any,send:Send,receipts:any={},record:(r:any)=>void=()=>{},fast=false){
+ if(!fast)for(const item of plan.items)for(const f of Object.values(item.files) as any[])checkedFile(project,f.path,f);
+ const report={uploaded:0,reused:0,readBackVerification:!fast,items:[] as any[]};
+ const publishItem=async(item:any)=>{
   const kind=item.type==='math-question'?'math':item.type==='physics'?'physics':'lesson';
   let row:any=kind==='lesson'?{id:item.manifest.mediaId,ready:true}:await json(send,'/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item.manifest)});
   if(row.status==='disabled')throw Error('Media was disabled remotely; review before republishing: '+row.id);
@@ -43,7 +43,7 @@ export async function publishItems(project:string,plan:any,send:Send,receipts:an
    if(!head.ok&&head.status!==404)throw Error(`Media metadata check failed (${head.status}): ${id}`);
    if(head.ok&&(Number(head.headers.get('Content-Length'))!==file.sizeBytes||head.headers.get('X-Media-Sha256')!==file.sha256))throw Error('Remote media conflicts with immutable file: '+id);
    if(!head.ok){await json(send,url,{method:'PUT',body:checkedFile(project,file.path,file)});uploaded=true;}
-   if(!head.ok||receipts[id]?.files?.[mode]!==file.sha256){
+   if(!fast&&(!head.ok||receipts[id]?.files?.[mode]!==file.sha256)){
     const response=await send(url);if(!response.ok)throw Error('Remote media read-back failed: '+id);
     const data=new Uint8Array(await response.arrayBuffer());
     if(data.length!==file.sizeBytes||digest(data)!==file.sha256)throw Error('Remote media read-back failed: '+id);
@@ -53,15 +53,25 @@ export async function publishItems(project:string,plan:any,send:Send,receipts:an
    if(!(row.status==='ready'||row.ready===true||row.ready===1))await json(send,base+'/publish',{method:'POST'});
    row=await json(send,base);if(!(row.status==='ready'||row.ready===true||row.ready===1))throw Error('Media publication read-back failed: '+id);
   }
-  receipts[id]={key:item.key,files:Object.fromEntries(Object.entries(item.files).map(([k,f]:any)=>[k,f.sha256])),verifiedAt:new Date().toISOString(),environment:'007yx.com'};
+  const files=Object.fromEntries(Object.entries(item.files).map(([k,f]:any)=>[k,f.sha256]));
+  if(!fast)receipts[id]={key:item.key,files,verifiedAt:new Date().toISOString(),environment:'007yx.com'};
+  else if(!receipts[id]?.verifiedAt)receipts[id]={key:item.key,uploadedFiles:files,uploadedAt:new Date().toISOString(),environment:'007yx.com'};
   record(receipts);report[uploaded?'uploaded':'reused']++;report.items.push({key:item.key,id,status:'ready',uploaded});
-  console.log(`Media ${report.items.length}/${plan.items.length}: ${uploaded?'uploaded + verified':'reused + verified'} ${item.key.join('/')}`);
- }
+  console.log(`Media ${report.items.length}/${plan.items.length}: ${uploaded?'uploaded':'reused'}${fast?' (fast, no read-back)':' + verified'} ${item.key.join('/')}`);
+ };
+ let next=0,failure:unknown;
+ await Promise.all(Array.from({length:fast?4:1},async()=>{
+  while(!failure&&next<plan.items.length){
+   const item=plan.items[next++];
+   try{await publishItem(item);}catch(error){failure=error;}
+  }
+ }));
+ if(failure)throw failure;
  return report;
 }
 async function main(){
  const args=process.argv.slice(2),action=args[0];
- if(args.length!==1||!['--prepare','--check','--publish','--remote-check'].includes(action))throw Error('Use --prepare, --check, --remote-check or --publish');
+ if(args.length!==1||!['--prepare','--check','--publish','--publish-fast','--remote-check'].includes(action))throw Error('Use --prepare, --check, --remote-check, --publish or --publish-fast');
  mkdirSync(stateDir,{recursive:true});const planFile=resolve(stateDir,'plan.json');
  if(action==='--prepare'||action==='--check'){
   const plan=await collect(root,{catalogs:action==='--prepare'});save(action==='--prepare'?planFile:resolve(stateDir,'check-plan.json'),plan);
@@ -69,8 +79,8 @@ async function main(){
   console.log(JSON.stringify({counts,skipped:plan.skipped.length,plan:action==='--prepare'?planFile:resolve(stateDir,'check-plan.json')}));return;
  }
  if(!existsSync(planFile))throw Error('Run --prepare before media publication');
- const plan=read(planFile),current=await collect(root);
- if(current.fingerprint!==plan.fingerprint)throw Error('Media changed after preparation; rerun release');
+ const plan=read(planFile),fast=action==='--publish-fast';
+ if(!fast){const current=await collect(root);if(current.fingerprint!==plan.fingerprint)throw Error('Media changed after preparation; rerun release');}
  const authFile=resolve(stateDir,'auth.json');
  if(!existsSync(authFile))throw Error('Run the one-click release to configure the media publisher credential');
  const token=read(authFile).token;if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))throw Error('Invalid local media publisher credential');
@@ -81,7 +91,7 @@ async function main(){
   const status=await json(send,'/status');if(status.version!==1)throw Error('Unsupported media publisher API version');
   if(action==='--remote-check'){console.log(JSON.stringify({readOnly:true,...status}));return;}
   const receiptFile=resolve(stateDir,'receipts.json'),receipts=existsSync(receiptFile)?read(receiptFile):{};
-  const report=await publishItems(root,plan,send,receipts,r=>save(receiptFile,r));
+  const report=await publishItems(root,plan,send,receipts,r=>save(receiptFile,r),fast);
   save(resolve(stateDir,'report.json'),{at:new Date().toISOString(),fingerprint:plan.fingerprint,skipped:plan.skipped,...report});
   console.log(JSON.stringify({uploaded:report.uploaded,reused:report.reused,skipped:plan.skipped.length,report:resolve(stateDir,'report.json')}));
  }finally{await dispatcher.close();}
