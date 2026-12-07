@@ -93,11 +93,12 @@ class Handler(SimpleHTTPRequestHandler):
         key=self.headers.get('X-Local-Classroom-Key','')
         path=self.path[len(MEDIA_PREFIX):]
         if (not self.local_request() or not re.fullmatch('[a-f0-9]{64}',key)
-                or not re.match(r'^/(physics-media(?:/|\?|$)|lesson-media/[a-f0-9]{64}$|student/state(?:/|\?|$))',path)):
+                or not re.match(r'^/(physics-media(?:/|\?|$)|question-bank/media/(?:lookup$|[a-f0-9]{64}/file\?)|lesson-media/[a-f0-9]{64}$|student/state(?:/|\?|$))',path)):
             return self.json_response(403,{'error':'请从本机课堂访问视频。'})
         try:
             size=int(self.headers.get('Content-Length','0'))
-            if size<0 or size>100000:return self.json_response(413,{'error':'请求过大。'})
+            limit=2_200_000 if self.command=='PUT' and path.startswith('/student/state/') else 100000
+            if size<0 or size>limit:return self.json_response(413,{'error':'请求过大。'})
             body=self.rfile.read(size) if size else None
             status,kind,data=MEDIA['request'](path,self.command,body,key)
             self.send_response(status)

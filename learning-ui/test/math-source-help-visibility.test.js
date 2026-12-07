@@ -78,6 +78,30 @@ test('math bank reveals a third correct answer after two mistakes and keeps it u
  }finally{f.close();}
 });
 
+test('math answer markers belong to the submitted draft, not the historical question color',async()=>{
+ const f=await fixture({reviewDetails:true});
+ try{
+  f.state.subject='math';f.state.view='bank';
+  const q=f.state.questions[0];Object.assign(q,{choice:0,feedback:'incorrect',result:{type:'choice',passed:false},wrongCount:1});f.emit();await tick();
+  const row=f.root.querySelector('[data-question-id=q0]'),marks=()=>row.querySelectorAll('.practice-feedback-mark');
+  assert.match(marks()[0].textContent,/答错/);
+  f.help()[0].click();await tick();f.w.document.querySelector('[aria-label="关闭题目详情"]').click();await tick();
+  row.querySelectorAll('[role=radio]')[1].click();await tick();
+  assert.equal(marks().length,0,'an unsubmitted option must not inherit the last wrong verdict');
+  assert.equal(row.dataset.feedback,'incorrect','history color is preserved');assert.equal(q.wrongCount,1);assert.equal(f.helped.length,1,'editing does not grade');
+  Object.assign(q,{feedback:'correct',result:{type:'choice',passed:true}});f.emit();await tick();
+  assert.match(marks()[0].textContent,/答对/);
+  row.querySelectorAll('[role=radio]')[0].click();await tick();assert.equal(marks().length,0,'a new wrong option must not inherit the last correct verdict');
+  row.querySelectorAll('[role=radio]')[0].click();await tick();assert.equal(q.choice,null);assert.equal(marks().length,0,'deselecting keeps the draft ungraded');
+  Object.assign(q,{type:'fill',choice:'2',text:'2',result:{type:'fill',passed:true}});f.emit();await tick();assert.match(marks()[0].textContent,/答对/);
+  f.controller.actions.answer(q.id,'3');await tick();assert.equal(marks().length,0,'edited fill answers also clear the old verdict');
+  for(const result of [{type:'fill',passed:false,needsReview:true},{type:'fill',passed:false,unanswered:true}]){
+   q.result=result;f.emit();await tick();assert.equal(marks().length,0,'pending or unanswered results are not correct/incorrect');
+  }
+  assert.deepEqual(f.errors,[]);
+ }finally{f.close();}
+});
+
 test('review details are available only for answered submissions and close when editing or submitting',async()=>{
  const f=await fixture({reviewDetails:true});
  try{

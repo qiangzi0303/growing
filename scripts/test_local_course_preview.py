@@ -101,6 +101,26 @@ class LocalPreviewTests(unittest.TestCase):
         finally:
             preview.MEDIA['request']=previous
 
+    def test_math_lookup_and_locked_file_reach_backend_but_management_does_not(self):
+        previous=preview.MEDIA['request'];calls=[]
+        def fake(path,method,body,key):
+            calls.append((path,method))
+            return (200,'application/json',b'{"items":[]}') if path.endswith('/lookup') else (403,'application/json',b'{"error":"locked"}')
+        preview.MEDIA['request']=fake
+        try:
+            headers={'X-Local-Classroom-Key':'a'*64,'Content-Type':'application/json'}
+            path='/question-bank/media/lookup'
+            with urlopen(Request(self.origin+preview.MEDIA_PREFIX+path,data=b'{"questions":[]}',headers=headers),timeout=3) as response:
+                self.assertEqual(response.status,200)
+            file='/question-bank/media/'+'b'*64+'/file?studentId=local'
+            self.assertEqual(self.get(preview.MEDIA_PREFIX+file,headers)[0],403)
+            self.assertEqual(calls,[(path,'POST'),(file,'GET')])
+            for forbidden in ['/admin/question-media','/question-bank/media','/question-bank/media/lookup/extra']:
+                self.assertEqual(self.get(preview.MEDIA_PREFIX+forbidden,headers)[0],403)
+            self.assertEqual(len(calls),2)
+        finally:
+            preview.MEDIA['request']=previous
+
 
 if __name__ == '__main__':
     unittest.main()

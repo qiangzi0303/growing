@@ -10,6 +10,7 @@ import {connect,Store} from '../cloudflare/src/database.ts';
 import {hash} from '../cloudflare/src/auth.ts';
 import {createHandler} from '../cloudflare/src/index.ts';
 import {PhysicsMedia} from '../cloudflare/src/physics-media.ts';
+import {importLocalMathMedia} from './local-math-question-media.mts';
 import {trialManifest} from '../cloudflare/src/trial-question-boundary.ts';
 const classroom=process.argv.includes('--classroom'),questionPreview=classroom||process.argv.includes('--questions');
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),root=dirname(repo),lessons=resolve(root,'物理/知识点视频'),assets=resolve(repo,'app/src/main/assets/web'),work=resolve(root,classroom?'.nmai/local-course-media':questionPreview?'.nmai/tmp/physics-question-media/classroom':'.nmai/tmp/physics-media-preview');
@@ -66,6 +67,11 @@ if(questionPreview){
  const {writeFile}=await import('node:fs/promises');await writeFile(resolve(work,'receipts.json'),JSON.stringify(receipts,null,2));console.log(receipts.length+' independent question videos ready in local D1/R2');
 }
 const handler=createHandler(()=>db),port=classroom?62966:questionPreview?62965:62963;
+if(classroom){
+ const receipts=await importLocalMathMedia(root,db,admin,bucket);
+ await writeFile(resolve(work,'math-question-receipts.json'),JSON.stringify(receipts,null,2));
+ console.log(receipts.length+' published math question packages ready in local D1/R2');
+}
 const localSessions=new Map<string,Promise<void>>();
 async function classroomSession(key:string){
  const digest=createHash('sha256').update(key).digest('hex'),id=[digest.slice(0,8),digest.slice(8,12),'4'+digest.slice(13,16),'8'+digest.slice(17,20),digest.slice(20,32)].join('-');
@@ -99,10 +105,11 @@ const server=createServer(async(req,res)=>{try{
  if(url.pathname.startsWith('/api/')){
   if(classroom){
    const key=req.headers['x-local-classroom-key'];
-   if(typeof key!=='string'||! /^[a-f0-9]{64}$/.test(key)||!/^\/api\/(?:physics-media(?:\/|$)|student\/state(?:\/|$))/.test(url.pathname)){res.writeHead(403,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'本机课堂身份或资源地址无效。'}));return;}
+   if(typeof key!=='string'||! /^[a-f0-9]{64}$/.test(key)||!/^\/api\/(?:physics-media(?:\/|$)|question-bank\/media\/(?:lookup$|[a-f0-9]{64}\/file$)|student\/state(?:\/|$))/.test(url.pathname)){res.writeHead(403,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'本机课堂身份或资源地址无效。'}));return;}
    await classroomSession(key);req.headers.authorization='Bearer '+key;delete req.headers['x-local-classroom-key'];
   }
-  const chunks:Buffer[]=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>100000)throw Error('Request too large');chunks.push(chunk);}
+  const limit=req.method==='PUT'&&url.pathname.startsWith('/api/student/state/')?2200000:100000;
+  const chunks:Buffer[]=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>limit)throw Error('Request too large');chunks.push(chunk);}
   const request=new Request(url,{method:req.method,headers:req.headers as any,...(chunks.length?{body:Buffer.concat(chunks)}:{})});
   const response=await handler(request,{RESOURCE_FILES:bucket,AUTH_LIMITER:{limit:async()=>({success:true})}} as any,{waitUntil(){}});
   res.writeHead(response.status,Object.fromEntries(response.headers));if(response.body)Readable.fromWeb(response.body as any).pipe(res);else res.end();return;
