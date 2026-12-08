@@ -378,7 +378,7 @@
       try{await Promise.race([waiting,new Promise((_,reject)=>{deadline=setTimeout(()=>{expired=true;reject(Error('同步等待超时，请稍后重试。'));},30000);})]);}finally{clearTimeout(deadline);}
     };
     return {studentId:id,active,flush,api:(path,options)=>{if(!active())throw Error('学习会话已切换，请重新打开错题。');return api(path,options);},mediaFile:async(path,{signal}={})=>{
-      if(!/^(?:\/question-bank\/media\/[a-f0-9]{64}\/file|\/physics-media\/[a-f0-9]{64}\/(?:concept|solution))\?/.test(path))throw Error('讲解资源地址无效。');
+      if(!/^(?:\/question-bank\/media\/[a-f0-9]{64}\/file|\/physics-media\/[a-f0-9]{64}\/(?:concept|solution))\?/.test(path)&&!/^\/lesson-media\/[a-f0-9]{64}$/.test(path))throw Error('讲解资源地址无效。');
       if(!active())throw Error('学习会话已切换。');
       const response=await fetch(base+'/api'+path,{signal,cache:'no-store',credentials:isNative?'omit':'same-origin',headers:{'X-Growing-Client':'1',...(token?{Authorization:'Bearer '+token}:{})}});
       if(!active())throw Error('学习会话已切换。');

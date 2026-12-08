@@ -22,7 +22,7 @@
       };
       const active=()=>identity()?.generation===session.token&&identity()?.id===session.user.id;
       const mediaFile=async(path,{signal}={})=>{
-        if(!/^(?:\/question-bank\/media\/[a-f0-9]{64}\/file|\/physics-media\/[a-f0-9]{64}\/(?:concept|solution))\?/.test(path))throw Error('讲解资源地址无效。');
+        if(!/^(?:\/question-bank\/media\/[a-f0-9]{64}\/file|\/physics-media\/[a-f0-9]{64}\/(?:concept|solution))\?/.test(path)&&!/^\/lesson-media\/[a-f0-9]{64}$/.test(path))throw Error('讲解资源地址无效。');
         if(!active())throw Error('账号已切换，请重新打开题目。');
         const response=await fetch(base+'/api'+path,{signal,cache:'no-store',credentials:'omit',headers:{'X-Growing-Client':'1',Authorization:'Bearer '+session.token}});
         if(!active())throw Error('账号已切换，请重新打开题目。');

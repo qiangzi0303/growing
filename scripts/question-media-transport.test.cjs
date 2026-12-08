@@ -15,7 +15,7 @@ function webFixture(){
 }
 function realSyncFixture(){
  const f=webFixture(),source=fs.readFileSync(path.join(__dirname,'../platform-web/app.js'),'utf8');
- Object.assign(f.ctx,{syncing:false,trialClient:null,window:{},pomodoros:()=>null,keys:()=>[],currentMeta:()=>({}),setMeta(){},GrowingSync:{plan:()=>[]},cloudReady:false,$:()=>({textContent:''}),hint(){},refreshCourses(){},saveAgain:false,console});
+ Object.assign(f.ctx,{syncing:false,trialClient:null,window:{},pomodoros:()=>null,learningEvents:()=>null,keys:()=>[],currentMeta:()=>({}),setMeta(){},GrowingSync:{plan:()=>[]},cloudReady:false,$:()=>({textContent:''}),hint(){},refreshCourses(){},saveAgain:false,console});
  vm.runInContext(source.slice(source.indexOf('  async function sync(){'),source.indexOf('  let lastAction=')),f.ctx);return f;
 }
 test('web flush waits for real active sync then persists a fresh snapshot',async()=>{
@@ -46,6 +46,17 @@ function nativeFixture(){
  return {transport:()=>window.GrowingQuestionAttempts.context(),calls,setFetch:fn=>fetcher=fn,switchAccount(){values.set('growing-cloud-binding-v1','other');}};
 }
 for(const kind of ['web','native']){
+ test(kind+' media transport loads knowledge videos and keeps malformed paths blocked',async()=>{
+  const fixture=kind==='web'?webFixture():nativeFixture(),transport=kind==='web'?fixture.transport:await fixture.transport();
+  const lesson='/lesson-media/'+'c'.repeat(64);
+  const blob=await transport.mediaFile(lesson);assert.equal(await blob.text(),'lesson');
+  assert.equal(fixture.calls[0][0],'https://course.test/api'+lesson);
+  for(const invalid of ['/lesson-media/short',lesson+'/file',lesson+'?redirect=1','/lesson-media/../admin/users','https://outside.test'+lesson])await assert.rejects(transport.mediaFile(invalid),/地址无效/);
+  assert.equal(fixture.calls.length,1);
+  let finish;fixture.setFetch(()=>new Promise(resolve=>finish=resolve));
+  const pending=transport.mediaFile(lesson);fixture.switchAccount();finish(new Response('old lesson'));
+  await assert.rejects(pending,/切换/);
+ });
  test(kind+' media transport accepts backend SHA256 IDs, authenticates binary GET, and rejects other paths',async()=>{
   const fixture=kind==='web'?webFixture():nativeFixture(),transport=kind==='web'?fixture.transport:await fixture.transport();
   const blob=await transport.mediaFile(mediaPath);assert.equal(await blob.text(),'lesson');assert.equal(blob.type,'text/html');
