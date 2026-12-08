@@ -45,6 +45,8 @@ jobs:
         if: env.FAST_RELEASE != 'true'
       - run: node --test scripts/realtime.test.cjs
         if: env.FAST_RELEASE != 'true'
+      - run: node --test scripts/media-release-queue.test.mjs
+        if: env.FAST_RELEASE != 'true'
       - run: python scripts/build-worker-assets.py
       - name: Verify trial question banks and English practice entry
         if: env.FAST_RELEASE != 'true'

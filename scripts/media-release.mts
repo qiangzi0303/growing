@@ -4,6 +4,7 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {collect,read,digest,checkedFile} from './media-release-plan.mjs';
+import {enqueueManifests,prepareIncremental,recordPublished,acknowledgePlan} from './media-release-queue.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const stateDir=resolve(root,'.nmai/releases/media');
 function save(file:string,value:unknown){mkdirSync(dirname(file),{recursive:true});writeFileSync(file+'.tmp',JSON.stringify(value,null,2)+'\n');renameSync(file+'.tmp',file);}
@@ -30,7 +31,7 @@ export function retryingSend(send:Send,wait:(ms:number)=>Promise<void>=ms=>new P
  };
 }
 async function json(send:Send,path:string,init?:RequestInit){const r=await send(path,init);if(!r.ok)throw Error(`Media API ${r.status}: ${path}`);return r.json() as Promise<any>;}
-export async function publishItems(project:string,plan:any,send:Send,receipts:any={},record:(r:any)=>void=()=>{},fast=false){
+export async function publishItems(project:string,plan:any,send:Send,receipts:any={},record:(r:any)=>void=()=>{},fast=false,onPublished:(item:any)=>void=()=>{}){
  if(!fast)for(const item of plan.items)for(const f of Object.values(item.files) as any[])checkedFile(project,f.path,f);
  const report={uploaded:0,reused:0,readBackVerification:!fast,items:[] as any[]};
  const publishItem=async(item:any)=>{
@@ -56,7 +57,7 @@ export async function publishItems(project:string,plan:any,send:Send,receipts:an
   const files=Object.fromEntries(Object.entries(item.files).map(([k,f]:any)=>[k,f.sha256]));
   if(!fast)receipts[id]={key:item.key,files,verifiedAt:new Date().toISOString(),environment:'007yx.com'};
   else if(!receipts[id]?.verifiedAt)receipts[id]={key:item.key,uploadedFiles:files,uploadedAt:new Date().toISOString(),environment:'007yx.com'};
-  record(receipts);report[uploaded?'uploaded':'reused']++;report.items.push({key:item.key,id,status:'ready',uploaded});
+  record(receipts);onPublished(item);report[uploaded?'uploaded':'reused']++;report.items.push({key:item.key,id,status:'ready',uploaded});
   console.log(`Media ${report.items.length}/${plan.items.length}: ${uploaded?'uploaded':'reused'}${fast?' (fast, no read-back)':' + verified'} ${item.key.join('/')}`);
  };
  let next=0,failure:unknown;
@@ -71,16 +72,25 @@ export async function publishItems(project:string,plan:any,send:Send,receipts:an
 }
 async function main(){
  const args=process.argv.slice(2),action=args[0];
- if(args.length!==1||!['--prepare','--check','--publish','--publish-fast','--remote-check'].includes(action))throw Error('Use --prepare, --check, --remote-check, --publish or --publish-fast');
+ if(action==='--enqueue'){console.log(JSON.stringify(await enqueueManifests(root,args.slice(1))));return;}
+ if(args.length!==1||!['--prepare','--check','--publish','--publish-fast','--remote-check'].includes(action))throw Error('Use --enqueue <manifest...>, --prepare, --check, --remote-check, --publish or --publish-fast');
  mkdirSync(stateDir,{recursive:true});const planFile=resolve(stateDir,'plan.json');
- if(action==='--prepare'||action==='--check'){
-  const plan=await collect(root,{catalogs:action==='--prepare'});save(action==='--prepare'?planFile:resolve(stateDir,'check-plan.json'),plan);
+ if(action==='--prepare'){
+  const plan=await prepareIncremental(root);save(planFile,plan);
+  console.log(plan.items.length?`Media queue: ${plan.items.length} pending items`:'Media queue empty; historical media not scanned or counted');return;
+ }
+ if(action==='--check'){
+  const plan=await collect(root);save(resolve(stateDir,'check-plan.json'),plan);
   const counts:any={};for(const i of plan.items)counts[i.key[0]]=(counts[i.key[0]]||0)+1;
-  console.log(JSON.stringify({counts,skipped:plan.skipped.length,plan:action==='--prepare'?planFile:resolve(stateDir,'check-plan.json')}));return;
+  console.log(JSON.stringify({counts,skipped:plan.skipped.length,plan:resolve(stateDir,'check-plan.json')}));return;
  }
  if(!existsSync(planFile))throw Error('Run --prepare before media publication');
  const plan=read(planFile),fast=action==='--publish-fast';
- if(!fast){const current=await collect(root);if(current.fingerprint!==plan.fingerprint)throw Error('Media changed after preparation; rerun release');}
+ if(action!=='--remote-check'&&plan.schemaVersion===2&&!plan.items.length){
+  save(resolve(stateDir,'report.json'),{at:new Date().toISOString(),fingerprint:plan.fingerprint,skipped:[],uploaded:0,reused:0,readBackVerification:false,items:[],incremental:true});
+  acknowledgePlan(root,plan);console.log('Media queue empty; no media requests or historical statistics');return;
+ }
+ if(!fast&&plan.schemaVersion!==2){const current=await collect(root);if(current.fingerprint!==plan.fingerprint)throw Error('Media changed after preparation; rerun release');}
  const authFile=resolve(stateDir,'auth.json');
  if(!existsSync(authFile))throw Error('Run the one-click release to configure the media publisher credential');
  const token=read(authFile).token;if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))throw Error('Invalid local media publisher credential');
@@ -88,11 +98,14 @@ async function main(){
  const dispatcher=new EnvHttpProxyAgent();
  const send=retryingSend(async(path,init={})=>fetch('https://007yx.com/api/media-releases'+path,{...init,headers:{...init.headers,Authorization:'Bearer '+token,'X-Growing-Client':'1'},redirect:'error',signal:AbortSignal.timeout(120000),dispatcher}));
  try{
-  const status=await json(send,'/status');if(status.version!==1)throw Error('Unsupported media publisher API version');
-  if(action==='--remote-check'){console.log(JSON.stringify({readOnly:true,...status}));return;}
+  if(action==='--remote-check'){
+   const status=await json(send,'/status');if(status.version!==1)throw Error('Unsupported media publisher API version');
+   console.log(JSON.stringify({readOnly:true,...status}));return;
+  }
   const receiptFile=resolve(stateDir,'receipts.json'),receipts=existsSync(receiptFile)?read(receiptFile):{};
-  const report=await publishItems(root,plan,send,receipts,r=>save(receiptFile,r),fast);
+  const report=await publishItems(root,plan,send,receipts,r=>save(receiptFile,r),fast,item=>{if(plan.schemaVersion===2)recordPublished(root,item);});
   save(resolve(stateDir,'report.json'),{at:new Date().toISOString(),fingerprint:plan.fingerprint,skipped:plan.skipped,...report});
+  if(plan.schemaVersion===2)acknowledgePlan(root,plan);
   console.log(JSON.stringify({uploaded:report.uploaded,reused:report.reused,skipped:plan.skipped.length,report:resolve(stateDir,'report.json')}));
  }finally{await dispatcher.close();}
 }

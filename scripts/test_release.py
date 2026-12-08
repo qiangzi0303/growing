@@ -226,12 +226,23 @@ class ReleaseTests(unittest.TestCase):
         report_path = root / '.nmai/releases/media/report.json'
         report_path.parent.mkdir(parents=True)
         report_path.write_text(json.dumps(report), encoding='utf-8')
+        (report_path.parent / 'plan.json').write_text(json.dumps({'items': [{'key': ['new']}]}), encoding='utf-8')
         with patch.object(release, 'ROOT', root):
             self.assertEqual(release.Release.publish_media(self.r), report)
         command = self.r.run.call_args.args[1]
         self.assertEqual(command[-1], '--publish-fast')
         self.assertFalse(self.r.state['media_pending'])
         self.assertEqual(self.r.state['media_report'], report)
+
+    def test_empty_media_queue_does_not_configure_remote_credentials(self):
+        root = Path(self.temp.name)
+        folder = root / '.nmai/releases/media'
+        folder.mkdir(parents=True)
+        (folder / 'plan.json').write_text('{"schemaVersion":2,"items":[]}', encoding='utf-8')
+        (folder / 'report.json').write_text('{"uploaded":0,"reused":0}', encoding='utf-8')
+        with patch.object(release, 'ROOT', root):
+            release.Release.publish_media(self.r)
+        self.r.ensure_media_auth.assert_not_called()
 
     def test_media_credential_is_piped_and_reused_without_printing(self):
         root = Path(self.temp.name)

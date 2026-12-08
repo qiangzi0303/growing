@@ -3,10 +3,12 @@ import {computed,ref,nextTick,onBeforeUnmount} from 'vue';
 import {Button,Popup,showConfirmDialog} from 'vant';
 import InlineBlankPrompt from './InlineBlankPrompt.vue';
 import DailyTomato from './DailyTomato.vue';
-import {createEnglishDailyPractice,sectionValues} from './english-daily-practice.js';
+import {createEnglishDailyPractice,sectionValues,englishDailyUnits} from './english-daily-practice.js';
 import {dayKey,LIMIT,GRACE} from './math-daily-practice.js';
 const props=defineProps({context:{type:Object,required:true},visible:Boolean});
 const emit=defineEmits(['marker']);
+const unitTitle=englishDailyUnits[props.context.unitId];
+const instruction=q=>q.items.filter(i=>i.maxWords).map(i=>`第${q.items.indexOf(i)+1}题不超过${i.maxWords}个词`).join('；');
 const state=ref({questions:[],attempt:null,history:[],error:'',busy:false,elapsed:0}),printing=ref(false),selection=ref(false);
 let model,unsubscribe,timer;
 try{
@@ -37,7 +39,7 @@ window.addEventListener('pagehide',save);
 onBeforeUnmount(()=>{clearInterval(timer);unsubscribe?.();model?.destroy();window.removeEventListener('pagehide',save);});
 </script>
 <template>
- <section v-show="visible" class="english-daily" aria-label="Unit 6 每日一练">
+ <section v-show="visible" class="english-daily" :aria-label="unitTitle+' 每日一练'">
   <header class="ed-heading"><h2>每日一练</h2><div class="ed-controls"><strong v-if="running" class="ed-clock" role="timer">{{state.elapsed>=LIMIT?'自动交卷倒计时':'剩余'}} {{clock}}</strong><Button v-if="!state.attempt||state.attempt.status==='ready'" type="primary" :disabled="!state.canStart" @click="model.start">开始作答</Button><span class="ed-paper-actions"><Button :disabled="!state.canRegenerate" @click="regenerate">重新生成</Button><Button :loading="printing" :disabled="!state.questions.length" @click="print">打印 · A4一页</Button></span></div></header>
   <p v-if="state.error" role="alert">{{state.error}} <Button v-if="state.dirty&&!state.blocked" @click="model.save">重试保存</Button></p>
   <div v-if="['submitted','graded'].includes(state.attempt?.status)" class="ed-outcome" role="status">
@@ -47,7 +49,7 @@ onBeforeUnmount(()=>{clearInterval(timer);unsubscribe?.();model?.destroy();windo
   </div>
   <article v-for="(q,sectionIndex) in state.questions" :key="q.id" class="ed-section" :data-section="q.kind">
    <h3>{{sectionIndex+1}}. {{q.title}}</h3>
-   <p v-if="q.kind==='reading'&&q.items.some(i=>i.maxWords)" class="ed-instruction">用英语回答，前3题每题不超过10个词。</p>
+   <p v-if="instruction(q)" class="ed-instruction">{{instruction(q)}}。</p>
    <div v-if="q.passage" class="ed-passage" lang="en"><p v-for="(p,n) in q.passage.split('\n')" :key="n">{{p}}</p></div><p v-if="q.gloss" class="ed-gloss">{{q.gloss}}</p>
    <div :class="{'ed-word-grid':q.kind==='words'}">
     <div v-for="(item,n) in q.items" :key="item.id" class="ed-item" :data-item="item.id" :data-verdict="result(q,item)?.pending?'pending':result(q,item)?result(q,item).correct?'correct':'incorrect':undefined">
@@ -66,8 +68,8 @@ onBeforeUnmount(()=>{clearInterval(timer);unsubscribe?.();model?.destroy();windo
  <Popup :show="visible&&!!state.warning" teleport="body" round :close-on-click-overlay="false" class="ed-dialog" role="dialog" aria-modal="true" aria-label="每日一练计时提醒"><h2>15分钟已到</h2><p>还可继续作答5分钟，之后自动保存并交卷。</p><p>自动交卷倒计时 {{clock}}</p><Button type="primary" block @click="model.acknowledge">继续作答</Button><Button block @click="model.submit()">现在交卷</Button></Popup>
  <Popup :show="visible&&selection" teleport="body" round :close-on-click-overlay="false" class="ed-dialog" role="dialog" aria-modal="true" aria-label="重新选题进度"><h2>{{state.generating?'正在重新选题':state.generation?.status==='complete'?'新练习已准备好':'选题未完成'}}</h2><progress :value="state.generation?.percent||0" max="100" aria-label="选题进度"/><p role="status">{{state.generation?.message}}</p><Button v-if="!state.generating" type="primary" block @click="selection=false">{{state.generation?.status==='complete'?'查看新题':'关闭'}}</Button></Popup>
  <Teleport to="body"><section v-if="visible&&state.questions.length" class="english-daily-print" aria-hidden="true">
-  <h1>Unit 6 Seasons <span>每日一练 · 第{{state.attempt?.round||1}}轮</span></h1><div class="edp-meta"><span>姓名：____________</span><span>{{state.attempt?.day||dayKey(Date.now())}}</span><span>满分10分 · 建议15分钟</span></div>
-  <article v-for="(q,index) in state.questions" :key="q.id" :data-print-section="q.kind"><h2>{{index+1}}.（{{q.points}}分）{{q.title}}</h2><p v-if="q.kind==='reading'&&q.items.some(i=>i.maxWords)" class="edp-instruction">用英语回答问题，前3题每题不超过10个词。</p><div v-if="q.passage" class="edp-passage"><p v-for="(p,n) in q.passage.split('\n')" :key="n">{{p}}</p></div><p v-if="q.gloss" class="edp-gloss">{{q.gloss}}</p>
+  <h1>{{unitTitle}} <span>每日一练 · 第{{state.attempt?.round||1}}轮</span></h1><div class="edp-meta"><span>姓名：____________</span><span>{{state.attempt?.day||dayKey(Date.now())}}</span><span>满分10分 · 建议15分钟</span></div>
+  <article v-for="(q,index) in state.questions" :key="q.id" :data-print-section="q.kind"><h2>{{index+1}}.（{{q.points}}分）{{q.title}}</h2><p v-if="instruction(q)" class="edp-instruction">{{instruction(q)}}。</p><div v-if="q.passage" class="edp-passage" :class="{'edp-passage-columns':q.printPassageColumns===2}"><p v-for="(p,n) in q.passage.split('\n')" :key="n">{{p}}</p></div><p v-if="q.gloss" class="edp-gloss">{{q.gloss}}</p>
    <div :class="{'edp-words':q.kind==='words'}"><div v-for="(item,n) in q.items" :key="item.id" class="edp-item"><span>{{n+1}}. </span><template v-if="item.kind==='exact'"><template v-for="(part,k) in item.prompt.split('___')" :key="k">{{part}}<span v-if="k<item.prompt.split('___').length-1" class="edp-blank"/></template></template><span v-else>{{item.prompt}}</span><div v-if="item.kind==='text'" class="edp-line"/><div v-else-if="item.kind==='choice'" class="edp-options"><span v-for="(option,j) in item.options" :key="j">{{'ABCD'[j]}}. {{option}}</span></div></div></div>
   </article>
  </section></Teleport>
@@ -83,7 +85,25 @@ onBeforeUnmount(()=>{clearInterval(timer);unsubscribe?.();model?.destroy();windo
  @page{size:A4 portrait;margin:13mm 15mm}
  body.printing-english-daily{margin:0!important;background:#fff!important}
  body.printing-english-daily>*:not(.english-daily-print){display:none!important}
- body.printing-english-daily>.english-daily-print{display:block!important;margin:0;padding:0;color:#111;background:white;font:11pt/1.35 'Microsoft YaHei',sans-serif}
- .english-daily-print *{box-sizing:border-box}.english-daily-print h1{font-size:19pt;line-height:1.2;margin:0 0 3mm}.english-daily-print h1 span{font-size:12pt;font-weight:400;margin-left:3mm}.edp-meta{display:flex;justify-content:space-between;font-size:10pt;margin-bottom:2mm}.english-daily-print h2{font-size:11.5pt;line-height:1.4;margin:2.5mm 0 1.5mm;break-after:avoid}.edp-item{margin:1mm 0;break-inside:avoid}.edp-words{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:8mm}.edp-words .edp-item{margin:.3mm 0}.edp-blank{display:inline-block;width:24mm;height:4mm;border-bottom:.6pt solid #555;vertical-align:baseline}.edp-line{height:6mm;border-bottom:.5pt solid #555;margin:0 0 1.2mm 5mm}.edp-passage{font:11pt/1.27 'Times New Roman',serif}.edp-passage p{margin:0 0 1.7mm;line-height:1.27;white-space:pre-line}.edp-instruction{font-size:10pt;margin:0 0 2mm}.edp-gloss{font-size:9pt;margin:1mm 0 2mm}.english-daily-print [data-print-section=reading] .edp-item{font:11pt/1.3 'Times New Roman',serif;margin-top:1.8mm}.english-daily-print [data-print-section=reading] .edp-line{height:6mm}.english-daily-print [data-print-section=reading] .edp-item:last-child .edp-line{height:8mm}.edp-options{display:grid;grid-template-columns:1fr 1fr;gap:1mm 4mm;margin-top:1mm}
+ body.printing-english-daily>.english-daily-print{display:block!important;margin:0;padding:0;color:#111;background:white;font:11pt/1.25 'Times New Roman','Microsoft YaHei',serif}
+ .english-daily-print *{box-sizing:border-box}
+ .english-daily-print h1{font:700 18pt/1.2 'Microsoft YaHei',sans-serif;margin:0 0 3mm}
+ .english-daily-print h1 span{font-size:12pt;font-weight:400;margin-left:3mm}
+ .edp-meta{display:flex;justify-content:space-between;font-size:10pt;margin-bottom:2mm}
+ .english-daily-print h2{font-size:11.5pt;line-height:1.4;margin:2mm 0 1mm;break-after:avoid}
+ .edp-item{margin:.7mm 0;break-inside:avoid}
+ .edp-words{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:8mm}
+ .edp-words .edp-item{margin:.3mm 0}
+ .edp-blank{display:inline-block;width:24mm;height:4mm;border-bottom:.6pt solid #555;vertical-align:baseline}
+ .edp-line{height:6mm;border-bottom:.5pt solid #555;margin:0 0 1.2mm 5mm}
+ .edp-passage{font:11pt/1.27 'Times New Roman',serif}
+ .edp-passage-columns{column-count:2;column-gap:6mm}
+ .edp-passage p{margin:0 0 .8mm;line-height:1.27;white-space:pre-line}
+ .edp-instruction{font-size:10pt;margin:0 0 2mm}.edp-gloss{font-size:9pt;margin:1mm 0 2mm}
+ .english-daily-print [data-print-section=reading] .edp-item{font:11pt/1.3 'Times New Roman',serif;margin-top:1.2mm}
+ .english-daily-print [data-print-section=reading] .edp-line{height:6mm}
+ .english-daily-print [data-print-section=reading] .edp-item:last-child .edp-line{height:8mm}
+ .edp-options{display:flex;flex-wrap:wrap;gap:.5mm 3mm;margin-top:.7mm}
+ .edp-options span{min-width:calc(25% - 3mm);max-width:100%}
 }
 </style>

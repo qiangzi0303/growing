@@ -127,12 +127,17 @@ test('Unit 6 daily entry restores through URL and shares guarded account storage
  try{const c=f.controller;assert.equal(c.model.view,'daily');assert.equal(c.model.dailyAvailable,true);assert.equal(c.dailyPractice.unitId,'english-8a-06');assert.equal(c.dailyPractice.storage,f.storage);c.actions.navigate('lessons');assert.equal(new URL(f.w.location.href).searchParams.has('daily'),false);c.actions.navigate('daily');const url=new URL(f.w.location.href);assert.equal(url.searchParams.get('daily'),'1');assert.equal(url.searchParams.get('from'),'parent');assert.equal(url.hash,'#keep');f.expire();assert.throws(()=>c.dailyPractice.active(),/expired/);}finally{f.close();}
 });
 test('other English units do not expose an unconfigured daily entry',()=>{
- const f=setup({},async()=>'', 'unit=english-8a-05&daily=1');try{assert.equal(f.controller.model.dailyAvailable,false);assert.equal(f.controller.dailyPractice,null);const before=f.controller.model.view;assert.equal(f.controller.actions.navigate('daily'),false);assert.equal(f.controller.model.view,before);}finally{f.close();}
+ const f=setup({},async()=>'', 'unit=english-8a-03&daily=1');try{assert.equal(f.controller.model.dailyAvailable,false);assert.equal(f.controller.dailyPractice,null);const before=f.controller.model.view;assert.equal(f.controller.actions.navigate('daily'),false);assert.equal(f.controller.model.view,before);}finally{f.close();}
+});
+test('each configured English unit restores its own daily route and context',()=>{
+ for(const unitId of Object.keys(require('../learning-ui/src/english-daily-units.json'))){const f=setup({},async()=>'', 'unit='+unitId+'&daily=1');try{assert.equal(f.controller.model.dailyAvailable,true);assert.equal(f.controller.model.view,'daily');assert.equal(f.controller.dailyPractice.unitId,unitId);assert.equal(f.controller.dailyPractice.storage,f.storage);}finally{f.close();}}
 });
 function setup(records={},request=async()=>'',query='unit=english-8a-01',review=false,cards=null,sourceBank=null){
  const w={URLSearchParams,AbortController,Date,Math,setTimeout,clearTimeout,setInterval,clearInterval,document:{hidden:false,hasFocus:()=>true,querySelector:()=>null,addEventListener(){},removeEventListener(){}},addEventListener(){},removeEventListener(){},dispatchEvent(){},CustomEvent:class{constructor(type,value){this.type=type;this.detail=value?.detail;}},UnitRewards:{register(){},update(){}},GrowingCourseSpeech:{create:()=>({stop(){},play(){}})}};w.window=w;
  w.URL=URL;w.location={href:'https://learn.test/english-course.html?'+query};w.history={state:{course:true},replaceState(state,title,url){this.state=state;w.location.href=String(url);}};
+ w.GrowingVantHome={englishDailyUnits:Object.fromEntries([...Object.entries(require('../learning-ui/src/english-daily-units.json')).map(([id,c])=>[id,c.title]),['english-8a-06','Unit 6 Seasons']])};
  const context=vm.createContext(w);for(const file of ['curriculum.js','word-mastery-rules.js','english-sentence-progress.js','english-unit-score.js','english-score.js','english-engine.js','english-vocabulary.js','english-lessons.js','english-word-pilot-data.js','english-word-pilot-core.js','student-word-pilot.js','student-english-course.js'])vm.runInContext(fs.readFileSync(path.join(web,file),'utf8'),context);
+ if(query.includes('english-8a-03'))vm.runInContext(fs.readFileSync(path.join(web,'english-unit3-data.js'),'utf8'),context);
  if(review)vm.runInContext(fs.readFileSync(path.join(web,'english-word-review.js'),'utf8'),context);
  if(cards)w.GrowingEnglishWordStudyData=cards;
  if(sourceBank){

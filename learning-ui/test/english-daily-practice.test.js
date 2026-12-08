@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import data from '../src/english-daily-unit6.json' with {type:'json'};
-import {createEnglishDailyPractice,englishGrader,englishResult,validEnglishSet,ENGLISH_DAILY_KEY,sectionValues} from '../src/english-daily-practice.js';
+import units from '../src/english-daily-units.json' with {type:'json'};
+import builder from '../../scripts/build-english-daily.cjs';
+import {createEnglishDailyPractice,englishGrader,englishResult,validEnglishSet,ENGLISH_DAILY_KEY,sectionValues,englishDailyKey,englishDailyUnits} from '../src/english-daily-practice.js';
 import {LIMIT,GRACE} from '../src/math-daily-practice.js';
 function fixture(extra={}){
  let time=Date.parse('2026-12-08T08:00:00+08:00'),fail=false,live=true;
@@ -10,10 +12,45 @@ function fixture(extra={}){
  const model=createEnglishDailyPractice(context);
  return {model,context,map,advance:t=>time+=t,fail:v=>fail=v,logout:()=>live=false};
 }
-function answerAll(m,edit=(v)=>v){for(const q of m.snapshot().questions)m.answer(q.id,JSON.stringify(q.items.map((i,n)=>edit(i.answer,q,n))));}
+function answerAll(m,edit=(v)=>v){for(const q of m.snapshot().questions)m.answer(q.id,JSON.stringify(q.items.map((i,n)=>edit(i.accepted[0],q,n))));}
 test('configured sections stay within Unit 6, have 10/4/2/4 items and do not expose dictation answers',()=>{
  for(const qs of data.sets){assert.ok(validEnglishSet(qs));const later=qs.slice(1).map(q=>q.prompt+' '+q.items.map(i=>i.options?.join(' ')||'').join(' ')).join(' ');for(const i of qs[0].items)assert.ok(!new RegExp('\\b'+i.answer+'\\b','i').test(later));}
- assert.throws(()=>createEnglishDailyPractice({unitId:'english-8a-07'}));
+ assert.throws(()=>createEnglishDailyPractice({unitId:'english-8b-01'}));
+});
+test('new sets reproduce selected bank records with complete sources, independent parts and no spelling leaks',()=>{
+ assert.deepEqual(JSON.parse(JSON.stringify(builder.generate())),units);
+ for(const [unitId,c] of Object.entries(units)){
+  assert.equal(englishDailyUnits[unitId],c.title);
+  const used=new Set();
+  for(const qs of c.sets){
+   assert.ok(validEnglishSet(qs),unitId);
+   assert.ok(qs[3].passage);
+   for(const q of qs){assert.equal(q.unitId,unitId);assert.ok(!used.has(q.prompt));used.add(q.prompt);}
+   for(const i of qs.slice(1).flatMap(q=>q.items)){assert.equal(i.unitId,unitId);assert.ok(i.sourceQuestionId);assert.ok(i.sourceId);assert.ok(i.bankRevision);assert.ok(i.explanation);}
+   const later=qs.slice(1).map(q=>q.prompt).join(' ');
+   for(const i of qs[0].items)assert.ok(!new RegExp('\\b'+i.answer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(later),unitId+':'+i.answer);
+  }
+ }
+});
+test('all configured units isolate drafts and scores, retain old Unit 6 keys and only regenerate unused sets',async()=>{
+ const f=fixture();f.model.start();answerAll(f.model);await f.model.submit();const old=f.map.get(ENGLISH_DAILY_KEY);
+ for(const [unitId,c] of Object.entries(units)){
+  const context={...f.context,unitId},m=createEnglishDailyPractice(context);assert.equal(m.snapshot().attempt,null);m.start();
+  const q=m.snapshot().questions[0];m.answer(q.id,JSON.stringify(q.items.map(i=>i.answer)));
+  const restored=createEnglishDailyPractice(context);assert.equal(sectionValues(q,restored.snapshot().attempt.answers[q.id].value)[0],q.items[0].answer);
+  await restored.submit();assert.equal(restored.snapshot().attempt.score,2);assert.equal(restored.snapshot().marker,'bad');
+  for(let n=1;n<c.sets.length;n++){assert.equal(await restored.regenerate(),true);assert.deepEqual(restored.snapshot().questions,c.sets[n]);assert.equal(restored.snapshot().attempt.status,'ready');restored.start();await restored.submit();}
+  assert.equal(await restored.regenerate(),false);assert.match(restored.snapshot().error,/用完/);
+  assert.equal(JSON.parse(f.map.get(englishDailyKey(unitId))).attempts.length,c.sets.length);
+  const full=fixture({unitId});full.model.start();answerAll(full.model);await full.model.submit();assert.equal(full.model.snapshot().attempt.score,10,unitId);
+  assert.equal(f.map.get(ENGLISH_DAILY_KEY),old);
+ }
+});
+test('free expression grading receives the active unit and only its pending items',async()=>{
+ let input;
+ const f=fixture({unitId:'english-8a-07',request:async({task,format})=>{assert.equal(format,'json_object');input=JSON.parse(task.slice(task.indexOf('\n')+1));return {items:input.items.map(i=>({id:i.id,score:1,needsReview:false,feedback:'表达正确'}))};}});
+ f.model.start();answerAll(f.model,(v,q,n)=>q.kind==='expression'&&n===0?'an equivalent expression':v);await f.model.submit();
+ assert.equal(input.unitId,'english-8a-07');assert.equal(input.unit,'Unit 7 The natural world');assert.equal(input.items.length,1);assert.equal(f.model.snapshot().attempt.score,10);
 });
 test('full set scores locally, locks answers and restores independent history without touching mastery',async()=>{
  const f=fixture();f.map.set('growing-english-course-v1:english-8a-06','existing');assert.ok(f.model.start());answerAll(f.model);await f.model.submit();

@@ -8,6 +8,7 @@ import {mathStudyGuides} from '../learning-ui/src/math-study-guides.js';
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),project=dirname(repo),ui=join(repo,'learning-ui');
 const vite=join(ui,'node_modules/vite/bin/vite.js');
 execFileSync(process.execPath,[join(repo,'scripts/build-jiangnanhui-source-bank.cjs')],{cwd:repo,stdio:'inherit'});
+execFileSync(process.execPath,[join(repo,'scripts/build-english-daily.cjs')],{cwd:repo,stdio:'inherit'});
 execFileSync(process.execPath,[join(repo,'scripts/build-week13.cjs')],{cwd:repo,stdio:'inherit'});
 if(!process.argv.includes('--stage-only')){
   if(!existsSync(vite)){
@@ -40,7 +41,7 @@ function reviseHtml(path,names){
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
   params.set('jnh','20261202-v1');
-  if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('englishDaily','20261208-1');
+  if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('englishDaily','20261208-2');
   if(['student-pages.js','app.js','cloud-storage.js','student-math-course.js','student-english-course.js','student-unit3-course.js','student-handwriting.js','math-source-practice.js','english-sentence-demo.js','unit5-study.js','student-math-labs.js','student-physics-labs.js','student-math-resources.js'].includes(name))params.set('learningEvents','20261207-1');
   if(['student-pages.js','app.js','sync-core.js'].includes(name))params.set('unitChat','20261207-1');
   if(['student-pages.js','question-attempts.js','app.js'].includes(name))params.set('physicsMedia','20261206-3');

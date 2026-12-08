@@ -1,0 +1,65 @@
+{
+  "english-8a-01": [
+    {
+      "grammar": ["jnh-english-168577-vocabulary-35", "jnh-english-168577-vocabulary-36", "jnh-english-168577-vocabulary-46", "jnh-english-153830-resume-final-49"],
+      "expression": [["jnh-english-169113-sentence-group1", 2], ["jnh-english-169113-sentence-group1", 4]],
+      "reading": ["jnh-english-152933-reading-A-26", "jnh-english-152933-reading-A-27", "jnh-english-152933-reading-A-28", "jnh-english-152933-reading-A-29"]
+    },
+    {
+      "grammar": ["jnh-english-168577-vocabulary-39", "jnh-english-168577-vocabulary-47", "jnh-english-153830-resume-final-48", "jnh-english-152933-vocabulary-46"],
+      "expression": [["jnh-english-169113-sentence-group2", 1], ["jnh-english-169113-sentence-group2", 2]],
+      "reading": ["jnh-english-152933-reading-B-31", "jnh-english-152933-reading-B-32", "jnh-english-152933-reading-B-33", "jnh-english-152933-reading-B-34"]
+    }
+  ],
+  "english-8a-02": [
+    {
+      "grammar": ["jnh-english-167686-unit-36", "jnh-english-167686-unit-37", "jnh-english-155195-vocabulary-47", "jnh-english-155195-vocabulary-49"],
+      "expression": [["jnh-english-169114-sentence-group2", 1], ["jnh-english-169114-sentence-group2", 2]],
+      "reading": ["jnh-english-155195-reading-B-34", "jnh-english-155195-reading-B-35", "jnh-english-155195-reading-B-36", "jnh-english-155195-reading-B-37"]
+    },
+    {
+      "grammar": ["jnh-english-152435-resume-final-55", "jnh-english-152435-resume-final-56", "jnh-english-152435-resume-final-58", "jnh-english-152435-resume-final-60"],
+      "printPassageColumns": 2,
+      "expression": [["jnh-english-169114-sentence-group2", 3], ["jnh-english-169114-sentence-group2", 4]],
+      "reading": ["jnh-english-167686-reading-B-14", "jnh-english-167686-reading-B-15", "jnh-english-167686-reading-B-16", "jnh-english-167686-reading-B-17"]
+    }
+  ],
+  "english-8a-04": [
+    {
+      "grammar": ["jnh-english-167688-unit-33", "jnh-english-167688-unit-38", "jnh-english-170000-vocabulary-38", "jnh-english-170000-vocabulary-39"],
+      "expression": [["jnh-english-170686-sentence-group2", 1], ["jnh-english-170686-sentence-group2", 2]],
+      "reading": ["jnh-english-167688-reading-B-14", "jnh-english-167688-reading-B-15", "jnh-english-167688-reading-B-16", "jnh-english-167688-reading-B-17"]
+    }
+  ],
+  "english-8a-05": [
+    {
+      "grammar": ["jnh-english-170859-vocabulary-35", "jnh-english-170859-vocabulary-36", "jnh-english-157158-vocabulary-53", "jnh-english-157158-vocabulary-55"],
+      "expression": [["jnh-english-170687-advanced-group1", 1], ["jnh-english-170687-advanced-group1", 2]],
+      "reading": ["jnh-english-170859-reading-C-18", "jnh-english-170859-reading-C-19", "jnh-english-170859-reading-C-20", "jnh-english-170859-reading-C-21"]
+    }
+  ],
+  "english-8a-07": [
+    {
+      "grammar": ["jnh-english-160132-andor-q01", "jnh-english-160132-andor-q02", "jnh-english-160132-andor-q03", "jnh-english-160132-andor-q04"],
+      "expression": [["jnh-english-171119-written-sentence-group-1-5", 1], ["jnh-english-171119-written-sentence-group-1-5", 3]],
+      "reading": ["jnh-english-159123-reading-B-4", "jnh-english-159123-reading-B-5", "jnh-english-159123-reading-B-6", "jnh-english-159123-reading-B-7"]
+    },
+    {
+      "grammar": ["jnh-english-160132-andor-q06", "jnh-english-160132-andor-q07", "jnh-english-160132-andor-q08", "jnh-english-160132-choice-link-q03"],
+      "expression": [["jnh-english-171119-written-sentence-group-1-5", 2], ["jnh-english-171119-written-sentence-group-1-5", 4]],
+      "reading": ["jnh-english-171119-reading-B-1", "jnh-english-171119-reading-B-2", "jnh-english-171119-reading-B-3", "jnh-english-171119-reading-B-4"]
+    }
+  ],
+  "english-8a-08": [
+    {
+      "grammar": ["jnh-english-159325-help-47", "jnh-english-159325-help-50", "jnh-english-159325-help-52", "jnh-english-159325-help-54"],
+      "expression": [["jnh-english-158875-help-translation-1-5", 1], ["jnh-english-158875-help-translation-1-5", 2]],
+      "reading": ["jnh-english-158875-help-reading-1", "jnh-english-158875-help-reading-2", "jnh-english-158875-help-reading-3", "jnh-english-158875-help-reading-4"]
+    },
+    {
+      "grammar": ["jnh-english-158875-help-vocab-1", "jnh-english-158875-help-vocab-3", "jnh-english-158649-help-44", "jnh-english-158649-help-45"],
+      "expression": [["jnh-english-158875-help-translation-1-5", 3], ["jnh-english-158875-help-translation-1-5", 4]],
+      "reading": ["jnh-english-159124-reading-D-11", "jnh-english-159124-reading-D-12", "jnh-english-159124-reading-D-13", "jnh-english-159124-reading-D-14"]
+    }
+  ]
+}

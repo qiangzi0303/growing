@@ -31,7 +31,7 @@
    ...(l.questions.length?[{id:'lesson:'+l.id,kind:'lesson',lessonId:l.id,title:l.id==='reading'?'阅读理解':l.title+' · 综合检测',count:l.questions.length}]:[])
   ]);
   const sourceBank=window.GrowingJiangnanhuiSource?.bank(id);
-  const dailyPractice=id==='english-8a-06'?{storage,active:()=>{check();return true;},now,unitId:id,request:configured(options=>(request||window.GrowingCourseAI.request)(options))}:null;
+  const dailyPractice=window.GrowingVantHome?.englishDailyUnits?.[id]?{storage,active:()=>{check();return true;},now,unitId:id,request:configured(options=>(request||window.GrowingCourseAI.request)(options))}:null;
   m.dailyAvailable=!!dailyPractice;
   let sourcePractice=null,sourceNode=sourceBank?.nodes[0]||'',sourceRouteReady=false;
   function sourceRoute(){

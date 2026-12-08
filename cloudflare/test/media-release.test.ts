@@ -52,6 +52,18 @@ test('read-back failure leaves draft unpublished; rerun resumes existing upload'
  const report=await publishItems(temp,plan,send);assert.equal(report.reused,1);
  assert.equal((await db.query<any>("SELECT Status AS status FROM GrowingQuestionMedia WHERE QuestionId='retry'"))[0].status,'ready');
 });
+test('fast publication records only successful items for queue retry and never reads media back',async()=>{
+ const completed:string[]=[];
+ const guarded=async(url:string,init:RequestInit={})=>{
+  if(url.endsWith('/file')&&!init.method)assert.fail('fast publish must not download media');
+  if(url==='/math'&&JSON.parse(String(init.body)).identity.questionId==='queue-fail')return new Response(null,{status:503});
+  return send(url,init);
+ };
+ await assert.rejects(()=>publishItems(temp,{items:[math('queue-ok'),math('queue-fail')]},guarded,{},()=>{},true,item=>completed.push(item.key[2])),/503/);
+ assert.deepEqual(completed,['queue-ok']);
+ const report=await publishItems(temp,{items:[math('queue-fail')]},send,{},()=>{},true,item=>completed.push(item.key[2]));
+ assert.equal(report.uploaded,1);assert.deepEqual(completed,['queue-ok','queue-fail']);
+});
 test('changed local bytes stop before creating any row; path escapes rejected',async()=>{
  const item=math('bad');item.files.file={...file,sha256:'f'.repeat(64)};
  await assert.rejects(()=>publishItems(temp,{items:[item]},send),/hash mismatch/);

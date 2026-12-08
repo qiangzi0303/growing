@@ -224,13 +224,15 @@ class Release:
         save(self.state_path, self.state)
 
     def prepare_media(self):
-        self.run('Prepare verified knowledge/question media and classroom catalogs',
+        self.run('Prepare queued media only (no historical scan)',
                  [self.node, REPO / 'cloudflare/node_modules/tsx/dist/cli.mjs',
                   REPO / 'scripts/media-release.mts', '--prepare'], timeout=1800)
 
     def publish_media(self):
         # Runs even when Git HEAD was already released: media lives outside growing/.
-        self.ensure_media_auth()
+        plan = json.loads((ROOT / '.nmai/releases/media/plan.json').read_text(encoding='utf-8'))
+        if plan.get('items'):
+            self.ensure_media_auth()
         self.record(media_pending=True)
         self.run('Publish incremental media (4 parallel uploads, no read-back)',
                  [self.node, REPO / 'cloudflare/node_modules/tsx/dist/cli.mjs',
@@ -332,6 +334,7 @@ class Release:
             self.check_changes()
             return
         self.run('Release orchestration tests (offline)', [sys.executable, '-B', REPO / 'scripts/test_release.py'])
+        self.run('Incremental media queue tests (offline)', [self.node, '--test', REPO / 'scripts/media-release-queue.test.mjs'])
         self.run('Resource release tests (offline)', [sys.executable, '-B', REPO / 'scripts/test_resource_bundle.py'])
         self.run('APK distribution tests (offline)', [sys.executable, '-B', REPO / 'scripts/test_publish_apk.py'])
         self.run('GitHub transport tests (offline)', [sys.executable, '-B', REPO / 'scripts/test_release_github.py'])
