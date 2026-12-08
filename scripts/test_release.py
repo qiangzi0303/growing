@@ -220,6 +220,19 @@ class ReleaseTests(unittest.TestCase):
         with patch.object(release, 'verify'), self.assertRaisesRegex(RuntimeError, 'media read-back failed'):
             self.r.execute()
 
+    def test_media_publication_defaults_to_fast_without_download_readback(self):
+        root = Path(self.temp.name)
+        report = {'uploaded': 0, 'reused': 514, 'readBackVerification': False}
+        report_path = root / '.nmai/releases/media/report.json'
+        report_path.parent.mkdir(parents=True)
+        report_path.write_text(json.dumps(report), encoding='utf-8')
+        with patch.object(release, 'ROOT', root):
+            self.assertEqual(release.Release.publish_media(self.r), report)
+        command = self.r.run.call_args.args[1]
+        self.assertEqual(command[-1], '--publish-fast')
+        self.assertFalse(self.r.state['media_pending'])
+        self.assertEqual(self.r.state['media_report'], report)
+
     def test_media_credential_is_piped_and_reused_without_printing(self):
         root = Path(self.temp.name)
         with patch.object(release, 'ROOT', root), patch.object(release.subprocess, 'run', return_value=Mock(returncode=0)) as run:

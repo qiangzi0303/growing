@@ -232,10 +232,9 @@ class Release:
         # Runs even when Git HEAD was already released: media lives outside growing/.
         self.ensure_media_auth()
         self.record(media_pending=True)
-        fast = getattr(self.args, 'fast_media', False)
-        self.run('Publish incremental media' + (' (4 parallel uploads, no read-back)' if fast else ' with read-back verification'),
+        self.run('Publish incremental media (4 parallel uploads, no read-back)',
                  [self.node, REPO / 'cloudflare/node_modules/tsx/dist/cli.mjs',
-                  REPO / 'scripts/media-release.mts', '--publish-fast' if fast else '--publish'], timeout=14400)
+                  REPO / 'scripts/media-release.mts', '--publish-fast'], timeout=14400)
         report = json.loads((ROOT / '.nmai/releases/media/report.json').read_text(encoding='utf-8'))
         self.record(media_report=report, media_pending=False)
         return report
@@ -589,7 +588,7 @@ def main():
     parser.add_argument('--resource-version', type=int, help='Optional globally increasing resource id; default is current UTC milliseconds, persisted for retries')
     parser.add_argument('--min-apk', type=int, help='Minimum compatible APK version for the resource manifest')
     parser.add_argument('--skip-tests', action='store_true', help='Build and publish without local or CI tests')
-    parser.add_argument('--fast-media', action='store_true', help='Upload media with 4 parallel workers, without whole-file download verification')
+    parser.add_argument('--fast-media', action='store_true', help='Compatibility option; media always uses 4 parallel workers without whole-file download verification')
     parser.add_argument('--wait-minutes', type=int, default=60, help='CI wait limit per workflow')
     args = parser.parse_args()
     if args.offline and not args.check:
