@@ -26,6 +26,8 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   if(page==='english-course'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'compactPomo=20261202-1';
   if(['handwriting-core.js','handwriting-ai.js','math-source-practice.js','student-handwriting.js','student-english-course.js'].includes(name.split('?')[0])||['english-course','handwriting'].includes(page)&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'typedAnswer=20261202-1';
   if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261130-popup-1';
+  if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'dailyPractice=20261208-1';
+  if(file==='english-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-english-course.js'))name+=(name.includes('?')?'&':'?')+'englishDaily=20261208-1';
   if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||['student-math-course.js','math-pomodoro.js','math-pomodoro-session.js','course-pomodoro-plan.js','math-source-practice.js','physics-wrong-bank.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'practiceDetails=20261202-two-mistakes-1';
   if(['math-course','handwriting'].includes(page)&&name.split('?')[0]==='math-source-session.js')name+=(name.includes('?')?'&':'?')+'answerHints=20261202-two-1';
   if(page==='handwriting'&&(name==='student-handwriting.js'||name.startsWith('vendor/learning-ui/')))name+=(name.includes('?')?'&':'?')+'mathWriting=20261202-4';

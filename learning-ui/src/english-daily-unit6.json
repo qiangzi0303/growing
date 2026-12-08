@@ -1,0 +1,918 @@
+{
+  "unitId": "english-8a-06",
+  "version": 1,
+  "sets": [
+    [
+      {
+        "id": "u6-daily-1-words",
+        "version": 1,
+        "setId": "u6-daily-1",
+        "type": "fill",
+        "kind": "words",
+        "title": "单词默写",
+        "items": [
+          {
+            "id": "word-shower",
+            "prompt": "n. 阵雨 ___",
+            "answer": "shower",
+            "accepted": [
+              "shower"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "shower"
+          },
+          {
+            "id": "word-memory",
+            "prompt": "n. 回忆 ___",
+            "answer": "memory",
+            "accepted": [
+              "memory"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "memory"
+          },
+          {
+            "id": "word-lazy",
+            "prompt": "adj. 懒惰的，懒散的 ___",
+            "answer": "lazy",
+            "accepted": [
+              "lazy"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "lazy"
+          },
+          {
+            "id": "word-pool",
+            "prompt": "n. 水塘，池塘 ___",
+            "answer": "pool",
+            "accepted": [
+              "pool"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "pool"
+          },
+          {
+            "id": "word-temperature",
+            "prompt": "n. 温度 ___",
+            "answer": "temperature",
+            "accepted": [
+              "temperature"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "temperature"
+          },
+          {
+            "id": "word-sudden",
+            "prompt": "adj. 突然的 ___",
+            "answer": "sudden",
+            "accepted": [
+              "sudden"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "sudden"
+          },
+          {
+            "id": "word-divide",
+            "prompt": "v.（使）分开，分成 ___",
+            "answer": "divide",
+            "accepted": [
+              "divide"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "divide"
+          },
+          {
+            "id": "word-average",
+            "prompt": "adj. 平均的 ___",
+            "answer": "average",
+            "accepted": [
+              "average"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "average"
+          },
+          {
+            "id": "word-effect",
+            "prompt": "n. 影响，结果 ___",
+            "answer": "effect",
+            "accepted": [
+              "effect"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "effect"
+          },
+          {
+            "id": "word-throw",
+            "prompt": "v. 扔 ___",
+            "answer": "throw",
+            "accepted": [
+              "throw"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "throw"
+          }
+        ],
+        "passage": "",
+        "points": 2,
+        "level": "basic",
+        "prompt": "单词默写\n\nn. 阵雨 ___\nn. 回忆 ___\nadj. 懒惰的，懒散的 ___\nn. 水塘，池塘 ___\nn. 温度 ___\nadj. 突然的 ___\nv.（使）分开，分成 ___\nadj. 平均的 ___\nn. 影响，结果 ___\nv. 扔 ___",
+        "answer": "shower\nmemory\nlazy\npool\ntemperature\nsudden\ndivide\naverage\neffect\nthrow",
+        "rubric": "按各小题评分细则独立计分，未答为0分。"
+      },
+      {
+        "id": "u6-daily-1-grammar",
+        "version": 1,
+        "setId": "u6-daily-1",
+        "type": "fill",
+        "kind": "grammar",
+        "title": "语法填空",
+        "items": [
+          {
+            "id": "g1",
+            "prompt": "“Birds fly in the sky.”的核心句型是 ___。（用 S、V、O 和 + 表示）",
+            "answer": "S + V",
+            "accepted": [
+              "S + V"
+            ],
+            "points": 0.5,
+            "explanation": "Birds 是主语，fly 是不及物动词；in the sky 是地点状语，不能当作宾语。",
+            "rubric": "",
+            "kind": "exact",
+            "source": "grammar-scenes/unit6-fill.js：sv-svo.subject-verb；改编题干"
+          },
+          {
+            "id": "g2",
+            "prompt": "“Children fly kites in the park.”中的宾语是 ___。",
+            "answer": "kites",
+            "accepted": [
+              "kites"
+            ],
+            "points": 0.5,
+            "explanation": "问“放什么”得到 kites；in the park 说明地点。",
+            "rubric": "",
+            "kind": "exact",
+            "source": "grammar-scenes/unit6-content.js：sv-svo.object；改编设问"
+          },
+          {
+            "id": "g3",
+            "prompt": "The flowers smell ___. (sweet)",
+            "answer": "sweet",
+            "accepted": [
+              "sweet"
+            ],
+            "points": 0.5,
+            "explanation": "smell 在此表示“闻起来”，是系动词，后接形容词 sweet 作表语。",
+            "rubric": "",
+            "kind": "exact",
+            "source": "grammar-scenes/unit6-fill.js：linking.sense-action；改为词形填空"
+          },
+          {
+            "id": "g4",
+            "prompt": "He tasted the soup ___. (careful)",
+            "answer": "carefully",
+            "accepted": [
+              "carefully"
+            ],
+            "points": 0.5,
+            "explanation": "taste 在此是“品尝”的实义动词，the soup 是宾语；用副词 carefully 修饰品尝的动作。",
+            "rubric": "",
+            "kind": "exact",
+            "source": "grammar-scenes/unit6-fill.js：linking.sense-action；摘选可独立作答的第一句"
+          }
+        ],
+        "passage": "",
+        "points": 2,
+        "level": "basic",
+        "prompt": "语法填空\n\n“Birds fly in the sky.”的核心句型是 ___。（用 S、V、O 和 + 表示）\n“Children fly kites in the park.”中的宾语是 ___。\nThe flowers smell ___. (sweet)\nHe tasted the soup ___. (careful)",
+        "answer": "S + V\nkites\nsweet\ncarefully",
+        "rubric": "按各小题评分细则独立计分，未答为0分。"
+      },
+      {
+        "id": "u6-daily-1-expression",
+        "version": 1,
+        "setId": "u6-daily-1",
+        "type": "fill",
+        "kind": "expression",
+        "title": "基础表达",
+        "items": [
+          {
+            "id": "e1",
+            "prompt": "树叶变黄了。（用 turn，按一般现在时表达）",
+            "answer": "The leaves turn yellow.",
+            "accepted": [
+              "The leaves turn yellow.",
+              "Leaves turn yellow."
+            ],
+            "points": 1,
+            "explanation": "The leaves 作主语，turn 作系动词，yellow 作形容词表语。",
+            "rubric": "主语与谓语正确 0.5 分；yellow 作表语且完整表达原意 0.5 分。接受 Leaves turn yellow. 等准确表达。",
+            "kind": "text",
+            "source": "依 Unit 6 linking.predicate 例句设置的自编汉译英题"
+          },
+          {
+            "id": "e2",
+            "prompt": "孩子们昨天下午在公园堆了雪人。（用 build）",
+            "answer": "The children built snowmen in the park yesterday afternoon.",
+            "accepted": [
+              "The children built snowmen in the park yesterday afternoon.",
+              "Children built snowmen in the park yesterday afternoon.",
+              "The children built a snowman in the park yesterday afternoon.",
+              "Children built a snowman in the park yesterday afternoon."
+            ],
+            "points": 1,
+            "explanation": "yesterday afternoon 表示过去，build 用过去式 built；snowmen 是宾语，时间地点是状语。",
+            "rubric": "children 与 built 构成正确主谓 0.5 分；雪人、地点和时间信息完整且正确 0.5 分。接受 Children built a snowman in the park yesterday afternoon.，以及正确的状语顺序调整。",
+            "kind": "text",
+            "source": "依 Unit 6 sv-svo.object 原有例题设置的自编汉译英题"
+          }
+        ],
+        "passage": "",
+        "points": 2,
+        "level": "basic",
+        "prompt": "基础表达\n\n树叶变黄了。（用 turn，按一般现在时表达）\n孩子们昨天下午在公园堆了雪人。（用 build）",
+        "answer": "The leaves turn yellow.\nThe children built snowmen in the park yesterday afternoon.",
+        "rubric": "按各小题评分细则独立计分，未答为0分。"
+      },
+      {
+        "id": "u6-daily-1-reading",
+        "version": 1,
+        "setId": "u6-daily-1",
+        "type": "fill",
+        "kind": "reading",
+        "title": "阅读与表达",
+        "items": [
+          {
+            "id": "r1",
+            "prompt": "Where is Zhalong Nature Reserve?",
+            "answer": "In Heilongjiang Province, in the northeast of China.",
+            "accepted": [
+              "In Heilongjiang Province, in the northeast of China.",
+              "In Heilongjiang Province.",
+              "Heilongjiang Province.",
+              "Heilongjiang."
+            ],
+            "points": 1,
+            "explanation": "依据第一段第一句。接受 In Heilongjiang Province. 等准确定位；答案不超过 10 词。",
+            "rubric": "准确定位到黑龙江省得 1 分；仅答中国东北地区得 0.5 分；泛答 China 或定位错误得 0 分。 前3题超过10词扣0.5分；大小写和孤立句末标点不单独扣分，语言错误按0.5分档且同错不重复扣。允许准确同义表达。",
+            "kind": "text",
+            "maxWords": 10
+          },
+          {
+            "id": "r2",
+            "prompt": "When do many birds fly south from Zhalong?",
+            "answer": "In autumn.",
+            "accepted": [
+              "In autumn.",
+              "Autumn.",
+              "In fall.",
+              "Fall."
+            ],
+            "points": 1,
+            "explanation": "依据第二段：In autumn ... lots of birds fly south for winter。for winter 表示目的，离开时间是秋天。",
+            "rubric": "准确答出秋天得 1 分，接受 In fall.；季节错误得 0 分。 前3题超过10词扣0.5分；大小写和孤立句末标点不单独扣分，语言错误按0.5分档且同错不重复扣。允许准确同义表达。",
+            "kind": "text",
+            "maxWords": 10
+          },
+          {
+            "id": "r3",
+            "prompt": "What must visitors not leave in Zhalong?",
+            "answer": "Rubbish.",
+            "accepted": [
+              "Rubbish.",
+              "Litter.",
+              "Trash.",
+              "They must not leave rubbish."
+            ],
+            "points": 1,
+            "explanation": "依据第三段：they must not leave rubbish there。",
+            "rubric": "准确答出垃圾得 1 分，接受 rubbish / litter / trash 以及不超过 10 词的准确句子；无关答案得 0 分。 前3题超过10词扣0.5分；大小写和孤立句末标点不单独扣分，语言错误按0.5分档且同错不重复扣。允许准确同义表达。",
+            "kind": "text",
+            "maxWords": 10
+          },
+          {
+            "id": "r4",
+            "prompt": "Do you think Zhalong is a good place to visit? Why or why not?",
+            "answer": "Yes, because I can watch birds and enjoy beautiful seasonal views.",
+            "accepted": [
+              "Yes, because I can watch birds and enjoy beautiful seasonal views."
+            ],
+            "points": 1,
+            "explanation": "开放回答，允许赞成或不赞成；理由须与原文相容。也可回答 No, because I do not like the cold winter there.。不能只匹配参考句。",
+            "rubric": "明确观点且有相容的具体理由、表达清楚得 1 分；仅观点或仅理由、或表达有明显缺损但核心可辨得 0.5 分；空白、答非所问得 0 分。 前3题超过10词扣0.5分；大小写和孤立句末标点不单独扣分，语言错误按0.5分档且同错不重复扣。允许准确同义表达。",
+            "kind": "text",
+            "maxWords": null
+          }
+        ],
+        "passage": "Zhalong Nature Reserve is in Heilongjiang Province, in the northeast of China. It is one of the most important wetlands in the world. It is home to many kinds of birds, fish and other wild animals.\nDifferent seasons bring different views to Zhalong. In spring, many migratory birds come back and build their nests. In summer, the reeds are green and the water is clean. In autumn, the reeds turn golden and lots of birds fly south for winter. In winter, everything is covered with thick white snow.\nEvery year, many people go to Zhalong for birdwatching. Birdwatching is interesting, but visitors should follow the rules. They should not make too much noise, and they must not leave rubbish there. Protecting the wetland is protecting the birds’ home.",
+        "points": 4,
+        "level": "improved",
+        "prompt": "阅读与表达\nZhalong Nature Reserve is in Heilongjiang Province, in the northeast of China. It is one of the most important wetlands in the world. It is home to many kinds of birds, fish and other wild animals.\nDifferent seasons bring different views to Zhalong. In spring, many migratory birds come back and build their nests. In summer, the reeds are green and the water is clean. In autumn, the reeds turn golden and lots of birds fly south for winter. In winter, everything is covered with thick white snow.\nEvery year, many people go to Zhalong for birdwatching. Birdwatching is interesting, but visitors should follow the rules. They should not make too much noise, and they must not leave rubbish there. Protecting the wetland is protecting the birds’ home.\nWhere is Zhalong Nature Reserve?\nWhen do many birds fly south from Zhalong?\nWhat must visitors not leave in Zhalong?\nDo you think Zhalong is a good place to visit? Why or why not?",
+        "answer": "In Heilongjiang Province, in the northeast of China.\nIn autumn.\nRubbish.\nYes, because I can watch birds and enjoy beautiful seasonal views.",
+        "rubric": "按各小题评分细则独立计分，未答为0分。",
+        "gloss": "migratory birds：候鸟；reeds：芦苇。",
+        "sourceQuestionId": "jnh-english-171109-written-41-44",
+        "source": {
+          "sourceDocument": "1",
+          "questionNumber": "41-44",
+          "title": "8A Unit6 Seasons 单元测试卷（06）",
+          "url": "https://szzx100.cn/Item/171109.aspx",
+          "documentId": "171109"
+        },
+        "sourceSnapshot": {
+          "id": "jnh-english-171109-written-41-44",
+          "unitId": "english-8a-06",
+          "subject": "english",
+          "topic": "eng6-weather",
+          "knowledgePoints": [
+            "eng6-weather"
+          ],
+          "level": "advanced",
+          "type": "solution",
+          "prompt": "阅读下面短文，回答短文后的问题。（前3题答案不超过10个词）\nZhalong Nature Reserve is in Heilongjiang Province, in the northeast of China. It is one of the most important wetlands in the world. It is home to many kinds of birds, fish and other wild animals.\nDifferent seasons bring different views to Zhalong. In spring, many migratory birds come back and build their nests. In summer, the reeds are green and the water is clean. In autumn, the reeds turn golden and lots of birds fly south for winter. In winter, everything is covered with thick white snow.\nEvery year, many people go to Zhalong for birdwatching. Birdwatching is interesting, but visitors should follow the rules. They should not make too much noise, and they must not leave rubbish there. Protecting the wetland is protecting the birds’ home.\n41. Where is Zhalong Nature Reserve?\n42. When do many birds fly south from Zhalong?\n43. What must visitors not leave in Zhalong?\n44. Do you think Zhalong is a good place to visit? Why or why not?",
+          "answer": "41. In Heilongjiang Province, in the northeast of China.\n42. In autumn.\n43. Rubbish.\n44. 开放回答，例如Yes, because I can watch birds and enjoy seasonal views. 前三题各不超过10词，第四题需观点及合理理由。",
+          "explanation": "按完整原题要求逐项评价，允许意思正确的不同英文表达。阅读题须依据语篇，不可仅按参考措辞匹配；写作按要点覆盖、结构、语法及词数评价。",
+          "application": true,
+          "minutes": 10,
+          "reviewStatus": "verified",
+          "sourceId": "171109-written-41-44",
+          "sourceGroupId": "171109-written-41-44",
+          "source": {
+            "sourceDocument": "1",
+            "questionNumber": "41-44",
+            "title": "8A Unit6 Seasons 单元测试卷（06）",
+            "url": "https://szzx100.cn/Item/171109.aspx",
+            "documentId": "171109"
+          },
+          "diagram": "",
+          "explanationDiagram": "",
+          "signature": "6ea995d396f284bb8b49c5be8b51aeda9ffdef82a949c6bce0696ef8d2ba64b7",
+          "originalType": "reading-answer",
+          "originalGroup": true,
+          "gradingMode": "handwritten-group"
+        }
+      }
+    ],
+    [
+      {
+        "id": "u6-daily-2-words",
+        "version": 1,
+        "setId": "u6-daily-2",
+        "type": "fill",
+        "kind": "words",
+        "title": "单词默写",
+        "items": [
+          {
+            "id": "word2-foggy",
+            "prompt": "adj. 有雾的，雾茫茫的 ___",
+            "answer": "foggy",
+            "accepted": [
+              "foggy"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "foggy"
+          },
+          {
+            "id": "word2-snowy",
+            "prompt": "adj. 下雪多的；被雪覆盖的 ___",
+            "answer": "snowy",
+            "accepted": [
+              "snowy"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "snowy"
+          },
+          {
+            "id": "word2-pleasant",
+            "prompt": "adj. 令人愉快的 ___",
+            "answer": "pleasant",
+            "accepted": [
+              "pleasant"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "pleasant"
+          },
+          {
+            "id": "word2-stream",
+            "prompt": "n. 小河，溪 ___",
+            "answer": "stream",
+            "accepted": [
+              "stream"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "stream"
+          },
+          {
+            "id": "word2-shade",
+            "prompt": "n.（树）荫 ___",
+            "answer": "shade",
+            "accepted": [
+              "shade"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "shade"
+          },
+          {
+            "id": "word2-pile",
+            "prompt": "n. 堆 ___",
+            "answer": "pile",
+            "accepted": [
+              "pile"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "pile"
+          },
+          {
+            "id": "word2-upon",
+            "prompt": "prep. 在……上 ___",
+            "answer": "upon",
+            "accepted": [
+              "upon"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "upon"
+          },
+          {
+            "id": "word2-crop",
+            "prompt": "n. 庄稼，作物 ___",
+            "answer": "crop",
+            "accepted": [
+              "crop"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "crop"
+          },
+          {
+            "id": "word2-as",
+            "prompt": "conj. 当……时，随着，因为 ___",
+            "answer": "as",
+            "accepted": [
+              "as"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "as"
+          },
+          {
+            "id": "word2-sofa",
+            "prompt": "n. 长沙发 ___",
+            "answer": "sofa",
+            "accepted": [
+              "sofa"
+            ],
+            "points": 0.2,
+            "explanation": "按本单元教材词条核对拼写。",
+            "rubric": "",
+            "kind": "exact",
+            "sourceWordId": "sofa"
+          }
+        ],
+        "passage": "",
+        "points": 2,
+        "level": "basic",
+        "prompt": "单词默写\n\nadj. 有雾的，雾茫茫的 ___\nadj. 下雪多的；被雪覆盖的 ___\nadj. 令人愉快的 ___\nn. 小河，溪 ___\nn.（树）荫 ___\nn. 堆 ___\nprep. 在……上 ___\nn. 庄稼，作物 ___\nconj. 当……时，随着，因为 ___\nn. 长沙发 ___",
+        "answer": "foggy\nsnowy\npleasant\nstream\nshade\npile\nupon\ncrop\nas\nsofa",
+        "rubric": "按各小题评分细则独立计分，未答为0分。"
+      },
+      {
+        "id": "u6-daily-2-grammar",
+        "version": 1,
+        "setId": "u6-daily-2",
+        "type": "fill",
+        "kind": "grammar",
+        "title": "语法填空",
+        "items": [
+          {
+            "id": "g2-1",
+            "prompt": "“The sun shines.”中的谓语是 ___。",
+            "answer": "shines",
+            "accepted": [
+              "shines"
+            ],
+            "points": 0.5,
+            "explanation": "The sun 是主语，shines 是谓语。",
+            "rubric": "",
+            "kind": "exact",
+            "source": "unit6-fill.js / sv-svo.subject-verb，摘选谓语空"
+          },
+          {
+            "id": "g2-2",
+            "prompt": "“We planted trees yesterday.”中的宾语是 ___。",
+            "answer": "trees",
+            "accepted": [
+              "trees"
+            ],
+            "points": 0.5,
+            "explanation": "trees 是 planted 的对象，yesterday 是时间状语。",
+            "rubric": "",
+            "kind": "exact",
+            "source": "unit6-fill.js / sv-svo.object，摘选宾语空"
+          },
+          {
+            "id": "g2-3",
+            "prompt": "The music sounds ___. (beautiful)",
+            "answer": "beautiful",
+            "accepted": [
+              "beautiful"
+            ],
+            "points": 0.5,
+            "explanation": "sound 作系动词，用形容词 beautiful 作表语。",
+            "rubric": "",
+            "kind": "exact",
+            "source": "unit6-fill.js / linking.predicate，改编为词形填空"
+          },
+          {
+            "id": "g2-4",
+            "prompt": "She looked ___ at me. (happy)",
+            "answer": "happily",
+            "accepted": [
+              "happily"
+            ],
+            "points": 0.5,
+            "explanation": "look at 表示看的动作，副词 happily 修饰动作。",
+            "rubric": "",
+            "kind": "exact",
+            "source": "unit6-fill.js / linking.sense-action，改编为词形填空"
+          }
+        ],
+        "passage": "",
+        "points": 2,
+        "level": "basic",
+        "prompt": "语法填空\n\n“The sun shines.”中的谓语是 ___。\n“We planted trees yesterday.”中的宾语是 ___。\nThe music sounds ___. (beautiful)\nShe looked ___ at me. (happy)",
+        "answer": "shines\ntrees\nbeautiful\nhappily",
+        "rubric": "按各小题评分细则独立计分，未答为0分。"
+      },
+      {
+        "id": "u6-daily-2-expression",
+        "version": 1,
+        "setId": "u6-daily-2",
+        "type": "fill",
+        "kind": "expression",
+        "title": "基础表达",
+        "items": [
+          {
+            "id": "e2-1",
+            "prompt": "汤尝起来很好。（用 taste，按一般现在时表达）",
+            "answer": "The soup tastes nice.",
+            "accepted": [
+              "The soup tastes nice.",
+              "The soup tastes good.",
+              "The soup tastes delicious."
+            ],
+            "points": 1,
+            "explanation": "taste 作系动词，后接形容词。",
+            "rubric": "主语与 tastes 正确0.5分；nice/good/delicious等合理形容词作表语并表达原意0.5分。",
+            "kind": "text",
+            "source": "unit6-content.js / linking.predicate，依课程例句自编汉译英"
+          },
+          {
+            "id": "e2-2",
+            "prompt": "农民在秋天收割庄稼。（用 harvest）",
+            "answer": "Farmers harvest crops in autumn.",
+            "accepted": [
+              "Farmers harvest crops in autumn.",
+              "The farmers harvest crops in autumn.",
+              "Farmers harvest crops in fall."
+            ],
+            "points": 1,
+            "explanation": "Farmers / harvest / crops 构成主谓宾，in autumn 为时间状语。",
+            "rubric": "Farmers 与 harvest 正确0.5分；crops 及 in autumn/in fall 信息完整正确0.5分。",
+            "kind": "text",
+            "source": "unit6-content.js / sv-svo.object，依课程例句自编汉译英"
+          }
+        ],
+        "passage": "",
+        "points": 2,
+        "level": "basic",
+        "prompt": "基础表达\n\n汤尝起来很好。（用 taste，按一般现在时表达）\n农民在秋天收割庄稼。（用 harvest）",
+        "answer": "The soup tastes nice.\nFarmers harvest crops in autumn.",
+        "rubric": "按各小题评分细则独立计分，未答为0分。"
+      },
+      {
+        "id": "u6-daily-2-reading",
+        "version": 1,
+        "setId": "u6-daily-2",
+        "type": "fill",
+        "kind": "reading",
+        "title": "阅读理解",
+        "items": [
+          {
+            "id": "jnh-english-171109-reading-B-26",
+            "prompt": "What was the writer doing when the storm came?",
+            "answer": "B",
+            "accepted": [
+              "B"
+            ],
+            "points": 1,
+            "explanation": "开头正在公园和Lisa玩。",
+            "rubric": "",
+            "kind": "choice",
+            "options": [
+              "She was flying a kite.",
+              "She was playing in the park.",
+              "She was walking home.",
+              "She was talking with Lisa."
+            ],
+            "sourceQuestionId": "jnh-english-171109-reading-B-26",
+            "source": {
+              "sourceDocument": "1",
+              "questionNumber": "26",
+              "title": "8A Unit6 Seasons 单元测试卷（06）",
+              "url": "https://szzx100.cn/Item/171109.aspx",
+              "documentId": "171109"
+            },
+            "sourceSnapshot": {
+              "id": "jnh-english-171109-reading-B-26",
+              "unitId": "english-8a-06",
+              "subject": "english",
+              "topic": "eng6-weather",
+              "knowledgePoints": [
+                "eng6-weather"
+              ],
+              "level": "improved",
+              "type": "choice",
+              "prompt": "My first heavy rainstorm\nI was 10 years old when I went through my first big rainstorm. That afternoon, I was playing in the park with my best friend Lisa. The sun was shining brightly at first, and we ran after butterflies happily.\nSuddenly, dark clouds covered the sky. The wind started to blow strongly. “A storm is coming!” Lisa shouted. We tried to run home, but it was too late. Big drops of rain fell down soon. We had to hide under a small roof by the road.\nThe rain was so heavy that we could hardly see things far away. The wind blew our hair and clothes. I felt a little scared, but Lisa held my hand and said, “Don’t worry. It will pass soon.”\nAfter about twenty minutes, the rain stopped and the sun came out again. A beautiful rainbow appeared in the sky. We looked at each other and laughed. Our clothes were wet, but we felt so excited.\nThat day I learned that storms come suddenly, but they always pass. And after the storm, there is always something beautiful waiting for us.\n\n26. What was the writer doing when the storm came?",
+              "options": [
+                "She was flying a kite.",
+                "She was playing in the park.",
+                "She was walking home.",
+                "She was talking with Lisa."
+              ],
+              "answer": 1,
+              "explanation": "开头正在公园和Lisa玩。",
+              "application": true,
+              "minutes": 3,
+              "reviewStatus": "verified",
+              "sourceId": "171109-reading-B-26",
+              "sourceGroupId": "171109-reading-B",
+              "source": {
+                "sourceDocument": "1",
+                "questionNumber": "26",
+                "title": "8A Unit6 Seasons 单元测试卷（06）",
+                "url": "https://szzx100.cn/Item/171109.aspx",
+                "documentId": "171109"
+              },
+              "diagram": "",
+              "explanationDiagram": "",
+              "signature": "9a2921849cda452df3ac153e2666783393e13050317b7ef6cfc229448ff734c2",
+              "originalType": "choice"
+            }
+          },
+          {
+            "id": "jnh-english-171109-reading-B-27",
+            "prompt": "Where did they hide when the heavy rain came?",
+            "answer": "C",
+            "accepted": [
+              "C"
+            ],
+            "points": 1,
+            "explanation": "第二段躲在路边小屋檐下。",
+            "rubric": "",
+            "kind": "choice",
+            "options": [
+              "Under a big tree.",
+              "In a small house.",
+              "Under a small roof.",
+              "Behind a stone wall."
+            ],
+            "sourceQuestionId": "jnh-english-171109-reading-B-27",
+            "source": {
+              "sourceDocument": "1",
+              "questionNumber": "27",
+              "title": "8A Unit6 Seasons 单元测试卷（06）",
+              "url": "https://szzx100.cn/Item/171109.aspx",
+              "documentId": "171109"
+            },
+            "sourceSnapshot": {
+              "id": "jnh-english-171109-reading-B-27",
+              "unitId": "english-8a-06",
+              "subject": "english",
+              "topic": "eng6-weather",
+              "knowledgePoints": [
+                "eng6-weather"
+              ],
+              "level": "improved",
+              "type": "choice",
+              "prompt": "My first heavy rainstorm\nI was 10 years old when I went through my first big rainstorm. That afternoon, I was playing in the park with my best friend Lisa. The sun was shining brightly at first, and we ran after butterflies happily.\nSuddenly, dark clouds covered the sky. The wind started to blow strongly. “A storm is coming!” Lisa shouted. We tried to run home, but it was too late. Big drops of rain fell down soon. We had to hide under a small roof by the road.\nThe rain was so heavy that we could hardly see things far away. The wind blew our hair and clothes. I felt a little scared, but Lisa held my hand and said, “Don’t worry. It will pass soon.”\nAfter about twenty minutes, the rain stopped and the sun came out again. A beautiful rainbow appeared in the sky. We looked at each other and laughed. Our clothes were wet, but we felt so excited.\nThat day I learned that storms come suddenly, but they always pass. And after the storm, there is always something beautiful waiting for us.\n\n27. Where did they hide when the heavy rain came?",
+              "options": [
+                "Under a big tree.",
+                "In a small house.",
+                "Under a small roof.",
+                "Behind a stone wall."
+              ],
+              "answer": 2,
+              "explanation": "第二段躲在路边小屋檐下。",
+              "application": true,
+              "minutes": 3,
+              "reviewStatus": "verified",
+              "sourceId": "171109-reading-B-27",
+              "sourceGroupId": "171109-reading-B",
+              "source": {
+                "sourceDocument": "1",
+                "questionNumber": "27",
+                "title": "8A Unit6 Seasons 单元测试卷（06）",
+                "url": "https://szzx100.cn/Item/171109.aspx",
+                "documentId": "171109"
+              },
+              "diagram": "",
+              "explanationDiagram": "",
+              "signature": "10042c12fdd7e23063b531db48ec35244c645624f0dc2eb79a82317f03294fa8",
+              "originalType": "choice"
+            }
+          },
+          {
+            "id": "jnh-english-171109-reading-B-28",
+            "prompt": "How did the writer feel at first when the storm came?",
+            "answer": "C",
+            "accepted": [
+              "C"
+            ],
+            "points": 1,
+            "explanation": "第三段明确felt a little scared。",
+            "rubric": "",
+            "kind": "choice",
+            "options": [
+              "Excited.",
+              "Bored.",
+              "Scared.",
+              "Surprised."
+            ],
+            "sourceQuestionId": "jnh-english-171109-reading-B-28",
+            "source": {
+              "sourceDocument": "1",
+              "questionNumber": "28",
+              "title": "8A Unit6 Seasons 单元测试卷（06）",
+              "url": "https://szzx100.cn/Item/171109.aspx",
+              "documentId": "171109"
+            },
+            "sourceSnapshot": {
+              "id": "jnh-english-171109-reading-B-28",
+              "unitId": "english-8a-06",
+              "subject": "english",
+              "topic": "eng6-weather",
+              "knowledgePoints": [
+                "eng6-weather"
+              ],
+              "level": "improved",
+              "type": "choice",
+              "prompt": "My first heavy rainstorm\nI was 10 years old when I went through my first big rainstorm. That afternoon, I was playing in the park with my best friend Lisa. The sun was shining brightly at first, and we ran after butterflies happily.\nSuddenly, dark clouds covered the sky. The wind started to blow strongly. “A storm is coming!” Lisa shouted. We tried to run home, but it was too late. Big drops of rain fell down soon. We had to hide under a small roof by the road.\nThe rain was so heavy that we could hardly see things far away. The wind blew our hair and clothes. I felt a little scared, but Lisa held my hand and said, “Don’t worry. It will pass soon.”\nAfter about twenty minutes, the rain stopped and the sun came out again. A beautiful rainbow appeared in the sky. We looked at each other and laughed. Our clothes were wet, but we felt so excited.\nThat day I learned that storms come suddenly, but they always pass. And after the storm, there is always something beautiful waiting for us.\n\n28. How did the writer feel at first when the storm came?",
+              "options": [
+                "Excited.",
+                "Bored.",
+                "Scared.",
+                "Surprised."
+              ],
+              "answer": 2,
+              "explanation": "第三段明确felt a little scared。",
+              "application": true,
+              "minutes": 3,
+              "reviewStatus": "verified",
+              "sourceId": "171109-reading-B-28",
+              "sourceGroupId": "171109-reading-B",
+              "source": {
+                "sourceDocument": "1",
+                "questionNumber": "28",
+                "title": "8A Unit6 Seasons 单元测试卷（06）",
+                "url": "https://szzx100.cn/Item/171109.aspx",
+                "documentId": "171109"
+              },
+              "diagram": "",
+              "explanationDiagram": "",
+              "signature": "001b0c8a06d5c999a17479c7dd2ba1a39d15f9521ac629fe0e3fdfbff58e4b13",
+              "originalType": "choice"
+            }
+          },
+          {
+            "id": "jnh-english-171109-reading-B-29",
+            "prompt": "What did the writer learn from the experience?",
+            "answer": "D",
+            "accepted": [
+              "D"
+            ],
+            "points": 1,
+            "explanation": "末段点明风暴过后有美丽事物等待。",
+            "rubric": "",
+            "kind": "choice",
+            "options": [
+              "Storms never last very long.",
+              "Rainy days are always terrible.",
+              "We should not go out on rainy days.",
+              "Beauty comes after the storm."
+            ],
+            "sourceQuestionId": "jnh-english-171109-reading-B-29",
+            "source": {
+              "sourceDocument": "1",
+              "questionNumber": "29",
+              "title": "8A Unit6 Seasons 单元测试卷（06）",
+              "url": "https://szzx100.cn/Item/171109.aspx",
+              "documentId": "171109"
+            },
+            "sourceSnapshot": {
+              "id": "jnh-english-171109-reading-B-29",
+              "unitId": "english-8a-06",
+              "subject": "english",
+              "topic": "eng6-weather",
+              "knowledgePoints": [
+                "eng6-weather"
+              ],
+              "level": "improved",
+              "type": "choice",
+              "prompt": "My first heavy rainstorm\nI was 10 years old when I went through my first big rainstorm. That afternoon, I was playing in the park with my best friend Lisa. The sun was shining brightly at first, and we ran after butterflies happily.\nSuddenly, dark clouds covered the sky. The wind started to blow strongly. “A storm is coming!” Lisa shouted. We tried to run home, but it was too late. Big drops of rain fell down soon. We had to hide under a small roof by the road.\nThe rain was so heavy that we could hardly see things far away. The wind blew our hair and clothes. I felt a little scared, but Lisa held my hand and said, “Don’t worry. It will pass soon.”\nAfter about twenty minutes, the rain stopped and the sun came out again. A beautiful rainbow appeared in the sky. We looked at each other and laughed. Our clothes were wet, but we felt so excited.\nThat day I learned that storms come suddenly, but they always pass. And after the storm, there is always something beautiful waiting for us.\n\n29. What did the writer learn from the experience?",
+              "options": [
+                "Storms never last very long.",
+                "Rainy days are always terrible.",
+                "We should not go out on rainy days.",
+                "Beauty comes after the storm."
+              ],
+              "answer": 3,
+              "explanation": "末段点明风暴过后有美丽事物等待。",
+              "application": true,
+              "minutes": 3,
+              "reviewStatus": "verified",
+              "sourceId": "171109-reading-B-29",
+              "sourceGroupId": "171109-reading-B",
+              "source": {
+                "sourceDocument": "1",
+                "questionNumber": "29",
+                "title": "8A Unit6 Seasons 单元测试卷（06）",
+                "url": "https://szzx100.cn/Item/171109.aspx",
+                "documentId": "171109"
+              },
+              "diagram": "",
+              "explanationDiagram": "",
+              "signature": "948bfdc691c8cccda0c1bfd235c6fb08aaf54af8a7e128a343d1ebecd02f01f8",
+              "originalType": "choice"
+            }
+          }
+        ],
+        "passage": "My first heavy rainstorm\nI was 10 years old when I went through my first big rainstorm. That afternoon, I was playing in the park with my best friend Lisa. The sun was shining brightly at first, and we ran after butterflies happily.\nSuddenly, dark clouds covered the sky. The wind started to blow strongly. “A storm is coming!” Lisa shouted. We tried to run home, but it was too late. Big drops of rain fell down soon. We had to hide under a small roof by the road.\nThe rain was so heavy that we could hardly see things far away. The wind blew our hair and clothes. I felt a little scared, but Lisa held my hand and said, “Don’t worry. It will pass soon.”\nAfter about twenty minutes, the rain stopped and the sun came out again. A beautiful rainbow appeared in the sky. We looked at each other and laughed. Our clothes were wet, but we felt so excited.\nThat day I learned that storms come suddenly, but they always pass. And after the storm, there is always something beautiful waiting for us.\n",
+        "points": 4,
+        "level": "improved",
+        "prompt": "阅读理解\nMy first heavy rainstorm\nI was 10 years old when I went through my first big rainstorm. That afternoon, I was playing in the park with my best friend Lisa. The sun was shining brightly at first, and we ran after butterflies happily.\nSuddenly, dark clouds covered the sky. The wind started to blow strongly. “A storm is coming!” Lisa shouted. We tried to run home, but it was too late. Big drops of rain fell down soon. We had to hide under a small roof by the road.\nThe rain was so heavy that we could hardly see things far away. The wind blew our hair and clothes. I felt a little scared, but Lisa held my hand and said, “Don’t worry. It will pass soon.”\nAfter about twenty minutes, the rain stopped and the sun came out again. A beautiful rainbow appeared in the sky. We looked at each other and laughed. Our clothes were wet, but we felt so excited.\nThat day I learned that storms come suddenly, but they always pass. And after the storm, there is always something beautiful waiting for us.\n\nWhat was the writer doing when the storm came?\nWhere did they hide when the heavy rain came?\nHow did the writer feel at first when the storm came?\nWhat did the writer learn from the experience?",
+        "answer": "B\nC\nC\nD",
+        "rubric": "按各小题评分细则独立计分，未答为0分。",
+        "sourceQuestionIds": [
+          "jnh-english-171109-reading-B-26",
+          "jnh-english-171109-reading-B-27",
+          "jnh-english-171109-reading-B-28",
+          "jnh-english-171109-reading-B-29"
+        ]
+      }
+    ]
+  ]
+}

@@ -40,6 +40,7 @@ function reviseHtml(path,names){
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
   params.set('jnh','20261202-v1');
+  if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('englishDaily','20261208-1');
   if(['student-pages.js','app.js','cloud-storage.js','student-math-course.js','student-english-course.js','student-unit3-course.js','student-handwriting.js','math-source-practice.js','english-sentence-demo.js','unit5-study.js','student-math-labs.js','student-physics-labs.js','student-math-resources.js'].includes(name))params.set('learningEvents','20261207-1');
   if(['student-pages.js','app.js','sync-core.js'].includes(name))params.set('unitChat','20261207-1');
   if(['student-pages.js','question-attempts.js','app.js'].includes(name))params.set('physicsMedia','20261206-3');
@@ -57,7 +58,7 @@ function reviseHtml(path,names){
   if(['student-pages.js','student-english-course.js','student-math-course.js','math-pomodoro-session.js','app.js','pomodoro-sync.js'].includes(name))params.set('pomodoro','20261129-sync-1');
   if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if((name==='student-pages.js'&&path.endsWith('units.html'))||name==='student-catalog-model.js'){params.set('rewards','20261129-cache-fix-2');}
-  if(name==='student-pages.js'&&(path.endsWith('math-course.html')||path.endsWith('handwriting.html'))){params.set('studentUi','20261202-entry-counts-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
+  if(name==='student-pages.js'&&(path.endsWith('math-course.html')||path.endsWith('handwriting.html'))){params.set('studentUi','20261208-daily-pilot-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(name==='student-pages.js'&&path.endsWith('english-course.html')){params.set('studentUi','20261130-practice-entry-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(name==='student-pages.js')params.set('physicsInteraction','20261202-1');
   if(name==='student-pages.js'&&path.endsWith('physics-course.html')){params.set('studentUi','20261202-physics-interaction-1');return attr+'='+quote+base+'?'+params+fragment+quote;}

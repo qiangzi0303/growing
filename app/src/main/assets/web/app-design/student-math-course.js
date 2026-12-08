@@ -17,6 +17,8 @@
   function assertActive(){if(!valid())throw Error('学习会话已退出或变更，请重新打开课堂。');}
   const storeApi={get length(){assertActive();return storage.length;},key(i){assertActive();return storage.key(i);},getItem(k){assertActive();return storage.getItem(k);},setItem(k,v){assertActive();storage.setItem(k,v);},removeItem(k){assertActive();storage.removeItem(k);}};
   const sourceBank=W.GrowingTrialSourceBank?.bank(chapter?.id)||(!physics&&W.GrowingMathSourceBank?.bank(chapter?.id));
+  const dailyPractices=Object.fromEntries((chapter?.nodes||[]).map(n=>[n.id,{storage:storeApi,active:valid,bank:sourceBank,now,subject,unitId:chapter.id,nodeId:n.id,title:n.title,key:physics?`${chapter.id==='physics-8a-05'&&n.id==='phy-length'?'growing-physics-daily-pilot-v1':'growing-physics-daily-v1'}:${chapter.id}:${n.id}`:chapter.id==='math-8a-04'&&n.id==='coordinates'?'growing-math-daily-pilot-v1:math-8a-04:coordinates':`growing-math-daily-v1:${chapter.id}:${n.id}`} ]));
+  if(dailyPractices[selected]&&params.has('daily'))tab='daily';
   const trainingResources=(sourceBank?.resources||[]).filter(r=>r.resourceType==='专题资料').map(r=>({...r,count:sourceBank.questions.filter(q=>[q.source,...(q.sourceAliases||[])].some(s=>String(s?.documentId||s?.resourceId)===String(r.documentId))).length})).filter(r=>r.count);
   let sourceSession=null,sourcePractice=null;
   if(sourceBank)try{sourceSession=W.GrowingMathSourceSession.create({storage:storeApi,unit:chapter.id,bank:sourceBank,tools:T,now,active:valid});if(!sourceBank.variableCount)W.GrowingMathSourceMigration?.sweep(storeApi,sourceSession.read());}catch(error){unreadable=true;storageError='原资料练习暂未启用：'+error.message;}
@@ -294,7 +296,7 @@
     if(['basic','improved','advanced'].includes(sourceLocation.level))search.set('sourceLevel',sourceLocation.level);
     if(sourceLocation.resource)search.set('sourceResource',sourceLocation.resource);
    }
-  }if(['bank','wrong','training'].includes(view))search.set('view',view);try{history.replaceState(null,'',(physics?'physics-course.html':'math-course.html')+'?'+search+((location.hash.startsWith('#question-'+selected+'-application-')||sourceBank?.questions?.some(q=>location.hash==='#question-'+q.id))?location.hash:''));}catch{}document.title=node().title+' · '+chapter.title+' · 逆流';context();}
+  }if(tab==='daily'&&dailyPractices[selected])search.set('daily','1');if(['bank','wrong','training'].includes(view))search.set('view',view);try{history.replaceState(null,'',(physics?'physics-course.html':'math-course.html')+'?'+search+((location.hash.startsWith('#question-'+selected+'-application-')||sourceBank?.questions?.some(q=>location.hash==='#question-'+q.id))?location.hash:''));}catch{}document.title=node().title+' · '+chapter.title+' · 逆流';context();}
   function duck(){try{return (W.GrowingCloudHost?.window||W.top).GrowingDuckCourse||W.GrowingDuckCourse;}catch{return W.GrowingDuckCourse;}}
   function stop(){duck()?.stopTeaching();teachingState='idle';}
   function teach(){if(!valid())return;const companion=duck();if(!companion?.toggleTeaching){message='小鸭正在准备，请稍后重试。';notify();return;}message='';companion.toggleTeaching();}
@@ -481,7 +483,7 @@
     route();notify();
    },
    openPhotoBank(wrong=false){const route=new URLSearchParams({unit:chapter.id,nodeId:selected,...(wrong?{wrong:'1'}:{})});navigate((W.GrowingNative?'../cloud/index.html':'/')+'?'+route+'#question-bank');},
-   tab(next){if(!valid()||!['learn','recall','practice'].includes(next))return;if(lessonTask()?.tab!==next)lessonTaskId=null;stop();tab=next;message='';route();notify();},
+   tab(next){if(!valid()||!['learn','recall','practice',...(dailyPractices[selected]?['daily']:[])].includes(next))return;if(lessonTask()?.tab!==next)lessonTaskId=null;stop();tab=next;message='';route();notify();},
    draft(value){if(!valid())return;const draft=String(value);if(!store({draft}))records[selected]={...record(),draft};notify();},
    self(values){if(valid()){store({self:values.filter(Number.isInteger)});notify();}},
    markRead(mode){if(!valid())return;const saved=store({seen:true},selected,{kind:'read'});if(saved)pomoRecord({id:'read:'+selected,kind:'read',nodeId:selected,title:node().title+(mode==='video'?' · 视频讲解':' · 图文讲解'),detail:mode==='video'?'已进入复述；观看视频不代表已经掌握。':'已确认阅读并进入复述；阅读完成不代表已经掌握。',status:'read'});tab='recall';message='';stop();route();notify();},
@@ -515,7 +517,7 @@
   }
   function destroy(){if(!alive)return;pomodoro?.tick(true);alive=false;cancel();for(const job of photoJobs.values())job.abort();photoJobs.clear();for(const cleanup of cleanups)cleanup();listeners.clear();}
   if(sourceSession){sourcePractice=W.GrowingMathSourcePractice.create({storage:storeApi,unit:chapter.id,session:sourceSession,bank:sourceBank,onViewChange:route,currentNode:()=>selected,task:lessonTask,round:()=>pomodoro?.model().rounds.find(r=>r.id===capturePomo()),active:valid,now,outcomePlanning:adaptive,onSaved(data){records=data.topics;learning=T.restore(data.tools);notify();},onNavigate:navigate,recordPomodoro(q,item,roundId){pomoRecord({...pomoQuestion(q,questions(chapter.nodes.find(n=>n.id===q.topic)).findIndex(x=>x.id===q.id),item.needsReview?'pending':item.passed?'correct':'incorrect',item.assisted?'借助答案完成，需再次独立检验。':'已保存本题作答结果。'),assisted:!!item.assisted},adaptive?roundId:roundId||capturePomo());}});if(['bank','wrong'].includes(params.get('sourceView'))){if(params.get('sourceResource'))sourcePractice.actions.resource(params.get('sourceResource'));else sourcePractice.actions.open(params.get('sourceView'));sourcePractice.actions.filter(sourceBank.nodes.includes(params.get('sourceTopic'))?params.get('sourceTopic'):'',['basic','improved','advanced'].includes(params.get('sourceLevel'))?params.get('sourceLevel'):'');}cleanups.push(()=>sourcePractice.destroy());}
-  return {snapshot,actions,sourcePractice,subscribe(listener){listeners.add(listener);return()=>listeners.delete(listener);},beforeLeave(){pomodoro?.tick(true);tickTime();flushTime();},destroy};
+  return {snapshot,actions,sourcePractice,dailyPractices,get dailyPractice(){return dailyPractices[selected]||null;},subscribe(listener){listeners.add(listener);return()=>listeners.delete(listener);},beforeLeave(){pomodoro?.tick(true);tickTime();flushTime();},destroy};
  }
  W.GrowingStudentMathCourse={create};
 })();

@@ -7,6 +7,7 @@ import {resolveManagedModel} from '../cloudflare/src/managed-ai.ts';
 import type {Database} from '../cloudflare/src/database.ts';
 
 const cwd=fileURLToPath(new URL('../cloudflare/',import.meta.url));
+const purpose=process.argv.includes('--vision')?'vision':'chat';
 let stage='local-environment';
 async function config(){
  const env=parseEnv(await readFile(new URL('../cloudflare/.dev.vars',import.meta.url),'utf8'));
@@ -15,7 +16,7 @@ async function config(){
  const {stdout}=await promisify(execFile)(process.execPath,[
   fileURLToPath(new URL('../cloudflare/node_modules/wrangler/bin/wrangler.js',import.meta.url)),
   'd1','execute','growing-db','--remote','--json','--command',
-  "SELECT * FROM GrowingAIModels WHERE Id='chat' AND Enabled=1"
+  "SELECT * FROM GrowingAIModels WHERE Id='"+purpose+"' AND Enabled=1"
  ],{cwd,timeout:30000,maxBuffer:1024*1024,windowsHide:true});
  stage='parse-managed-config';
  const result=JSON.parse(stdout);
@@ -23,7 +24,7 @@ async function config(){
  const rows=result[0].results;
  const db={query:async()=>rows,batch:async()=>{throw Error('Read only');},close:async()=>{}} as Database;
  stage='decrypt-managed-config';
- const model=await resolveManagedModel(db,env,'chat');
+ const model=await resolveManagedModel(db,env,purpose);
  if(!model)throw Error('Chat model unavailable');
  return {models:[model]};
 }

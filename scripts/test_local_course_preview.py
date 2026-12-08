@@ -85,6 +85,40 @@ class LocalPreviewTests(unittest.TestCase):
                              ('/physics-media/lookup',{**key,'Origin':'https://other.test'})]:
             self.assertEqual(self.get(preview.MEDIA_PREFIX+path,headers)[0],403)
 
+    def test_handwriting_uses_private_loader_and_preserves_status(self):
+        calls = []
+        def grade(body):
+            calls.append(json.loads(body))
+            return 200, {'source':'handwriting','score':100}
+        self.server.grade_loader = grade
+        request = Request(self.origin+'/api/handwriting/ai', data=b'{"kind":"grade"}',
+                          headers={'X-Growing-Client':'1','Content-Type':'application/json'})
+        with urlopen(request, timeout=3) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(json.load(response)['score'], 100)
+            self.assertEqual(response.headers['Cache-Control'], 'no-store, private')
+        self.assertEqual(calls, [{'kind':'grade'}])
+
+    def test_handwriting_rejects_cross_origin_or_non_grading_requests(self):
+        self.server.grade_loader = lambda _: self.fail('unauthorized grading invoked')
+        cases = [({},b'{"kind":"grade"}',403),
+                 ({'X-Growing-Client':'1','Origin':'https://other.test'},b'{"kind":"grade"}',403),
+                 ({'X-Growing-Client':'1'},b'{"kind":"recognize"}',400),
+                 ({'X-Growing-Client':'1'},b'[]',400)]
+        for headers,body,status in cases:
+            with self.assertRaises(HTTPError) as caught:
+                urlopen(Request(self.origin+'/api/handwriting/ai',data=body,headers=headers),timeout=3)
+            self.assertEqual(caught.exception.code,status)
+
+    def test_handwriting_error_does_not_expose_private_pipe(self):
+        def broken(_):
+            raise RuntimeError('fixture-secret and original image')
+        self.server.grade_loader = broken
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(Request(self.origin+'/api/handwriting/ai',data=b'{"kind":"grade"}',headers={'X-Growing-Client':'1'}),timeout=3)
+        self.assertEqual(caught.exception.code,503)
+        self.assertNotIn('fixture-secret',caught.exception.read().decode())
+
     def test_media_proxy_preserves_resource_status_and_browser_context_is_uncached(self):
         previous=preview.MEDIA['request'];calls=[]
         def fake(path,method,body,key):

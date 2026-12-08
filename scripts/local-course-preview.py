@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import runpy
 import re
+import threading
 from urllib.parse import unquote, urlsplit
 from urllib.request import getproxies
 
@@ -20,6 +21,23 @@ PUBLIC = REPO / 'app/src/main/assets/web'
 CONFIG_ROUTE = '/api/local-course-ai/config'
 MEDIA = runpy.run_path(str(Path(__file__).with_name('local-course-media.py')))
 MEDIA_PREFIX = '/api/local-course-media'
+GRADE_LOCK = threading.BoundedSemaphore(2)
+
+
+def grade_handwriting(body):
+    env = os.environ.copy()
+    for name, value in getproxies().items():
+        if name in ('http', 'https'):
+            env.setdefault(name.upper() + '_PROXY', value)
+    result = subprocess.run([
+        shutil.which('node') or 'node', str(REPO / 'cloudflare/node_modules/tsx/dist/cli.mjs'),
+        str(REPO / 'scripts/local-course-handwriting.mts')
+    ], input=body, cwd=REPO, env=env, capture_output=True, timeout=150,
+        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    if result.returncode:
+        raise RuntimeError('Local grading unavailable')
+    payload = json.loads(result.stdout)
+    return payload['status'], payload['body']
 
 
 def load_config():
@@ -72,7 +90,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path.startswith(MEDIA_PREFIX+'/'):
             return self.media_request()
         if path == '/api/local-course-ai/health':
-            return self.json_response(200, {'service': 'growing-local-course', 'version': 2, 'physicsMedia': True})
+            return self.json_response(200, {'service': 'growing-local-course', 'version': 3, 'physicsMedia': True, 'handwriting': True})
         if path == CONFIG_ROUTE:
             if self.headers.get('X-Growing-Local') != '1':
                 return self.json_response(403, {'error': '请从本机课堂页面读取 AI 配置。'})
@@ -110,8 +128,33 @@ class Handler(SimpleHTTPRequestHandler):
             self.json_response(503,{'error':'本机视频服务暂不可用，请重试；原有学习记录已保留。'})
 
     def do_POST(self):
+        if urlsplit(self.path).path == '/api/handwriting/ai':
+            return self.handwriting_request()
         if urlsplit(self.path).path.startswith(MEDIA_PREFIX+'/'):return self.media_request()
         self.json_response(404,{'error':'接口不存在。'})
+
+    def handwriting_request(self):
+        try:
+            size = int(self.headers.get('Content-Length', '0'))
+            if size <= 0 or size > 9_000_000:
+                return self.json_response(413, {'error': '原稿请求过大或为空。'})
+            body = self.rfile.read(size)
+            if not self.local_request() or self.command != 'POST' or self.headers.get('X-Growing-Client') != '1':
+                return self.json_response(403, {'error': '请从本机课堂提交批改。'})
+            payload = json.loads(body)
+            if not isinstance(payload, dict) or payload.get('kind') != 'grade':
+                return self.json_response(400, {'error': '仅支持课堂原稿批改。'})
+        except (ValueError, UnicodeError):
+            return self.json_response(400, {'error': '批改请求格式无效。'})
+        if not GRADE_LOCK.acquire(blocking=False):
+            return self.json_response(429, {'error': '批改服务正在忙，请稍后重试；原稿已保留。'})
+        try:
+            status, data = self.server.grade_loader(body)
+            return self.json_response(status, data)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+            return self.json_response(503, {'error': '本地视觉批改暂不可用，请检查后台视觉模型与本机授权；原稿已保留。'})
+        finally:
+            GRADE_LOCK.release()
 
     do_PUT=do_POST
 
@@ -141,9 +184,10 @@ class Handler(SimpleHTTPRequestHandler):
         pass  # Do not log classroom prompts, credentials or request URLs.
 
 
-def create_server(port=8797, config_loader=load_config):
+def create_server(port=8797, config_loader=load_config, grade_loader=grade_handwriting):
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     server.config_loader = config_loader
+    server.grade_loader = grade_loader
     return server
 
 

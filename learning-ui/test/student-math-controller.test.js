@@ -6,6 +6,55 @@ import {JSDOM} from 'jsdom';
 const require=createRequire(import.meta.url),folder='../../app/src/main/assets/web/app-design/';
 const learningClient=require('../../scripts/learning-test-client.cjs');
 
+test('math daily routes cover every curriculum node with isolated account-guarded contexts',async()=>{
+ const chapters=require(folder+'math-data.js').chapters;
+ let count=0;
+ for(const chapter of chapters){
+  const f=await fixture({chapterId:chapter.id,nodeId:chapter.nodes.at(-1).id,daily:true});
+  try{
+   const c=f.controller;assert.equal(c.snapshot().tab,'daily');assert.equal(c.dailyPractice.nodeId,chapter.nodes.at(-1).id);
+   for(const n of chapter.nodes){
+    c.actions.choose(n.id);c.actions.tab('daily');assert.equal(c.snapshot().tab,'daily');
+    const url=new URL(f.w.location.href);assert.equal(url.searchParams.get('daily'),'1');assert.equal(url.searchParams.get('node'),n.id);
+    const context=c.dailyPractice;assert.equal(context,c.dailyPractices[n.id]);assert.equal(context.nodeId,n.id);assert.equal(context.unitId,chapter.id);assert.equal(context.title,n.title);assert.equal(context.subject,'math');
+    const pilot=chapter.id==='math-8a-04'&&n.id==='coordinates';
+    assert.equal(context.key,`${pilot?'growing-math-daily-pilot-v1':'growing-math-daily-v1'}:${chapter.id}:${n.id}`);
+    count++;
+   }
+  }finally{f.controller.destroy();f.w.close();}
+ }
+ assert.equal(count,68);
+});
+
+test('coordinate legacy key is retained and all daily contexts stop writes after account exit',async()=>{
+ const f=await fixture({chapterId:'math-8a-04'});try{
+  const c=f.controller;c.actions.choose('coordinates');c.actions.tab('daily');assert.equal(c.snapshot().tab,'daily');assert.match(f.w.location.search,/daily=1/);
+  const coordinate=c.dailyPractice;assert.equal(coordinate.key,'growing-math-daily-pilot-v1:math-8a-04:coordinates');
+  assert.ok(c.dailyPractice.bank);c.dailyPractice.storage.setItem('daily-fixture','draft');assert.equal(f.w.localStorage.getItem('daily-fixture'),'draft');
+  c.actions.next();c.actions.tab('daily');assert.equal(c.snapshot().tab,'daily');assert.notEqual(c.dailyPractice.key,coordinate.key);
+  c.destroy();assert.throws(()=>coordinate.storage.setItem('daily-fixture','overwrite'),/会话/);assert.throws(()=>c.dailyPractice.storage.setItem('daily-fixture','overwrite'),/会话/);
+ }finally{f.controller.destroy();f.w.close();}
+});
+
+test('physics daily covers all forty nodes with independent contexts and the legacy length key',async()=>{
+ const chapters=require(folder+'physics-data.js').chapters,keys=new Set();
+ for(const chapter of chapters){
+  const f=await fixture({subject:'physics',chapterId:chapter.id,nodeId:chapter.nodes.at(-1).id,daily:true,liveSources:true});
+  try{
+   const c=f.controller;assert.equal(c.snapshot().tab,'daily');
+   for(const n of chapter.nodes){
+    c.actions.choose(n.id);c.actions.tab('daily');const context=c.dailyPractice;
+    assert.equal(c.snapshot().tab,'daily');assert.equal(context.subject,'physics');assert.equal(context.unitId,chapter.id);assert.equal(context.nodeId,n.id);assert.equal(context.title,n.title);
+    const url=new URL(f.w.location.href);assert.equal(url.searchParams.get('daily'),'1');assert.equal(url.searchParams.get('node'),n.id);
+    assert.ok(!keys.has(context.key));keys.add(context.key);
+    if(n.id==='phy-length')assert.equal(context.key,'growing-physics-daily-pilot-v1:physics-8a-05:phy-length');
+   }
+   const context=c.dailyPractice;c.destroy();assert.throws(()=>context.storage.setItem('test','changed'),/会话/);
+  }finally{f.controller.destroy();f.w.close();}
+ }
+ assert.equal(keys.size,40);
+});
+
 for(const subject of ['math','physics'])test(subject+' actual application submission creates immutable learning events and duplicate clicks do not',async()=>{
  const f=await fixture({subject,chapterId:subject==='math'?'math-8a-01':'physics-8a-02'}),client=learningClient();f.w.GrowingLearning=client.learning;
  try{const c=f.controller,q=c.snapshot().questions.find(q=>q.type==='choice');assert.equal(client.events().length,0);
@@ -67,7 +116,7 @@ test('application hints unlock after two math or physics mistakes and survive re
   }finally{f.controller.destroy();f.w.close();}
  }
 });
-async function fixture({subject='math',data={},active=()=>true,request=async()=>'',photoApi,chapterId,liveSources=false,sourceBankOverride}={}){
+async function fixture({subject='math',data={},active=()=>true,request=async()=>'',photoApi,chapterId,nodeId,daily=false,liveSources=false,sourceBankOverride}={}){
  const dom=new JSDOM('<main></main>',{url:'https://learn.test/math-course.html?chapter=math-8a-01',runScripts:'outside-only'}),w=dom.window;
  for(const [name,file] of Object.entries({GrowingMath:'math-data.js',GrowingPhysics:'physics-data.js',GrowingPracticeProgress:'practice-progress.js',GrowingPracticeMathUpper:'practice-math-upper.js',GrowingPracticeMathLower:'practice-math-lower.js',GrowingPracticePhysics:'practice-physics.js',GrowingWeek13:'math-week13.js',GrowingHandwriting:'handwriting-core.js',GrowingCourseTools:'course-tools.js',GrowingMathFeedback:'math-feedback.js'}))w[name]=require(folder+file);
  w.GrowingMathFigure=w.GrowingPhysicsFigure=()=>'<svg></svg>';w.GrowingCourseSpeech={create:()=>({stop(){},play(){}})};w.UnitRewards={register(){},update(){}};w.GrowingCourseAI={request};w.GrowingHandwritingAI={request};
@@ -82,7 +131,7 @@ async function fixture({subject='math',data={},active=()=>true,request=async()=>
  if(photoApi)w.GrowingQuestionAttempts={context:async()=>({studentId:'student',api:photoApi})};
  for(const [key,value] of Object.entries(data))w.localStorage.setItem(key,JSON.stringify(value));
  w.eval(await readFile(new URL(folder+'student-math-course.js',import.meta.url),'utf8'));
- const chapter=chapterId||(subject==='physics'?'physics-8a-01':'math-8a-01');const controller=w.GrowingStudentMathCourse.create({subject,params:new URLSearchParams({chapter}),storage:w.localStorage,active});
+ const chapter=chapterId||(subject==='physics'?'physics-8a-01':'math-8a-01');const controller=w.GrowingStudentMathCourse.create({subject,params:new URLSearchParams({chapter,...(nodeId?{node:nodeId}:{}),...(daily?{daily:'1'}:{})}),storage:w.localStorage,active});
  return {dom,w,controller};
 }
 test('source entry counters track current verdicts, deduplicate mistakes and retain removed wrong questions in total',async()=>{
