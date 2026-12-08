@@ -7,6 +7,11 @@ import {mediaIdentity} from '../shared/question-media.mjs';
 import {physicsHash} from '../shared/physics-media.mjs';
 export const digest=b=>createHash('sha256').update(b).digest('hex');
 export const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
+export function mathQuestionMediaCatalog(items){
+ return items.filter(i=>i.type==='math-question'&&i.manifest.identity&&!i.manifest.identity.studentId&&i.manifest.release!==false).map(({manifest:m})=>({
+  unitId:m.identity.unitId,questionId:m.identity.questionId,contentHash:m.identity.contentHash,mode:m.mode
+ }));
+}
 export function inside(root,p){
  const actual=fs.realpathSync(path.resolve(root,p)),rel=path.relative(fs.realpathSync(root),actual);
  if(!rel||rel==='..'||rel.startsWith('..'+path.sep)||path.isAbsolute(rel))throw Error('Media path escapes project');
@@ -98,6 +103,7 @@ export async function collect(root,{catalogs=false}={}){
  }
  items.sort((a,b)=>JSON.stringify(a.key).localeCompare(JSON.stringify(b.key)));
  if(catalogs){
+  save(path.join(repo,'learning-ui/src/math-question-media-catalog.json'),mathQuestionMediaCatalog(items));
   save(path.join(repo,'learning-ui/src/math-lesson-video-catalog.json'),mathCatalog);
   const lessons={},questions={};for(const item of items.filter(i=>i.type==='physics')){const m=item.manifest,entry={unitId:m.unitId,questionId:m.question.id,contentHash:await physicsHash(m.question)};if(m.kind==='question')questions[m.question.id]=entry;else lessons[m.nodeId]=entry;}
   save(path.join(repo,'learning-ui/src/physics-media-catalog.json'),lessons);save(path.join(repo,'learning-ui/src/physics-question-media-catalog.json'),questions);

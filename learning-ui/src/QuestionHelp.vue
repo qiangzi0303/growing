@@ -6,6 +6,7 @@ import {courseMathHtml} from './course-math.js';
 import {courseSolutionHtml} from './course-solution.js';
 import QuestionMediaPlayer from './QuestionMediaPlayer.vue';
 import {mediaBadge,questionMediaClient} from './question-media-client.js';
+import {questionMediaAvailability} from './question-media-availability.js';
 const props=defineProps({question:{type:Object,required:true},knowledge:{type:String,default:''},math:{type:Boolean,default:false},beforeOpen:Function,disabled:Boolean,reviewLayout:Boolean,incorrect:{type:Boolean,default:undefined},wrongCount:{type:Number,default:undefined},answerUnlockCount:{type:Number,default:0},answerUnlocked:{type:Boolean,default:undefined},unitId:{type:String,default:''},mediaContext:{type:String,default:'bank'},mediaScope:{type:String,default:''},mediaBankRevision:{type:String,default:''}});
 const incorrect=computed(()=>props.incorrect??props.question.incorrect??false);
 const wrongCount=computed(()=>Math.max(incorrect.value?1:0,Math.floor(Number(props.wrongCount??props.question.wrongCount)||0)));
@@ -14,13 +15,19 @@ const sections=computed(()=>hintOnly.value?['knowledge']:props.reviewLayout?['kn
 const emit=defineEmits(['viewed']);
 const opening=ref(false);let alive=true;
 const media=shallowRef(null),mediaError=ref('');let mediaSequence=0,sessionTimer;
-const badge=computed(()=>mediaBadge(media.value?.resources||[]));
+const availableModes=ref([]);
+const badge=computed(()=>mediaBadge([...availableModes.value.map(mode=>({mode})),...(media.value?.resources||[])]));
 async function loadMedia(force=false){
  const sequence=++mediaSequence;mediaError.value='';
- try{const record=await questionMediaClient.lookup(props.question,{unitId:props.unitId,bankRevision:props.mediaBankRevision},force);if(alive&&sequence===mediaSequence)media.value=record;}
+ try{
+  const modes=await questionMediaAvailability(props.question,{unitId:props.unitId});
+  if(!alive||sequence!==mediaSequence)return;
+  availableModes.value=modes;
+  const record=await questionMediaClient.lookup(props.question,{unitId:props.unitId,bankRevision:props.mediaBankRevision},force);if(alive&&sequence===mediaSequence)media.value=record;
+ }
  catch{if(alive&&sequence===mediaSequence){media.value=null;mediaError.value='讲解资源暂未读取。';}}
 }
-const mediaQuestionKey=computed(()=>{const q=props.question.mediaQuestion||props.question;return JSON.stringify([props.unitId,props.mediaBankRevision,q.id,q.prompt,q.text,q.type,q.options,q.answer,q.answers,q.explanation,q.explain,q.figure,q.diagram,q.topic,q.bankRevision,q.mediaRevision,q.mediaFigureHashes,q.sourcePhoto?.id,q.sourcePhoto?.revision,q.sourcePhoto?.figureVersion]);});
+const mediaQuestionKey=computed(()=>{const q=props.question.mediaQuestion||props.question;return JSON.stringify([props.unitId,props.mediaBankRevision,q.id,q.prompt,q.text,q.type,q.options,q.answer,q.answers,q.explanation,q.explain,q.figure,q.diagram,q.topic,q.bankRevision,q.mediaRevision,q.mediaFigureHashes,q.knowledgePoints,q.figures,q.drawing,q.figureVersion,q.fillRule,q.explanationDiagram,q.sourcePhoto?.id,q.sourcePhoto?.revision,q.sourcePhoto?.figureVersion,props.question.sourcePhoto?.id]);});
 const questionId=()=>props.question.id||props.question.qid||props.question.prompt;
 onBeforeUnmount(()=>{alive=false;mediaSequence++;clearInterval(sessionTimer);});
 async function show(){
@@ -57,7 +64,7 @@ const explanationParagraphs=computed(()=>String(explanation.value).split(/(?<=[�
 const mathHtml=value=>courseMathHtml(String(value??''),window.GrowingMathFormat);
 const solutionHtml=computed(()=>courseSolutionHtml(explanation.value,window.GrowingMathFormat));
 watch(()=>props.question.id||props.question.qid||props.question.prompt,()=>{open.value=false;});
-watch(mediaQuestionKey,()=>{media.value=null;open.value=false;if(props.math)loadMedia();},{immediate:true});
+watch(mediaQuestionKey,()=>{media.value=null;availableModes.value=[];open.value=false;if(props.math)loadMedia();},{immediate:true});
 watch(open,value=>{clearInterval(sessionTimer);if(value)sessionTimer=setInterval(()=>{if(media.value?.context.active?.()===false){media.value=null;open.value=false;mediaSequence++;}},500);});
 </script>
 <template>

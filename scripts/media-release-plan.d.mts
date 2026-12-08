@@ -1,5 +1,6 @@
 export function digest(bytes: string | Uint8Array): string;
 export function read(path: string): any;
+export function mathQuestionMediaCatalog(items:any[]):Array<{unitId:string;questionId:string;contentHash:string;mode:string}>;
 export function inside(root: string, path: string): string;
 export function checkedFile(root: string, path: string, meta: {sha256:string;sizeBytes:number}): Buffer;
 export function embedLesson(html:string, lesson:{id:string}, version:string):string;
