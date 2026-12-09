@@ -198,8 +198,6 @@
       }
       if(version!==generation||user.id!==id)return;setMeta({...currentMeta(),...meta});
       cloudReady=true;
-      const pendingMessage='作答已存本机，暂未同步到云端。';
-      if(deferred)hint(pendingMessage);else if($('#message').textContent===pendingMessage)hint('');
       return !deferred;
     }catch(e){if(version===generation)console.warn('Background save incomplete:',e.name);return false;}
     finally{syncing=false;syncPending=null;finishSync();if(version===generation){refreshCourses();if(saveAgain){saveAgain=false;clearTimeout(saveTimer);saveTimer=setTimeout(sync,400);}}}

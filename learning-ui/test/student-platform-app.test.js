@@ -5,6 +5,7 @@ import {JSDOM} from 'jsdom';
 
 const base=new URL('../../platform-web/',import.meta.url);
 const [html,platform,app]=await Promise.all(['index.html','student-platform.js','app.js'].map(name=>readFile(new URL(name,base),'utf8')));
+const learningEvents=await readFile(new URL('learning-events.js',base),'utf8');
 const syncScripts=await Promise.all(['sync-core.js','pomodoro-sync.js','trial-question-manifest.js','trial-question-reset.js','trial-question-client.js'].map(name=>readFile(new URL(name,base),'utf8')));
 const student=(id='student-one')=>({id,username:id,displayName:'Student display name',role:'Student',roleSelectionRequired:false});
 const response=(value,status=200)=>({ok:status>=200&&status<300,status,text:async()=>value===null?'':JSON.stringify(value)});
@@ -17,6 +18,7 @@ async function harness({profile=null,request,trial=false,initialize}={}){
  const dom=new JSDOM(html,{url:'https://learn.test/?legacy=1',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window,mounts=[],calls=[];
  let currentProfile=profile;
  w.TextEncoder=TextEncoder;w.scrollTo=()=>{};
+ w.eval(learningEvents);
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
  w.HTMLDialogElement.prototype.close=function(){const wasOpen=this.open;this.open=false;if(wasOpen)this.dispatchEvent(new w.Event('close'));};
  w.GrowingLegacy={parse:()=>({}),destination:()=>null};w.GrowingManagement={create:()=>({dispose(){}})};
@@ -68,7 +70,8 @@ for(const tracked of [false,true])test(`web trial drafts survive repeated inacti
   }
  }});
  try{
-  await until(()=>f.w.document.querySelector('#message').textContent.includes('已存本机'));
+  await until(()=>f.calls.some(c=>c.path==='/student/state'));
+  assert.equal(f.w.document.querySelector('#message').textContent,'');
   const frame=f.w.document.querySelector('#course'),storage=f.w.GrowingCloud.storage(frame.contentWindow);
   assert.equal(storage.getItem(key),draft);
   storage.setItem(other,JSON.stringify({draft:'other unit'}));
@@ -78,6 +81,7 @@ for(const tracked of [false,true])test(`web trial drafts survive repeated inacti
    f.w.dispatchEvent(new f.w.Event('online'));await until(()=>f.calls.filter(c=>c.path==='/student/state').length>before);
    await new Promise(r=>setTimeout(r,10));
    assert.equal(storage.getItem(key),draft);
+   assert.equal(f.w.document.querySelector('#message').textContent,'');
   }
   const meta=JSON.parse(f.w.localStorage.getItem(metaKey));assert.equal(meta[key]?.revision,tracked?0:undefined);
   const changed=JSON.stringify({...JSON.parse(draft),note:'still editable'});storage.setItem(key,changed);

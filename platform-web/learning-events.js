@@ -73,10 +73,10 @@
     if(view.GrowingLearning)return view.GrowingLearning;
     const doc=view.document,visible=()=>!doc.hidden&&(!doc.hasFocus||doc.hasFocus())&&active()!==false&&(!view.frameElement||view.frameElement.isConnected&&view.frameElement.getClientRects().length>0);
     const clock=tracker({capture:queue.capture,visible});
-    const cleanups=[];let button,timer,closed=false;
+    const cleanups=[];let timer,closed=false;
     function listen(target,name,fn){target.addEventListener(name,fn);cleanups.push(()=>target.removeEventListener(name,fn));}
-    function render(){if(!doc.body||closed)return;const s=queue.status();if(!button){button=doc.createElement('button');button.type='button';button.setAttribute('aria-live','polite');button.style.cssText='display:block;position:relative;max-width:calc(100% - 24px);margin:8px 12px 8px auto;padding:6px 10px;border:1px solid #adb5bd;border-radius:6px;background:#fff;color:#263238;font:12px/1.5 sans-serif';button.onclick=()=>{const pending=queue.flush();render();void pending.finally(render);};doc.body.prepend(button);}button.textContent=s.error?(s.unsaved?'学习记录未存盘，请勿关闭：':'学习上传失败：')+s.error+' · 点击重试':s.syncing?'学习记录上传中…':s.pending?'学习记录待上传 '+s.pending+' 条 · 点击同步':s.lastSyncedAt?'学习记录已同步':'学习记录自动同步';button.title='只上传当前学生账号的实际学习记录';}
-    function attempt(data,evidence){if(closed||active()===false)return false;const result=queue.capture({...data,kind:'attempt',title:text(data.title).slice(0,2000),questionRevision:text(data.questionRevision||fingerprint([data.title,data.expectedAnswer])),answer:text(data.answer).slice(0,20000),expectedAnswer:text(data.expectedAnswer).slice(0,20000),feedback:text(data.feedback).slice(0,20000)},evidence);render();return result;}
+    // Background persistence must never inject transport status into learning pages.
+    function attempt(data,evidence){if(closed||active()===false)return false;return queue.capture({...data,kind:'attempt',title:text(data.title).slice(0,2000),questionRevision:text(data.questionRevision||fingerprint([data.title,data.expectedAnswer])),answer:text(data.answer).slice(0,20000),expectedAnswer:text(data.expectedAnswer).slice(0,20000),feedback:text(data.feedback).slice(0,20000)},evidence);}
     function question({subject,unitId,q,answer,correct,assisted=false,source='course',feedback='',questionRevision,score,verdict},evidence){
       const title=[q.passage,q.prompt||q.q||q.question||q.title||q.word||q.en||q.id,Array.isArray(q.options||q.opts)?(q.options||q.opts).map((v,i)=>String.fromCharCode(65+i)+'. '+v).join('\n'):null].filter(Boolean).join('\n');
       const expectedAnswer=q.reference??(Array.isArray(q.options||q.opts)&&Number.isInteger(q.answer)?(q.options||q.opts)[q.answer]:q.answer)??q.word??q.en;
@@ -86,13 +86,13 @@
     let current=null;
     const api={attempt,question,handwriting,fingerprint,context(value){current=value;clock.context(value);},get current(){return current;}};view.GrowingLearning=api;
     function pageContext(){if(current)return;try{const url=new URL(view.location.href),unitId=url.searchParams.get('unit')||url.searchParams.get('chapter');if(/^(math|physics|english)-8[ab]-\d{2}$/.test(unitId))api.context({subject:unitId.split('-')[0],unitId,contentId:url.searchParams.get('node')||url.searchParams.get('topic')||url.searchParams.get('practice')||url.pathname.split('/').pop(),title:doc.title||'课程学习',source:'course-page'});else if(view.parent!==view&&view.parent.GrowingLearning?.current)api.context({...view.parent.GrowingLearning.current,source:'course-embedded'});}catch{/* A cross-origin embedding cannot supply course identity. */}}
-    pageContext();listen(doc,'DOMContentLoaded',()=>{pageContext();render();});
+    pageContext();listen(doc,'DOMContentLoaded',pageContext);
     for(const name of ['pointerdown','keydown','touchstart','wheel'])listen(doc,name,()=>{if(visible())clock.input();});
     listen(doc,'visibilitychange',()=>doc.hidden?clock.pause():clock.tick());listen(view,'blur',clock.pause);listen(view,'focus',()=>clock.tick());listen(view,'pagehide',()=>{clock.pause();closed=true;clearInterval(timer);void queue.flush();});
-    listen(view,'pageshow',()=>{if(closed){closed=false;clock.tick();timer=view.setInterval(()=>{clock.tick();render();},10000);render();}});
+    listen(view,'pageshow',()=>{if(closed){closed=false;clock.tick();timer=view.setInterval(()=>clock.tick(),10000);}});
     listen(view,'beforeunload',event=>{if(queue.status().unsaved){event.preventDefault();event.returnValue='学习记录未存盘';}});
     listen(view,'online',()=>void queue.flush());
-    timer=view.setInterval(()=>{clock.tick();render();},10000);render();return api;
+    timer=view.setInterval(()=>clock.tick(),10000);return api;
   }
   return {create,tracker,attach,fingerprint,validate};
 });
