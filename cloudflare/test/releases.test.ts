@@ -47,6 +47,8 @@ before(async()=>{
   await db.batch(nineParts.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql})));
   const widerParts=await readFile(new URL('../migrations/0032_wider_apk_parts.sql',import.meta.url),'utf8');
   await db.batch(widerParts.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql})));
+  const catalog=await readFile(new URL('../migrations/0035_apk_part_catalog.sql',import.meta.url),'utf8');
+  await db.batch(catalog.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql})));
   env={APK_FILES:files,APK_PUBLISH_TOKEN:token,ASSETS:{fetch:async()=>new Response('asset')},AUTH_LIMITER:{limit:async()=>({success:true})}} as unknown as Env;
 });
 after(async()=>{await mf.dispose();});
@@ -115,7 +117,7 @@ test('chunk completion verifies order, actual bytes, sizes and APK signature bef
   const path='/api/releases/files/'+await sha()+'.apk/complete';
   const complete=(parts:unknown)=>request(path,'POST',JSON.stringify({parts}),true);
   assert.equal((await request(path,'POST',JSON.stringify({parts:[first,last]}))).status,401);
-  for(const parts of [[],[first,...Array(9).fill(last)],[{...first,sizeBytes:0}],[{...first,sha256:'invalid'}]])assert.equal((await complete(parts)).status,400);
+  for(const parts of [[],[first,...Array(12).fill(last)],[{...first,sizeBytes:0}],[{...first,sha256:'invalid'}]])assert.equal((await complete(parts)).status,400);
   assert.equal((await complete([{sha256:'0'.repeat(64),sizeBytes:4}])).status,503);
   assert.equal((await complete([{...first,sizeBytes:3},last])).status,400);
   assert.equal((await complete([last,first])).status,400);
@@ -131,15 +133,17 @@ test('chunk completion verifies order, actual bytes, sizes and APK signature bef
   assert.equal((await request('/downloads/update.json')).status,503);
   assert.equal((await request('/downloads/growing-1.0.9.apk')).status,503);
 });
-for(const [sizeMiB,partMiB,version] of [[180,20,10],[198,22,11]])
-test(`a ${sizeMiB} MiB APK uploads in nine bounded parts and downloads with the same hash`,async()=>{
+for(const [sizeMiB,partMiB,version] of [[180,20,10],[198,22,11],[264,22,12]])
+test(`a ${sizeMiB} MiB APK uploads in bounded parts and downloads with the same hash`,async()=>{
   const bytes=new Uint8Array(sizeMiB*1024*1024).fill(7);bytes.set([80,75,3,4]);
   const sha256=await checksum(bytes),parts=[];
   for(let i=0;i<bytes.length;i+=partMiB*1024*1024)parts.push(await uploadPart(bytes.slice(i,i+partMiB*1024*1024)));
-  assert.ok(Buffer.byteLength(JSON.stringify({sha256,sizeBytes:bytes.length,parts}))<=1024);
   assert.equal((await request('/api/releases/files/'+sha256+'.apk/complete','POST',JSON.stringify({parts}),true)).status,201);
+  const stored=await files.getWithMetadata('apk:'+sha256,'text');
+  assert.ok(Buffer.byteLength(JSON.stringify(stored.metadata))<=1024);
+  assert.deepEqual(JSON.parse(stored.value!),parts);
   const input={...await manifest(version),sha256,sizeBytes:bytes.length};
-  assert.equal((await request('/api/releases/publish','POST',JSON.stringify({...input,sizeBytes:198*1024*1024+1}),true)).status,400);
+  assert.equal((await request('/api/releases/publish','POST',JSON.stringify({...input,sizeBytes:264*1024*1024+1}),true)).status,400);
   assert.equal((await request('/api/releases/publish','POST',JSON.stringify(input),true)).status,200);
   assert.deepEqual(await (await request('/downloads/update.json')).json(),input);
   const response=await request('/downloads/'+input.apkUrl);
@@ -166,6 +170,8 @@ test('catalog upgrade preserves legacy release records and is safe to apply agai
   const widerParts=(await readFile(new URL('../migrations/0032_wider_apk_parts.sql',import.meta.url),'utf8')).replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql}));
   await db.batch(widerParts);await db.batch(widerParts);
   assert.deepEqual(await db.query('SELECT * FROM "GrowingAppReleasesV5" WHERE "VersionCode"=1'),old);
-  assert.equal((await db.query('SELECT * FROM "GrowingAppReleasesV5" WHERE "VersionCode"=10')).length,1);
-  assert.equal((await db.query('SELECT * FROM "GrowingAppReleasesV5" WHERE "VersionCode"=11')).length,1);
+  const catalog=(await readFile(new URL('../migrations/0035_apk_part_catalog.sql',import.meta.url),'utf8')).replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql}));
+  await db.batch(catalog);await db.batch(catalog);
+  assert.deepEqual(await db.query('SELECT * FROM "GrowingAppReleasesV6" WHERE "VersionCode"=1'),old);
+  assert.equal((await db.query('SELECT * FROM "GrowingAppReleasesV6" WHERE "VersionCode" IN (10,11,12)')).length,3);
 });
