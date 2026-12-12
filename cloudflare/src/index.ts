@@ -4,6 +4,7 @@ import { studyReport } from './study-time';
 import { Pomodoros } from './pomodoros';
 import { dailyLearning, dailyLearningRange } from './daily-learning';
 import { uploadLearningEvents } from './learning-events';
+import { uploadDailyPractice, readDailyPractice } from './daily-practices';
 import { learningOverview } from './learning-overview';
 import { buildUnitReports } from "./unit-reports";
 import { Administration } from "./administration";
@@ -356,6 +357,15 @@ export function createHandler(database: (env: Env) => Database = env => {
         // The browser cookie may change in another tab after this queue was created.
         if(request.headers.get('X-Growing-Learning-Account')!==current.id) error(409,'学习账号已变更，原账号记录已保留；请登录对应账号后补传。');
         return decorate(json(await uploadLearningEvents(db,current.id,await body(request,1_000_000))),request);
+      }
+      if(path==='/api/student/daily-practices'&&request.method==='POST') {
+        if(request.headers.get('X-Growing-Learning-Account')!==current.id) error(409,'学习账号已变更，原账号记录已保留。');
+        return decorate(json(await uploadDailyPractice(db,current.id,await body(request,8_100_000))),request);
+      }
+      if(/^\/api\/(parent\/children|admin\/students)\/[^/]+\/daily-practices\/[^/]+$/.test(path)&&request.method==='GET') {
+        const id=path.split('/')[4];if(!uuid.test(id))error(404,'未找到学生。');
+        await childState(id);
+        return decorate(json(await readDailyPractice(db,id,path.split('/')[6])),request);
       }
       if(['/api/admin/learning-overview','/api/parent/learning-overview'].includes(path)&&request.method==='GET') return decorate(json(await learningOverview(db,current,url.searchParams)),request);
       if(/^\/api\/(parent\/children|admin\/students)\/[^/]+\/daily-learning$/.test(path)&&request.method==='GET') {

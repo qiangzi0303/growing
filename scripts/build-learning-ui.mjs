@@ -42,6 +42,7 @@ function reviseHtml(path,names){
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
   params.set('jnh','20261202-v1');
   if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('englishDaily','20261208-2');
+  if(path.endsWith('english-course.html')&&name==='student-pages.js')params.set('englishVideos','20261212-1');
   if(['student-pages.js','app.js','cloud-storage.js','student-math-course.js','student-english-course.js','student-unit3-course.js','student-handwriting.js','math-source-practice.js','english-sentence-demo.js','unit5-study.js','student-math-labs.js','student-physics-labs.js','student-math-resources.js'].includes(name))params.set('learningEvents','20261207-1');
   if(['student-pages.js','app.js','sync-core.js'].includes(name))params.set('unitChat','20261207-1');
   if(['student-pages.js','question-attempts.js','app.js'].includes(name))params.set('physicsMedia','20261206-3');
@@ -117,7 +118,7 @@ for(const target of targets){
   if(target!==course)copyFileSync(join(course,'vant-home.js'),join(target,'vant-home.js'));
   if(target!==course)for(const name of newModels)copyFileSync(join(course,name),join(target,name));
   if(target!==course){
-   for(const folder of ['math-lesson-videos','word-pilot-scenes','word-study-scenes','grammar-scenes','math-week13','math-proof-audio','trial-source-assets','thermal-source-assets','jiangnanhui-source-assets','paper-downloads']){
+   for(const folder of ['math-lesson-videos','english-lesson-videos','word-pilot-scenes','word-study-scenes','grammar-scenes','math-week13','math-proof-audio','trial-source-assets','thermal-source-assets','jiangnanhui-source-assets','paper-downloads']){
     copySceneAssets(join(course,folder),join(target,folder));
    }
   }

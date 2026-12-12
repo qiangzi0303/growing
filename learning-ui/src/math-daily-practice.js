@@ -59,6 +59,9 @@ export function createDailyPractice({storage,questions=[],configurationError='',
     try{
       if(blocked)throw Error('原记录尚未恢复');
       if(storage.getItem(key)!==saved){blocked=true;throw Error('另一页面已更新记录，请重新打开课堂，避免覆盖');}
+      // The original archive is also the durable upload queue. Versions prevent a
+      // delayed request from replacing newer answers or partially completed grades.
+      if(dirty&&attempt)attempt.uploadRevision=(Number.isSafeInteger(attempt.uploadRevision)?attempt.uploadRevision:0)+1;
       const next=JSON.stringify(data);storage.setItem(key,next);
       if(storage.getItem(key)!==next)throw Error('存储未确认');
       saved=next;dirty=false;error='';return true;

@@ -33,11 +33,13 @@
   const sourceBank=window.GrowingJiangnanhuiSource?.bank(id);
   const dailyPractice=window.GrowingVantHome?.englishDailyUnits?.[id]?{storage,active:()=>{check();return true;},now,unitId:id,request:configured(options=>(request||window.GrowingCourseAI.request)(options))}:null;
   m.dailyAvailable=!!dailyPractice;
+  m.videos=window.GrowingVantHome?.englishLessonVideos?.[id]||[];
   let sourcePractice=null,sourceNode=sourceBank?.nodes[0]||'',sourceRouteReady=false;
   function sourceRoute(){
    if(!sourceRouteReady||!window.history?.replaceState||!window.location?.href)return;
    const url=new URL(window.location.href),p=url.searchParams,s=sourcePractice?.snapshot();
    if(m.view==='daily'&&dailyPractice)p.set('daily','1');else p.delete('daily');
+   if(m.view==='videos')p.set('videos','1');else p.delete('videos');
    for(const name of ['sourceView','sourceResource','sourceNode','sourceTopic','sourceLevel'])p.delete(name);
    if(sourceBank?.questions.some(q=>q.id===p.get('practice')))p.delete('practice');
    if(m.view==='source-topics')p.set('sourceView','topics');
@@ -283,6 +285,7 @@
   const speaker=window.GrowingCourseSpeech.create({assets:window.GrowingEnglishAudio,onStatus:notice,label:'英语朗读'});
   function navigate(view){
    if(view==='daily'&&!dailyPractice)return false;
+   if(view==='videos'&&!m.videos.length)return false;
    if(sourcePractice?.snapshot().busy){notice('原卷题正在批改，请等待完成或取消后再切换。');return;}
    if(m.pointUnsaved){notice('要点练习尚未保存，请先在练习区重试保存。');return;}
    if(study&&view==='pilot')view='words';
@@ -486,6 +489,7 @@
    }catch(error){sourcePractice?.destroy();sourcePractice=null;m.hasSourceBank=false;m.practiceGroups=m.practiceGroups.filter(g=>g.kind!=='source');notice('原卷练习暂时无法读取：'+error.message+'。原学习记录已保留。');}
   }
   if(params.get('daily')==='1'&&dailyPractice){m.view='daily';m.practiceGroup=null;}
+  else if(params.get('videos')==='1'&&m.videos.length){m.view='videos';m.practiceGroup=null;}
   sourceRouteReady=true;
   const progress=()=>{check();const sentences=window.SentenceDemo?.units[id]?.topics.flatMap(t=>t.sentences)||[];return E.progress(words,lessons,state,sentences,JSON.parse(storage.getItem(sentenceKey)||'null'));};
   window.UnitRewards?.register(id,{title:`Unit ${unit.number} ${unit.title}`,defaults:window.GrowingEnglishUnitScore.defaults,describe:()=>window.GrowingEnglishUnitScore.describe(window.GrowingEnglishScore.summary(words,state.words,(window.SentenceDemo?.units[id]?.topics.flatMap(t=>t.sentences)||[]),JSON.parse(storage.getItem(sentenceKey)||'null'),false,{state,lessons})),progress,mastery:()=>window.GrowingEnglishScore.summary(words,state.words,(window.SentenceDemo?.units[id]?.topics.flatMap(t=>t.sentences)||[]),JSON.parse(storage.getItem(sentenceKey)||'null'),false,{state,lessons}).score});

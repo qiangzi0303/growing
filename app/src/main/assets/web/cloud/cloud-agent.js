@@ -20,6 +20,9 @@
     identity:()=>valid()?{id,role:'Student',generation:session.token}:null,storage:()=>raw});
   function valid(){try{const current=JSON.parse(raw.getItem('growing-cloud-session-v1')||'null');return current?.token===session.token&&current?.user?.id===id&&raw.getItem('growing-cloud-binding-v1')===id;}catch{return false;}}
   const learning=window.GrowingLearningEvents?.create({storage:raw,accountId:id,active:valid,send:events=>api('/student/learning-events',{method:'POST',body:JSON.stringify({events}),headers:{'X-Growing-Learning-Account':id}})});
+  const daily=window.GrowingLearningEvents?.createDaily({storage:raw,accountId:id,active:valid,
+    entries:()=>call('keys').filter(key=>window.GrowingLearningEvents.dailyContext(key)).map(key=>[key,raw.getItem(key)]),
+    send:record=>api('/student/daily-practices',{method:'POST',body:JSON.stringify(record),headers:{'X-Growing-Learning-Account':id}})});
   window.GrowingLearningAttach=view=>learning&&window.GrowingLearningEvents.attach(view,learning,valid);
   window.GrowingLearningFlush=()=>learning?learning.flush():Promise.resolve(false);
   window.GrowingLearningAttach(window);
@@ -65,6 +68,7 @@
     try{
       if(!valid())return false;
       void learning?.flush();
+      void daily?.flush();
       if(trialClient&&window.GrowingTrialQuestionManifest?.ready){
         trialServerVersion=(await api('/student/trial-questions')).version;if(!valid())return false;
         const prepared=trialClient.prepare();if(prepared.changed)for(const view of cache?.views||[])view.stale=true;
@@ -91,6 +95,7 @@
     }catch(e){if(e.status===401&&valid()){raw.removeItem('growing-cloud-session-v1');location.replace('/assets/web/cloud/index.html');}console.warn('Background save incomplete:',e.name);return false;}finally{busy=false;if(valid()){refresh();if(again&&!refreshing){again=false;clearTimeout(saveTimer);saveTimer=setTimeout(sync,400);}}}
   }
   window.GrowingCloudFlush=sync;
+  window.addEventListener('growing-storage-change',event=>{if(window.GrowingLearningEvents?.dailyContext(event.detail?.key||''))queue();});
   window.addEventListener('growing-storage-change',event=>{const key=event.detail?.key;if(key===null||GrowingSync.allowed(key||'')){if(key===null)captureAll();else pomodoro.capture(key,raw.getItem(key));queue();}});
   window.addEventListener('pagehide',()=>{if(!refreshing){tick();sync();}});
   document.addEventListener('visibilitychange',()=>{if(!refreshing){tick();sync();}});

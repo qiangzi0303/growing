@@ -2,6 +2,7 @@ import { HttpError, type Database, type Document } from './database';
 import { shanghaiDay, validStudyDay } from './reports';
 import { studyReport } from './study-time';
 import { Pomodoros } from './pomodoros';
+import { listDailyPractices } from './daily-practices';
 
 const subjects = [{ id: 'math', name: '数学' }, { id: 'english', name: '英语' }, { id: 'physics', name: '物理' }] as const;
 interface GradeRow {
@@ -41,6 +42,7 @@ export async function dailyLearning(db: Database, student: string, docs: Documen
   const report = await studyReport(db, student, docs);
   const pomodoros = new Pomodoros(db);
   const daily = await Promise.all(range.days.map(day => pomodoros.daily(student, day, range.subject)));
+  const practices = await listDailyPractices(db, student, range);
   // Rank valid grades across the retained history BEFORE filtering dates. Corrections cannot raise first-attempt accuracy.
   // Current question revisions only: old question text cannot be used to explain a different revision's answer.
   const grades = await db.query<GradeRow>(`
@@ -70,10 +72,11 @@ export async function dailyLearning(db: Database, student: string, docs: Documen
       wrongQuestions: new Set(questions.filter(grade => ['incorrect', 'partial'].includes(grade.verdict)).map(grade => grade.questionId)).size,
       correctedQuestions: [...latest.values()].filter(grade => grade.verdict === 'correct' && !grade.assisted && grade.priorWrong > 0).length,
       completed: rounds.filter(round => ['completed', 'resting'].includes(round.status)).length,
-      activities, rounds, questions
+      activities, rounds, questions,
+      dailyPractices: practices.filter(practice => practice.day === day.day && practice.subject === subject.id)
     };
   })).sort((a, b) => b.day.localeCompare(a.day));
-  const timestamps = [report.lastSyncedAt, ...daily.map(day => day.lastSyncedAt), ...grades.map(grade => grade.syncedAt), ...intervals.map(row => row.syncedAt)].filter((at): at is string => Boolean(at));
+  const timestamps = [report.lastSyncedAt, ...daily.map(day => day.lastSyncedAt), ...grades.map(grade => grade.syncedAt), ...intervals.map(row => row.syncedAt), ...practices.map(row => row.receivedAt)].filter((at): at is string => Boolean(at));
   return {
     from: range.from, to: range.to, subject: range.subject, timezone: 'Asia/Shanghai',
     lastSyncedAt: timestamps.sort().at(-1) ?? null,

@@ -110,6 +110,17 @@
   const get=key=>raw.getItem(prefix()+key);
   let pomodoroQueue=null,pomodoroSession='';
   let learningQueue=null,learningSession='';
+  let dailyQueue=null,dailySession='';
+  function dailyPractices(){
+    if(user?.role!=='Student'||needsRole(user))return null;
+    const id=user.id,version=generation,identity=id+':'+version,scope=prefix();
+    if(dailySession===identity)return dailyQueue;
+    dailyQueue=window.GrowingLearningEvents.createDaily({storage:raw,accountId:id,
+      active:()=>user?.id===id&&generation===version&&raw.getItem('growing-learning-account-v1')===id,
+      entries:()=>{const rows=[];for(let i=0;i<raw.length;i++){const key=raw.key(i);if(key?.startsWith(scope)&&window.GrowingLearningEvents.dailyContext(key.slice(scope.length)))rows.push([key.slice(scope.length),raw.getItem(key)]);}return rows;},
+      send:record=>api('/student/daily-practices',{method:'POST',body:JSON.stringify(record),headers:{'X-Growing-Learning-Account':id},background:true})});
+    dailySession=identity;return dailyQueue;
+  }
   function learningEvents(){
     if(user?.role!=='Student'||needsRole(user))return null;
     const id=user.id,version=generation,identity=id+':'+version;
@@ -142,6 +153,7 @@
     if(!restoring&&(cloudReady||get(key)===null)&&GrowingSync.allowed(key)){const meta=currentMeta();if(!meta[key]){meta[key]={value:null,revision:0};setMeta(meta);}}
     if(value===null)raw.removeItem(prefix()+key);else raw.setItem(prefix()+key,value);
     if(!restoring&&GrowingSync.allowed(key)){capturePomodoro(key,value);queueSave();}
+    if(!restoring&&window.GrowingLearningEvents.dailyContext(key))queueSave();
   }
   function pull(key,value){
     const previous=get(key);
@@ -174,6 +186,7 @@
       }
       try{const queue=pomodoros();if(queue){queue.scan(keys().map(key=>[key,get(key)]));void queue.flush();}}catch{/* Supplementary uploads must not block course saves. */}
       void learningEvents()?.flush();
+      void dailyPractices()?.flush();
       const rows=await api('/student/state');if(version!==generation)return;
       const remote=Object.fromEntries(rows.map(r=>[r.key,r])),local=Object.fromEntries(keys().map(k=>[k,GrowingSync.clean(k,get(k))])),meta=currentMeta();
       let deferred=false;
@@ -517,7 +530,7 @@
   setInterval(()=>{try{tick();}catch(e){console.warn('Activity save incomplete:',e.name);}},10000);
   window.addEventListener('online',sync);
   window.addEventListener('beforeunload',event=>{if(!papersCanLeave()){event.preventDefault();event.returnValue='';}});
-  window.addEventListener('growing-storage-change',event=>{if(!restoring&&(event.detail?.key===null||GrowingSync.allowed(event.detail?.key||'')))queueSave();});
+  window.addEventListener('growing-storage-change',event=>{const key=event.detail?.key;if(!restoring&&(key===null||GrowingSync.allowed(key||'')||window.GrowingLearningEvents.dailyContext(key||'')))queueSave();});
   window.addEventListener('pagehide',()=>{tick();sync();$('#photo-dialog').close();$('#rankings-dialog').close();});
   window.addEventListener('pageshow',event=>{if(!event.persisted)return;const restore=async()=>{if(!user){await restoreSession();return;}const previous=user,profile=await api('/auth/me');if(user?.id!==previous.id)return;if(profile.id!==previous.id||profile.role!==previous.role||needsRole(profile)){await enter(profile);return;}user=profile;if($('#course')){await showStudentNav();updateShellNavigation();}else await enter(profile);};restore().catch(error=>{hint(error.message);if(user?.role==='Student')showStudentNav().catch(e=>hint(e.message));});});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){tick();sync();}});

@@ -38,9 +38,11 @@ import type {
 } from '../daily-learning-api';
 import { beijingDay } from '../pomodoro-api';
 import type { PomodoroRecord, PomodoroStatus, PomodoroSubject } from '../pomodoro-api';
+import DailyPractices from './daily-practices.vue';
 
 const props = defineProps<{ student: StudentIdentity }>();
 const auth = useAuthStore();
+const consoleRole = computed(() => (auth.profile?.role === 'Admin' ? 'Admin' : 'Parent'));
 const today = beijingDay();
 const dates = ref<[string, string]>([today, today]);
 const subject = ref<PomodoroSubject>('all');
@@ -259,6 +261,24 @@ const columns = computed<DataTableColumns<DailyLearningRow>>(() => [
     key: 'completed',
     width: 104,
     render: row => (row.rounds.length ? `${row.completed} / ${row.rounds.length} 轮` : muted('暂无记录'))
+  },
+  {
+    title: '每日一练',
+    key: 'dailyPractices',
+    width: 110,
+    render: row =>
+      row.dailyPractices?.length
+        ? h(
+            NButton,
+            {
+              text: true,
+              type: 'primary',
+              onClick: () => open(row, 'daily-practice'),
+              'aria-label': `查看 ${row.day} ${row.subjectName} 每日一练`
+            },
+            { default: () => `${row.dailyPractices!.length} 轮` }
+          )
+        : muted('暂无记录')
   },
   {
     title: '操作',
@@ -497,7 +517,7 @@ onUnmounted(clear);
           :data="report?.rows ?? []"
           :row-key="rowKey"
           :loading="loading"
-          :scroll-x="1200"
+          :scroll-x="1310"
           :pagination="report && report.rows.length > 9 ? pagination : false"
           :bordered="false"
           aria-label="每日学习记录表"
@@ -520,6 +540,9 @@ onUnmounted(clear);
           </NDescriptionsItem>
         </NDescriptions>
         <NTabs v-model:value="drawerTab" type="line" animated class="mt-16px">
+          <NTabPane name="daily-practice" :tab="`每日一练（${selected.dailyPractices?.length ?? 0}）`">
+            <DailyPractices :records="selected.dailyPractices ?? []" :student-id="student.id" :role="consoleRole" />
+          </NTabPane>
           <NTabPane name="items">
             <template #tab>
               <button type="button" :aria-pressed="drawerTab === 'items'">学习内容（{{ selected.itemCount }}）</button>

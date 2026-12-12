@@ -94,5 +94,45 @@
     listen(view,'online',()=>void queue.flush());
     timer=view.setInterval(()=>clock.tick(),10000);return api;
   }
-  return {create,tracker,attach,fingerprint,validate};
+  const dailyKey=/^growing-(math|physics)-daily-(?:pilot-)?v1:(\1-8[ab]-\d{2}):([a-z0-9-]+)$|^growing-english-daily-v1:(english-8[ab]-\d{2})$/;
+  function dailyContext(key){const m=dailyKey.exec(key);return m?{subject:m[1]||'english',unitId:m[2]||m[4],nodeId:m[3]||'unit-daily'}:null;}
+  function createDaily({storage,accountId,entries,send,active=()=>true,uuid=()=>globalThis.crypto.randomUUID()}){
+    const receiptPrefix='growing-daily-receipt-v1:'+accountId+':';
+    let busy=false,error='';
+    const requireActive=()=>{if(active()===false)throw Error('daily-account-changed');};
+    async function flush(){
+      if(busy)return false;busy=true;error='';
+      try{
+        requireActive();
+        const deviceKey='growing-learning-device-v1',deviceId=storage.getItem(deviceKey)||uuid();
+        storage.setItem(deviceKey,deviceId);
+        // Never enumerate another account's archive. Callers supply only their own keys.
+        for(const [key,value] of entries()){
+          const context=dailyContext(key);if(!context||!value)continue;
+          try{
+            const archive=JSON.parse(value);
+            if(archive.version!==1||!Array.isArray(archive.attempts))throw Error('daily-invalid-archive');
+            for(const source of archive.attempts){
+              requireActive();
+              if(!source?.id||Object.keys(context).some(k=>source[k]!==undefined&&source[k]!==context[k]))throw Error('daily-invalid-context');
+              const attempt={...source,...context},revision=attempt.uploadRevision??0;
+              const receipt=receiptPrefix+encodeURIComponent(JSON.stringify([deviceId,key,attempt.id]));
+              // A digest also catches legacy changes made by an older client.
+              const stamp=JSON.stringify([revision,fingerprint(attempt)]);
+              if(storage.getItem(receipt)===stamp)continue;
+              try{
+                const response=await send({deviceId,key,revision,attempt});requireActive();
+                if(response?.attemptId!==attempt.id||response?.revision!==revision)throw Error('daily-invalid-receipt');
+                // A stale ack describes only its sent version; newer local work stays pending.
+                storage.setItem(receipt,stamp);
+              }catch(e){error=e.message;requireActive();}
+            }
+          }catch(e){error=e.message;requireActive();}
+        }
+        return !error;
+      }catch(e){error=e.message;return false;}finally{busy=false;}
+    }
+    return {flush,status:()=>({syncing:busy,error})};
+  }
+  return {create,tracker,attach,fingerprint,validate,dailyContext,createDaily};
 });

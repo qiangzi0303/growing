@@ -1,5 +1,6 @@
 import { api } from '@/service/request';
 import type { ConsoleRole } from '@/features/students/api';
+import type { DailyPracticeSummary } from './daily-practice-api';
 import { beijingDay } from './pomodoro-api';
 import type { PomodoroRecord, PomodoroSubject } from './pomodoro-api';
 
@@ -42,6 +43,7 @@ export interface DailyLearningRow {
   questions: DailyQuestion[];
   activities?: DailyActivity[];
   correctedQuestions?: number;
+  dailyPractices?: DailyPracticeSummary[];
 }
 export interface DailyLearningReport {
   from: string;
