@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 SINGLE_FILE_BYTES = 25 * 1024 * 1024
 PART_BYTES = 22 * 1024 * 1024
-MAX_APK_BYTES = 12 * PART_BYTES
+MAX_APK_BYTES = 16 * PART_BYTES
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *_args, **_kwargs): return None

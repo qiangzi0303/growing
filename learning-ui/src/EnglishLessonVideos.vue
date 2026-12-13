@@ -3,7 +3,10 @@ import { computed, ref, watch } from 'vue';
 import { Icon } from 'vant';
 import 'vant/es/icon/style';
 
-const props = defineProps({ videos: { type: Array, required: true } });
+const props = defineProps({
+  videos: { type: Array, required: true },
+  mediaDir: { type: String, default: 'english-lesson-videos' }
+});
 const selected = ref(0);
 const lesson = computed(() => props.videos[selected.value]);
 const player = ref(null);
@@ -26,7 +29,7 @@ watch([lesson, retry], async ([video], _, onCleanup) => {
   failed.value = ready.value = false;
   source.value = '';
   chapter.value = 0;
-  const url = 'english-lesson-videos/' + video.id + '.mp4';
+  const url = props.mediaDir + '/' + video.id + '.mp4';
   if (location.protocol === 'file:') {
     source.value = url;
     return;
@@ -65,10 +68,10 @@ function syncChapter(event) {
         <button type="button" @click="retry++"><Icon name="replay" aria-hidden="true" /> 重新加载</button>
       </div>
       <video v-else-if="source" ref="player" :key="lesson.id" :src="source"
-        :poster="'english-lesson-videos/' + lesson.id + '.jpg'"
+        :poster="mediaDir + '/' + lesson.id + '.jpg'"
         :aria-label="lesson.title" controls playsinline preload="metadata"
         @loadedmetadata="ready = true" @timeupdate="syncChapter" @error="failed = true"/>
-      <img v-else class="cover" :src="'english-lesson-videos/' + lesson.id + '.jpg'" alt="" />
+      <img v-else class="cover" :src="mediaDir + '/' + lesson.id + '.jpg'" alt="" />
       <label class="chapters">
         <span>章节</span>
         <select :value="chapter" :disabled="!ready || failed" @change="seek">

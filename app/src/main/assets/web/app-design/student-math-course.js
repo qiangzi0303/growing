@@ -5,7 +5,9 @@
  function create({subject='math',params=new URLSearchParams(location.search),storage=W.localStorage,active=()=>true,onNavigate,now=()=>Date.now()}={}){
   const physics=subject==='physics',name=physics?'物理':'数学',D=physics?W.GrowingPhysics:W.GrowingMath,T=W.GrowingCourseTools,P=W.GrowingPracticeProgress,A=W.GrowingApplicationPractice,C=W.GrowingHandwriting,F=W.GrowingMathFeedback;
   const chapter=D.chapters.find(c=>c.id===params.get('chapter')),listeners=new Set(),cleanups=[];
-  let alive=true,records={},learning=T.empty(),unreadable=false,storageError='',selected=chapter?.nodes.find(n=>n.id===params.get('node'))?.id||chapter?.nodes[0]?.id,tab=params.has('practice')||['bank','wrong'].includes(params.get('sourceView'))?'practice':'learn',view=['bank','wrong','training'].includes(params.get('view'))?params.get('view'):'home',message='',busy=false,request=null,doubtBusy=false,doubtRequest=null,doubtMessage='',calendarDay=T.day();
+  const routedViews=['bank','wrong','training'];
+  if(physics&&chapter?.id==='physics-8a-05')routedViews.push('videos');
+  let alive=true,records={},learning=T.empty(),unreadable=false,storageError='',selected=chapter?.nodes.find(n=>n.id===params.get('node'))?.id||chapter?.nodes[0]?.id,tab=params.has('practice')||['bank','wrong'].includes(params.get('sourceView'))?'practice':'learn',view=routedViews.includes(params.get('view'))?params.get('view'):'home',message='',busy=false,request=null,doubtBusy=false,doubtRequest=null,doubtMessage='',calendarDay=T.day();
   let pendingTime=0,timeTopic=selected,lastTick=performance.now(),lastInput=lastTick,teachingState='idle';
   const photoJobs=new Map(),photoMessages=new Map(),unsaved=new Map(),viewHistory=[];
   let practiceJob=null,practiceMessage='';
@@ -296,7 +298,7 @@
     if(['basic','improved','advanced'].includes(sourceLocation.level))search.set('sourceLevel',sourceLocation.level);
     if(sourceLocation.resource)search.set('sourceResource',sourceLocation.resource);
    }
-  }if(tab==='daily'&&dailyPractices[selected])search.set('daily','1');if(['bank','wrong','training'].includes(view))search.set('view',view);try{history.replaceState(null,'',(physics?'physics-course.html':'math-course.html')+'?'+search+((location.hash.startsWith('#question-'+selected+'-application-')||sourceBank?.questions?.some(q=>location.hash==='#question-'+q.id))?location.hash:''));}catch{}document.title=node().title+' · '+chapter.title+' · 逆流';context();}
+  }if(tab==='daily'&&dailyPractices[selected])search.set('daily','1');if(routedViews.includes(view))search.set('view',view);try{history.replaceState(null,'',(physics?'physics-course.html':'math-course.html')+'?'+search+((location.hash.startsWith('#question-'+selected+'-application-')||sourceBank?.questions?.some(q=>location.hash==='#question-'+q.id))?location.hash:''));}catch{}document.title=node().title+' · '+chapter.title+' · 逆流';context();}
   function duck(){try{return (W.GrowingCloudHost?.window||W.top).GrowingDuckCourse||W.GrowingDuckCourse;}catch{return W.GrowingDuckCourse;}}
   function stop(){duck()?.stopTeaching();teachingState='idle';}
   function teach(){if(!valid())return;const companion=duck();if(!companion?.toggleTeaching){message='小鸭正在准备，请稍后重试。';notify();return;}message='';companion.toggleTeaching();}

@@ -29,6 +29,7 @@ import MathProofStory from './MathProofStory.vue';
 import MathStudyGuide from './MathStudyGuide.vue';
 import MathInlineExperiment from './MathInlineExperiment.vue';
 import MathLessonVideo from './MathLessonVideo.vue';
+import ChapterVideos from './EnglishLessonVideos.vue';
 import mathLessonVideos from './math-lesson-video-catalog.json';
 import {mathStudyGuides,questionFocus} from './math-study-guides.js';
 import {proofNodeIds} from './math-proof-model.js';
@@ -48,6 +49,11 @@ const dailyMarker=computed(()=>dailyMarkers.value[m.value.selected]||null);
 watch(dailyContext,context=>{if(context&&!visitedDaily.value.some(c=>c.nodeId===context.nodeId))visitedDaily.value=[...visitedDaily.value,context];},{immediate:true});
 const unsubscribe=props.controller.subscribe(value=>m.value=value);
 const physicsVideo=ref(),physicsVideoReady=ref(false);
+const motionVideos=[{
+ id:'uniform-motion',title:'匀速直线运动 · 五题精讲',seconds:451,
+ chapters:[[0,'第6题　水平线上的车'],[85.909,'第8题　路程图和速度图'],[169.414,'第9题　两车追及'],[257.723,'第11题　气泡的运动速度'],[362.918,'第12题　闯关与周期']]
+}];
+const hasMotionVideos=computed(()=>m.value.subject==='physics'&&m.value.chapter?.id==='physics-8a-05');
 const physicsVideoAvailable=computed(()=>m.value.subject==='physics'&&hasPhysicsLesson(m.value.chapter?.id,m.value.selected));
 const mathVideoPlayer=ref();
 const mathVideo=computed(()=>m.value.subject==='math'?mathLessonVideos.find(v=>v.unitId===m.value.chapter?.id&&v.id===m.value.selected):null);
@@ -117,10 +123,15 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
      <Button :aria-label="m.sourceCounts?`专题训练，已做对 ${m.sourceCounts.training.correct} 题，做错 ${m.sourceCounts.training.incorrect} 题，共 ${m.sourceCounts.training.total} 题`:undefined" @click="a.open('training')">专题训练<span v-if="m.sourceCounts" class="course-entry-counts">（<span class="entry-correct">{{m.sourceCounts.training.correct}}</span>/<span class="entry-incorrect">{{m.sourceCounts.training.incorrect}}</span>/{{m.sourceCounts.training.total}}）</span></Button>
     </template>
     <template v-else-if="m.sourceEnabled"><Button @click="a.openSourceBank(false)">真题题库</Button><Button @click="a.openSourceBank(true)">错题库 · {{m.sourceWrongCount}}</Button></template><template v-else-if="m.subject==='physics'"><Button tag="a" :href="physicsBankHref(m.chapter.id)">真题题库</Button><Button @click="a.open('wrong')">错题库</Button></template><Button @click="openInteractive">{{mathVideo?'视频讲解':physicsVideoAvailable?'视频讲练':'交互'}}</Button>
+    <Button v-if="hasMotionVideos" :aria-current="m.view==='videos'?'page':undefined" @click="a.open('videos')">视频讲解</Button>
    </nav>
    <StudentMathPomodoro v-if="m.pomodoro" :key="m.chapter.id" :model="m.pomodoro" :actions="a" :chapter="m.chapter" :task-id="m.lessonTask?.id"/>
    <p v-if="m.message && !(m.view==='home' && m.tab==='recall')" role="status">{{m.message}}</p><p v-if="m.storageError" role="alert">{{m.storageError}}</p>
-   <div v-if="m.view==='home'" class="course-layout">
+   <section v-if="hasMotionVideos && m.view==='videos'" class="course-panel">
+    <Button @click="a.open('home')">返回课堂</Button>
+    <ChapterVideos :videos="motionVideos" media-dir="physics-lesson-videos"/>
+   </section>
+   <div v-else-if="m.view==='home'" class="course-layout">
     <div class="mobile-lesson-select"><Field aria-label="切换本章知识点" :model-value="sectionLabel(m.node.section)+' · '+m.node.title+' · '+(m.metrics?.[index]?.label||'')" readonly is-link @click="picker=true"><template #left-icon><PomodoroMarker :target="nodeTarget(m.selected)" :paused="pomoPaused"/></template></Field><div class="lesson-study-meta"><small>累计学习 {{m.metrics?.[index]?.time}}</small><small>{{m.metrics?.[index]?.label}}</small></div></div>
     <nav class="lesson-list" aria-label="本章微课"><h2>按知识点学习</h2><Button v-for="(topic,i) in m.chapter.nodes" :key="topic.id" :data-node="topic.id" :aria-current="topic.id===m.selected?'page':undefined" @click="a.choose(topic.id)"><span class="lesson-name"><span class="section-label">{{sectionLabel(topic.section)}}</span>{{topic.title}}<PomodoroMarker :target="nodeTarget(topic.id)" :paused="pomoPaused"/></span><span class="lesson-study-meta"><small>累计学习 {{m.metrics?.[i]?.time}}</small><small>{{m.metrics?.[i]?.label}}</small></span></Button></nav>
     <section class="lesson-panel"><template v-if="!showingSourceBank"><p class="eyebrow">{{sectionLabel(m.node.section)}}</p><h2>{{m.node.title}}<PomodoroMarker :target="nodeTarget(m.selected)" :paused="pomoPaused"/></h2><StudyChoiceGroup v-if="!(m.sourceEnabled&&m.tab==='practice'&&sourceView==='wrong')" class="lesson-tabs" aria-label="学习步骤"><Button v-for="item in [{id:'learn',title:mathVideo?'视频讲解':'图文讲解'},{id:'recall',title:'闭卷复述'},{id:'practice',title:'应用练习'}]" :key="item.id" :data-step="item.id" :aria-current="m.tab===item.id?'page':undefined" @click="a.tab(item.id)">{{item.title}}<PomodoroMarker :target="nodeTarget(m.selected,item.id)" :paused="pomoPaused"/></Button><Button v-if="dailyAvailable" data-step="daily" :aria-current="m.tab==='daily'?'page':undefined" @click="a.tab('daily')">每日一练<DailyTomato :kind="dailyMarker"/></Button><Button @click="a.open('doubts')">我有疑问</Button></StudyChoiceGroup></template>
