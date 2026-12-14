@@ -21,7 +21,12 @@
   if(document.body.dataset.page==='catalog'){
     document.title=`${course.name}单元目录 · 逆流`;
     const available=book.units.filter(u=>u.entry).length;
-    const reviews=subject==='english'?window.GrowingStudentCatalog.create({params,read:key=>JSON.parse(localStorage.getItem(key)||'null')}).units:[];
+    const englishCatalog=()=>{
+      const cloud=window.GrowingCloudHost?.cloud||window.GrowingCloud||window.top.GrowingCloud;
+      const storage=cloud?.storage?cloud.storage(window):localStorage;
+      return window.GrowingStudentCatalog.create({params,read:key=>JSON.parse(storage.getItem(key)||'null')});
+    };
+    const reviews=subject==='english'?englishCatalog().units:[];
     const tagline={math:'宇宙的语言。',english:'通往世界的钥匙。',physics:'现象是观察，发现规律才是智慧。'}[subject];
     target.innerHTML=`
       <header class="catalog-heading">
@@ -32,7 +37,15 @@
         <nav class="term-switch" aria-label="选择学期">${Object.entries(course.terms).map(([key,value])=>`<a href="${catalogLink(key)}" ${key===term?'aria-current="page"':''}>${value.name}<span>${key==='upper'?'上学期':'下学期'}</span></a>`).join('')}</nav>
         ${subject==='math'?`<a class="resources-link" href="math-resources.html?term=${term}">试卷和推导 <span aria-hidden="true">→</span></a>`:`<a class="resources-link" href="${subject}-resources.html?term=${term}">试卷 <span aria-hidden="true">→</span></a>`}
       </div>
-      ${subject==='english'?`<nav class="catalog-tools" aria-label="英语学习工具"><a class="english-animation-button" href="english-visual-lab.html?term=${term}">动画记单词 →</a></nav>`:''}
+      ${subject==='english'?`<nav class="catalog-tools" aria-label="英语学习工具">
+        <a class="english-animation-button" href="english-visual-lab.html?term=${term}">动画记单词 →</a>
+        <button type="button" class="english-animation-button" aria-expanded="false" aria-controls="grammar-lessons">语法闯关 ⌄</button>
+        <div id="grammar-lessons" hidden style="flex-basis:100%">
+          <a class="english-animation-button" href="english-course.html?unit=english-8a-06&videos=1&video=u6-tenses">八大时态　<span>—</span>　6:09 →</a>
+          <a class="english-animation-button" href="english-course.html?unit=english-8a-07&videos=1&video=u7-cake">五种基本句型　<span>—</span>　6:42 →</a>
+          <a class="english-animation-button" href="english-course.html?unit=english-8a-07&videos=1&video=u7-sentences">五种基本句型　<span>—</span>　11:40 →</a>
+        </div>
+      </nav>`:''}
       ${!book.verified?`<p class="verification-note"><span aria-hidden="true">ⓘ</span> ${subject==='physics'?'下册暂不开放，当前先学习上册。上册已按2025年第4版核对。':'下册教材目录待核对，目前预留 8 个单元位置，名称与数量以教材为准。'}</p>`:''}
       <section class="unit-section" aria-labelledby="unit-list-title">
         <div class="list-heading"><h2 id="unit-list-title">${book.name}<span> / ${course.label}目录</span></h2><p>${book.units.length?book.units.length+' '+(book.verified?(hasGraph?'章':'个单元'):'个预留单元'):'目录待补充'}${available?`<span class="available-count"> · ${available} ${hasGraph?'章':'个'}可学习</span>`:''}</p></div>
@@ -43,6 +56,34 @@
         </div></li>`).join('')}</ol>
       </section>
       <p class="catalog-footnote">${hasGraph?(book.verified?'各章均可进入学习，并查看本章图谱与薄弱点诊断。':(subject==='physics'?'下册暂不开放，当前先学习上册。':'下册内容待提供教材核对后开放。')):book.verified?'上册8个单元均可学习：单词、闭卷默写、阅读与语法练习、独立奖励进度。':'下册内容待教材核对后开放。'}</p>`;
+    const grammar=target.querySelector('[aria-controls="grammar-lessons"]');
+    function refreshScores(){
+      if(!grammar||target.querySelector('#grammar-lessons').hidden)return;
+      const rounds=englishCatalog().grammarRounds;
+      target.querySelectorAll('#grammar-lessons a').forEach(link=>{
+        const id=new URL(link.href).searchParams.get('video');
+        const score=window.GrowingVantHome?.grammarScore?.(id,rounds?.[id]);
+        const label=link.querySelector('span');
+        label.textContent=score?score.points+' 分 '+score.face:'—';
+        label.style.color=score&&score.points<80?'#bd2424':'';
+      });
+    }
+    if(grammar){
+      window.addEventListener('pageshow',refreshScores);
+      window.addEventListener('storage',refreshScores);
+    }
+    grammar?.addEventListener('click',()=>{
+      const list=target.querySelector('#grammar-lessons');
+      list.hidden=!list.hidden;
+      grammar.setAttribute('aria-expanded',String(!list.hidden));
+      grammar.textContent=list.hidden?'语法闯关 ⌄':'语法闯关 ⌃';
+      if(list.hidden)return;
+      if(window.GrowingVantHome?.grammarScore)return refreshScores();
+      const script=document.createElement('script');
+      script.src='vendor/learning-ui/learning-ui.js?grammar=20261214-2';
+      script.onload=refreshScores;
+      document.head.append(script);
+    });
     for(const u of book.units){
       const review=reviews.find(item=>item.id===u.id),title=target.querySelector('[data-unit="'+u.id+'"] .unit-title');
       if(review?.reviewDueCount>0&&title){const dot=document.createElement('span');dot.className='review-dot';dot.setAttribute('role','img');dot.setAttribute('aria-label',review.reviewDueCount+'个单词待复习');dot.title=review.reviewDueCount+'个单词待复习';title.prepend(dot);}

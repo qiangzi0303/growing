@@ -1,15 +1,27 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { Icon } from 'vant';
+import VideoChallenge from './VideoChallenge.vue';
+import { videoQuestions } from './video-challenge.js';
 import 'vant/es/icon/style';
 
 const props = defineProps({
   videos: { type: Array, required: true },
+  practice: Object,
   mediaDir: { type: String, default: 'english-lesson-videos' }
 });
-const selected = ref(0);
+const requested = props.practice && new URLSearchParams(location.search).get('video');
+const selected = ref(Math.max(0,props.videos.findIndex(item=>item.id===requested)));
 const lesson = computed(() => props.videos[selected.value]);
+const questions = computed(() => props.practice && videoQuestions[lesson.value.id]);
+watch(selected,()=>{
+  if(!props.practice)return;
+  const url=new URL(location.href);
+  url.searchParams.set('video',lesson.value.id);
+  history.replaceState(history.state,'',url);
+});
 const player = ref(null);
+const challenge = ref(null);
 const source = ref('');
 const failed = ref(false);
 const ready = ref(false);
@@ -63,16 +75,18 @@ function syncChapter(event) {
   <section class="english-videos" aria-label="视频讲解">
     <div class="screen">
       <h2>{{ lesson.title }}</h2>
-      <div v-if="failed" class="video-error" role="alert">
+      <div v-if="failed && !challenge?.open" class="video-error" role="alert">
         <span>暂时无法播放这节课</span>
         <button type="button" @click="retry++"><Icon name="replay" aria-hidden="true" /> 重新加载</button>
       </div>
-      <video v-else-if="source" ref="player" :key="lesson.id" :src="source"
+      <video v-else-if="source && !failed" v-show="!challenge?.open" ref="player" :key="lesson.id" :src="source"
         :poster="mediaDir + '/' + lesson.id + '.jpg'"
         :aria-label="lesson.title" controls playsinline preload="metadata"
         @loadedmetadata="ready = true" @timeupdate="syncChapter" @error="failed = true"/>
-      <img v-else class="cover" :src="mediaDir + '/' + lesson.id + '.jpg'" alt="" />
-      <label class="chapters">
+      <img v-else-if="!challenge?.open" class="cover" :src="mediaDir + '/' + lesson.id + '.jpg'" alt="" />
+      <VideoChallenge v-if="questions" :key="lesson.id" ref="challenge"
+        :questions="questions" :lesson="lesson" :store="practice" :player="ready && !failed ? player : null"/>
+      <label v-if="!challenge?.open" class="chapters">
         <span>章节</span>
         <select :value="chapter" :disabled="!ready || failed" @change="seek">
           <option v-for="([start, title], i) in lesson.chapters" :key="start" :value="i">{{ clock(start) }}　{{ title }}</option>

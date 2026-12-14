@@ -21,7 +21,24 @@ test('compiled Vant catalogue keeps navigation as real anchors and never opens p
  for(const [i,[score,level]] of stages.entries()){const row=progress.querySelector('[data-unit="stage-'+i+'"] .unit-row'),bar=row.querySelector('[role=progressbar]');assert.equal(row.dataset.masteryLevel,level);if(score===0){assert.equal(bar,null);assert.doesNotMatch(row.textContent,/0%/);continue;}assert.equal(bar.getAttribute('aria-valuenow'),String(score));assert.equal(bar.textContent,score+'%');assert.equal(bar.querySelector('.van-progress').style.height,'7px');assert.equal(bar.querySelector('.van-progress__portion').style.width,score+'%');}
  assert.equal(progress.querySelector('[data-unit=broken] [role=progressbar]'),null);assert.match(progress.querySelector('[data-unit=broken]').textContent,/进度暂不可用/);assert.equal(progress.querySelector('[data-unit=pending] [role=progressbar]'),null);
  const english=w.document.createElement('div');w.document.body.append(english);
- w.CatalogTest.mount(english,{kind:'catalog',subject:'english',subjectName:'英语',term:'upper',termName:'上册',terms:[],resources:{label:'试卷',href:'english-resources.html'},units:[{id:'english-8a-01',number:1,title:'Friends',available:true,mastery:0,reviewDueCount:2,wrongCount:3,href:'english-course.html?unit=english-8a-01'}]});
+ w.CatalogTest.mount(english,{kind:'catalog',subject:'english',subjectName:'英语',term:'upper',termName:'上册',terms:[],animationHref:'english-visual-lab.html?term=upper',resources:{label:'试卷',href:'english-resources.html'},units:[{id:'english-8a-01',number:1,title:'Friends',available:true,mastery:0,reviewDueCount:2,wrongCount:3,href:'english-course.html?unit=english-8a-01'}]});
+ const toggle=english.querySelector('a[href="english-visual-lab.html?term=upper"] + button');
+ assert.match(toggle.textContent,/语法闯关/);
+ assert.equal(progress.querySelector('#grammar-lessons'),null);
+ const list=english.querySelector('#'+toggle.getAttribute('aria-controls'));
+ assert.equal(list.style.display,'none');
+ toggle.click();await Promise.resolve();
+ assert.equal(toggle.getAttribute('aria-expanded'),'true');
+ assert.notEqual(list.style.display,'none');
+ assert.doesNotMatch(list.textContent,/趣味动画|练习册精讲|谁动了我的蛋糕|大乱斗/);
+ assert.deepEqual([...list.querySelectorAll('.grammar-score')].map(el=>el.textContent),['—','—','—']);
+ assert.deepEqual([...list.querySelectorAll('a')].map(a=>a.getAttribute('href')),[
+  'english-course.html?unit=english-8a-06&videos=1&video=u6-tenses',
+  'english-course.html?unit=english-8a-07&videos=1&video=u7-cake',
+  'english-course.html?unit=english-8a-07&videos=1&video=u7-sentences'
+ ]);
+ toggle.click();await Promise.resolve();
+ assert.equal(list.style.display,'none');
  await new Promise(r=>setTimeout(r,30));assert.equal(english.querySelector('[role=progressbar]'),null);assert.doesNotMatch(english.textContent,/0%/);assert.equal(english.querySelector('.review-dot').getAttribute('aria-label'),'2个单词待复习');assert.equal(english.querySelector('.wrong-dot'),null);assert.equal(progress.querySelector('.review-dot'),null);
  const pending=w.document.createElement('div');w.document.body.append(pending);w.CatalogTest.mount(pending,{kind:'pending',title:'<img src=x onerror=bad()>',subjectName:'英语',termName:'下册',label:'Unit 1',state:'目录待核对',description:'内容尚未核对',outline:['主题待补充'],backHref:'units.html?subject=english&term=lower'});await new Promise(r=>setTimeout(r,20));assert.equal(pending.querySelector('img'),null);assert.match(pending.textContent,/内容尚未核对/);assert.ok(pending.querySelector('a[href="units.html?subject=english&term=lower"]'));assert.equal(pending.querySelector('a[href*="unit-summary"]'),null);
  const error=w.document.createElement('div');w.document.body.append(error);w.CatalogTest.mount(error,{kind:'error',title:'没有找到这个学习目录',description:'请重新选择。',backHref:'index.html'});await new Promise(r=>setTimeout(r,20));assert.ok(error.querySelector('a[href="index.html"]'));dom.window.close();

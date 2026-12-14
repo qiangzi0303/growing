@@ -83,6 +83,18 @@
    }
    return {...common,kind:'pending',title:unit.title,label:label(unit),state:state(unit),description:book.verified?'这一课还在准备中，完整学习内容将陆续开放。':'本单元暂为目录占位，待核对下册教材后补充准确名称与内容。',outline:unit.outline||[],graphHref:graph&&book.verified?(subject==='physics'?'physics-knowledge.html':'knowledge.html')+'?'+new URLSearchParams({chapter:unit.id}):null};
   }
+  if(subject==='english'){
+   const courseState=id=>{
+    try{return read('growing-english-course-v1:'+id);}
+    catch{return null;}
+   };
+   const u6=courseState('english-8a-06'),u7=courseState('english-8a-07');
+   common.grammarRounds={
+    'u6-tenses':u6?.tenseChallenge?.round,
+    'u7-cake':u7?.['videoChallenge:u7-cake']?.round,
+    'u7-sentences':u7?.['videoChallenge:u7-sentences']?.round
+   };
+  }
   const units=book.units.map(unit=>{
    const available=!!book.verified&&!!unit.entry;
    const result={id:unit.id,number:unit.number,label:label(unit),title:unit.title,summary:unit.summary,state:state(unit),available,href:studyHref(unit),summaryHref:available?'unit-summary.html?'+new URLSearchParams({subject,unit:unit.id}):null,wrongCount:wrongSummary?.units?.find(u=>u.id===unit.id)?.wrongCount??null,mastery:null,masteryError:null};

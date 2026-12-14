@@ -41,8 +41,10 @@ function reviseHtml(path,names){
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
   params.set('jnh','20261202-v1');
+  if(path.endsWith('units.html')&&name==='student-pages.js')params.set('mathVideos','20261214-2');
+  if(path.endsWith('units.html')&&['student-pages.js','student-catalog-model.js','catalog.js'].includes(name))params.set('grammar','20261214-2');
   if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('englishDaily','20261208-2');
-  if(path.endsWith('english-course.html')&&name==='student-pages.js')params.set('englishVideos','20261213-2');
+  if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('englishVideos','20261213-4');
   if(path.endsWith('physics-course.html')&&name==='student-pages.js')params.set('physicsVideos','20261213-1');
   if(['student-pages.js','app.js','cloud-storage.js','student-math-course.js','student-english-course.js','student-unit3-course.js','student-handwriting.js','math-source-practice.js','english-sentence-demo.js','unit5-study.js','student-math-labs.js','student-physics-labs.js','student-math-resources.js'].includes(name))params.set('learningEvents','20261207-1');
   if(['student-pages.js','app.js','sync-core.js'].includes(name))params.set('unitChat','20261207-1');
@@ -124,7 +126,7 @@ for(const target of targets){
    }
   }
   if(target!==course)for(const name of migratedAssets){
-   if(target===join(project,'app-design')&&!['math-resources.html','math-week13.html','math-week13.css','math-week13-graph.html','math-week13-graph.css','course-duck.js','english-course.html','english-course.js','english-grammar-scenes.html','english-unit5-scenes.html','english-point-scenes.html','english-unit3-data.js'].includes(name)&&!name.startsWith('companion-duck/'))continue;
+   if(target===join(project,'app-design')&&!['catalog.js','math-resources.html','math-week13.html','math-week13.css','math-week13-graph.html','math-week13-graph.css','course-duck.js','english-course.html','english-course.js','english-grammar-scenes.html','english-unit5-scenes.html','english-point-scenes.html','english-unit3-data.js'].includes(name)&&!name.startsWith('companion-duck/'))continue;
    mkdirSync(dirname(join(target,name)),{recursive:true});copyFileSync(join(course,name),join(target,name));
   }
 }

@@ -34,6 +34,18 @@
   const dailyPractice=window.GrowingVantHome?.englishDailyUnits?.[id]?{storage,active:()=>{check();return true;},now,unitId:id,request:configured(options=>(request||window.GrowingCourseAI.request)(options))}:null;
   m.dailyAvailable=!!dailyPractice;
   m.videos=window.GrowingVantHome?.englishLessonVideos?.[id]||[];
+  // Keep the first film's original field so earlier rounds can resume.
+  const videoField=videoId=>videoId==='u6-tenses'?'tenseChallenge':'videoChallenge:'+videoId;
+  if(m.videos.length)m.videoPractice={
+   read:videoId=>read()[videoField(videoId)],
+   save(videoId,progress){
+    const field=videoField(videoId);
+    const latest=read();
+    latest[field]=progress;
+    check();storage.setItem(key,JSON.stringify(latest));
+    state[field]=progress;
+   }
+  };
   let sourcePractice=null,sourceNode=sourceBank?.nodes[0]||'',sourceRouteReady=false;
   function sourceRoute(){
    if(!sourceRouteReady||!window.history?.replaceState||!window.location?.href)return;

@@ -23,6 +23,7 @@ import './style.css';
 import './apple-ui.css';
 export {englishDailyUnits} from './english-daily-practice.js';
 export {default as englishLessonVideos} from './english-lesson-videos.json';
+export {grammarScore} from './video-challenge.js';
 export function mount(target,adapter,options={}){
  const app=createApp(HomeSample,{adapter,...options});
  let instance;try{instance=app.mount(target);}catch(error){try{app.unmount();}catch{}throw error;}let destroyed=false;

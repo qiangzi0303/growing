@@ -1,10 +1,24 @@
 <script setup>
 import {Button,Cell,Progress,Tag} from 'vant';
-import {ref, watch} from 'vue';
+import {computed, ref, watch} from 'vue';
 import StudentRewardDialog from './StudentRewardDialog.vue';
+import MathCatalogTools from './MathCatalogTools.vue';
+import lessonVideos from './english-lesson-videos.json';
+import {grammarScore} from './video-challenge.js';
 import 'vant/es/button/style';import 'vant/es/cell/style';import 'vant/es/progress/style';import 'vant/es/tag/style';
 const props=defineProps({model:{type:Object,required:true}}),rewardUnit=ref(null);
-watch(()=>props.model.subject+':'+props.model.term,()=>{rewardUnit.value=null;});
+const grammarOpen=ref(false);
+watch(()=>props.model.subject+':'+props.model.term,()=>{rewardUnit.value=null;grammarOpen.value=false;});
+const grammarLessons=computed(()=>[
+ ['english-8a-06','u6-tenses','八大时态'],
+ ['english-8a-07','u7-cake','五种基本句型'],
+ ['english-8a-07','u7-sentences','五种基本句型']
+].map(([unit,video,topic])=>{
+ const {title,seconds}=lessonVideos[unit].find(item=>item.id===video);
+ const duration=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ const score=grammarScore(video,props.model.grammarRounds?.[video]);
+ return {topic,title,duration,score,href:'english-course.html?'+new URLSearchParams({unit,videos:'1',video})};
+}));
 const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered':value>=60?'growing':value>=30?'developing':value>0?'started':'none';
 </script>
 <template>
@@ -13,8 +27,23 @@ const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered
   <template v-if="model.kind==='catalog'">
    <nav class="page-nav" aria-label="页面导航"><Button tag="a" href="index.html" class="back-link" icon="arrow-left">返回选科</Button></nav>
    <div class="catalog-actions"><nav class="term-switch" aria-label="选择学期"><Button v-for="term in model.terms" :key="term.key" tag="a" :href="term.href" :aria-current="term.key===model.term?'page':undefined">{{term.name}}<span>{{term.key==='upper'?'上学期':'下学期'}}</span></Button></nav><Button tag="a" :href="model.resources.href" class="resources-link">{{model.resources.label}}</Button></div>
-   <nav v-if="model.derivationHref" class="math-derivation-tools" aria-label="数学推导"><Button tag="a" :href="model.derivationHref">模型推导</Button></nav>
-   <nav v-if="model.animationHref" class="catalog-tools" aria-label="英语学习工具"><Button tag="a" :href="model.animationHref" class="english-animation-button">动画记单词 →</Button></nav>
+   <MathCatalogTools v-if="model.derivationHref" :key="model.term" :derivation-href="model.derivationHref"/>
+   <nav v-if="model.animationHref" class="catalog-tools" aria-label="英语学习工具">
+    <Button tag="a" :href="model.animationHref" class="english-animation-button">动画记单词 →</Button>
+    <Button class="english-animation-button" :aria-expanded="grammarOpen" aria-controls="grammar-lessons" @click="grammarOpen=!grammarOpen">
+     语法闯关 <span class="chevron" aria-hidden="true"></span>
+    </Button>
+    <div v-show="grammarOpen" id="grammar-lessons">
+     <a v-for="item in grammarLessons" :key="item.href" :href="item.href" :title="item.title">
+      <strong>{{item.topic}}</strong>
+      <span v-if="item.score" class="grammar-score" :class="{low:item.score.points<80}">
+       {{item.score.points}} 分 <span aria-hidden="true">{{item.score.face}}</span>
+      </span>
+      <span v-else class="grammar-score empty" aria-label="暂无得分">—</span>
+      <span class="duration">{{item.duration}} <span aria-hidden="true">→</span></span>
+     </a>
+    </div>
+   </nav>
    <p v-if="model.notice" class="verification-note" role="note">ⓘ {{model.notice}}</p>
    <p v-if="model.wrongError" role="status">{{model.wrongError}}</p><section class="unit-section" :aria-label="model.subjectName+' '+model.termName+'目录'">
     <ol class="unit-list student-unit-list"><li v-for="unit in model.units" :key="unit.id" class="student-unit" :data-unit="unit.id">
@@ -30,7 +59,6 @@ const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered
  </section>
 </template>
 <style scoped>
-.math-derivation-tools{margin:4px 0 20px}.student-catalog .math-derivation-tools>.van-button{min-height:44px;padding:8px 0;border:0;background:transparent;color:var(--ui-ink);font:inherit;font-size:14px}.math-derivation-tools :deep(.van-button__text){display:flex;align-items:center;gap:12px}
 .wrong-dot{display:inline-block;width:8px;height:8px;flex:none;border-radius:50%;background:#c43d3d;margin-right:8px}.unit-title{display:flex;align-items:center}
 .review-dot{display:inline-block;width:8px;height:8px;flex:none;border-radius:50%;background:#c43d3d;margin-right:8px;animation:review-pulse 2s ease-in-out infinite}
 @keyframes review-pulse{0%,100%{box-shadow:0 0 0 0 rgb(196 61 61 / 0)}50%{box-shadow:0 0 0 4px rgb(196 61 61 / .18)}}
@@ -47,4 +75,19 @@ const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered
 .student-catalog .unit-row .unit-actions .unit-reward-trigger{display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none}
 .student-catalog .unit-actions .unit-reward-trigger::before{background:transparent}
 .student-catalog .unit-actions{flex-wrap:wrap;gap:4px;max-width:230px}@media(max-width:520px){.student-catalog .unit-actions{max-width:130px}}
+.catalog-tools .van-button[aria-expanded=true]{background:var(--ui-soft);border-color:var(--ui-accent)}
+.chevron{display:inline-block;width:7px;height:7px;margin:0 2px 3px 5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+[aria-expanded=true] .chevron{transform:translateY(3px) rotate(225deg)}
+#grammar-lessons{flex:0 0 100%;max-width:100%;background:var(--ui-surface,#fff);border:1px solid var(--ui-line);border-radius:12px}
+#grammar-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;min-height:52px;color:var(--ui-ink);font-size:14px;line-height:1.5}
+#grammar-lessons a+a{border-top:1px solid var(--ui-line)}
+#grammar-lessons strong{min-width:6em}
+.grammar-score{display:inline-flex;align-items:center;gap:5px;color:var(--ui-accent);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grammar-score span{font-size:20px;line-height:1}
+.grammar-score.low{color:#bd2424}
+.grammar-score.empty{color:var(--ui-muted);font-weight:400}
+#grammar-lessons .duration{margin-left:auto;white-space:nowrap;color:var(--ui-accent);font-variant-numeric:tabular-nums}
+@media(max-width:360px){#grammar-lessons a{padding-inline:10px;gap:6px;flex-wrap:wrap}}
+.catalog-tools :focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+@media(hover:hover){#grammar-lessons a:hover{color:var(--ui-accent);background:var(--ui-soft)}}
 </style>
