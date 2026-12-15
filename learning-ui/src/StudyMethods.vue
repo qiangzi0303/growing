@@ -1,17 +1,18 @@
 <script setup>
 import { ref, onBeforeUnmount } from 'vue';
 
-const intro = '明明看懂了，';
-const question = '为什么考试还会错？';
-const title = intro + question;
-const cover = 'study-methods/recall.webp';
+const lessons = [
+  { title: '明明看懂了，为什么考试还会错？', duration: '01:54', cover: 'study-methods/recall.webp', src: 'study-methods/recall.mp4' },
+];
+const selected = ref(null);
 const dialog = ref(null), player = ref(null), failed = ref(false);
 
-function play() {
+function play(lesson) {
+  selected.value = lesson;
   failed.value = false;
   if (!dialog.value.open) dialog.value.showModal();
   const video = player.value;
-  video.src = 'study-methods/recall.mp4';
+  video.src = lesson.src;
   video.play().catch(error => {
     // If autoplay is restricted, the native controls are still available.
     if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') failed.value = true;
@@ -29,16 +30,17 @@ onBeforeUnmount(stop);
 
 <template>
   <section class="methods" aria-labelledby="methods-title">
-    <h2 id="methods-title">学习方法</h2>
-    <button type="button" class="lesson" aria-haspopup="dialog" @click="play">
-      <img :src="cover" width="72" height="72" alt="">
-      <span>{{ intro }}<span class="question">{{ question }}</span><small>01:54</small></span>
+    <a class="return-home" href="index.html">← 返回首页</a>
+    <h1 id="methods-title">学习方法</h1>
+    <button v-for="lesson in lessons" :key="lesson.src" type="button" class="lesson" aria-haspopup="dialog" @click="play(lesson)">
+      <img :src="lesson.cover" width="72" height="72" alt="">
+      <span><span v-for="part in lesson.title.split(/(?<=，)/)" :key="part" class="phrase">{{ part }}</span><small>{{ lesson.duration }}</small></span>
       <svg viewBox="0 0 44 44" width="44" height="44" aria-label="播放" role="img">
         <circle cx="22" cy="22" r="21" fill="currentColor"/>
         <path d="M18 14.5 30 22 18 29.5Z" stroke="white" stroke-width="2" stroke-linejoin="round" fill="white"/>
       </svg>
     </button>
-    <dialog ref="dialog" :aria-label="title" @close="stop" @click.self="dialog.close()">
+    <dialog ref="dialog" :aria-label="selected?.title" @close="stop" @click.self="dialog.close()">
       <header>
         <span>学习方法</span>
         <button type="button" autofocus aria-label="关闭视频" @click="dialog.close()">
@@ -47,25 +49,27 @@ onBeforeUnmount(stop);
           </svg>
         </button>
       </header>
-      <video v-show="!failed" ref="player" controls playsinline preload="none" :aria-label="title" @error="failed = true"></video>
+      <video v-show="!failed" ref="player" controls playsinline preload="none" :aria-label="selected?.title" @error="failed = true"></video>
       <div v-if="failed" class="unavailable" role="alert">
         <p>视频暂时无法播放</p>
-        <button type="button" @click="play">重新播放</button>
+        <button type="button" @click="play(selected)">重新播放</button>
       </div>
     </dialog>
   </section>
 </template>
 
 <style scoped>
-.methods { margin-top: 24px; color: var(--ui-ink,#26382f); }
-.methods h2 { margin: 0 0 12px; font-size: 19px; font-weight: 600; line-height: 1.4; }
+.methods { color: var(--ui-ink,#26382f); }
+.return-home { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: #466d58; text-decoration: none; }
+.methods h1 { margin: 16px 0 20px; font-size: 26px; font-weight: 600; line-height: 1.4; }
+.lesson + .lesson { margin-top: 14px; }
 button { border: 0; padding: 0; color: inherit; font: inherit; background: transparent; cursor: pointer; }
 button:focus-visible { outline: 3px solid #39896d; outline-offset: 2px; }
 .lesson { display: flex; align-items: center; width: 100%; padding: 16px 22px; gap: 18px; text-align: left;
   background: var(--ui-surface,#fff); border: 1px solid var(--ui-line,#dce4dc); border-radius: 16px; }
 .lesson img { border-radius: 12px; }
 .lesson > span { flex: 1; font-size: 17px; font-weight: 600; line-height: 1.5; }
-.question { display: inline-block; max-width: 100%; }
+.phrase { display: inline-block; max-width: 100%; }
 .lesson small { display: block; margin-top: 4px; font-size: 14px; color: #53665c; font-weight: 400; }
 .lesson svg { color: #24654d; flex: none; }
 .lesson:active { background: #edf5ef; }

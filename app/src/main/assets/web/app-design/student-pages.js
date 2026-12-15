@@ -25,7 +25,7 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   if(page==='english-course'&&(name.includes('trial-english-bank.js')||name.startsWith('vendor/learning-ui/')))name+=(name.includes('?')?'&':'?')+'inlineBlanks=20261201-1';
   if(page==='english-course'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'compactPomo=20261202-1';
   if(['handwriting-core.js','handwriting-ai.js','math-source-practice.js','student-handwriting.js','student-english-course.js'].includes(name.split('?')[0])||['english-course','handwriting'].includes(page)&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'typedAnswer=20261202-1';
-  if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261130-popup-1&studyMethods=20261215-1';
+  if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261130-popup-1&studyMethods=20261215-2';
   if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'dailyPractice=20261208-1';
   if(file==='physics-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'physicsVideos=20261213-1';
   if(file==='english-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-english-course.js'))name+=(name.includes('?')?'&':'?')+'englishDaily=20261208-2&englishVideos=20261213-4&wordFocus=20261215-1&linking=20261215-1';
@@ -166,7 +166,11 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
     }
     else model=page==='home'?{kind:'home',title:'逆流 · 数学、英语与物理',subjects:[{id:'math',name:'数学',description:'苏科版 · 八年级上下册',icon:'notes-o'},{id:'english',name:'英语',description:'译林版 · 八年级上下册',icon:'description'},{id:'physics',name:'物理',description:'苏科版 · 八年级上册',icon:'bulb-o'}]}:page==='summary'?await window.GrowingStudentSummary.create({params,storage,load,active:sessionActive}):page==='resources'?window.GrowingStudentResources.create({subject:file.split('-')[0],params,openPapers}):await window.GrowingStudentCatalog.create({params:page==='catalog'?new URLSearchParams(location.search):params,page,read,storage,load,active:sessionActive,wrongSummary,wrongError});
     sessionActive();if(request!==version)return;
-    if(page==='home')model.dailyQuoteStorage=storage;
+    if(page==='home'){
+     model.dailyQuoteStorage=storage;
+     model.studyMethods=params.get('view')==='study-methods';
+     if(model.studyMethods)model.title='学习方法 · 逆流';
+    }
     if(model.kind==='redirect'){
      const href=new URL(model.href,location.href).href;
      if(cloud?.navigate)cloud.navigate(href,true);else location.replace(href);
