@@ -3,23 +3,37 @@ import {ref,onMounted,onBeforeUnmount} from 'vue';
 import {Button,Icon} from 'vant';
 import catalog from './math-lesson-video-catalog.json';
 import {isolatedMediaHtml} from './question-media-client.js';
+import {validScore,videoScores} from './math-video-scores.js';
 
-defineProps({derivationHref:{type:String,required:true}});
-const videos=[18,22].map(number=>{
- const lesson=catalog.find(v=>v.unitId==='math-8a-01'&&v.id==='triangle-example-'+number);
- return lesson?.mediaId ? {...lesson,number} : null;
+const props=defineProps({derivationHref:String,modelId:Number});
+const emit=defineEmits(['open']);
+const entries=props.modelId
+ ? [['geometry-model-'+String(props.modelId).padStart(2,'0'),'model-'+props.modelId]]
+ : [
+    ['triangle-example-18',18,'第18题'],
+    ['triangle-example-22',22,'第22题'],
+    ...[32,34,21].map(n=>['review-example-'+n,'review-'+n,'周练 '+n]),
+    ['review-example-19','review-19','坐标卷 19','math-8a-04'],
+   ];
+const videos=entries.map(([id,number,label,unitId='math-8a-01'])=>{
+ const lesson=catalog.find(v=>v.unitId===unitId&&v.id===id);
+ return lesson?.mediaId ? {...lesson,number,label} : null;
 }).filter(Boolean);
 const frame=ref(),scores=ref({});
-const scoreKey=(studentId,video)=>'math-example-score-v1:'+studentId+':'+video.mediaId;
-const validScore=value=>Number.isInteger(value)&&value>=0&&value<=100;
+const historyId=ref(null);
+const stamp=new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
 const face=points=>points<80?'😞':points>95?'😏':'😊';
-// The isolated player computes the total. Only a completed report can replace the previous score.
+// Review rebuilds the report. Only "再练一轮" creates a new records array.
 const scoreBridge=`<script>
+(()=>{
+ let reported;
  new MutationObserver(()=>{
-  if(mode==='report' && steps.every((_,i)=>done(i))){
+  if(mode==='report' && reported!==records && steps.every((_,i)=>done(i))){
+   reported=records;
    parent.postMessage({type:'math-example-complete',points:total()},'*');
   }
  }).observe(document.getElementById('summary'),{childList:true});
+})();
 <\/script>`;
 const expanded=ref(false),dialog=ref(),lesson=ref(null),html=ref(''),error=ref('');
 let request,account;
@@ -29,9 +43,7 @@ function receiveScore(event){
  if(!video||!frame.value||event.source!==frame.value.contentWindow||event.origin!=='null'||
     event.data?.type!=='math-example-complete'||!validScore(points)||
     !account?.studentId||!account.active())return;
- scores.value[video.id]=points;
- try{localStorage.setItem(scoreKey(account.studentId,video),String(points));}
- catch{console.warn('无法在本机保留本轮视频得分');}
+ scores.value[video.id]=videoScores(account.studentId,video,points);
 }
 async function readScores(){
  const saved={};
@@ -39,8 +51,7 @@ async function readScores(){
   const context=await window.GrowingQuestionAttempts?.context?.();
   if(context?.studentId&&context.active()){
    for(const video of videos){
-    const value=localStorage.getItem(scoreKey(context.studentId,video));
-    if(value!==null&&value.trim()&&validScore(Number(value)))saved[video.id]=Number(value);
+    saved[video.id]=videoScores(context.studentId,video);
    }
   }
  }catch{console.warn('本机视频得分暂不可用');}
@@ -77,6 +88,7 @@ function reset(){
  dialog.value?.close();
 }
 function show(video){
+ emit('open');
  expanded.value=true;
  lesson.value=video;
  dialog.value.showModal();
@@ -124,7 +136,7 @@ onBeforeUnmount(()=>{
 </script>
 <template>
  <section class="math-tools" aria-label="数学学习工具">
-  <nav class="math-derivation-tools" aria-label="数学讲解">
+  <nav v-if="!modelId" class="math-derivation-tools" aria-label="数学讲解">
    <Button tag="a" :href="derivationHref">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 10 4l11 16H3Zm7-16v16m0-4h4v4"/></svg>模型推导
    </Button>
@@ -133,19 +145,34 @@ onBeforeUnmount(()=>{
     <Icon :name="expanded?'arrow-up':'arrow-down'" aria-hidden="true"/>
    </Button>
   </nav>
-  <div v-show="expanded" id="math-video-list">
-   <button v-for="video in videos" :key="video.id" type="button" aria-haspopup="dialog" @click="open(video)">
-    <span class="number">第{{video.number}}题</span>
-    <span>{{video.title}}</span>
-    <span v-if="validScore(scores[video.id])" class="score" :class="{low:scores[video.id]<80}">
-     {{scores[video.id]}} 分 <span aria-hidden="true">{{face(scores[video.id])}}</span>
-    </span>
-    <span v-else class="score empty" aria-label="暂无得分">—</span>
-    <Icon name="play-circle-o" aria-hidden="true"/>
-   </button>
+  <div v-show="modelId||expanded" :id="modelId?undefined:'math-video-list'" :class="{'model-video':modelId}">
+   <div v-for="video in videos" :key="video.id" class="video-entry">
+    <div class="video-line">
+     <Button v-if="modelId" type="primary" icon="play-circle-o" aria-haspopup="dialog" @click="open(video)">播放交互讲解</Button>
+     <button v-else class="play" type="button" aria-haspopup="dialog" @click="open(video)">
+      <span class="number">{{video.label}}</span>
+      <span class="video-title">{{video.title}}</span>
+      <Icon name="play-circle-o" aria-hidden="true"/>
+     </button>
+     <button v-if="scores[video.id]?.length" class="score" type="button" :class="{low:scores[video.id][0].points<80}"
+      :aria-label="video.title+'，最近 '+scores[video.id][0].points+' 分，历次成绩，共 '+scores[video.id].length+' 次'"
+      :aria-expanded="historyId===video.id" @click="historyId=historyId===video.id?null:video.id">
+      {{scores[video.id][0].points}} 分 <span aria-hidden="true">{{face(scores[video.id][0].points)}}</span>
+      <Icon :name="historyId===video.id?'arrow-up':'arrow-down'" aria-hidden="true"/>
+     </button>
+     <span v-else-if="!modelId" class="score empty" aria-label="暂无得分">—</span>
+    </div>
+    <ol v-if="historyId===video.id&&scores[video.id]?.length" class="score-history" :aria-label="video.title+'历次成绩'" reversed>
+     <li v-for="(row,i) in scores[video.id]" :key="scores[video.id].length-i">
+      <span>第 {{scores[video.id].length-i}} 次</span>
+      <span>{{row.at?stamp.format(row.at):'原有成绩'}}</span>
+      <strong>{{row.points}} 分</strong>
+     </li>
+    </ol>
+   </div>
   </div>
   <dialog ref="dialog" class="example-player" :aria-label="lesson?.title" @cancel.prevent="close">
-   <header><Button icon="arrow-left" autofocus @click="close">返回列表</Button></header>
+   <header><Button icon="arrow-left" autofocus @click="close">{{modelId?'返回模型':'返回列表'}}</Button></header>
    <template v-if="lesson">
     <iframe v-if="html" ref="frame" :title="lesson.title+'视频讲解'" sandbox="allow-scripts" allow="autoplay" referrerpolicy="no-referrer" :srcdoc="html"/>
     <div v-else class="message" role="status">
@@ -166,14 +193,26 @@ onBeforeUnmount(()=>{
 .math-derivation-tools .van-icon{font-size:12px}
 .math-tools .math-derivation-tools>.van-button[aria-expanded=true]{background:var(--ui-accent);border-color:var(--ui-accent);color:white}
 #math-video-list{margin-top:10px;padding:0 16px;background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:16px}
-#math-video-list button{display:grid;width:100%;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;text-align:left;padding:14px 0;border:0;background:none;color:var(--ui-ink);font:inherit;font-weight:600;cursor:pointer}
-#math-video-list button+button{border-top:1px solid var(--ui-line);border-radius:0}
+.video-entry+.video-entry{border-top:1px solid var(--ui-line)}
+.video-line{display:flex;align-items:center;gap:8px;font-weight:600}
+#math-video-list .video-line{position:relative;padding-right:44px}
+.video-line :is(.play,.score){display:flex;align-items:center;text-align:left;padding:0;border:0;background:none;color:var(--ui-ink);font:inherit;cursor:pointer}
+#math-video-list .play{flex:1;min-width:0;gap:14px;padding:14px 0;min-height:54px}
+#math-video-list .play .van-icon{position:absolute;right:0;top:0;bottom:0;display:grid;place-items:center end;width:44px;font-size:26px;color:var(--ui-accent)}
+#math-video-list .video-title{text-wrap:balance}
 #math-video-list .number{font-size:.875rem;color:var(--ui-accent);font-variant-numeric:tabular-nums}
-#math-video-list .score{display:flex;align-items:center;gap:5px;font-size:.9375rem;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ui-accent)}
-#math-video-list .score.low{color:#bc2c26}
-#math-video-list .score.empty{color:var(--ui-muted)}
-#math-video-list .score span{font-size:1.25rem;line-height:1}
-#math-video-list .van-icon{font-size:26px;color:var(--ui-accent)}
+.model-video{margin-top:16px}
+.model-video .video-line{flex-wrap:wrap;gap:12px}
+.model-video .van-button{min-height:44px;border-radius:12px}
+.math-tools .score{min-height:44px;gap:5px;font-size:.9375rem;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ui-accent)}
+.math-tools .score.low{color:#bc2c26}
+#math-video-list .score.empty{color:var(--ui-muted);cursor:default}
+.math-tools .score span{font-size:1.25rem;line-height:1}
+.score .van-icon{font-size:12px;color:var(--ui-accent)}
+.score-history{max-height:16rem;overflow:auto;list-style:none;margin:0 0 10px;padding:0 12px;background:var(--ui-soft);border-radius:10px;font-size:.875rem;font-variant-numeric:tabular-nums}
+.score-history li{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:44px;padding:6px 0;color:var(--ui-ink)}
+.score-history li+li{border-top:1px solid var(--ui-line)}
+.score-history li span:nth-child(2){color:var(--ui-muted)}
 .math-tools :is(button,a):focus-visible{outline:3px solid var(--ui-accent);outline-offset:2px}
 .math-tools .math-derivation-tools>.van-button:active,#math-video-list button:active{opacity:.7}
 @media(hover:hover){.math-tools .math-derivation-tools>.van-button:not([aria-expanded=true]):hover,#math-video-list button:hover{color:var(--ui-accent);background:var(--ui-soft)}}
@@ -184,6 +223,7 @@ onBeforeUnmount(()=>{
 .example-player header .van-button{border:0;color:var(--ui-accent);min-height:44px;padding:0 8px}
 .example-player iframe{display:block;flex:1;width:100%;min-height:0;border:0}
 .message{margin:auto;text-align:center;padding:16px}
-@media(max-width:375px){#math-video-list{padding:0 10px}#math-video-list button{gap:6px;font-size:.9375rem}#math-video-list .van-icon{font-size:22px}}
-@media(max-width:340px){#math-video-list{padding:0 8px}#math-video-list button,#math-video-list .score{font-size:.875rem}#math-video-list .score{gap:3px}}
+@media(max-width:410px){#math-video-list{padding:0 10px}#math-video-list .play{gap:6px;font-size:.9375rem}#math-video-list .play .van-icon{font-size:22px}#math-video-list .number{white-space:nowrap}.score-history{padding:0 6px}.score-history li{column-gap:4px}}
+@media(max-width:375px){#math-video-list .play{flex-direction:column;align-items:flex-start;justify-content:center;padding:9px 0;gap:2px;font-size:.875rem}#math-video-list .score{gap:3px;font-size:.875rem}}
+@media(max-width:340px){#math-video-list{padding:0 8px}}
 </style>

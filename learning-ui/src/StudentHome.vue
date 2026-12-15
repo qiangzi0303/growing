@@ -3,6 +3,7 @@ import { Cell,CellGroup } from 'vant';
 import 'vant/es/cell/style';
 import 'vant/es/cell-group/style';
 import DailyQuote from './DailyQuote.vue';
+import StudyMethods from './StudyMethods.vue';
 defineProps({model:{type:Object,required:true}});
 </script>
 <template>
@@ -16,6 +17,7 @@ defineProps({model:{type:Object,required:true}});
     </template>
    </Cell>
   </CellGroup>
+  <StudyMethods />
   <DailyQuote :storage="model.dailyQuoteStorage" />
  </section>
 </template>

@@ -18,6 +18,23 @@ async function setup(componentName='StudentWordStudy'){
  return {w,calls,model:mounted.state,flush:async()=>{await w.StudyTest.nextTick();await w.StudyTest.nextTick();},close:()=>{mounted.app.unmount();w.close();}};
 }
 
+test('return focuses the current word with the search and filter still applied',async()=>{
+ const s=await setup();
+ try{
+  const {document}=s.w,scrolled=[];
+  s.w.HTMLElement.prototype.scrollIntoView=function(options){scrolled.push([this.dataset.studyWord,options.block]);};
+  s.model.query='pat';
+  s.model.state.starredWordIds=['patient'];
+  s.model.filter='starred';
+  s.model.word=s.model.words[1];
+  s.model.view='word';await s.flush();
+  s.model.view='words';await s.flush();
+  assert.equal(document.querySelectorAll('[data-study-word]').length,1);
+  assert.equal(document.activeElement.dataset.studyWord,'patient');
+  assert.deepEqual(scrolled.at(-1),['patient','center']);
+ }finally{s.close();}
+});
+
 test('unified word study exposes due review, illustrated cards and existing dictation',async()=>{
  const s=await setup();try{
   assert.equal(s.w.document.querySelectorAll('[data-study-word]').length,3);

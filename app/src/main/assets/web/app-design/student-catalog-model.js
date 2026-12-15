@@ -91,6 +91,7 @@
    const u6=courseState('english-8a-06'),u7=courseState('english-8a-07');
    common.grammarRounds={
     'u6-tenses':u6?.tenseChallenge?.round,
+    'u6-linking':u6?.['videoChallenge:u6-linking']?.round,
     'u7-cake':u7?.['videoChallenge:u7-cake']?.round,
     'u7-sentences':u7?.['videoChallenge:u7-sentences']?.round
    };

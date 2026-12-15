@@ -2,6 +2,35 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const web=path.join(__dirname,'../app/src/main/assets/web/app-design');
 const learningClient=require('./learning-test-client.cjs');
 
+test('word stars merge with fresh account data, survive navigation and leave mastery untouched',()=>{
+ const s=setup({},async()=>'', 'unit=english-8a-06',true);
+ try{
+  const c=s.controller,key=c.model.storageKey,[first,second]=c.model.words;
+  const read=()=>JSON.parse(s.records[key]);
+  c.actions.word(second.id);
+  const old=read();
+  s.records[key]=JSON.stringify({...old,starredWordIds:[first.id],otherLesson:{draft:'kept'}});
+  c.actions.markWord(second.id,true);
+  assert.deepEqual(read().starredWordIds,[first.id,second.id]);
+  assert.deepEqual(read().otherLesson,{draft:'kept'});
+  assert.deepEqual(read().words,old.words);
+  c.actions.navigate('words');
+  assert.equal(c.model.returnWordId,second.id);
+  const write=s.storage.setItem;
+  s.storage.setItem=()=>{throw Error('quota');};
+  c.actions.markWord(first.id,false);
+  assert.ok(c.model.starError);
+  assert.ok(c.model.state.starredWordIds.includes(first.id));
+  s.storage.setItem=write;
+  c.actions.markWord(first.id,false);
+  assert.equal(c.model.starError,'');
+  assert.deepEqual(read().starredWordIds,[second.id]);
+  s.expire();
+  assert.throws(()=>c.actions.markWord(second.id,false),/expired/);
+  assert.deepEqual(read().starredWordIds,[second.id]);
+ }finally{s.close();}
+});
+
 for(const review of [true,false])for(const passed of [true,false])test(`oral save retry captures original evidence once (review=${review}, passed=${passed})`,async()=>{
  const s=setup({},async()=>'', 'unit=english-8a-01',review),client=learningClient(),captured=[],question=client.learning.question;
  s.w.GrowingLearning={...client.learning,question(event,evidence){captured.push({event,evidence});return question(event,evidence);}};

@@ -43,6 +43,12 @@ def request(path,method,body,key):
         plan=ROOT/'.nmai/releases/media/plan.json'
         items=json.loads(plan.read_text(encoding='utf-8'))['items'] if plan.exists() else []
         entry=next((x for x in items if x['type']=='math-lesson' and x['manifest']['mediaId']==match[1]),None)
+        # A new incremental plan only contains changed lessons.
+        published=plan.with_name('published-index.json')
+        if not entry and published.exists():
+            records=json.loads(published.read_text(encoding='utf-8'))['items']
+            entry=next((v['item'] for v in records.values() if v['item']['type']=='math-lesson'
+                        and v['item']['manifest']['mediaId']==match[1]),None)
         if entry:
             file=(ROOT/entry['files']['concept']['path']).resolve()
             if not file.is_relative_to(ROOT):raise RuntimeError('知识点视频路径无效。')

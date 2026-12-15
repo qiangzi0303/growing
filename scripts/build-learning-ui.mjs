@@ -41,10 +41,13 @@ function reviseHtml(path,names){
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
   params.set('jnh','20261202-v1');
-  if(path.endsWith('units.html')&&name==='student-pages.js')params.set('mathVideos','20261214-2');
-  if(path.endsWith('units.html')&&['student-pages.js','student-catalog-model.js','catalog.js'].includes(name))params.set('grammar','20261214-2');
+  if(path.endsWith('units.html')&&name==='student-pages.js')params.set('mathVideos','20261215-2');
+  if(path.endsWith('geometry-models.html')&&name==='student-pages.js')params.set('geometryVideo','20261215-2');
+  if(path.endsWith('units.html')&&['student-pages.js','student-catalog-model.js','catalog.js'].includes(name))params.set('grammar','20261215-3');
+  if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('linking','20261215-1');
   if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('englishDaily','20261208-2');
   if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('englishVideos','20261213-4');
+  if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('wordFocus','20261215-1');
   if(path.endsWith('physics-course.html')&&name==='student-pages.js')params.set('physicsVideos','20261213-1');
   if(['student-pages.js','app.js','cloud-storage.js','student-math-course.js','student-english-course.js','student-unit3-course.js','student-handwriting.js','math-source-practice.js','english-sentence-demo.js','unit5-study.js','student-math-labs.js','student-physics-labs.js','student-math-resources.js'].includes(name))params.set('learningEvents','20261207-1');
   if(['student-pages.js','app.js','sync-core.js'].includes(name))params.set('unitChat','20261207-1');
@@ -61,7 +64,7 @@ function reviseHtml(path,names){
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-data.js','physics-data.js','diagnosis-engine.js'].includes(name))params.set('trial','20261130-v1');
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-chapter-score.js','course-pomodoro-plan.js'].includes(name))params.set('mathSource','20261130-native-1');
   if(['student-pages.js','student-english-course.js','student-math-course.js','math-pomodoro-session.js','app.js','pomodoro-sync.js'].includes(name))params.set('pomodoro','20261129-sync-1');
-  if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
+  if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');params.set('studyMethods','20261215-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if((name==='student-pages.js'&&path.endsWith('units.html'))||name==='student-catalog-model.js'){params.set('rewards','20261129-cache-fix-2');}
   if(name==='student-pages.js'&&(path.endsWith('math-course.html')||path.endsWith('handwriting.html'))){params.set('studentUi','20261208-daily-pilot-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(name==='student-pages.js'&&path.endsWith('english-course.html')){params.set('studentUi','20261130-practice-entry-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
@@ -121,7 +124,7 @@ for(const target of targets){
   if(target!==course)copyFileSync(join(course,'vant-home.js'),join(target,'vant-home.js'));
   if(target!==course)for(const name of newModels)copyFileSync(join(course,name),join(target,name));
   if(target!==course){
-   for(const folder of ['math-lesson-videos','english-lesson-videos','physics-lesson-videos','word-pilot-scenes','word-study-scenes','grammar-scenes','math-week13','math-proof-audio','trial-source-assets','thermal-source-assets','jiangnanhui-source-assets','paper-downloads']){
+   for(const folder of ['study-methods','math-lesson-videos','english-lesson-videos','physics-lesson-videos','word-pilot-scenes','word-study-scenes','grammar-scenes','math-week13','math-proof-audio','trial-source-assets','thermal-source-assets','jiangnanhui-source-assets','paper-downloads']){
     copySceneAssets(join(course,folder),join(target,folder));
    }
   }

@@ -314,6 +314,7 @@
    cancel();speaker.stop();run=null;m.attempt=null;m.notice='';
    if(view!=='pilot'){m.pilot?.destroy();m.pilot=null;}
    else if(!m.pilot)m.pilot=window.GrowingStudentWordPilot.create({storage,active:check,speech:speaker});
+   m.returnWordId=view==='words'&&['word','review','recall'].includes(m.view)?word.id:null;
    m.practiceGroup=null;m.view=view;sourceRoute();update();return true;
   }
   function persist(){if(study)return saveRecall();try{const previous=read().words[word.id]||{},saved=save('words',word,{...previous,practice:JSON.parse(JSON.stringify(run))},word.id);if(!saved)throw Error('本地存储不可用');return true;}catch(error){active();notice('进度暂未保存：'+error.message+'。请保持页面打开，恢复存储后重试。');return false;}}
@@ -439,6 +440,20 @@
    retryReviewSave(){check();if(pendingReview&&reviewSave(pendingReview,pendingReviewCompletion)&&pendingOral){oralSaved=true;captureOral();}update();},
    reloadReview(){check();try{state=read();reviewBase=reviewStamp(state);pendingReview=null;pendingOral=null;m.reviewUnsaved=false;m.reviewError='';m.reviewSession=state.wordReviewSession||null;if(m.view==='recall')restoreRecall();if(m.view==='review'&&m.reviewSession&&!m.reviewSession.finished)word=words.find(w=>w.id===m.reviewSession.ids[m.reviewSession.index])||word;update();}catch(error){m.reviewError=error.message;emit();}},
    query(value){check();m.query=value;emit();},filter(value){check();m.filter=value;emit();},
+   markWord(wid,marked){
+    check();
+    if(!words.some(w=>w.id===wid)||typeof marked!=='boolean')return;
+    try{
+     const latest=read();
+     const ids=new Set(latest.starredWordIds||[]);
+     if(marked)ids.add(wid);else ids.delete(wid);
+     latest.starredWordIds=[...ids];
+     check();storage.setItem(key,JSON.stringify(latest));
+     state.starredWordIds=latest.starredWordIds;
+     m.starError='';
+    }catch{check();m.starError='重点标记未更改，请再试一次。';}
+    emit();
+   },
    word(value){check();if(m.reviewUnsaved||m.pointUnsaved)return false;const target=words.find(w=>w.id===value);if(target){if(!reviewChange(next=>{next.wordCursor=target.id;}))return false;word=target;navigate('word');return m.view==='word';}return false;},
    lesson(value){if(m.pointUnsaved){notice('要点练习尚未保存，请先重试保存。');return;}const target=lessons.find(l=>l.id===value);if(target){lesson=target;navigate('lesson');}},
    feynmanLesson(value){if(m.pointUnsaved)return;const target=lessons.find(l=>l.id===value);if(target){lesson=target;navigate('feynman');}},

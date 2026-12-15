@@ -11,6 +11,7 @@ const grammarOpen=ref(false);
 watch(()=>props.model.subject+':'+props.model.term,()=>{rewardUnit.value=null;grammarOpen.value=false;});
 const grammarLessons=computed(()=>[
  ['english-8a-06','u6-tenses','八大时态'],
+ ['english-8a-06','u6-linking','系动词大作战'],
  ['english-8a-07','u7-cake','五种基本句型'],
  ['english-8a-07','u7-sentences','五种基本句型']
 ].map(([unit,video,topic])=>{

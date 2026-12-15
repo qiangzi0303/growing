@@ -11,24 +11,37 @@ const resumable=computed(()=>session.value&&!session.value.finished);
 const blocked=computed(()=>m.value.reviewUnsaved||!!m.value.reviewError);
 const newWords=computed(()=>m.value.newWordIds??m.value.reviewPlan?.freshIds??[]);
 const due=computed(()=>new Set(m.value.reviewPlan?.dueIds||[]));
+const starred=computed(()=>new Set(Array.isArray(m.value.state.starredWordIds)?m.value.state.starredWordIds:[]));
 const date=value=>value?new Date(value+'T12:00:00').toLocaleDateString('zh-CN',{month:'long',day:'numeric'}):'';
 const filtered=computed(()=>{
  const term=m.value.query.trim().toLowerCase(),filter=m.value.filter;
  return m.value.words.filter(w=>(!term||w.word.toLowerCase().includes(term)||w.meaning.includes(term))&&(
-  ['all','required','optional'].includes(filter)||filter==='due'&&due.value.has(w.id)||filter==='mastered'&&m.value.wordPassed[w.id]||filter==='pending'&&!m.value.wordPassed[w.id]
+  ['all','required','optional'].includes(filter)||filter==='starred'&&starred.value.has(w.id)||filter==='due'&&due.value.has(w.id)||filter==='mastered'&&m.value.wordPassed[w.id]||filter==='pending'&&!m.value.wordPassed[w.id]
  ));
 });
 function reload(){if(!m.value.reviewUnsaved||window.confirm('重新读取将使用已保存记录，放弃本页尚未保存的修改。是否继续？'))a.reloadReview();}
-watch([()=>m.value.view,()=>m.value.word.id,()=>session.value?.index,()=>!!session.value?.feedback],async()=>{
+watch([()=>m.value.view,()=>m.value.word.id,()=>session.value?.index,()=>!!session.value?.feedback],async(_,previous)=>{
+ if(!previous.length&&!m.value.returnWordId)return;
  await nextTick();
+ if(m.value.view==='words'){
+  const id=m.value.returnWordId||m.value.word.id;
+  const rows=[...panel.value.querySelectorAll('[data-study-word]')];
+  const target=rows.find(row=>row.dataset.studyWord===id);
+  if(target){
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'center'});
+   return;
+  }
+ }
  if(m.value.view==='review'&&!session.value?.finished&&!session.value?.feedback)answerInput.value?.focus({preventScroll:true});
  else panel.value?.focus({preventScroll:true});
  panel.value?.scrollIntoView({block:'start'});
-});
+},{immediate:true});
 </script>
 
 <template>
  <section ref="panel" class="word-study" tabindex="-1" aria-label="单词学习">
+  <p v-if="m.starError" role="alert">{{m.starError}}</p>
   <div v-if="m.reviewError||m.reviewUnsaved" class="study-alert" role="alert">
    <p>{{ m.reviewError||'本次答案尚未保存，请重试保存后继续。' }}</p>
    <div class="study-actions"><button v-if="m.reviewUnsaved" type="button" data-action="retry-save" @click="a.retryReviewSave()">重试保存</button><button type="button" @click="reload">重新读取记录</button></div>
@@ -45,15 +58,20 @@ watch([()=>m.value.view,()=>m.value.word.id,()=>session.value?.index,()=>!!sessi
    <div class="study-library-heading"><h2>本单元词表 <span>{{ m.words.length }} 词</span></h2><p class="study-muted">{{ m.passed||0 }} 词默写达标</p></div>
    <div class="study-tools">
     <label><span class="study-sr-only">搜索词条或释义</span><input type="search" :value="m.query" placeholder="搜索英文或中文" @input="a.query($event.target.value)"></label>
-    <label><span class="study-sr-only">筛选词条</span><select :value="m.filter" @change="a.filter($event.target.value)"><option value="all">全部词条</option><option value="due">今天复习</option><option value="pending">待掌握</option><option value="mastered">默写已达标</option></select></label>
+    <label><span class="study-sr-only">筛选词条</span><select :value="m.filter" @change="a.filter($event.target.value)"><option value="all">全部词条</option><option v-if="a.markWord" value="starred">只看重点 · {{ starred.size }}</option><option value="due">今天复习</option><option value="pending">待掌握</option><option value="mastered">默写已达标</option></select></label>
    </div>
    <div class="study-word-grid">
-    <button v-for="w in filtered" :key="w.id" type="button" class="study-word-row" :class="m.wordPassed[w.id]?'study-word-mastered':'study-word-pending'" :data-study-word="w.id" @click="a.word(w.id)">
+    <div v-for="w in filtered" :key="w.id" class="word-entry">
+    <button type="button" class="study-word-row" :class="m.wordPassed[w.id]?'study-word-mastered':'study-word-pending'" :data-study-word="w.id" @click="a.word(w.id)">
      <img v-if="m.studyCards?.[w.id]?.art" :src="m.studyCards[w.id].art" alt="" loading="lazy" width="68" height="68">
      <span class="study-word-copy"><strong lang="en">{{ w.word }}<EnglishPomodoroMarker :target="wordTarget(w.id)" :paused="pomodoroPaused"/></strong><span>{{ w.meaning }}</span><small :class="{'study-due':due.has(w.id)}">{{ m.wordPassed[w.id]?'✓ 已掌握':'待掌握' }}<template v-if="m.reviewStatus?.[w.id]?.due"> · {{ m.reviewStatus[w.id].label }}</template></small></span>
     </button>
+    <button v-if="a.markWord" type="button" class="word-star" :aria-label="'重点单词 '+w.word" :aria-pressed="starred.has(w.id)" :title="starred.has(w.id)?'取消重点':'标为重点'" @click="a.markWord(w.id,!starred.has(w.id))">
+     <span aria-hidden="true">{{starred.has(w.id)?'★':'☆'}}</span>
+    </button>
+    </div>
    </div>
-   <p v-if="!filtered.length" class="study-muted">没有符合条件的词条，请调整搜索或筛选。</p>
+   <p v-if="!filtered.length" class="study-muted">{{m.filter==='starred'&&!starred.size?'还没有重点词。切换到「全部词条」，点星号标记。':'没有符合条件的词条，请调整搜索或筛选。'}}</p>
   </template>
 
   <template v-else-if="m.view==='word'">
@@ -61,7 +79,12 @@ watch([()=>m.value.view,()=>m.value.word.id,()=>session.value?.index,()=>!!sessi
    <article class="study-word-detail" :class="{'study-meaning-hidden':m.hideWordMeaning}">
     <StudentWordArtwork v-if="!m.hideWordMeaning" :card="card"/>
     <div class="study-word-content">
-     <h2 class="study-headword" lang="en">{{ m.word.word }}<EnglishPomodoroMarker :target="wordTarget(m.word.id)" :paused="pomodoroPaused"/></h2>
+     <div class="headword-line">
+      <h2 class="study-headword" lang="en">{{ m.word.word }}<EnglishPomodoroMarker :target="wordTarget(m.word.id)" :paused="pomodoroPaused"/></h2>
+      <button v-if="a.markWord" type="button" class="word-star" aria-label="重点单词" :aria-pressed="starred.has(m.word.id)" @click="a.markWord(m.word.id,!starred.has(m.word.id))">
+       <span aria-hidden="true">{{starred.has(m.word.id)?'★':'☆'}}</span>{{starred.has(m.word.id)?'已标重点':'标为重点'}}
+      </button>
+     </div>
      <div class="study-pronunciation"><span v-if="card?.ipa" lang="en">{{ card.ipa }}</span><button type="button" @click="a.speak(false)">听发音</button></div>
      <p v-if="m.hideWordMeaning" class="study-muted">七次默写已完成，词义和插画已收起，请继续验证词义与词类。</p>
      <template v-else>
@@ -111,4 +134,13 @@ watch([()=>m.value.view,()=>m.value.word.id,()=>session.value?.index,()=>!!sessi
 .word-study .study-word-mastered{background:#e4f1e3;border-color:#a3c69e}.word-study .study-word-pending{background:#fff3df;border-color:#e5c698}.study-word-mastered .study-word-copy small{color:#356631}.study-word-pending .study-word-copy small{color:#80551e}
 @media(max-width:960px){.study-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study-word-detail{gap:24px;padding:22px}}
 @media(max-width:650px){.study-word-grid{grid-template-columns:1fr}.study-overview{padding:8px 0 22px}.word-study h2{font-size:22px}.study-word-detail{grid-template-columns:1fr;padding:18px;gap:24px}.word-study .study-headword{font-size:32px}.study-review-question,.study-review-finished{padding:18px}.study-feedback-card{grid-template-columns:1fr}.study-feedback{padding:16px}.study-tools{flex-wrap:wrap}.study-tools label:first-child{max-width:none;flex-basis:100%}.study-tools label:last-child{flex:1}.study-actions>button.study-primary{flex-grow:1}.study-library-heading{margin-top:24px}.study-topline{margin-top:8px}.study-review-question h3{font-size:24px}}
+.word-entry{position:relative;display:grid;min-width:0}
+.word-study .word-entry .study-word-row{width:100%;padding-right:48px}
+.word-entry .study-word-row:focus{outline:2px solid #287054;outline-offset:2px}
+.word-study button.word-star{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;background:transparent;border:0;color:#626960;font-size:14px;padding:0}
+.word-star span{font-size:24px;line-height:1}
+.word-study button.word-star[aria-pressed=true]{color:#915300}
+.word-entry .word-star{position:absolute;top:4px;right:4px}
+.headword-line{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;margin-bottom:16px}
+.headword-line .study-headword{margin:0;min-width:0}
 </style>

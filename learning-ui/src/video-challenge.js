@@ -1,4 +1,5 @@
 import { questions as tenses } from './tense-challenge.js';
+import { grade, quiz } from './linking-quiz.js';
 import { reading } from './reading-challenge.js';
 import { cake } from './cake-challenge.js';
 import { sentences } from './sentence-challenge.js';
@@ -57,11 +58,19 @@ export function results(round, questions) {
 }
 
 export function grammarScore(video, round) {
+  if (video === 'u6-linking') {
+    const { complete, points } = grade(round);
+    return complete && Array.isArray(round) && round.length === quiz.length ? scoreFace(points) : null;
+  }
   const questions = videoQuestions[video];
   if (!questions || !Array.isArray(round) || round.length !== questions.length) return null;
   if (!questions.every((_, i) => Array.isArray(round[i]) && round[i].length <= 3 &&
     round[i].every(answer => typeof answer === 'string'))) return null;
   const {complete, points} = results(round, questions);
   if (!complete) return null;
+  return scoreFace(points);
+}
+
+function scoreFace(points) {
   return {points, face: points < 80 ? '😞' : points > 95 ? '😏' : '😊'};
 }

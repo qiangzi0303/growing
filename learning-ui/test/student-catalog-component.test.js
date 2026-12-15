@@ -31,9 +31,10 @@ test('compiled Vant catalogue keeps navigation as real anchors and never opens p
  assert.equal(toggle.getAttribute('aria-expanded'),'true');
  assert.notEqual(list.style.display,'none');
  assert.doesNotMatch(list.textContent,/趣味动画|练习册精讲|谁动了我的蛋糕|大乱斗/);
- assert.deepEqual([...list.querySelectorAll('.grammar-score')].map(el=>el.textContent),['—','—','—']);
+ assert.deepEqual([...list.querySelectorAll('.grammar-score')].map(el=>el.textContent),['—','—','—','—']);
  assert.deepEqual([...list.querySelectorAll('a')].map(a=>a.getAttribute('href')),[
   'english-course.html?unit=english-8a-06&videos=1&video=u6-tenses',
+  'english-course.html?unit=english-8a-06&videos=1&video=u6-linking',
   'english-course.html?unit=english-8a-07&videos=1&video=u7-cake',
   'english-course.html?unit=english-8a-07&videos=1&video=u7-sentences'
  ]);

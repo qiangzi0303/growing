@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { Icon } from 'vant';
 import VideoChallenge from './VideoChallenge.vue';
+import LinkingFilm from './LinkingFilm.vue';
 import { videoQuestions } from './video-challenge.js';
 import 'vant/es/icon/style';
 
@@ -41,6 +42,7 @@ watch([lesson, retry], async ([video], _, onCleanup) => {
   failed.value = ready.value = false;
   source.value = '';
   chapter.value = 0;
+  if (video.id === 'u6-linking') return;
   const url = props.mediaDir + '/' + video.id + '.mp4';
   if (location.protocol === 'file:') {
     source.value = url;
@@ -75,6 +77,8 @@ function syncChapter(event) {
   <section class="english-videos" aria-label="视频讲解">
     <div class="screen">
       <h2>{{ lesson.title }}</h2>
+      <LinkingFilm v-if="lesson.id === 'u6-linking'" :practice="practice" :media-dir="mediaDir" />
+      <template v-else>
       <div v-if="failed && !challenge?.open" class="video-error" role="alert">
         <span>暂时无法播放这节课</span>
         <button type="button" @click="retry++"><Icon name="replay" aria-hidden="true" /> 重新加载</button>
@@ -92,6 +96,7 @@ function syncChapter(event) {
           <option v-for="([start, title], i) in lesson.chapters" :key="start" :value="i">{{ clock(start) }}　{{ title }}</option>
         </select>
       </label>
+      </template>
     </div>
     <nav v-if="videos.length > 1" aria-label="本单元视频">
       <h3>本单元视频</h3>

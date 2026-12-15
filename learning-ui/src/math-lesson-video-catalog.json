@@ -57,6 +57,334 @@
   },
   {
     "unitId": "math-8a-01",
+    "id": "geometry-model-01",
+    "title": "线段双中点",
+    "version": "20261215-geometry-v1",
+    "duration": 44.232,
+    "mediaId": "fdc8c52d12e1c5cdf6330b2ed9f60d2ebe83ceebcb21893539951a03afc1d026"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-02",
+    "title": "角的双角平分线",
+    "version": "20261215-geometry-v1",
+    "duration": 43.848,
+    "mediaId": "0ac93e4727a163da92705edc71888c7157bd333c5789606111e59c9df202dc27"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-03",
+    "title": "猪蹄模型",
+    "version": "20261215-geometry-v1",
+    "duration": 47.16,
+    "mediaId": "11d9b3642705aee0cd13e7f771e1c813e128f8fc7a4fdce5df582d8dfcd1bf24"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-04",
+    "title": "铅笔头模型",
+    "version": "20261215-geometry-v1",
+    "duration": 45.984,
+    "mediaId": "405ec0f0a38a3bdebba0d74ee4fe43bc47481e26b9113de01244c130bbd3fb26"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-05",
+    "title": "锯齿模型",
+    "version": "20261215-geometry-v1",
+    "duration": 48.432,
+    "mediaId": "cd311a190e6d99335b20d2d627ee86e6363e13dd34c293ebe7826da13f522ae2"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-06",
+    "title": "牛角模型",
+    "version": "20261215-geometry-v1",
+    "duration": 47.016,
+    "mediaId": "a287acf2fc9fcb36bc59b52734e0ffcb823380fd82507e520ce45288f367d63b"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-07",
+    "title": "8字角模型",
+    "version": "20261215-geometry-v1",
+    "duration": 41.976,
+    "mediaId": "1b072f1b7c50b739c12212d49e4937c1a2d124cc65640c594fd975a9fd6c2627"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-08",
+    "title": "A字外角模型",
+    "version": "20261215-geometry-v1",
+    "duration": 39.672,
+    "mediaId": "4c8152b8a5a6d40860cba42afc1354ec80895cdd70bff236f622a765a468d71e"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-09",
+    "title": "飞镖模型",
+    "version": "20261215-geometry-v1",
+    "duration": 44.352,
+    "mediaId": "78b24a530533294974fac5dae2d60ea78914279bbafa3a76999e264dd087f090"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-10",
+    "title": "角平分线四种构造",
+    "version": "20261215-geometry-v1",
+    "duration": 107.52,
+    "mediaId": "5d0ff50ad080de910fc751781c201ba7ef3dd97ec33f380a44df7a8f6ee72e4f"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-11",
+    "title": "双角平分线三种交角",
+    "version": "20261215-geometry-v1",
+    "duration": 54.912,
+    "mediaId": "1a1d73464b792e077f1e95ae570df44f1e4d681e28fe79c2ab84e6c889825602"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-12",
+    "title": "一线三等角全等",
+    "version": "20261215-geometry-v1",
+    "duration": 51.888,
+    "mediaId": "d839d07d8ff20732eb6bdc6f5b27860e52c3d44d93978fceaabaa5a083ee906f"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-13",
+    "title": "手拉手全等",
+    "version": "20261215-geometry-v1",
+    "duration": 47.688,
+    "mediaId": "e4f259ccc49cd0914fa045c3209fe5a4a0a3a6a30f42c89d0f9c33e896ecbcb6"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-14",
+    "title": "倍长中线",
+    "version": "20261215-geometry-v1",
+    "duration": 54.84,
+    "mediaId": "4b5e693743eafed46e89901b99115407777cb83fe7edf490bea0fed9a430725d"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-15",
+    "title": "半角模型",
+    "version": "20261215-geometry-v1",
+    "duration": 113.624,
+    "mediaId": "9058a2bd1b0ceb3155657ff2b9b0f2e3743ed180c98a6399a60da600c3e9ffa1"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-16",
+    "title": "雨伞模型",
+    "version": "20261215-geometry-v1",
+    "duration": 41.112,
+    "mediaId": "05453e2183da121902d4b32ab2225d0dad50df36ffa2707e7a5c3154385cf720"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-17",
+    "title": "将军饮马：两定一动",
+    "version": "20261215-geometry-v1",
+    "duration": 68.08,
+    "mediaId": "ca4c5ee80e4e40bf1f30615be0e15abdf193c5aed8c87a2fc1c63b4557b8a29d"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-18",
+    "title": "将军饮马：两动一定与两定两动",
+    "version": "20261215-geometry-v1",
+    "duration": 79.552,
+    "mediaId": "008e340456326295dd3a73ff3850d3f72ae99fd57e5bb15d0b662f660443cedf"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-19",
+    "title": "将军饮马：两定点一定长",
+    "version": "20261215-geometry-v1",
+    "duration": 52.344,
+    "mediaId": "a797d6f9d1175f80d0bf544ba4dd2bae3dda3e4cb70fe8207dd453cfb007c5e2"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-20",
+    "title": "矩形的翻折",
+    "version": "20261215-geometry-v1",
+    "duration": 51.696,
+    "mediaId": "ec34cc9da1b6789a0b17e33774df3c98ecf92a5ca5776e479aa509f2094dc00d"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-21",
+    "title": "垂美四边形",
+    "version": "20261215-geometry-v1",
+    "duration": 48.624,
+    "mediaId": "10b16953c327391576e82cb20f4f4de6e45c59bfd584e5d3fd7e024de0a6ff66"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-22",
+    "title": "中点四边形",
+    "version": "20261215-geometry-v1",
+    "duration": 52.2,
+    "mediaId": "4e3746774e998acff95ad6096c1578379645782cf893155857b5b839311c73bb"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-23",
+    "title": "十字架模型",
+    "version": "20261215-geometry-v1",
+    "duration": 66.28,
+    "mediaId": "dca5a5ad79f5bd90cc879eddb419276c38f49d4627d898525d8793b3d51146e9"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-24",
+    "title": "对角互补模型",
+    "version": "20261215-geometry-v1",
+    "duration": 92.048,
+    "mediaId": "db422a4cbe68110280c26f0234e4eb694a2a18bda4cb0ad57ba0938239a66ff3"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-25",
+    "title": "梯子模型",
+    "version": "20261215-geometry-v1",
+    "duration": 50.448,
+    "mediaId": "31d9a8136d5a78a07dde6e88cc9d4a996f71c8d784c50483826a3cb4bc269cea"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-26",
+    "title": "奔驰模型",
+    "version": "20261215-geometry-v1",
+    "duration": 52.464,
+    "mediaId": "d271ad5f0c1750db93f0764d578b9f694d36ed2a3acab5c0d46484e31805f835"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-27",
+    "title": "费马点模型",
+    "version": "20261215-geometry-v1",
+    "duration": 55.2,
+    "mediaId": "1483931b34d5cad85e1a12a910c4c4043d9a69365d3e7bd79b4d32bb30e4a61a"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-28",
+    "title": "定点定长轨迹",
+    "version": "20261215-geometry-v1",
+    "duration": 52.296,
+    "mediaId": "9cbd1e9ca7882847ffdefbd7f85e195ec3ea447649f23ad38e6d9cdc6bac4fd0"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-29",
+    "title": "定弦定角轨迹",
+    "version": "20261215-geometry-v1",
+    "duration": 52.368,
+    "mediaId": "02c5f3db3df09e85ca62ffb10b9f6a3e1287cdafbf0c153ae8af16faea98b576"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-31",
+    "title": "最大张角",
+    "version": "20261215-geometry-v1",
+    "duration": 55.056,
+    "mediaId": "cb191eb2b5453174e4e8723a3e0baa667143778208e73918c44141a69ec44741"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-32",
+    "title": "A字相似",
+    "version": "20261215-geometry-v1",
+    "duration": 67.504,
+    "mediaId": "9bc7949c21d52cd3e974d482d5c79d6b38cd937231377ef4fb4310dcba4b1da0"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-33",
+    "title": "8字相似",
+    "version": "20261215-geometry-v1",
+    "duration": 68.584,
+    "mediaId": "4ea6ea88c3be580313ef2463bf7be4ab91a117785775cb8017eb05891568de69"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-34",
+    "title": "一线三等角相似",
+    "version": "20261215-geometry-v1",
+    "duration": 45.048,
+    "mediaId": "f61796f54338ce176b08669a0818e1556ccc193f96611460634e66fc8206baa7"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-35",
+    "title": "射影定理",
+    "version": "20261215-geometry-v1",
+    "duration": 50.256,
+    "mediaId": "3ccde7a9f9e16cc309f7573b575ac56c590c6d147a205c8706edde8073ab2bc1"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-36",
+    "title": "手拉手相似",
+    "version": "20261215-geometry-v1",
+    "duration": 52.704,
+    "mediaId": "6d2b78c9bab4970e50d6fd1629aa28a5025e28a54a6bf6f329546c03e99a3f8b"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-37",
+    "title": "两圆一中垂",
+    "version": "20261215-geometry-v1",
+    "duration": 51,
+    "mediaId": "892d71cfae86bbba83cc8c0ac4e3ca7a123c5ff171902effe21cdaa1beab78fe"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-38",
+    "title": "两垂一圆",
+    "version": "20261215-geometry-v1",
+    "duration": 47.304,
+    "mediaId": "0891b90effa82df1152a580aa7a87f1c415e32a324a305182be64c6131b3a751"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-39",
+    "title": "阿不归（加权最短路）",
+    "version": "20261215-geometry-v1",
+    "duration": 65.28,
+    "mediaId": "0b4104748a8657a359abc7dc0ba203117b887c7d45bc61af703e443933e4fdc0"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-40",
+    "title": "阿氏圆（母子型转化）",
+    "version": "20261215-geometry-v1",
+    "duration": 58.032,
+    "mediaId": "0cc8f956ee1e006de157b777df0782fc5fd0bf039d753fa5ad5df9c83b0f9663"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-41",
+    "title": "瓜豆原理（旋转伸缩轨迹）",
+    "version": "20261215-geometry-v1",
+    "duration": 136.288,
+    "mediaId": "9d84036d0e9b5b32a79eaa956d141f067133c619f71b70d81ede9244ce7e25f1"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "geometry-model-42",
+    "title": "婆罗摩笈多变式",
+    "version": "20261215-geometry-v1",
+    "duration": 77.656,
+    "mediaId": "867114b67d004bf67251b175e9167dbc40c5abe6898a372ae50ce4b4dd26b34c"
+  },
+  {
+    "unitId": "math-8a-01",
     "id": "isosceles",
     "title": "等腰三角形",
     "version": "20261207-video-v1",
@@ -70,6 +398,30 @@
     "version": "20261207-video-v1",
     "duration": 81.314,
     "mediaId": "d2725d8aaef3e97fbd1926ae7143de67b1288166ca6ec7145799e0a2b3f0a52a"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "review-example-21",
+    "title": "折叠后的两种位置",
+    "version": "20261215-review-v1",
+    "duration": 236.192,
+    "mediaId": "c90b689ea381aa8a4993e5bc7b01cf00281c7e855c45c679deca895534430a09"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "review-example-32",
+    "title": "等距点的尺规作图",
+    "version": "20261215-review-v1",
+    "duration": 139.104,
+    "mediaId": "25a86b964c8dad845203b1010aad6115eb997c857d8b03bcca1964a85210884c"
+  },
+  {
+    "unitId": "math-8a-01",
+    "id": "review-example-34",
+    "title": "三次折叠中的不变量",
+    "version": "20261215-review-v1",
+    "duration": 291.328,
+    "mediaId": "8106483dc03fdcf76584b0b4eab0b9f410d4ff20597ccc4226259d10831e3063"
   },
   {
     "unitId": "math-8a-01",
@@ -206,6 +558,14 @@
     "version": "20261205-video-v1",
     "duration": 144.686,
     "mediaId": "55c5d0d4d778760bdd139f205b6a021e05a44d3756ea3883de3113b01c60bba2"
+  },
+  {
+    "unitId": "math-8a-04",
+    "id": "review-example-19",
+    "title": "线段平移扫过的面积",
+    "version": "20261215-review-v1",
+    "duration": 130.584,
+    "mediaId": "3ea684986ea610e4297d37201a45a0c044f08ef3e61ff3beabad2f9fef43a5b0"
   },
   {
     "unitId": "math-8a-04",
