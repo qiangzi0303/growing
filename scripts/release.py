@@ -23,6 +23,7 @@ import urllib.request
 import zipfile
 
 import release_github as gh
+from apk_limits import MAX_APK_BYTES
 from release_verify import verify
 from resource_release import classify_changes
 import resource_bundle
@@ -442,7 +443,7 @@ class Release:
         with zipfile.ZipFile(io.BytesIO(gh.download(selected[0]['archive_download_url']))) as archive:
             for entry in archive.infolist():
                 target = (folder / entry.filename).resolve()
-                if not target.is_relative_to(folder.resolve()) or entry.file_size > 352 * 1024 * 1024:
+                if not target.is_relative_to(folder.resolve()) or entry.file_size > MAX_APK_BYTES:
                     raise RuntimeError('Unsafe APK artifact archive entry')
             archive.extractall(folder)
         return folder

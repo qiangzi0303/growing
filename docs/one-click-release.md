@@ -66,7 +66,7 @@ Windows 与 CI 共用 `scripts/resource_assets.py` 生成资源：明确列出�
 - 同一提交已完整发布：重新校验已有 APK 与公开下载，不重复生成版本。
 - 同时运行两个窗口：后启动的进程会停止，避免重复发布。
 - 下载断线：GitHub 验收附件最多尝试四次，权限错误不重试；已完整下载的 APK 重新验签后复用，不重复拉取。
-- Cloudflare 身份检查使用 `whoami --json`，资源验收使用与正式资源发布器一致的客户端标识，避免默认 Python 标识触发 1010。APK 继续使用九块、每块最多 22 MiB，总上限 198 MiB。
+- Cloudflare 身份检查使用 `whoami --json`，资源验收使用与正式资源发布器一致的客户端标识，避免默认 Python 标识触发 1010。APK 最多分为 24 块，每块最多 22 MiB，总上限 528 MiB。应用资源总量仍限制为 512 MiB。
 - 运行期间源码发生变化：停止，先保存并结束其他编辑工作，再重新运行；不会自动忽略、丢弃或强制覆盖其他改动。
 
 首次使用本机已有 Python、Node、Git、Git Credential Manager、Wrangler 登录和 `cloudflare\node_modules`。脚本会说明缺失项，不自动改账户或覆盖签名。依赖缺失时先在 `growing\cloudflare` 运行 `npm ci`。若 Python 路径变化，可通过环境变量 `GROWING_RELEASE_PYTHON` 指向实际的 `python.exe`。

@@ -8,6 +8,7 @@ import subprocess
 import zipfile
 
 import release_github as gh
+from apk_limits import MAX_APK_BYTES
 import resource_bundle as bundle
 from resource_assets import stage_assets
 from release_verify import verify
@@ -27,7 +28,7 @@ def apk_assets(run_id, sha, scratch):
     filename = 'growing-1.0.' + str(run['run_number']) + '.apk'
     with zipfile.ZipFile(io.BytesIO(gh.download(selected[0]['archive_download_url']))) as archive:
         for entry in archive.infolist():
-            if not (scratch / entry.filename).resolve().is_relative_to(scratch.resolve()) or entry.file_size > 352 * 1024 * 1024:
+            if not (scratch / entry.filename).resolve().is_relative_to(scratch.resolve()) or entry.file_size > MAX_APK_BYTES:
                 raise ValueError('Unsafe APK artifact entry')
         archive.extractall(scratch)
     verify(REPO, scratch, run['run_number'])
