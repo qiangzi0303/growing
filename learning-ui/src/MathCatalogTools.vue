@@ -1,15 +1,18 @@
 <script setup>
 import {ref,onMounted,onBeforeUnmount} from 'vue';
 import {Button,Icon} from 'vant';
+import CatalogPaperTools from './CatalogPaperTools.vue';
+import MathMonthlyPlan from './MathMonthlyPlan.vue';
 import catalog from './math-lesson-video-catalog.json';
 import {isolatedMediaHtml} from './question-media-client.js';
 import {validScore,videoScores} from './math-video-scores.js';
 
-const props=defineProps({derivationHref:String,modelId:Number});
+const props=defineProps({derivationHref:String,modelId:Number,monthlyMath:Object});
 const emit=defineEmits(['open']);
 const entries=props.modelId
  ? [['geometry-model-'+String(props.modelId).padStart(2,'0'),'model-'+props.modelId]]
  : [
+    ['triangle-centers','triangle-centers','知识点'],
     ['triangle-example-18',18,'第18题'],
     ['triangle-example-22',22,'第22题'],
     ...[32,34,21].map(n=>['review-example-'+n,'review-'+n,'周练 '+n]),
@@ -35,7 +38,7 @@ const scoreBridge=`<script>
  }).observe(document.getElementById('summary'),{childList:true});
 })();
 <\/script>`;
-const expanded=ref(false),dialog=ref(),lesson=ref(null),html=ref(''),error=ref('');
+const panel=ref(props.monthlyMath&&location.hash==='#math-today'?'review':''),dialog=ref(),lesson=ref(null),html=ref(''),error=ref('');
 let request,account;
 
 function receiveScore(event){
@@ -89,7 +92,7 @@ function reset(){
 }
 function show(video){
  emit('open');
- expanded.value=true;
+ panel.value='video';
  lesson.value=video;
  dialog.value.showModal();
  load(video);
@@ -136,16 +139,11 @@ onBeforeUnmount(()=>{
 </script>
 <template>
  <section class="math-tools" aria-label="数学学习工具">
-  <nav v-if="!modelId" class="math-derivation-tools" aria-label="数学讲解">
-   <Button tag="a" :href="derivationHref">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 10 4l11 16H3Zm7-16v16m0-4h4v4"/></svg>模型推导
-   </Button>
-   <Button v-if="videos.length" :aria-expanded="expanded" aria-controls="math-video-list" @click="expanded=!expanded">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5Z" fill="currentColor"/></svg>视频讲解
-    <Icon :name="expanded?'arrow-up':'arrow-down'" aria-hidden="true"/>
-   </Button>
-  </nav>
-  <div v-show="modelId||expanded" :id="modelId?undefined:'math-video-list'" :class="{'model-video':modelId}">
+  <CatalogPaperTools v-if="!modelId" v-model="panel" subject="math" :derivation-href="derivationHref" :has-videos="!!videos.length" :has-review="!!monthlyMath"/>
+  <div v-if="monthlyMath" v-show="panel==='review'" class="review-panel" id="math-today">
+   <MathMonthlyPlan :context="monthlyMath"/>
+  </div>
+  <div v-show="modelId||panel==='video'" :id="modelId?undefined:'math-video-list'" :class="{'model-video':modelId}">
    <div v-for="video in videos" :key="video.id" class="video-entry">
     <div class="video-line">
      <Button v-if="modelId" type="primary" icon="play-circle-o" aria-haspopup="dialog" @click="open(video)">播放交互讲解</Button>
@@ -185,13 +183,7 @@ onBeforeUnmount(()=>{
 </template>
 <style scoped>
 .math-tools{margin:4px 0 20px}
-.math-derivation-tools{display:grid;width:fit-content;max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.math-tools .math-derivation-tools>.van-button{height:auto;min-height:44px;padding:6px 12px;background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:10px;color:var(--ui-accent);font-size:.875rem;font-weight:600}
-@media(min-width:601px) and (pointer:fine){.math-tools .math-derivation-tools>.van-button{min-height:36px}}
-.math-derivation-tools :deep(.van-button__text){display:flex;align-items:center;gap:5px}
-.math-derivation-tools svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-.math-derivation-tools .van-icon{font-size:12px}
-.math-tools .math-derivation-tools>.van-button[aria-expanded=true]{background:var(--ui-accent);border-color:var(--ui-accent);color:white}
+.review-panel{margin-top:12px;scroll-margin-top:64px}
 #math-video-list{margin-top:10px;padding:0 16px;background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:16px}
 .video-entry+.video-entry{border-top:1px solid var(--ui-line)}
 .video-line{display:flex;align-items:center;gap:8px;font-weight:600}
@@ -214,8 +206,8 @@ onBeforeUnmount(()=>{
 .score-history li+li{border-top:1px solid var(--ui-line)}
 .score-history li span:nth-child(2){color:var(--ui-muted)}
 .math-tools :is(button,a):focus-visible{outline:3px solid var(--ui-accent);outline-offset:2px}
-.math-tools .math-derivation-tools>.van-button:active,#math-video-list button:active{opacity:.7}
-@media(hover:hover){.math-tools .math-derivation-tools>.van-button:not([aria-expanded=true]):hover,#math-video-list button:hover{color:var(--ui-accent);background:var(--ui-soft)}}
+#math-video-list button:active{opacity:.7}
+@media(hover:hover){#math-video-list button:hover{color:var(--ui-accent);background:var(--ui-soft)}}
 :global(body:has(.example-player[open])){overflow:hidden}
 .example-player{width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border:0;background:var(--ui-surface);color:var(--ui-ink)}
 .example-player[open]{display:flex;flex-direction:column}

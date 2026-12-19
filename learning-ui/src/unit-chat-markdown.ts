@@ -3,10 +3,12 @@ import katex from 'katex';
 const markdown=new MarkdownIt({html:false,linkify:false,breaks:true});
 const formula=(source:string,displayMode=false)=>katex.renderToString(source,{displayMode,throwOnError:false,trust:false,strict:'ignore',maxExpand:200,maxSize:20});
 markdown.inline.ruler.before('escape','chat-math',(state,silent)=>{
- const start=state.pos,source=state.src.slice(start),open=source.startsWith('\\(')?'\\(':source.startsWith('$')&&!source.startsWith('$$')?'$':null;
- if(!open)return false;const close=open==='$'?'$':'\\)',end=state.src.indexOf(close,start+open.length);
+ const start=state.pos,source=state.src.slice(start);
+ const open=['$$','\\[','\\(','$'].find(delimiter=>source.startsWith(delimiter));
+ if(!open)return false;
+ const close=open==='\\('?'\\)':open==='\\['?'\\]':open,end=state.src.indexOf(close,start+open.length);
  if(end<0||end===start+open.length)return false;
- if(!silent){const token=state.push('chat_math','math',0);token.content=state.src.slice(start+open.length,end);}
+ if(!silent){const token=state.push(open==='$$'||open==='\\['?'chat_math_display':'chat_math','math',0);token.content=state.src.slice(start+open.length,end);}
  state.pos=end+close.length;return true;
 });
 markdown.block.ruler.before('fence','chat-math-block',(state,startLine,endLine,silent)=>{
@@ -16,6 +18,7 @@ markdown.block.ruler.before('fence','chat-math-block',(state,startLine,endLine,s
  if(!silent){const token=state.push('chat_math_block','math',0);token.content=state.src.slice(start+2,end);token.block=true;state.line=next+1;}return true;
 });
 markdown.renderer.rules.chat_math=(tokens,i)=>formula(tokens[i].content);
+markdown.renderer.rules.chat_math_display=(tokens,i)=>formula(tokens[i].content,true);
 markdown.renderer.rules.chat_math_block=(tokens,i)=>'<div class="chat-formula">'+formula(tokens[i].content,true)+'</div>';
 // Model-produced remote images must not leak reading activity or replace attachments.
 markdown.renderer.rules.image=(tokens,i)=>markdown.utils.escapeHtml(tokens[i].content||'图片');

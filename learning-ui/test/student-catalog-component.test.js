@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {statSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {build} from 'vite';
 import vue from '@vitejs/plugin-vue';
@@ -24,6 +25,37 @@ test('compiled Vant catalogue keeps navigation as real anchors and never opens p
  w.CatalogTest.mount(english,{kind:'catalog',subject:'english',subjectName:'英语',term:'upper',termName:'上册',terms:[],animationHref:'english-visual-lab.html?term=upper',resources:{label:'试卷',href:'english-resources.html'},units:[{id:'english-8a-01',number:1,title:'Friends',available:true,mastery:0,reviewDueCount:2,wrongCount:3,href:'english-course.html?unit=english-8a-01'}]});
  const toggle=english.querySelector('a[href="english-visual-lab.html?term=upper"] + button');
  assert.match(toggle.textContent,/语法闯关/);
+ assert.equal(english.querySelector('#wrong-print-list'),null);
+ const web=new URL('../../app/src/main/assets/web/app-design/',import.meta.url);
+ for(const [subject,count] of [['math',5],['physics',3]]){
+  const host=w.document.createElement('div');
+  w.document.body.append(host);
+  w.CatalogTest.mount(host,{kind:'catalog',subject,term:'upper',terms:[],units:[],
+   resources:{label:'试卷',href:subject+'-resources.html'},
+   derivationHref:subject==='math'?'math-derivation.html':undefined});
+  const print=host.querySelector('[aria-controls="wrong-print-list"]');
+  const video=host.querySelector('[aria-controls="math-video-list"]');
+  assert.equal(Boolean(video),subject==='math');
+  video?.click();await Promise.resolve();
+  if(video){
+   assert.equal(video.getAttribute('aria-expanded'),'true');
+   const titles=[...host.querySelectorAll('#math-video-list .video-title')].map(el=>el.textContent);
+   assert.equal(titles.filter(title=>title==='三角形的四心').length,1);
+   assert.ok(titles.includes('比较线段的长短')&&titles.includes('旋转与斜边中点'));
+  }
+  print.click();await Promise.resolve();
+  if(video)assert.equal(video.getAttribute('aria-expanded'),'false');
+  const papers=host.querySelector('#wrong-print-list');
+  assert.notEqual(papers.style.display,'none');
+  assert.equal(papers.children.length,count);
+  assert.ok(papers.querySelector('a[href="paper-downloads/'+subject+'-monthly-202612.pdf"]'));
+  for(const a of papers.querySelectorAll('a[download]')){
+   assert.ok(statSync(new URL(a.getAttribute('href'),web)).size>0);
+  }
+  print.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  await Promise.resolve();
+  assert.equal(papers.style.display,'none');
+ }
  assert.equal(progress.querySelector('#grammar-lessons'),null);
  const list=english.querySelector('#'+toggle.getAttribute('aria-controls'));
  assert.equal(list.style.display,'none');
@@ -31,10 +63,11 @@ test('compiled Vant catalogue keeps navigation as real anchors and never opens p
  assert.equal(toggle.getAttribute('aria-expanded'),'true');
  assert.notEqual(list.style.display,'none');
  assert.doesNotMatch(list.textContent,/趣味动画|练习册精讲|谁动了我的蛋糕|大乱斗/);
- assert.deepEqual([...list.querySelectorAll('.grammar-score')].map(el=>el.textContent),['—','—','—','—']);
+ assert.deepEqual([...list.querySelectorAll('.grammar-score')].map(el=>el.textContent),['—','—','—','—','—']);
  assert.deepEqual([...list.querySelectorAll('a')].map(a=>a.getAttribute('href')),[
   'english-course.html?unit=english-8a-06&videos=1&video=u6-tenses',
   'english-course.html?unit=english-8a-06&videos=1&video=u6-linking',
+  'english-lesson-videos/missing-ten/index.html?video=missing-ten&term=upper',
   'english-course.html?unit=english-8a-07&videos=1&video=u7-cake',
   'english-course.html?unit=english-8a-07&videos=1&video=u7-sentences'
  ]);

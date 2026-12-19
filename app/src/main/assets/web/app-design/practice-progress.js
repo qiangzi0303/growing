@@ -2,6 +2,31 @@
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.GrowingPracticeProgress=factory();})(globalThis,()=>{
   'use strict';
   const valid=p=>p&&p.version===1&&p.total===10&&Number.isInteger(p.best)&&p.best>=0&&p.best<=10;
+  // December physics review. Unit membership comes from the curriculum.
+  const physicsReview=new Set([
+    'phy-spectrum','phy-mirror','phy-reflection', // 17, 21, 24
+    'phy-refraction','phy-focus','phy-imaging','phy-applications', // 8, 17, 24, 29
+    'phy-temperature','phy-cooling','phy-evaporation','phy-boiling','phy-melting', // 25–28
+    'phy-length','phy-time','phy-speed','phy-uniform','phy-average' // 12, 13, 15, 22, 23, 29
+  ]);
+  const validPhysicsGrade=g=>g&&Number.isInteger(g.score)&&g.score>=0&&g.score<=10&&Array.isArray(g.criticalErrors)&&g.criticalErrors.every(x=>typeof x==='string')&&typeof g.feedback==='string';
+  // December math review. Only curriculum IDs, no student answers or scores.
+  const mathReview=new Set([
+    'perp-bisector','isosceles', // 4, 15, 24
+    'square-root','pyth-apply','line-model', // 9, 16/25, 23
+    'factor-concept','factor', // 3, 6
+    'radical-multiply','radical-add' // 17
+  ]);
+  const physicsNeedsReview=(id,record)=>physicsReview.has(id)&&reviewPending(id,record,validPhysicsGrade);
+  const mathNeedsReview=(id,record)=>mathReview.has(id)&&reviewPending(id,record,
+    (typeof module==='object'&&module.exports?require('./math-feedback.js'):globalThis.GrowingMathFeedback)?.validGrade);
+  function reviewPending(id,record,validGrade){
+    const attempts=Array.isArray(record?.attempts)?record.attempts:[];
+    if(!validGrade||!attempts.filter(validGrade).slice(-20).some(g=>g.score>=8&&!g.criticalErrors.length))return true;
+    const round=record.practiceRound;
+    if(round&&(round.version===2?round.topic!==id:round.items?.[0]?.id!==id+'-application-1'))return true;
+    return !result(record).passed;
+  }
   function result(record){
     if(record?.sourceRevision==='jnh-thermal-20261201-v1'&&record.practiceRound?.bankRevision===record.sourceRevision)return result({...record,sourceRevision:null,practiceSet:undefined});
     if(record?.practiceSet!==undefined){
@@ -72,5 +97,5 @@
     const item=(round(record?.practiceRound)?record.practiceRound.items.find(item=>item.id===q.id):null)||record?.practiceFeedback?.[q.id];
     return scored(item)&&item.passed===false&&(item.sourceKey||'')===(q.sourceKey||'')?1:0;
   }
-  return {valid,result,choices,photo,round,mastery,fraction,mistakes,wrongCount};
+  return {valid,result,choices,photo,round,mastery,fraction,mistakes,wrongCount,validPhysicsGrade,physicsNeedsReview,mathNeedsReview};
 });

@@ -2,6 +2,35 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const web=path.join(__dirname,'../app/src/main/assets/web/app-design');
 const learningClient=require('./learning-test-client.cjs');
 
+test('word stars toggle independently after foreground time is saved in the list and detail',()=>{
+ const s=setup({},async()=>'', 'unit=english-8a-06',true);
+ try{
+  const c=s.controller,key=c.model.storageKey,[a,b]=c.model.words;
+  let view=c.model,now=Date.now();
+  c.subscribe(model=>{view=model;});
+  s.w.Date=class extends Date{static now(){return now;}};
+  function tick(){
+   now+=10000;
+   c.beforeLeave();
+   assert.ok(JSON.parse(s.records[key]).learningTime);
+  }
+  function toggle(word,expected){
+   c.actions.markWord(word.id,!view.state.starredWordIds?.includes(word.id));
+   assert.deepEqual([...view.state.starredWordIds],expected);
+   assert.deepEqual(JSON.parse(s.records[key]).starredWordIds,expected);
+  }
+  toggle(a,[a.id]);
+  tick();
+  toggle(b,[a.id,b.id]);
+  toggle(a,[b.id]);
+  toggle(a,[b.id,a.id]);
+  c.actions.word(b.id);
+  tick();
+  toggle(b,[a.id]);
+  toggle(b,[a.id,b.id]);
+ }finally{s.close();}
+});
+
 test('word stars merge with fresh account data, survive navigation and leave mastery untouched',()=>{
  const s=setup({},async()=>'', 'unit=english-8a-06',true);
  try{

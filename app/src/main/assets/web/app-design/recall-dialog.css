@@ -1,0 +1,14 @@
+/* Keep the non-Vue fallback usable even when the component bundle is unavailable. */
+.recall-dialog{max-width:900px;margin:16px auto;padding:0 16px 16px;border:1px solid #dddde1;border-radius:18px;background:#fff;color:#1d1d1f}
+.recall-dialog>h2{margin:0;padding:14px 0;text-align:center;font-size:1.0625rem;border-bottom:1px solid #dddde1}
+.recall-dialog .recall-thread{overflow:auto;min-height:200px;max-height:45vh;padding:28px 4px;text-align:center;overflow-wrap:anywhere}
+.recall-dialog .recall-thread>p{line-height:1.65;color:#535359}
+.recall-dialog .recall-thread>div{text-align:left}
+.recall-dialog .recall-answer{width:fit-content;margin-left:auto;padding:10px 14px;border-radius:18px;background:#f0f0f2;white-space:pre-wrap;text-align:left}
+.recall-dialog .recall-compose{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin:0;padding:12px;border:1px solid #dddde1;border-radius:24px}
+.recall-dialog .recall-compose:focus-within{border-color:#24644c}
+.recall-dialog #feynman-answer,.recall-dialog .recall-compose textarea{grid-column:1/-1;min-width:0;width:100%;min-height:64px;height:74px;max-height:160px;padding:0 4px;margin:0;resize:vertical;box-sizing:border-box;background:none;border:none;box-shadow:none;font:inherit}
+.recall-dialog .recall-compose recall-voice{margin:0}
+.recall-dialog .recall-compose>button{grid-column:2;min-height:46px;border-radius:24px}
+.recall-dialog .recall-compose>button.primary{width:46px;min-width:46px;padding:0;background:#24644c;color:#fff;font-size:23px}
+.recall-compose textarea:placeholder-shown~button.primary,.recall-compose recall-voice[dictating]~button.primary{display:none}

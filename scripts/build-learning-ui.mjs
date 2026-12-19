@@ -41,13 +41,19 @@ function reviseHtml(path,names){
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
   params.set('jnh','20261202-v1');
-  if(path.endsWith('units.html')&&name==='student-pages.js')params.set('mathVideos','20261215-2');
+  if(name==='student-pages.js'&&['index.html','units.html','math-course.html'].some(file=>path.endsWith(join('app-design',file))))params.set('monthlyPlan','20261218-2');
+  if(/(?:(?:math|physics|english)-course\.html|word-ops-unit3[\\/]index\.html)$/.test(path)&&['student-pages.js','math-course.js','english-course.js'].includes(name))params.set('voice','20261218-3');
+  if(/(?:units|physics-course)\.html$/.test(path)&&['student-pages.js','practice-progress.js','student-catalog-model.js'].includes(name))params.set('physicsReview','20261217-2');
+  if(/(?:units|math-course)\.html$/.test(path)&&['student-pages.js','practice-progress.js','student-catalog-model.js'].includes(name))params.set('mathReview','20261217-1');
+  if(/(?:math|physics)-course\.html$/.test(path)&&name==='student-pages.js')params.set('topicMarker','20261218-1');
+  if(path.endsWith('units.html')&&name==='student-pages.js')params.set('mathVideos','20261218-1');
+  if(path.endsWith('units.html')&&name==='student-pages.js')params.set('printPapers','20261218-1');
   if(path.endsWith('geometry-models.html')&&name==='student-pages.js')params.set('geometryVideo','20261215-2');
   if(path.endsWith('units.html')&&['student-pages.js','student-catalog-model.js','catalog.js'].includes(name))params.set('grammar','20261215-3');
   if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('linking','20261215-1');
   if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('englishDaily','20261208-2');
   if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('englishVideos','20261213-4');
-  if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('wordFocus','20261215-1');
+  if(path.endsWith('english-course.html')&&['student-pages.js','student-english-course.js'].includes(name))params.set('wordFocus','20261216-1');
   if(path.endsWith('physics-course.html')&&name==='student-pages.js')params.set('physicsVideos','20261213-1');
   if(['student-pages.js','app.js','cloud-storage.js','student-math-course.js','student-english-course.js','student-unit3-course.js','student-handwriting.js','math-source-practice.js','english-sentence-demo.js','unit5-study.js','student-math-labs.js','student-physics-labs.js','student-math-resources.js'].includes(name))params.set('learningEvents','20261207-1');
   if(['student-pages.js','app.js','sync-core.js'].includes(name))params.set('unitChat','20261207-1');
@@ -57,6 +63,7 @@ function reviseHtml(path,names){
   if(['student-pages.js','math-source-practice.js','math-exam-practice.js','handwriting-core.js','handwriting-ai.js','student-handwriting.js'].includes(name))params.set('inlineFill','20261204-2');
   if(['student-pages.js','student-platform.js','vant-home.js','course-duck.js'].includes(name))params.set('hig','20261204-1');
   if(name==='student-pages.js'&&path.endsWith('handwriting.html'))params.set('clearAnswer','20261203-1');
+  if(name==='student-pages.js'&&/(?:math-course|handwriting)\.html$/.test(path))params.set('mathExam','20261218-1');
   if(['student-pages.js','math-source-review.js','math-source-session.js','math-source-practice.js','student-handwriting.js'].includes(name))params.set('thirdAttempt','20261203-1');
   if(['student-platform.js','app.js'].includes(name)&&path.endsWith(join('platform-web','index.html'))){params.set('studentUi','20261202-login-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(['student-pages.js','handwriting-ai.js'].includes(name))params.set('answerPages','20261202-1');
@@ -64,7 +71,7 @@ function reviseHtml(path,names){
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-data.js','physics-data.js','diagnosis-engine.js'].includes(name))params.set('trial','20261130-v1');
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-chapter-score.js','course-pomodoro-plan.js'].includes(name))params.set('mathSource','20261130-native-1');
   if(['student-pages.js','student-english-course.js','student-math-course.js','math-pomodoro-session.js','app.js','pomodoro-sync.js'].includes(name))params.set('pomodoro','20261129-sync-1');
-  if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');params.set('studyMethods','20261215-2');return attr+'='+quote+base+'?'+params+fragment+quote;}
+  if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');params.set('studyMethods','20261219-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if((name==='student-pages.js'&&path.endsWith('units.html'))||name==='student-catalog-model.js'){params.set('rewards','20261129-cache-fix-2');}
   if(name==='student-pages.js'&&(path.endsWith('math-course.html')||path.endsWith('handwriting.html'))){params.set('studentUi','20261208-daily-pilot-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(name==='student-pages.js'&&path.endsWith('english-course.html')){params.set('studentUi','20261130-practice-entry-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
@@ -82,7 +89,7 @@ function reviseHtml(path,names){
  }));if(after!==before)writeFileSync(path,after);
 }
 const newModels=['math-feedback.js','student-pages.js','student-catalog-model.js','student-summary-model.js','student-resources-model.js','student-math-course.js','student-english-course.js','student-knowledge.js','student-handwriting.js','student-english-labs.js','student-math-resources.js','student-math-labs.js','student-physics-labs.js','student-triangle-centers.js','student-midterm.js','student-unit3-course.js','student-paper-ai.js','student-figure-editor.js'];
-newModels.push('student-duck-controls.js','physics-story-readings.js','physics-wrong-bank.js');
+newModels.push('student-duck-controls.js','physics-story-readings.js','physics-wrong-bank.js','physics-exam-review.js','math-exam-review.js');
 newModels.push('application-practice.js','handwriting-ai.js','handwriting-core.js','practice-progress.js','math-figures.js','practice-figures.js','geometry-guidance.js');
 newModels.push('paper-photo-uploads.js');
 newModels.push('math-study-focus.js','math-lab-models.js');
@@ -96,6 +103,7 @@ newModels.push('english-engine.js','english-word-pilot-data.js','english-word-pi
 newModels.push('english-pomodoro.js','english-pomodoro-plan.js','english-pomodoro-catalog.js','math-pomodoro.js','math-pomodoro-session.js','course-pomodoro-plan.js');
 newModels.push('english-unit-score.js','english-score.js','english-word-review.js','english-word-study-data.js','english-word-study-units-245.js','english-word-study-units-3678.js');
 newModels.push('unit-summary-core.js');
+newModels.push('recall-voice.js','recall-pcm.js','recall-dialog.css');
 newModels.push('course-ai.js','math-chapter-score.js','math-wrong-index.js','reward-engine.js','unit-rewards.js');
 const migratedAssets=['catalog.js','unit-summary.js','math-course.js','english-course.js','knowledge.js','handwriting.js','index.html','units.html','study.html','unit-summary.html','math-resources.html','english-resources.html','physics-resources.html','math-course.html','physics-course.html','english-course.html','knowledge.html','physics-knowledge.html','handwriting.html','english-visual-lab.html','english-visual-quiz.html','english-sentence-demo.html','english-visual-lab.js','english-visual-quiz.js','english-sentence-demo.js','math-exam-practice.html','math-wrong-questions.html','math-exam-practice.js','math-wrong-questions.js','math-explore-lab.html','geometry-models.html','math-lab.js','geometry-models.js'];
 const targets=[course,join(project,'app-design'),join(repo,'cloudflare/public/learn/app-design')];
@@ -123,6 +131,8 @@ for(const target of targets){
   writeFileSync(join(vendor,'LICENSES.txt'),licenses);
   if(target!==course)copyFileSync(join(course,'vant-home.js'),join(target,'vant-home.js'));
   if(target!==course)for(const name of newModels)copyFileSync(join(course,name),join(target,name));
+  if(target!==course)copySceneAssets(join(course,'physics-exam-figures'),join(target,'physics-exam-figures'));
+  if(target!==course)copySceneAssets(join(course,'math-exam-figures'),join(target,'math-exam-figures'));
   if(target!==course){
    for(const folder of ['study-methods','math-lesson-videos','english-lesson-videos','physics-lesson-videos','word-pilot-scenes','word-study-scenes','grammar-scenes','math-week13','math-proof-audio','trial-source-assets','thermal-source-assets','jiangnanhui-source-assets','paper-downloads']){
     copySceneAssets(join(course,folder),join(target,folder));

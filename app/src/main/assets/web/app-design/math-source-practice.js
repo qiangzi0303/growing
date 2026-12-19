@@ -13,7 +13,7 @@
   const draftKey=(ctx,id)=>ctx.key+'\0'+id;
   const groupedFill=q=>q.type==='solution'&&q.originalType==='fill';
   const mixedFill=q=>q.type==='solution'&&!groupedFill(q)&&/[_＿]{2,}|\\underline\{/.test(q.prompt);
-  const currentBank=()=>bank.questions.filter(q=>(!filterResource||sources(q).some(matchesResource))&&(filterResource||mode!=='bank'||!bank.bankExtrasOnly||!q.application)&&(!filterTopic||q.topic===filterTopic)&&(!filterLevel||q.level===filterLevel));
+  const currentBank=()=>(mode==='wrong'?bank.questions.concat(session.reviewQuestions||[]):bank.questions).filter(q=>(!filterResource||sources(q).some(matchesResource))&&(filterResource||mode!=='bank'||!bank.bankExtrasOnly||!q.application)&&(!filterTopic||q.topic===filterTopic)&&(!filterLevel||q.level===filterLevel));
   function context(){
    const t=task(),r=round();
    if(mode==='application'&&t?.kind==='review'&&t.tab==='practice'){

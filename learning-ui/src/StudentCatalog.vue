@@ -1,8 +1,10 @@
 <script setup>
+import WeakPointMarker from './WeakPointMarker.vue';
 import {Button,Cell,Progress,Tag} from 'vant';
 import {computed, ref, watch} from 'vue';
 import StudentRewardDialog from './StudentRewardDialog.vue';
 import MathCatalogTools from './MathCatalogTools.vue';
+import CatalogPaperTools from './CatalogPaperTools.vue';
 import lessonVideos from './english-lesson-videos.json';
 import {grammarScore} from './video-challenge.js';
 import 'vant/es/button/style';import 'vant/es/cell/style';import 'vant/es/progress/style';import 'vant/es/tag/style';
@@ -12,9 +14,11 @@ watch(()=>props.model.subject+':'+props.model.term,()=>{rewardUnit.value=null;gr
 const grammarLessons=computed(()=>[
  ['english-8a-06','u6-tenses','八大时态'],
  ['english-8a-06','u6-linking','系动词大作战'],
+ ['english-8a-06','missing-ten','消失的十分钟'],
  ['english-8a-07','u7-cake','五种基本句型'],
  ['english-8a-07','u7-sentences','五种基本句型']
 ].map(([unit,video,topic])=>{
+ if(video==='missing-ten')return {topic,title:'消失的十分钟 · 系动词互动剧',duration:'11:41',score:grammarScore(video,props.model.grammarRounds?.[video]),href:'english-lesson-videos/missing-ten/index.html?video=missing-ten&term='+props.model.term};
  const {title,seconds}=lessonVideos[unit].find(item=>item.id===video);
  const duration=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
  const score=grammarScore(video,props.model.grammarRounds?.[video]);
@@ -28,7 +32,8 @@ const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered
   <template v-if="model.kind==='catalog'">
    <nav class="page-nav" aria-label="页面导航"><Button tag="a" href="index.html" class="back-link" icon="arrow-left">返回选科</Button></nav>
    <div class="catalog-actions"><nav class="term-switch" aria-label="选择学期"><Button v-for="term in model.terms" :key="term.key" tag="a" :href="term.href" :aria-current="term.key===model.term?'page':undefined">{{term.name}}<span>{{term.key==='upper'?'上学期':'下学期'}}</span></Button></nav><Button tag="a" :href="model.resources.href" class="resources-link">{{model.resources.label}}</Button></div>
-   <MathCatalogTools v-if="model.derivationHref" :key="model.term" :derivation-href="model.derivationHref"/>
+   <MathCatalogTools v-if="model.derivationHref" :key="model.term" :derivation-href="model.derivationHref" :monthly-math="model.monthlyMath"/>
+   <CatalogPaperTools v-else-if="model.subject==='physics'" :key="model.term" subject="physics"/>
    <nav v-if="model.animationHref" class="catalog-tools" aria-label="英语学习工具">
     <Button tag="a" :href="model.animationHref" class="english-animation-button">动画记单词 →</Button>
     <Button class="english-animation-button" :aria-expanded="grammarOpen" aria-controls="grammar-lessons" @click="grammarOpen=!grammarOpen">
@@ -48,7 +53,7 @@ const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered
    <p v-if="model.notice" class="verification-note" role="note">ⓘ {{model.notice}}</p>
    <p v-if="model.wrongError" role="status">{{model.wrongError}}</p><section class="unit-section" :aria-label="model.subjectName+' '+model.termName+'目录'">
     <ol class="unit-list student-unit-list"><li v-for="unit in model.units" :key="unit.id" class="student-unit" :data-unit="unit.id">
-     <div class="unit-row" :class="{'is-ready':unit.available}" :data-mastery-level="progressLevel(unit.mastery)"><span class="unit-number" aria-hidden="true">{{String(unit.number).padStart(2,'0')}}</span><div class="unit-copy"><div class="unit-title"><span v-if="model.subject!=='english'&&unit.wrongCount>0" class="wrong-dot" role="img" :aria-label="unit.wrongCount+'道错题待订正'" :title="unit.wrongCount+'道错题待订正'"></span><span v-if="model.subject==='english'&&unit.available&&unit.reviewDueCount>0" class="review-dot" role="img" :aria-label="unit.reviewDueCount+'个单词待复习'" :title="unit.reviewDueCount+'个单词待复习'"></span><h3><Cell tag="a" :href="unit.href" :title="unit.title" :aria-label="unit.label+' '+unit.title+'，'+(unit.state||'可学习')"/></h3></div><div v-if="unit.summaryHref" class="unit-actions"><Button v-if="['math','english'].includes(model.subject)" @click="rewardUnit=unit" aria-haspopup="dialog" class="unit-reward-trigger">奖励</Button><Button tag="a" :href="unit.summaryHref" class="unit-reward-trigger">单元总结</Button></div><div v-if="unit.available&&Number.isFinite(unit.mastery)&&unit.mastery>0" class="unit-progress student-mastery" :data-mastery-level="progressLevel(unit.mastery)" role="progressbar" :aria-label="unit.title+'掌握度'" :aria-valuenow="unit.mastery" aria-valuemin="0" aria-valuemax="100"><span>{{unit.mastery}}%</span><Progress :percentage="unit.mastery" :show-pivot="false" stroke-width="7" color="var(--mastery-color, var(--accent, #557b3c))" track-color="#dfe8d5"/></div><p v-if="unit.masteryError" class="student-record-error" role="status">{{unit.masteryError}}</p><p v-if="unit.reviewError" class="student-record-error" role="status">{{unit.reviewError}}</p></div><span v-if="!unit.available" class="unit-state">{{unit.state}}</span></div>
+     <div class="unit-row" :class="{'is-ready':unit.available}" :data-mastery-level="progressLevel(unit.mastery)"><span class="unit-number" aria-hidden="true">{{String(unit.number).padStart(2,'0')}}</span><div class="unit-copy"><div class="unit-title"><span v-if="model.subject!=='english'&&unit.wrongCount>0" class="wrong-dot" role="img" :aria-label="unit.wrongCount+'道错题待订正'" :title="unit.wrongCount+'道错题待订正'"></span><span v-if="model.subject==='english'&&unit.available&&unit.reviewDueCount>0" class="review-dot" role="img" :aria-label="unit.reviewDueCount+'个单词待复习'" :title="unit.reviewDueCount+'个单词待复习'"></span><h3><Cell tag="a" :href="unit.href" :title="unit.title" :aria-label="unit.label+' '+unit.title+'，'+(unit.state||'可学习')"/></h3><WeakPointMarker v-if="unit.needsReview" unit/></div><div v-if="unit.summaryHref" class="unit-actions"><Button v-if="['math','english'].includes(model.subject)" @click="rewardUnit=unit" aria-haspopup="dialog" class="unit-reward-trigger">奖励</Button><Button tag="a" :href="unit.summaryHref" class="unit-reward-trigger">单元总结</Button></div><div v-if="unit.available&&Number.isFinite(unit.mastery)&&unit.mastery>0" class="unit-progress student-mastery" :data-mastery-level="progressLevel(unit.mastery)" role="progressbar" :aria-label="unit.title+'掌握度'" :aria-valuenow="unit.mastery" aria-valuemin="0" aria-valuemax="100"><span>{{unit.mastery}}%</span><Progress :percentage="unit.mastery" :show-pivot="false" stroke-width="7" color="var(--mastery-color, var(--accent, #557b3c))" track-color="#dfe8d5"/></div><p v-if="unit.masteryError" class="student-record-error" role="status">{{unit.masteryError}}</p><p v-if="unit.reviewError" class="student-record-error" role="status">{{unit.reviewError}}</p></div><span v-if="!unit.available" class="unit-state">{{unit.state}}</span></div>
     </li></ol>
    </section>
   </template>
@@ -66,6 +71,7 @@ const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered
 @media(prefers-reduced-motion:reduce){.review-dot{animation:none}}
 /* Title and summary share one row; the summary sits at the far right on every width. */
 .unit-row .unit-copy>.unit-title,.unit-row .unit-title h3{margin:0}
+.unit-title>.weak-point-marker{margin-inline:6px 0}
 .unit-row .unit-copy{grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}.unit-row .unit-copy>.unit-title{grid-column:1;grid-row:1;min-width:0}.unit-row .unit-copy>.unit-actions{grid-column:2;grid-row:1;margin-top:0;justify-content:flex-end}.unit-row .unit-copy>.unit-progress{grid-row:2}
 
 .student-catalog{font:inherit;color:inherit}.student-catalog :deep(.van-button){font:inherit;box-shadow:none;text-decoration:none;height:auto}.page-nav>.van-button,.student-pending-nav>.van-button{background:transparent;border:0;padding:0;color:var(--ui-muted);font-size:14px;min-height:44px}.term-switch>.van-button{border:0;background:transparent;height:auto;min-height:44px}.term-switch>.van-button[aria-current]{background:#fff;color:var(--ui-ink)}.term-switch :deep(.van-button__text){display:flex;align-items:center;gap:12px}.term-switch :deep(.van-button__text>span){font-size:11px;opacity:.8}.resources-link.van-button{min-height:56px;border:1px solid var(--ui-line);border-radius:10px;color:var(--ui-accent);background:var(--ui-surface,#fff);font-size:14px;padding:12px 16px}.resources-link :deep(.van-button__text){display:flex;gap:14px}.english-animation-button.van-button{font-size:13px;padding:10px 17px;border:1px solid #839c72;border-radius:11px;background:#fffdf5;color:#45673f;min-height:44px}.student-unit .van-cell{background:transparent;padding:0;line-height:inherit;color:inherit;font:inherit;overflow:visible}.student-unit :deep(.van-cell__title){font:inherit}.student-unit .van-cell:after{display:none}.unit-reward-trigger.van-button{background:var(--ui-soft);color:var(--ui-accent);height:auto;box-shadow:none}.student-mastery{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ui-muted)}.student-mastery :deep(.van-progress){flex:1;background:var(--ui-line)}.student-record-error{grid-column:1/-1!important;color:#936632!important}.student-pending-nav{display:flex;justify-content:space-between;max-width:1160px;margin:auto;padding:20px 30px}.student-pending-actions{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}.primary-link.van-button{background:var(--ui-accent);color:#fff;border:0}.pending-state{background:var(--ui-soft);color:var(--ui-muted)}

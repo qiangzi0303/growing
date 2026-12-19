@@ -4,7 +4,7 @@ const C=require(web+'handwriting-core.js'),B=require(web+'trial-source-bank.js')
 test('every reviewed written question creates a valid original with exact subject, unit and revision',()=>{
  const rows=M.questions.filter(q=>q.type==='solution');assert.ok(rows.length>100);
  for(const row of rows){
-  const bank=B.bank(row.unit),q=bank.questions.find(q=>q.id===row.id);
+  const bank=B.bank(row.unit),q=bank.questions.concat(require(web+'physics-exam-review.js').questions(bank),require(web+'math-exam-review.js').questions(bank)).find(q=>q.id===row.id);
   const doc=Object.assign(C.create(row.subject,row.unit,A.prompt(q)),{practiceAttempt:'bank:resource:'+q.source.documentId,sourceQuestionId:q.id,bankRevision:bank.revision});
   assert.equal(C.validate(doc),true,row.id);
   assert.equal(C.validate({...doc,bankRevision:'wrong'}),false,row.id);

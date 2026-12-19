@@ -1,5 +1,6 @@
 <script setup>
 import UnitChat from './UnitChat.vue';
+import RecallChat from './RecallChat.vue';
 import StudyChoiceGroup from './StudyChoiceGroup.vue';
 import QuestionHelp from './QuestionHelp.vue';
 import MathSourcePractice from './MathSourcePractice.vue';
@@ -51,7 +52,7 @@ function submitRecall(){const before=m.value.stage;a.submitRecall(recallAnswer.v
    <StudentEnglishPomodoro v-if="m.pomodoro&&m.view!=='daily'" :model="m.pomodoro" :actions="a" :unit="m.unit" :view="m.view"/>
    <EnglishDailyPractice v-if="controller.dailyPractice" :context="controller.dailyPractice" :visible="m.view==='daily'" @marker="dailyMarker=$event"/>
    <EnglishLessonVideos v-if="m.view==='videos' && m.videos?.length" :key="m.unit.id" :videos="m.videos" :practice="m.videoPractice"/>
-   <p v-if="m.notice" role="status" aria-live="polite" class="student-english-notice">{{ m.notice }}</p>
+   <p v-if="m.notice && m.view!=='feynman'" role="status" aria-live="polite" class="student-english-notice">{{ m.notice }}</p>
    <StudyChoiceGroup v-if="mainTab==='practice'" class="student-english-actions practice-groups" aria-label="应用练习题组"><Button v-for="group in m.practiceGroups" :key="group.id" :aria-pressed="m.practiceGroup?.id===group.id" @click="a.practice(group.id)">{{group.title}} · {{group.count}}题</Button></StudyChoiceGroup>
    <section v-if="m.view==='source-topics'" class="student-english-panel" aria-label="本单元专题训练"><h2>专题训练</h2><CellGroup><Cell v-for="resource in m.sourceResources" :key="resource.documentId" :title="resource.title" is-link clickable @click="a.sourceResource(resource.documentId)"/></CellGroup></section>
    <MathSourcePractice v-if="['source-bank','source-topic','source-application'].includes(m.view)&&controller.sourcePractice" :controller="controller.sourcePractice" :context-key="m.view+':'+(m.practiceGroup?.id||'')"/>
@@ -75,7 +76,12 @@ function submitRecall(){const before=m.value.stage;a.submitRecall(recallAnswer.v
      <template v-for="(q,i) in m.lesson.questions" :key="q.id||i"><div class="quiz-question-heading"><h3>{{i+1}}. {{q.prompt}}</h3></div><Field :name="'q'+i" :aria-label="'第'+(i+1)+'题答案'" :model-value="quizAnswers[i]" :rules="[{required:true,message:'请选择答案'}]"><template #input><RadioGroup v-model="quizAnswers[i]"><Radio v-for="(option,j) in m.attempt.options[i]" :key="option" :name="option">{{String.fromCharCode(65+j)}}. {{option}}</Radio></RadioGroup></template></Field></template><Button type="primary" native-type="submit">提交检测</Button>
     </Form></template>
    </section>
-   <section v-else-if="m.view==='feynman'" class="student-english-panel"><p>请解释“{{ m.lesson.title }}”的意思、使用条件，举一个自己的例子，并指出一个容易混淆的地方。可用中文讲解并用英文举例。</p><Form @submit="requestCancelled=false;a.gradeFeynman()"><Field :model-value="feynman.draft||''" type="textarea" rows="6" label="你的复述" class="concept-answer" maxlength="5000" :disabled="m.busy" :rules="[{validator:value=>value?.trim().length>=5,message:'请至少写下5个字的解释和例子'}]" @update:model-value="a.feynmanDraft"/><div class="student-english-actions"><ActionFeedbackButton :cancelled="requestCancelled" type="primary" native-type="submit" :disabled="m.busy" :loading="m.busy" :result-key="last?.at" :context-key="m.lesson.id" loading-text="正在评阅…" retry-text="重新评阅">AI评阅概念复述</ActionFeedbackButton><Button v-if="m.busy" @click="requestCancelled=true;a.cancel()">取消等待</Button></div></Form><StudentConceptFeedback v-if="m.validExplanation&&last" :result="last"/></section>
+   <RecallChat v-else-if="m.view==='feynman'" :key="m.lesson.id" :topic="m.lesson.title"
+     prompt="解释它的意思和使用条件，举一个自己的例子，再指出一个容易混淆的地方。可以用中文讲解，用英文举例。"
+     :draft="feynman.draft||''" :attempts="feynman.attempts" :busy="m.busy" :message="m.notice"
+     submit-label="AI评阅概念复述" @edit="a.feynmanDraft" @grade="a.gradeFeynman()" @cancel="a.cancel()">
+    <template v-if="m.validExplanation&&last" #feedback><StudentConceptFeedback :result="last"/></template>
+   </RecallChat>
    <UnitChat v-else-if="m.view==='doubts'" :key="m.unit.id" :unit="m.unit.id" :title="'Unit '+m.unit.number+' · '+m.unit.title" subject="英语" :context="chatContext||m.unit.title" :options="controller.unitChat" @close="a.navigate('lessons')"/>
    <StudentWordPilot v-else-if="m.view==='pilot'&&m.pilot" :controller="m.pilot"/>
    <Popup v-model:show="filterPicker" position="bottom" round teleport="body"><Picker title="词条筛选" :columns="filters" :model-value="[m.filter]" @confirm="({selectedValues})=>{filterPicker=false;a.filter(selectedValues[0])}" @cancel="filterPicker=false"><template #cancel><span class="van-icon van-icon-cross" role="img" aria-label="关闭词条筛选"></span></template></Picker></Popup>

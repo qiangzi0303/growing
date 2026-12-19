@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="735" height="810" viewBox="0 0 245 270">
+ <g stroke="#19242f" fill="none" stroke-width="2" stroke-linejoin="round"><ellipse cx="121" cy="32" rx="54" ry="17"/><path d="M67 32V240A54 17 0 0 0 175 240V32"/>
+  <path d="M67 240A54 17 0 0 1 175 240" stroke-dasharray="6 5"/>
+  <g fill="#19242f"><circle cx="67" cy="103.5" r="3"/><circle cx="175" cy="168.5" r="3"/></g></g>
+ <g fill="#19242f" font-family="Times New Roman,serif" font-size="21" font-style="italic" text-anchor="middle">
+  <text x="49" y="110">A</text>
+  <text x="192" y="175">B</text>
+ </g>
+</svg>

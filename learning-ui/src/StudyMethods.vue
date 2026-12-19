@@ -3,6 +3,8 @@ import { ref, onBeforeUnmount } from 'vue';
 
 const lessons = [
   { title: '明明看懂了，为什么考试还会错？', duration: '01:54', cover: 'study-methods/recall.webp', src: 'study-methods/recall.mp4' },
+  { title: '为什么越催，我越不想写作业？', duration: '01:48', cover: 'study-methods/drive.webp', src: 'study-methods/drive.mp4' },
+  { title: '如何借助AI让学习效率提高10倍', duration: '02:11', cover: 'study-methods/ai-study.webp', src: 'study-methods/ai-study.mp4' },
 ];
 const selected = ref(null);
 const dialog = ref(null), player = ref(null), failed = ref(false);
@@ -34,7 +36,7 @@ onBeforeUnmount(stop);
     <h1 id="methods-title">学习方法</h1>
     <button v-for="lesson in lessons" :key="lesson.src" type="button" class="lesson" aria-haspopup="dialog" @click="play(lesson)">
       <img :src="lesson.cover" width="72" height="72" alt="">
-      <span><span v-for="part in lesson.title.split(/(?<=，)/)" :key="part" class="phrase">{{ part }}</span><small>{{ lesson.duration }}</small></span>
+      <span><span v-for="part in lesson.title.split(/(?<=，|AI)(?=.)/)" :key="part" class="phrase">{{ part }}</span><small>{{ lesson.duration }}</small></span>
       <svg viewBox="0 0 44 44" width="44" height="44" aria-label="播放" role="img">
         <circle cx="22" cy="22" r="21" fill="currentColor"/>
         <path d="M18 14.5 30 22 18 29.5Z" stroke="white" stroke-width="2" stroke-linejoin="round" fill="white"/>

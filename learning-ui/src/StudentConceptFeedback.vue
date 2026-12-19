@@ -1,5 +1,6 @@
 <script setup>
 import {computed} from 'vue';
+import {recallHtml} from './recall-formula';
 const props=defineProps({result:{type:Object,required:true},legacy:{type:Boolean,default:false}});
 // Split Chinese prose without breaking English examples or decimal scores.
 const lines=text=>(text||'').match(/[^。！？；\n]+[。！？；]?/g)?.map(s=>s.trim()).filter(Boolean)||[];
@@ -10,11 +11,11 @@ const gaps=computed(()=>props.legacy?props.result.gap||[]:props.result.gaps||[])
 <template>
  <section class="concept-feedback" aria-label="AI评分反馈">
   <h3 class="concept-score" :class="passed?'concept-good':'concept-error'">{{result.score}}/{{legacy?100:10}} · {{passed?'本次概念解释达标':'继续补充后重试'}}</h3>
-  <section v-if="summary.length"><h4>评分说明</h4><ol><li v-for="(line,i) in summary" :key="i">{{line}}</li></ol></section>
-  <section v-if="legacy&&result.good?.length" class="concept-good"><h4>✓ 讲清楚的地方</h4><ol><li v-for="(item,i) in result.good" :key="i">{{item}}</li></ol></section>
-  <section v-if="gaps.length" class="concept-gap"><h4>△ 待巩固与遗漏</h4><ol><li v-for="(item,i) in gaps" :key="i">{{item}}</li></ol></section>
-  <section v-if="result.criticalErrors?.length" class="concept-error"><h4>✗ 核心错误 · 优先纠正</h4><ol><li v-for="(item,i) in result.criticalErrors" :key="i">{{item}}</li></ol></section>
-  <section v-if="legacy&&result.question"><h4>老师追问</h4><ol><li>{{result.question}}</li></ol></section>
+  <section v-if="summary.length"><h4>评分说明</h4><ol><li v-for="(line,i) in summary" :key="i" v-html="recallHtml(line)"/></ol></section>
+  <section v-if="legacy&&result.good?.length" class="concept-good"><h4>✓ 讲清楚的地方</h4><ol><li v-for="(item,i) in result.good" :key="i" v-html="recallHtml(item)"/></ol></section>
+  <section v-if="gaps.length" class="concept-gap"><h4>△ 待巩固与遗漏</h4><ol><li v-for="(item,i) in gaps" :key="i" v-html="recallHtml(item)"/></ol></section>
+  <section v-if="result.criticalErrors?.length" class="concept-error"><h4>✗ 核心错误 · 优先纠正</h4><ol><li v-for="(item,i) in result.criticalErrors" :key="i" v-html="recallHtml(item)"/></ol></section>
+  <section v-if="legacy&&result.question"><h4>老师追问</h4><ol><li v-html="recallHtml(result.question)"/></ol></section>
  </section>
 </template>
 <style scoped>

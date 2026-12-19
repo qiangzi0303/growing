@@ -7,6 +7,7 @@ import 'katex/dist/katex.min.css';
 import {usePopupFocus} from './popup-focus.js';
 import {createUnitChat,prepareImage,type ChatOptions,type Turn} from './unit-chat';
 import {chatMarkdown} from './unit-chat-markdown';
+import {recallHtml} from './recall-formula';
 import './unit-chat.css';
 const props=defineProps<{unit:string;title:string;subject:string;context:string;options?:ChatOptions}>();
 const emit=defineEmits<{close:[]}>();
@@ -71,7 +72,7 @@ const date=(at:number)=>new Date(at).toLocaleDateString('zh-CN',{month:'long',da
       <div v-if="!state.turns.length" class="uc-empty"><span class="uc-brand">逆流 AI</span><h2>哪里还没弄明白？</h2><p>写下问题，或拍下题目。我们一步一步来。</p></div>
       <article v-for="turn in rendered" :key="turn.id" :data-turn="turn.id" class="uc-turn">
        <p class="uc-date">{{date(turn.at)}}</p>
-       <div class="uc-user"><div v-if="turn.images.length" class="uc-images"><button v-for="(img,i) in turn.images" :key="img.id" :aria-label="'查看图片 '+(i+1)" @click="preview(turn.images,i)"><img :src="img.data" :alt="img.name" loading="lazy"/></button></div><p v-if="turn.question" class="uc-bubble">{{turn.question}}</p></div>
+       <div class="uc-user"><div v-if="turn.images.length" class="uc-images"><button v-for="(img,i) in turn.images" :key="img.id" :aria-label="'查看图片 '+(i+1)" @click="preview(turn.images,i)"><img :src="img.data" :alt="img.name" loading="lazy"/></button></div><div v-if="turn.question" class="uc-bubble" v-html="recallHtml(turn.question)"/></div>
        <div class="uc-assistant"><p class="uc-assistant-label">逆流 <span>AI</span></p><div v-if="turn.answer" class="uc-answer" v-html="turn.html"/><p v-else class="uc-muted">{{state.busy&&turn.status==='streaming'?'正在思考…':'尚未收到回答'}}</p>
         <p v-if="turn.status!=='done'&&!(state.busy&&turn.status==='streaming')" class="uc-result">{{turn.error||'上次回答未完成，可以重试。'}}</p>
         <div class="uc-answer-actions"><button v-if="turn.answer" @click="copy(turn.answer)" aria-label="复制回答">复制</button><button v-if="!state.busy" :disabled="state.unsaved||state.blocked" @click="retry(turn)">{{turn.status==='done'?'重新生成':'重试回答'}}</button></div>

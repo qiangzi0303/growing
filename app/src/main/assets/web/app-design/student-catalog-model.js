@@ -53,7 +53,7 @@
    return rewardView(E,ledger);
   }
   const common={subject,subjectName:course.name,term,termName:book.name,edition:book.edition||course.edition,verified:!!book.verified,backHref:catalogHref(subject,term),readReward};
-  function mastery(unit){
+  function mastery(unit,row){
    if(subject==='english'){
     const raw=read('growing-english-course-v1:'+unit.id);
     const sentences=root.SentenceDemo.units[unit.id].topics.flatMap(topic=>topic.sentences);
@@ -68,6 +68,9 @@
    }
    const saved=read('growing-'+subject+'-lessons-v1');
    if(saved&&(saved.version!==1||!saved.topics||typeof saved.topics!=='object'))throw Error('课程记录不可用');
+   const progress=root.GrowingPracticeProgress;
+   const needsReview=subject==='physics'?progress.physicsNeedsReview:progress.mathNeedsReview;
+   row.needsReview=ids.some(id=>needsReview(id,saved?.topics[id]));
    return Math.round(ids.reduce((sum,id)=>{
     return sum+root.GrowingPracticeProgress.mastery(saved?.topics[id]).score;
    },0)/ids.length*10)/10;
@@ -92,6 +95,7 @@
    common.grammarRounds={
     'u6-tenses':u6?.tenseChallenge?.round,
     'u6-linking':u6?.['videoChallenge:u6-linking']?.round,
+    'missing-ten':courseState('missing-ten')?.answers,
     'u7-cake':u7?.['videoChallenge:u7-cake']?.round,
     'u7-sentences':u7?.['videoChallenge:u7-sentences']?.round
    };
@@ -99,7 +103,7 @@
   const units=book.units.map(unit=>{
    const available=!!book.verified&&!!unit.entry;
    const result={id:unit.id,number:unit.number,label:label(unit),title:unit.title,summary:unit.summary,state:state(unit),available,href:studyHref(unit),summaryHref:available?'unit-summary.html?'+new URLSearchParams({subject,unit:unit.id}):null,wrongCount:wrongSummary?.units?.find(u=>u.id===unit.id)?.wrongCount??null,mastery:null,masteryError:null};
-   if(available)try{const score=mastery(unit);if(!Number.isFinite(score)||score<0||score>100)throw Error('掌握度记录无效');result.mastery=score;}catch{result.masteryError='进度暂不可用，原记录未改动。';}
+   if(available)try{const score=mastery(unit,result);if(!Number.isFinite(score)||score<0||score>100)throw Error('掌握度记录无效');result.mastery=score;}catch{result.masteryError='进度暂不可用，原记录未改动。';}
    if(subject==='english'&&available){
     result.reviewDueCount=0;
     try{

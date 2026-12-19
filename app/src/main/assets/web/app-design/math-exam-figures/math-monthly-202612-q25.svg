@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 300 300">
+ <g stroke="#19242f" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M150 22V81.73L278 150H218.27L150 278V218.27L22 150H81.73Z"/>
+  <path d="M150 81.73V218.27 M81.73 150H218.27" stroke-dasharray="6 5" stroke-width="1.6"/></g>
+ <g fill="#19242f" font-family="Times New Roman,serif" font-size="21" font-style="italic" text-anchor="middle">
+  <text x="150" y="17">A</text>
+  <text x="11" y="155">B</text>
+  <text x="164" y="76">C</text>
+  <text x="289" y="155">D</text>
+  <text x="150" y="297">E</text>
+  <text x="136" y="229">F</text>
+  <text x="224" y="171">G</text>
+  <text x="75" y="142">H</text>
+  <text x="135" y="172">O</text>
+ </g>
+</svg>

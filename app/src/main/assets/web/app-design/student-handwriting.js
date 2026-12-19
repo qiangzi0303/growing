@@ -7,6 +7,12 @@
   const unitId=C.units(subject).includes(params.get('unit'))?params.get('unit'):C.units(subject)[0];
   const course=Object.values(window.GrowingCurriculum[subject].terms).flatMap(t=>t.units).find(u=>u.id===unitId),essay=subject==='english';
   let application=window.GrowingApplicationPractice?.tasks(subject,unitId).find(t=>t.id===params.get('practice')),contextError='',questionContext=null;
+  if(!application&&!essay&&params.get('sourceView')==='wrong'){
+   const bank=window.GrowingTrialSourceBank?.bank(unitId);
+   const examReview=subject==='physics'?window.GrowingPhysicsExamReview:window.GrowingMathExamReview;
+   const q=examReview?.questions(bank).find(q=>q.id===params.get('practice')&&q.type==='solution');
+   if(q)application={id:q.id,title:C.knowledgeNodes[q.topic],prompt:q.prompt,nodes:[q.topic],nodeId:q.topic,question:q,reference:'参考答案：'+q.answer+'\n解析：'+q.explanation};
+  }
   if(essay)try{C.clearEnglishOriginals(storage);}catch{contextError='旧手写原稿尚未清理成功，请恢复存储后刷新重试。';}
   const contextId=params.get('context');
   if(params.has('context'))try{
@@ -51,7 +57,7 @@
      const grade=doc.grades.filter(g=>g.revision===doc.revision&&g.source==='handwriting').at(-1);
      if(grade&&!grade.needsReview&&C.matchesKnowledge(grade,application)&&grade.knowledge.every(k=>k.score!==null)){
       const incorrect=grade.score<80||grade.knowledge.some(k=>k.score<80);
-      if(incorrect||mathBank())source.review=window.GrowingMathSourceReview.applyAttempt(source.review,doc.sourceQuestionId,{id:'original:'+key+':'+doc.revision+(['math','physics'].includes(subject)?'':':'+grade.at),at:Date.parse(grade.at),verdict:incorrect?'incorrect':'correct',mode:'bank',assisted:scope.drafts[doc.sourceQuestionId].assisted});
+      if(incorrect||mathBank()||application?.question?.paperNumber)source.review=window.GrowingMathSourceReview.applyAttempt(source.review,doc.sourceQuestionId,{id:'original:'+key+':'+doc.revision+(['math','physics'].includes(subject)?'':':'+grade.at),at:Date.parse(grade.at),verdict:incorrect?'incorrect':'correct',mode:'bank',assisted:scope.drafts[doc.sourceQuestionId].assisted});
      }
      storage.setItem(lessonKey,JSON.stringify(lesson));}
     if(pendingLearningGrade){window.GrowingLearning?.handwriting(pendingLearningGrade);pendingLearningGrade=null;}

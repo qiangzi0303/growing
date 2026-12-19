@@ -58,6 +58,10 @@ export function results(round, questions) {
 }
 
 export function grammarScore(video, round) {
+  if (video === 'missing-ten') {
+    if (!Array.isArray(round) || round.length !== 20 || !round.every(a => [0,1,3,5].includes(a?.points))) return null;
+    return scoreFace(round.reduce((total,a) => total+a.points,0));
+  }
   if (video === 'u6-linking') {
     const { complete, points } = grade(round);
     return complete && Array.isArray(round) && round.length === quiz.length ? scoreFace(points) : null;

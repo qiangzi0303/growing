@@ -21,6 +21,7 @@ import { paperAI } from './paper-ai';
 import { QuestionAttempts } from './question-attempts';
 import { StudentKnowledge } from './student-knowledge';
 import { connectManagedRealtime, type RealtimeEnv } from './realtime';
+import { asrConfig, recallAsr, type RecallAsrEnv } from './recall-asr';
 import { consoleAssets } from './console-assets';
 import { ManagedAI, resolveManagedModel, type ManagedAIEnv } from './managed-ai';
 import { TrialQuestionBoundary, activeTrial } from './trial-question-boundary';
@@ -31,7 +32,7 @@ import { lessonMedia } from './lesson-media';
 import { mediaRelease, type MediaReleaseEnv } from './media-releases';
 import {chatKey,validChatDocument} from './unit-chat';
 
-export interface Env extends ReleaseEnv, ResourceReleaseEnv, MediaReleaseEnv, VisionEnv, RealtimeEnv, ManagedAIEnv {
+export interface Env extends ReleaseEnv, ResourceReleaseEnv, MediaReleaseEnv, VisionEnv, RealtimeEnv, ManagedAIEnv, RecallAsrEnv {
   ASSETS: Fetcher;
   DB?: D1Database;
   PHOTO_PROCESSING_QUEUE?: Queue<{id:string;revision:number}>;
@@ -161,6 +162,13 @@ export function createHandler(database: (env: Env) => Database = env => {
       if (path.startsWith("/learn/") && current.role !== "Student" && current.role !== "Admin") error(403, "当前账号没有权限。");
       if (path.startsWith("/api/parent/") && current.role !== "Parent" && !(current.role === "Admin" && (request.method === "GET" || ["/api/parent/children", "/api/parent/children/account"].includes(path) && request.method === "POST"))) error(403, "当前账号没有权限。");
       let result: Response;
+      if (path === '/api/recall/asr') {
+        if (current.role !== 'Student' && current.role !== 'Admin') error(403, '当前账号没有权限。');
+        const realtime = env.QWEN_ASR_KEY ? undefined : await resolveManagedModel(db,env,'realtime');
+        const response = await recallAsr(request, asrConfig(env,realtime),
+          async () => (await env.AI_LIMITER.limit({key:'recall:'+current.id})).success);
+        return response.status===101 ? response : decorate(response,request);
+      }
       if(path.startsWith('/api/lesson-media/')&&request.method==='GET')return decorate(await lessonMedia(path.slice('/api/lesson-media/'.length),env.RESOURCE_FILES),request);
       // Request-scoped identity is carried only to existing server-side vision workflows.
       env={...env,MANAGED_AI_CONTEXT:{db,userId:current.id,feature:path}};

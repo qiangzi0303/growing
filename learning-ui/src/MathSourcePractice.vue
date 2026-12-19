@@ -19,7 +19,7 @@ const draftFeedback=q=>{
  const r=q.result;
  return r&&!r.unanswered&&!r.needsReview&&!(r.type==='solution'&&r.score===null)&&typeof r.passed==='boolean'?(r.passed?'correct':'incorrect'):undefined;
 };
-const displayed=computed(()=>m.value.questions.map((q,i)=>({...q,number:i+1,answerFeedback:draftFeedback(q)})).filter(q=>showAll.value||!m.value.targetIds?.length||m.value.targetIds.includes(q.id)));
+const displayed=computed(()=>m.value.questions.map((q,i)=>({...q,number:q.paperNumber??i+1,answerFeedback:draftFeedback(q)})).filter(q=>showAll.value||!m.value.targetIds?.length||m.value.targetIds.includes(q.id)));
 onMounted(async()=>{await nextTick();const id=decodeURIComponent(location.hash.slice(1));if(m.value.questions.some(q=>'question-'+q.id===id))document.getElementById(id)?.scrollIntoView({block:'start'});});
 const unsubscribe=props.controller.subscribe(s=>m.value=s);
 onBeforeUnmount(unsubscribe);

@@ -43,6 +43,7 @@
         <div id="grammar-lessons" hidden style="flex-basis:100%">
           <a class="english-animation-button" href="english-course.html?unit=english-8a-06&videos=1&video=u6-tenses">八大时态　<span>—</span>　6:09 →</a>
           <a class="english-animation-button" href="english-course.html?unit=english-8a-06&videos=1&video=u6-linking">系动词大作战　<span>—</span>　12:01 →</a>
+          <a class="english-animation-button" href="english-lesson-videos/missing-ten/index.html?video=missing-ten&term=${term}">消失的十分钟　<span>—</span>　11:41 →</a>
           <a class="english-animation-button" href="english-course.html?unit=english-8a-07&videos=1&video=u7-cake">五种基本句型　<span>—</span>　6:42 →</a>
           <a class="english-animation-button" href="english-course.html?unit=english-8a-07&videos=1&video=u7-sentences">五种基本句型　<span>—</span>　11:40 →</a>
         </div>
@@ -81,7 +82,7 @@
       if(list.hidden)return;
       if(window.GrowingVantHome?.grammarScore)return refreshScores();
       const script=document.createElement('script');
-      script.src='vendor/learning-ui/learning-ui.js?grammar=20261215-3';
+      script.src='vendor/learning-ui/learning-ui.js?grammar=20261216-1';
       script.onload=refreshScores;
       document.head.append(script);
     });

@@ -56,6 +56,6 @@ test('Unit3 real fill questions edit only in their prompt, preserve phrases and 
   assert.equal(restored.snapshot().wrongs.find(q=>q.id===phrase.id).your,'incorrect phrase');restored.destroy();
   c.actions.startQuiz('single',w.UNIT3.questions.find(q=>q.type==='choice').id);await tick();
   assert.equal(d.querySelectorAll('.inline-blank-input').length,0);assert.ok(d.querySelector('.van-radio-group'));
-  c.actions.feynman();await tick();assert.ok(d.querySelector('.concept-answer textarea'));assert.equal(d.querySelectorAll('.inline-blank-input').length,0);
+  c.actions.feynman();await tick();assert.ok(d.querySelector('.recall-chat textarea'));assert.ok(d.querySelector('.recall-chat recall-voice'));assert.equal(d.querySelectorAll('.inline-blank-input').length,0);
  }finally{c.destroy();w.close();}
 });

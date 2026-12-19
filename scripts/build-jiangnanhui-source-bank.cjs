@@ -9,8 +9,14 @@ function write(name,global,value){
 write('jiangnanhui-source-data.js','GrowingJiangnanhuiSourceData',data);
 const B=require(path.join(web,'trial-source-bank.js')),R=require(path.join(web,'math-source-review.js'));
 const questions=[];
+const exams=[require(path.join(web,'physics-exam-review.js')),require(path.join(web,'math-exam-review.js'))];
 for(const [unit,pack] of Object.entries(data.units)){
- const bank=B.bank(unit);R.validateBank(bank);
+ const bank=B.bank(unit),retry=exams.flatMap(exam=>exam.questions(bank));
+ R.validateBank({...bank,questions:bank.questions.concat(retry)});
+ for(const q of retry){
+  questions.push({id:q.id,unit,subject:bank.subject,topic:q.topic,type:q.type,revision:bank.revision});
+  if(q.diagram&&!fs.existsSync(path.join(web,bank.subject+'-exam-figures',q.id+'.svg')))throw Error('Missing exam diagram: '+q.id);
+ }
  const ids=new Set(pack.questions.map(q=>q.id));
  for(const q of bank.questions){
   if(!ids.has(q.id))continue;

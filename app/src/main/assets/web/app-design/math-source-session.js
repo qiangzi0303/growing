@@ -2,10 +2,11 @@
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./math-source-review.js'),require('../../../../../../platform-web/trial-question-reset.js'));else root.GrowingMathSourceSession=factory(root.GrowingMathSourceReview,root.GrowingTrialQuestionReset);})(globalThis,(R,Reset)=>{
  'use strict';
  const KEY='growing-math-lessons-v1';
- function create({storage,unit,bank,tools,now=()=>Date.now(),active=()=>true}){
-  R.validateBank(bank);
+ function create({storage,unit,bank,tools,reviewQuestions=[],now=()=>Date.now(),active=()=>true}){
+  const allQuestions=bank.questions.concat(reviewQuestions);
+  R.validateBank({...bank,questions:allQuestions});
   const KEY=bank.subject==='english'?'growing-english-source-lessons-v1':bank.subject==='physics'?'growing-physics-lessons-v1':'growing-math-lessons-v1';
-  const ids=new Set(bank.questions.map(q=>q.id));
+  const ids=new Set(allQuestions.map(q=>q.id));
   function read(){
    if(active()===false)throw Error('学习账号已变更，请重新进入课堂');
    const data=JSON.parse(storage.getItem(KEY)||'null')||{version:1,topics:{}};
@@ -85,15 +86,32 @@
     return {added:R.wrongIds(s.review,bank.questions).length>before,items:items.map(i=>({...i,assisted:!!t.drafts[i.id]?.assisted}))};
    });
   }
-  function snapshot(key){const {value}=state(),t=value.scopes[key];return {review:value.review,scope:t,wrongIds:R.wrongIds(value.review,bank.questions)};}
+  function snapshot(key){
+   const {value}=state(),t=value.scopes[key],wrongIds=R.wrongIds(value.review,bank.questions);
+   // The shared paper assigns practice, never a fabricated attempt or grade.
+   for(const q of reviewQuestions){
+    const last=value.review.questions[q.id]?.attempts?.at(-1);
+    if(last?.verdict!=='correct'||last.assisted)wrongIds.push(q.id);
+   }
+   return {review:value.review,scope:t,wrongIds};
+  }
   function group(name,questions){
    const list=questions.map(q=>q.id);if(!list.every(id=>ids.has(id)))throw Error('题库筛选范围不符');
    const existing=state().value.groups?.[name];if(existing&&JSON.stringify(existing.ids)===JSON.stringify(list))return existing.key;
+   // Keep the original scope and its handwritten document keys as paper items enter or leave.
+   if(existing&&name.startsWith('wrong:')&&reviewQuestions.length){
+    const regular=ids=>ids.filter(id=>!reviewQuestions.some(q=>q.id===id));
+    if(JSON.stringify(regular(existing.ids))===JSON.stringify(regular(list)))return change(s=>{
+     s.groups[name].ids=list;
+     if(s.scopes[existing.key])s.scopes[existing.key].ids=list;
+     return existing.key;
+    });
+   }
    return change(s=>{s.sequence=(s.sequence||0)+1;const key='bank:'+unit+':'+s.sequence;s.groups={...s.groups,[name]:{key,ids:list}};return key;});
   }
   function select(options){return R.selectReview(bank.questions,state().value.review,options);}
   function reset(){return change((s,data)=>{for(const id of bank.nodes)delete data.topics[id];if(data.tools)data.tools=tools.reset(tools.restore(data.tools),bank.nodes);if(data.pomodoro)delete data.pomodoro[unit];s.review=R.empty();s.scopes={};s.groups={};});}
-  return {scope,draft,patch,help,submit,snapshot,group,select,read,reset,answerUnlocked:(id,review=state().value.review)=>R.answerUnlocked(review.questions[id])};
+  return {scope,draft,patch,help,submit,snapshot,group,select,read,reset,reviewQuestions,answerUnlocked:(id,review=state().value.review)=>R.answerUnlocked(review.questions[id])};
  }
  return {KEY,create};
 });

@@ -124,10 +124,15 @@
   function learn(n,r){return `<p class="lesson-copy">${esc(n.review)}</p>${(physics?window.GrowingPhysicsFigure:window.GrowingMathFigure)(n)}<h3 class="minor-title">一步一步理解</h3><ol class="steps">${n.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h3 class="minor-title">跟着例子走一遍</h3><div class="worked">${esc(n.example)}</div><p class="pitfall">容易踩的坑：${esc(n.pitfall)}</p><div class="lesson-actions"><button type="button" data-duck-teach>小鸭讲课</button><button id="mark-read" class="primary">${r.seen?'已标记读过':'这节已读，试着复述 →'}</button></div><p class="status-line" role="status">${esc(message)}</p>`;}
   function recall(n,r){
     const last=r.attempts.at(-1);
-    return `<p class="lesson-copy">${esc(n.recall)}</p><label class="muted" for="recall-text">你的解释</label><textarea id="recall-text" class="recall-input" placeholder="试着说清：什么条件下成立？为什么这样做？举一个例子。">${esc(r.draft)}</textarea>
+    return `<section class="recall-dialog"><h2>费曼复述</h2><div class="recall-thread">
+      <strong>逆流 AI</strong><p>${esc(n.recall)}</p>
+      ${last?`<p class="recall-answer">${esc(last.answer)}</p>`:''}
+      ${last?(!physics&&last.schema==='math-four-part-v1'?F.render(last):`<div class="ai-result"><strong>${last.score}/10</strong><p class="${last.score<8?'assessment-gap':''}">${esc(last.feedback)}</p>${Array.isArray(last.gaps)&&last.gaps.length?`<h4 class="assessment-gap-title">待巩固与遗漏</h4><ul class="assessment-gap">${last.gaps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${last.criticalErrors.length?`<p class="assessment-gap">核心错误：${last.criticalErrors.map(esc).join('；')}</p>`:''}<p>${last.score>=8&&!last.criticalErrors.length?'本次概念解释评分通过。':'本次尚未达到概念解释通过要求，请修正后再复述。'}</p></div>`):''}
+      </div><p class="status-line" role="status">${esc(message)}</p>
+      <div class="recall-compose"><textarea id="recall-text" class="recall-input" aria-label="你的解释" maxlength="6000" placeholder="说说你的理解…" ${busy?'disabled':''}>${esc(r.draft)}</textarea><recall-voice ${busy?'disabled':''}></recall-voice>
+      <button class="primary" id="ai-grade" aria-label="请AI检查我的解释" title="请AI检查我的解释" ${busy?'disabled':''}>${busy?'…':'↑'}</button></div></section>
       <details class="rubric"><summary>写完后，展开对照自查</summary>${n.steps.map((s,i)=>`<label><input type="checkbox" data-rubric="${i}" ${r.self.includes(i)?'checked':''}><span>${esc(s)}</span></label>`).join('')}<p>检查这个常见错误：${esc(n.pitfall)}</p></details>
-      <div class="lesson-actions"><button class="primary" id="ai-grade" ${busy?'disabled':''}>${busy?'AI正在检查…':'请AI检查我的解释'}</button><button data-tab="practice">进入应用练习 →</button></div><p class="status-line" role="status">${esc(message)}</p>
-      ${last?(!physics&&last.schema==='math-four-part-v1'?F.render(last):`<div class="ai-result"><strong>${last.score}/10</strong><p class="${last.score<8?'assessment-gap':''}">${esc(last.feedback)}</p>${Array.isArray(last.gaps)&&last.gaps.length?`<h4 class="assessment-gap-title">待巩固与遗漏</h4><ul class="assessment-gap">${last.gaps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${last.criticalErrors.length?`<p class="assessment-gap">核心错误：${last.criticalErrors.map(esc).join('；')}</p>`:''}<p>${last.score>=8&&!last.criticalErrors.length?'本次概念解释评分通过。':'本次尚未达到概念解释通过要求，请修正后再复述。'}</p></div>`):''}`;
+      <div class="lesson-actions"><button data-tab="practice">进入应用练习 →</button></div>`;
   }
   const photos=window.GrowingPracticePhoto.create({subject,unit:chapter.id,questions:chapter.nodes.flatMap(n=>A.questions(n,subject)),onChange:syncPhoto,helpState:q=>({knowledge:chapter.nodes.find(n=>n.id===q.topic)?.title||'',wrongCount:P.wrongCount(record(q.topic),q)})});
   function syncPhoto(id,paint=true){

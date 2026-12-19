@@ -449,6 +449,14 @@
   },
   {
     "unitId": "math-8a-01",
+    "id": "triangle-centers",
+    "title": "三角形的四心",
+    "version": "20261218-centers-v1",
+    "duration": 286.632,
+    "mediaId": "b5966cc653579dd03c125e3427d102073f776dabf45f94bbd8fe9798199a1ffa"
+  },
+  {
+    "unitId": "math-8a-01",
     "id": "triangle-example-18",
     "title": "比较线段的长短",
     "version": "20261214-interactive-v1",

@@ -99,7 +99,13 @@ function lessonView(){const l=activeLesson;return `<article class="panel lesson-
   const cancelFeynman=()=>{feynmanRequest?.abort();feynmanRequest=null;};
   const validExplanation=a=>a&&Number.isInteger(a.score)&&a.score>=0&&a.score<=10&&typeof a.feedback==='string'&&(a.gaps===undefined||Array.isArray(a.gaps)&&a.gaps.every(x=>typeof x==='string'))&&Array.isArray(a.criticalErrors)&&a.criticalErrors.every(x=>typeof x==='string');
   function feynmanMarkup(){const r=state.feynman[activeLesson.id]||{},last=(r.attempts||[]).at(-1);
-    return `<section class="panel"><p>请解释“${esc(activeLesson.title)}”的意思、使用条件，举一个自己的例子，并指出一个容易混淆的地方。可用中文讲解并用英文举例。</p><form id="feynman-form"><textarea id="feynman-answer" aria-label="你的复述" maxlength="5000" minlength="5" required ${feynmanRequest?'disabled':''}>${esc(r.draft||'')}</textarea><div class="actions"><button class="primary" type="submit" ${feynmanRequest?'disabled':''}>${feynmanRequest?'正在评阅…':'AI评阅概念复述'}</button>${feynmanRequest?button('取消等待','cancel-feynman'):''}</div></form>${last&&validExplanation(last)?`<div class="concept-feedback"><h3 class="${last.score>=8&&!last.criticalErrors.length?'concept-good':'concept-error'}">${last.score}/10 · ${last.score>=8&&!last.criticalErrors.length?'本次概念解释达标':'继续补充后重试'}</h3><section><h4>评分说明</h4><ol>${(last.feedback.match(/[^。！？；\n]+[。！？；]?/g)||[]).filter(x=>x.trim()).map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ol></section>${last.gaps?.length?`<section class="concept-gap"><h4>△ 待巩固与遗漏</h4><ol>${last.gaps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`:''}${last.criticalErrors.length?`<section class="concept-error"><h4>✗ 核心错误 · 优先纠正</h4><ol>${last.criticalErrors.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`:''}</div>`:''}</section>`;
+    return `<section class="panel recall-dialog"><h2>费曼复述</h2><div class="recall-thread">
+      <strong>逆流 AI</strong><p>请解释“${esc(activeLesson.title)}”的意思、使用条件，举一个自己的例子，并指出一个容易混淆的地方。可用中文讲解并用英文举例。</p>
+      ${last?`<p class="recall-answer">${esc(last.answer)}</p>`:''}
+      ${last&&validExplanation(last)?`<div class="concept-feedback"><h3 class="${last.score>=8&&!last.criticalErrors.length?'concept-good':'concept-error'}">${last.score}/10 · ${last.score>=8&&!last.criticalErrors.length?'本次概念解释达标':'继续补充后重试'}</h3><section><h4>评分说明</h4><ol>${(last.feedback.match(/[^。！？；\n]+[。！？；]?/g)||[]).filter(x=>x.trim()).map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ol></section>${last.gaps?.length?`<section class="concept-gap"><h4>△ 待巩固与遗漏</h4><ol>${last.gaps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`:''}${last.criticalErrors.length?`<section class="concept-error"><h4>✗ 核心错误 · 优先纠正</h4><ol>${last.criticalErrors.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`:''}</div>`:''}
+      </div>
+      <form id="feynman-form" class="recall-compose"><textarea id="feynman-answer" aria-label="你的复述" placeholder="说说你的理解…" maxlength="5000" minlength="5" required ${feynmanRequest?'disabled':''}>${esc(r.draft||'')}</textarea><recall-voice ${feynmanRequest?'disabled':''}></recall-voice>
+      ${feynmanRequest?button('取消等待','cancel-feynman'):'<button class="primary" type="submit" title="AI评阅概念复述" aria-label="AI评阅概念复述">↑</button>'}</form></section>`;
   }
   async function gradeFeynman(){
     if(feynmanRequest)return;
@@ -114,7 +120,7 @@ function lessonView(){const l=activeLesson;return `<article class="panel lesson-
       if(!validExplanation(result))throw Error('评分格式不完整，本次不计分，请重试。');
       const latest=read(),record=latest.feynman[lesson.id]||{};
       if(!save('feynman',lesson,{...record,draft:result.score<8&&record.draft===submittedDraft?'':record.draft,attempts:[...(record.attempts||[]),{answer:text,score:result.score,feedback:result.feedback,criticalErrors:result.criticalErrors,gaps:result.gaps||[],at:Date.now()}].slice(-20)}))return;
-      notice=result.score<8&&record.draft===submittedDraft?'本次评分低于 8 分，复述已清空，请重新录入。':'概念复述已保存；联网同步后更新排行榜。';
+      notice=result.score<8&&record.draft===submittedDraft?'本次评分低于 8 分，复述已清空，请重新录入。':'本次复述已评阅。';
       if(activeLesson.id===lesson.id&&view==='feynman')window.dispatchEvent(new CustomEvent('duck:assessment',{detail:{id:'grade-'+Date.now()+'-'+Math.random().toString(36).slice(2),courseId:id+':'+lesson.id,title:lesson.title,grade:result}}));
     }catch(error){if(feynmanRequest===controller)notice=(error.name==='AbortError'?'已取消或等待超时':error.message)+'；草稿保留，本次不计分。';}
     finally{clearTimeout(timeout);if(feynmanRequest===controller){feynmanRequest=null;if(view==='feynman')paint();}}
