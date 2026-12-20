@@ -306,11 +306,19 @@ public final class MainActivity extends Activity {
     public void showDeviceSettings(){
         if(currentId==null)return;
         LinearLayout form=column();form.setPadding(dp(24),dp(8),dp(24),0);
-        form.addView(text("版本："+BuildConfig.VERSION_NAME+"\n课程和内置练习支持离线使用，英语朗读需安装系统语音数据。",14,Color.rgb(80,100,75)));
-        Button voice=button("朗读设置 / 英语试读");voice.setOnClickListener(v->showSpeechSettings());form.addView(voice);
-        form.addView(text(resources.versionLabel(),14,Color.rgb(80,100,75)));
+        form.addView(text("当前应用版本 "+BuildConfig.VERSION_NAME,16,getColor(R.color.app_ink)));
+        Button check=button("检查更新");
+        check.setOnClickListener(v->updater.check(true));
+        form.addView(check);
+
+        TextView contentVersion=text(resources.versionLabel(),14,getColor(R.color.app_muted));
+        contentVersion.setPadding(0,dp(16),0,0);form.addView(contentVersion);
         Button updates=button("学习内容 · 更新与恢复");updates.setOnClickListener(v->resources.showMenu());
         updates.setContentDescription("查看学习内容版本、检查更新或恢复上一版");form.addView(updates);
+
+        TextView hint=text("课程和内置练习支持离线使用，英语朗读需安装系统语音数据。",14,getColor(R.color.app_muted));
+        hint.setPadding(0,dp(16),0,0);form.addView(hint);
+        Button voice=button("朗读设置 / 英语试读");voice.setOnClickListener(v->showSpeechSettings());form.addView(voice);
         new AlertDialog.Builder(this).setTitle("设备设置").setView(scrollable(form)).setPositiveButton("关闭",null).show();
     }
     public void logoutAccount(){
