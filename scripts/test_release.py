@@ -382,6 +382,46 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'full'):
             self.r.plan_mode()
 
+    def test_auto_rechecks_built_files_and_keeps_the_installed_apk(self):
+        self.args.mode = 'auto'
+        self.r.state = {'sha': 'base', 'complete': True, 'mode': 'full', 'android_run_number': 126}
+        self.r.resource_config.return_value = {'enabled': True}
+        changes = ['scripts/build-learning-ui.mjs', 'learning-ui/src/StudentHome.vue',
+                   'scripts/resource_release.py', 'scripts/resource_ci.py', 'scripts/release.py']
+        self.r.changed_paths = Mock(side_effect=[changes, changes + [
+            'app/src/main/assets/web/app-design/index.html', 'platform-web/vendor/learning-ui/LICENSES.txt']])
+        self.r.resource_preflight = Mock()
+        self.r.wait_run = Mock(return_value={'html_url': 'web-ci'})
+        self.r.wrangler = Mock(return_value='')
+        self.r.publish_resources = Mock(return_value={'resourceVersion': 127})
+        self.r.site_health = Mock()
+        self.r.artifact = Mock(side_effect=AssertionError('unexpected APK download'))
+        with patch.object(release.gh, 'publish', return_value='abc'), patch.object(release.time, 'sleep'), \
+                patch.object(release.gh, 'request', return_value={'object': {'sha': 'abc'}}), \
+                patch.object(release.resource_bundle, 'base_manifest', return_value={'files': []}), \
+                patch.object(release.resource_bundle, 'files_fingerprint', return_value='f'*64):
+            self.r.execute()
+        self.assertEqual(self.r.state['mode'], 'resources')
+        self.assertEqual(self.r.state['last_apk_version'], 126)
+        self.r.wait_run.assert_called_once_with('platform.yml', 'abc')
+        self.r.publish_resources.assert_called_once_with('abc', verify_only=False)
+        self.r.live_check.assert_not_called()
+
+    def test_build_scripts_never_override_shell_changes(self):
+        self.r.state = {'sha': 'base', 'complete': True}
+        self.r.resource_config.return_value = {'enabled': True}
+        for path in ('app/src/main/AndroidManifest.xml', 'app/build.gradle',
+                     'app/src/main/assets/resource-update-config.json',
+                     'app/src/main/assets/web/cloud/sync-core.js', 'platform-web/cloud-agent.js',
+                     'app/src/main/java/MainActivity.java', 'scripts/unknown-build.py'):
+            with self.subTest(path=path):
+                self.r.changed_paths = Mock(return_value=['scripts/build-learning-ui.mjs', path])
+                self.args.mode = 'auto'
+                self.assertEqual(self.r.plan_mode(), 'full')
+                self.args.mode = 'resources'
+                with self.assertRaisesRegex(RuntimeError, 'full'):
+                    self.r.plan_mode()
+
     def test_resource_resume_keeps_recorded_release_mode(self):
         self.args.mode = 'auto'
         self.r.state = {'sha':'abc','mode':'resources','resource_version':123}

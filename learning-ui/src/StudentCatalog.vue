@@ -5,12 +5,14 @@ import {computed, ref, watch} from 'vue';
 import StudentRewardDialog from './StudentRewardDialog.vue';
 import MathCatalogTools from './MathCatalogTools.vue';
 import CatalogPaperTools from './CatalogPaperTools.vue';
+import MonthlyPlan from './MathMonthlyPlan.vue';
 import lessonVideos from './english-lesson-videos.json';
 import {grammarScore} from './video-challenge.js';
 import 'vant/es/button/style';import 'vant/es/cell/style';import 'vant/es/progress/style';import 'vant/es/tag/style';
 const props=defineProps({model:{type:Object,required:true}}),rewardUnit=ref(null);
 const grammarOpen=ref(false);
-watch(()=>props.model.subject+':'+props.model.term,()=>{rewardUnit.value=null;grammarOpen.value=false;});
+const physicsPanel=ref(location.hash==='#physics-today'?'review':'');
+watch(()=>props.model.subject+':'+props.model.term,()=>{rewardUnit.value=null;grammarOpen.value=false;physicsPanel.value='';});
 const grammarLessons=computed(()=>[
  ['english-8a-06','u6-tenses','八大时态'],
  ['english-8a-06','u6-linking','系动词大作战'],
@@ -33,7 +35,12 @@ const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered
    <nav class="page-nav" aria-label="页面导航"><Button tag="a" href="index.html" class="back-link" icon="arrow-left">返回选科</Button></nav>
    <div class="catalog-actions"><nav class="term-switch" aria-label="选择学期"><Button v-for="term in model.terms" :key="term.key" tag="a" :href="term.href" :aria-current="term.key===model.term?'page':undefined">{{term.name}}<span>{{term.key==='upper'?'上学期':'下学期'}}</span></Button></nav><Button tag="a" :href="model.resources.href" class="resources-link">{{model.resources.label}}</Button></div>
    <MathCatalogTools v-if="model.derivationHref" :key="model.term" :derivation-href="model.derivationHref" :monthly-math="model.monthlyMath"/>
-   <CatalogPaperTools v-else-if="model.subject==='physics'" :key="model.term" subject="physics"/>
+   <template v-else-if="model.subject==='physics'">
+    <CatalogPaperTools v-model="physicsPanel" :key="model.term" subject="physics" :has-review="!!model.monthlyPhysics"/>
+    <div v-if="model.monthlyPhysics" id="physics-today" v-show="physicsPanel==='review'">
+     <MonthlyPlan subject="physics" :context="model.monthlyPhysics"/>
+    </div>
+   </template>
    <nav v-if="model.animationHref" class="catalog-tools" aria-label="英语学习工具">
     <Button tag="a" :href="model.animationHref" class="english-animation-button">动画记单词 →</Button>
     <Button class="english-animation-button" :aria-expanded="grammarOpen" aria-controls="grammar-lessons" @click="grammarOpen=!grammarOpen">

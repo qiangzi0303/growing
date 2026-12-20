@@ -1,7 +1,7 @@
 <script setup>
 import {computed,ref,shallowRef,watch,nextTick,onBeforeUnmount,onMounted} from 'vue';
 import {Button} from 'vant';
-import {hasPhysicsLesson,lookupPhysics,submitPhysics,loadPhysics} from './physics-media-client.js';
+import {hasPhysicsLesson,lookupPhysics,refreshPhysicsState,submitPhysics,loadPhysics} from './physics-media-client.js';
 import {isolatedMediaHtml} from './question-media-client.js';
 const props=defineProps({unitId:String,nodeId:String,question:Object,solutionOnly:Boolean});
 const emit=defineEmits(['ready','recall']);
@@ -19,7 +19,22 @@ function discover(){
 async function discoverRecord(){
  const token=++sequence;destroyPlayer();record.value=null;feedback.value='';answer.value=null;error.value='';emit('ready',false);
  discovering.value=true;let timeout;
- try{const r=await Promise.race([lookupPhysics(props),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('视频服务连接超时，请重试。')),20000);})]);if(!alive||token!==sequence)return;record.value=r;emit('ready',!!r);if(!r)error.value='当前学习身份未取得本知识点的视频资源，请重试。';if(r?.state.lastAnswer!=null)answer.value=r.question.type==='choice'?Number(r.state.lastAnswer):r.state.lastAnswer;if(focusPending){await nextTick();focus();}}
+ try{
+  const r=await Promise.race([lookupPhysics(props),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('视频服务连接超时，请重试。')),20000);})]);
+  if(!alive||token!==sequence)return;
+  record.value=r;emit('ready',!!r);
+  if(!r)error.value='当前学习身份未取得本知识点的视频资源，请重试。';
+  if(r?.state.lastAnswer!=null)answer.value=r.question.type==='choice'?Number(r.state.lastAnswer):r.state.lastAnswer;
+  if(r&&lessonAvailable.value){
+   const current=()=>valid(r)&&token===sequence&&record.value===r&&!busy.value;
+   refreshPhysicsState(r,current).then(next=>{
+    if(!next||!current())return;
+    record.value=next;
+    if(answer.value===null&&next.state.lastAnswer!=null)answer.value=next.question.type==='choice'?Number(next.state.lastAnswer):next.state.lastAnswer;
+   }).catch(e=>console.warn('Physics practice state unavailable',e.name));
+  }
+  if(focusPending){await nextTick();focus();}
+ }
  catch(e){if(alive&&token===sequence)error.value=e.message;}
  finally{clearTimeout(timeout);if(alive&&token===sequence)discovering.value=false;}
 }

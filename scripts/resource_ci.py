@@ -60,8 +60,8 @@ def main():
             if minimum < apk_version:
                 raise ValueError('Full resource release must require its APK version')
         else:
-            subprocess.run(['node', 'scripts/build-learning-ui.mjs'], cwd=REPO, check=True)
-            subprocess.run(['python3', 'scripts/sync-platform.py'], cwd=REPO, check=True)
+            # The coordinator committed the production web build before deployment.
+            # Rebuilding Vue on another OS can change scoped CSS IDs and JS bytes.
             subprocess.run(['python3', 'scripts/verify-assets.py'], cwd=REPO, check=True)
             assets = stage_assets(assets, scratch / 'canonical-assets')
             expected = os.environ.get('EXPECTED_ASSETS_SHA256')

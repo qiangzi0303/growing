@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {mediaIdentity} from '../shared/question-media.mjs';
 import {physicsHash} from '../shared/physics-media.mjs';
+import {conceptPackage} from './physics-concept-package.mjs';
 export const digest=b=>createHash('sha256').update(b).digest('hex');
 export const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
 export function mathQuestionMediaCatalog(items){
@@ -92,7 +93,8 @@ export async function collect(root,{catalogs=false,manifests}={}){
   if(!vfile||read(vfile).status!=='verified-local'){skipped.push({file:path.relative(root,p),reason:'not-verified'});continue;}
   const q=current(m.unitId,m.question.id);
   if(q&&await physicsHash(q)!==await physicsHash(m.question)){skipped.push({file:path.relative(root,p),reason:'question-version-not-current'});continue;}
-  const files={};for(const mode of ['concept','solution']){const file=inside(root,path.join(path.dirname(p),mode+'.html'));checkedFile(root,file,m[mode]);files[mode]={path:path.relative(root,file),...m[mode]};}
+  const concept=await conceptPackage(root,path.dirname(p),m);
+  const files={};for(const mode of ['concept','solution']){const file=inside(root,mode==='concept'?concept:path.join(path.dirname(p),'solution.html'));checkedFile(root,file,m[mode]);files[mode]={path:path.relative(root,file),...m[mode]};}
   add({type:'physics',key:['physics-lesson',m.unitId,m.nodeId],manifest:m,files});
  }
  console.log('Media discovery: preparing math lesson packages; accepted='+items.length);

@@ -7,9 +7,11 @@ import {recallHtml} from './recall-formula';
 const props=defineProps({
   topic:String, prompt:String, draft:{type:String,default:''}, busy:Boolean, spokenMath:Boolean,
   attempts:{type:Array,default:()=>[]}, limit:{type:Number,default:5000},
-  minimum:{type:Number,default:5}, message:String, submitLabel:{type:String,default:'AI评分'}
+  minimum:{type:Number,default:5}, message:String, submitLabel:{type:String,default:'AI评分'},
+  title:{type:String,default:'费曼复述'}, inputLabel:{type:String,default:'你的复述'},
+  placeholder:{type:String,default:'说说你的理解…'}, conversationKey:[String,Number]
 });
-const emit=defineEmits(['edit','grade','cancel']);
+const emit=defineEmits(['edit','grade','cancel','dictating']);
 const interim=ref('');
 const answer=computed({get:()=>props.draft+interim.value,set:value=>emit('edit',value)});
 const display=text=>recallHtml(text,props.spokenMath);
@@ -32,15 +34,16 @@ function updateInterim(event){
   el.readOnly=!!interim.value;
 }
 const active=ref(false), field=ref(), thread=ref(), warning=ref(''), previewBox=ref();
+watch(active,value=>emit('dictating',value));
 watch(preview,()=>{
   const box=previewBox.value;
   if(box && (active.value || field.value?.selectionEnd===answer.value.length)) box.scrollTop=box.scrollHeight;
 },{flush:'post'});
-let frame;
+let frame, observer, following=true;
 function resize(){
   if(frame==null) frame=requestAnimationFrame(fitField);
 }
-onBeforeUnmount(()=>cancelAnimationFrame(frame));
+onBeforeUnmount(()=>{cancelAnimationFrame(frame);observer?.disconnect();});
 function fitField(){
   frame=null;
   const el=field.value;
@@ -52,10 +55,19 @@ function fitField(){
 function tail(){
   const el=thread.value;
   if (!el) return;
+  following=true;
   const reply=el.querySelector('.uc-turn:last-child .uc-assistant');
   el.scrollTop=reply ? el.scrollTop+reply.getBoundingClientRect().top-el.getBoundingClientRect().top-12 : el.scrollHeight;
 }
-onMounted(()=>{resize();tail()});
+onMounted(()=>{
+  resize();tail();
+  if(props.conversationKey==null||typeof ResizeObserver==='undefined')return;
+  const el=thread.value;
+  el.addEventListener('scroll',()=>{following=el.scrollHeight-el.clientHeight-el.scrollTop<24;},{passive:true});
+  observer=new ResizeObserver(()=>{if(following)tail();});
+  observer.observe(el);
+});
+watch(()=>props.conversationKey,()=>nextTick(tail));
 watch(answer,resize,{flush:'post'});
 watch(()=>props.draft,()=>{warning.value=''});
 watch(()=>[props.attempts.at(-1)?.at,props.busy],([at,busy],[previous,wasBusy])=>{
@@ -79,11 +91,12 @@ function onKey(e){
 </script>
 
 <template>
- <section class="unit-chat unit-chat-wide recall-chat" aria-label="费曼复述">
+ <section class="unit-chat unit-chat-wide recall-chat" :aria-label="title">
   <div class="uc-main">
-   <header class="uc-header"><h2>费曼复述</h2></header>
-   <div class="uc-conversation" ref="thread" aria-label="历史复述记录">
+   <header class="uc-header"><slot name="header"><h2>{{title}}</h2></slot></header>
+   <div class="uc-conversation" ref="thread" :aria-label="$slots.conversation?title+'对话':'历史复述记录'">
     <div class="uc-thread">
+     <slot name="conversation" :display="display">
      <div v-if="!attempts.length&&!busy" class="uc-empty">
       <span class="uc-brand">逆流 AI</span>
       <h2>用自己的话讲清楚</h2>
@@ -106,15 +119,17 @@ function onKey(e){
       <div class="uc-user"><div class="uc-bubble" v-html="display(draft)"/></div>
       <p role="status">正在评分…</p>
      </template>
+     </slot>
     </div>
    </div>
    <footer class="uc-composer-region">
+    <slot name="footer">
     <div class="uc-composer-wrap">
      <p class="uc-context">{{topic}}</p>
      <p v-if="warning||(!busy&&message)" role="status" class="uc-notice">{{warning||message}}</p>
      <form class="uc-composer" @submit.prevent="send">
       <div v-if="preview" ref="previewBox" class="recall-preview" role="region" aria-label="公式预览" v-html="preview"/>
-      <textarea id="recall-content" ref="field" v-model="answer" rows="2" aria-label="你的复述" placeholder="说说你的理解…" :disabled="busy" :maxlength="limit" @keydown="onKey"/>
+      <textarea id="recall-content" ref="field" v-model="answer" rows="2" :aria-label="inputLabel" :placeholder="placeholder" :disabled="busy" :maxlength="limit" @keydown="onKey"/>
       <component is="recall-voice" :disabled="busy||undefined" :data-limit="limit" @interim.prevent="updateInterim" @dictating="active=$event.detail"/>
       <button v-if="busy" type="button" class="uc-send" aria-label="取消等待" title="取消等待" @click="emit('cancel')">
        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
@@ -124,6 +139,7 @@ function onKey(e){
       </button>
      </form>
     </div>
+    </slot>
    </footer>
   </div>
  </section>

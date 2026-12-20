@@ -160,7 +160,7 @@ class ResourceBundleTests(unittest.TestCase):
         for expected in ('0'*64, fingerprint):
             with self.subTest(matches=expected == fingerprint), patch.dict(os.environ, dict(environment,
                     EXPECTED_ASSETS_SHA256=expected)), patch.object(resource_ci, 'REPO', self.root), \
-                    patch.object(resource_ci.subprocess, 'run'), \
+                    patch.object(resource_ci.subprocess, 'run') as run, \
                     patch.object(resource_ci.subprocess, 'check_output', side_effect=lambda args, **kwargs:
                         '2026-12-02T12:00:00+00:00' if args[1] == 'show' else 'a'*40), \
                     patch.object(bundle, 'publish_bundle', return_value={'resourceVersion': 100}) as publish:
@@ -171,6 +171,7 @@ class ResourceBundleTests(unittest.TestCase):
                 else:
                     resource_ci.main()
                     publish.assert_called_once()
+                    run.assert_called_once_with(['python3', 'scripts/verify-assets.py'], cwd=self.root, check=True)
                     output = self.root / 'resource-release-metadata'
                     manifest = bundle.signed_manifest((output/'manifest.json').read_bytes(),
                         (output/'manifest.sig').read_bytes(), config['publicKeys'])
@@ -229,6 +230,24 @@ class ResourceBundleTests(unittest.TestCase):
         self.assertEqual(classify_changes(['learning-ui/package.json']), 'full')
         self.assertEqual(classify_changes(['cloudflare/src/index.ts','learning-ui/src/QuestionHelp.vue']), 'resources')
 
+    def test_incremental_inputs_and_release_tools(self):
+        for path in ('scripts/build-learning-ui.mjs', 'scripts/build-jiangnanhui-source-bank.cjs',
+                     'data/english-daily/selection.json', 'scripts/build-english-daily.cjs',
+                     'data/jiangnanhui-20261202/reviewed-sources.json', 'scripts/build-week13.cjs',
+                     'platform-web/vendor/brand/logo.webp', 'app/src/main/assets/web/app-design/video.mp4'):
+            with self.subTest(path=path):
+                self.assertEqual(classify_changes([path]), 'resources')
+                self.assertEqual(classify_changes([path, 'cloudflare/migrations/0038.sql']), 'resources')
+        tools = ['scripts/resource_release.py', 'scripts/release.py', 'scripts/resource_ci.py',
+                 'scripts/apk_limits.py', 'scripts/publish-apk.py', '.github/workflows/resource-release.yml',
+                 'scripts/local-physics-media.mts', 'scripts/media-release-plan.mjs',
+                 'scripts/package-physics-daily.mjs', 'scripts/physics-concept-package.mjs']
+        self.assertEqual(classify_changes(tools), 'none')
+        self.assertEqual(classify_changes(tools + ['cloudflare/src/releases.ts']), 'web')
+        self.assertEqual(classify_changes(tools + ['learning-ui/src/PhysicsConceptVideo.vue']), 'resources')
+        self.assertEqual(classify_changes(tools + ['scripts/unknown-generator.mjs']), 'full')
+        self.assertEqual(classify_changes(tools + ['app/src/main/AndroidManifest.xml']), 'full')
+
     def test_publisher_skips_existing_bytes_and_activates_only_after_public_verification(self):
         out = self.root/'bundle'
         manifest = bundle.create_bundle(self.assets,out,100,1,101,'test',self.key_file,'a'*40)
@@ -246,6 +265,43 @@ class ResourceBundleTests(unittest.TestCase):
         report=bundle.publish_bundle(out,'https://learn.test','preview',{'test':public},'test-token',transport=transport)
         self.assertEqual(report['uploadedBytes'],0)
         self.assertEqual(sum(method=='HEAD' for _,method in calls),0)
+
+    def test_one_html_edit_only_transfers_that_object(self):
+        old, new = self.root/'old', self.root/'new'
+        (self.assets/'web/app-design/video.mp4').write_bytes(b'unchanged video')
+        bundle.create_bundle(self.assets, old, 100, 1, 126, 'test', self.key_file, 'a'*40)
+        html = b'<main>New lesson</main>'
+        (self.assets/'web/app-design/index.html').write_bytes(html)
+        bundle.create_bundle(self.assets, new, 101, 1, 126, 'test', self.key_file, 'b'*40)
+        public = base64.b64encode(self.key.public_key().public_bytes(
+            serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)).decode()
+        active = 100
+        uploads = []
+
+        def transport(path, method, body, authenticated):
+            nonlocal active
+            if '/latest?' in path:
+                self.assertIn('apkVersionCode=126&', path)
+                return 200, json.dumps({'resourceVersion': active}).encode(), {}
+            if '/manifests/' in path:
+                folder = old if active == 100 else new
+                return 200, (folder / ('manifest' + Path(path).suffix)).read_bytes(), {}
+            if path.endswith('/publish'):
+                self.assertEqual(uploads, [html])
+                active = 101
+                return 201, b'{}', {}
+            self.assertTrue(path.endswith('/files/' + hashlib.sha256(html).hexdigest()))
+            if method == 'HEAD':
+                return 404, b'', {}
+            if method == 'PUT':
+                uploads.append(body)
+                return 201, b'', {}
+            return 200, uploads[0], {}
+
+        report = bundle.publish_bundle(new, 'https://learn.test', 'stable', {'test': public},
+                                       'test-token', transport=transport)
+        self.assertEqual(report['uploadedBytes'], len(html))
+        self.assertEqual(active, 101)
 
     def test_publisher_rejects_tampered_manifest_before_network(self):
         out=self.root/'bundle'

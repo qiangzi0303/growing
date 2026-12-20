@@ -19,6 +19,7 @@ const daily=computed(()=>['english','physics'].map(id=>({
   <a href="index.html" class="home-link">← 返回首页</a>
   <h1 id="today-title">今日任务</h1>
   <MathMonthlyPlan v-if="model.monthlyMath" :context="model.monthlyMath" compact/>
+  <MathMonthlyPlan v-if="model.monthlyPhysics" :context="model.monthlyPhysics" subject="physics" compact/>
   <a v-for="item in daily" :key="item.name" class="daily-link" :href="item.href">
    <span><small>{{item.name}} · {{item.detail}}</small><strong>{{item.title}}</strong></span>
    <span>{{item.action}} →</span>

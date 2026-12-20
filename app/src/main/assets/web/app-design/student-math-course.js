@@ -5,6 +5,7 @@
  function create({subject='math',params=new URLSearchParams(location.search),storage=W.localStorage,active=()=>true,onNavigate,now=()=>Date.now()}={}){
   const physics=subject==='physics',name=physics?'物理':'数学',D=physics?W.GrowingPhysics:W.GrowingMath,T=W.GrowingCourseTools,P=W.GrowingPracticeProgress,A=W.GrowingApplicationPractice,C=W.GrowingHandwriting,F=W.GrowingMathFeedback;
   const chapter=D.chapters.find(c=>c.id===params.get('chapter')),listeners=new Set(),cleanups=[];
+  const teachDuck=subject==='math'&&chapter?.id==='math-8a-05';
   const routedViews=['bank','wrong','training'];
   if(physics&&chapter?.id==='physics-8a-05')routedViews.push('videos');
   let alive=true,records={},learning=T.empty(),unreadable=false,storageError='',selected=chapter?.nodes.find(n=>n.id===params.get('node'))?.id||chapter?.nodes[0]?.id,tab=params.has('practice')||['bank','wrong'].includes(params.get('sourceView'))?'practice':'learn',view=routedViews.includes(params.get('view'))?params.get('view'):'home',message='',busy=false,request=null,doubtBusy=false,doubtRequest=null,doubtMessage='',calendarDay=T.day();
@@ -21,7 +22,8 @@
   const sourceBank=W.GrowingTrialSourceBank?.bank(chapter?.id)||(!physics&&W.GrowingMathSourceBank?.bank(chapter?.id));
   const dailyPractices=Object.fromEntries((chapter?.nodes||[]).map(n=>[n.id,{storage:storeApi,active:valid,bank:sourceBank,now,subject,unitId:chapter.id,nodeId:n.id,title:n.title,key:physics?`${chapter.id==='physics-8a-05'&&n.id==='phy-length'?'growing-physics-daily-pilot-v1':'growing-physics-daily-v1'}:${chapter.id}:${n.id}`:chapter.id==='math-8a-04'&&n.id==='coordinates'?'growing-math-daily-pilot-v1:math-8a-04:coordinates':`growing-math-daily-v1:${chapter.id}:${n.id}`} ]));
   if(dailyPractices[selected]&&params.has('daily'))tab='daily';
-  else if(!physics&&params.get('recall')==='1'&&tab==='learn'&&view==='home')tab='recall';
+  else if(params.get('recall')==='1'&&tab==='learn'&&view==='home')tab='recall';
+  else if(teachDuck&&params.get('teach')==='1'&&tab==='learn'&&view==='home')tab='duck';
   const trainingResources=(sourceBank?.resources||[]).filter(r=>r.resourceType==='专题资料').map(r=>({...r,count:sourceBank.questions.filter(q=>[q.source,...(q.sourceAliases||[])].some(s=>String(s?.documentId||s?.resourceId)===String(r.documentId))).length})).filter(r=>r.count);
   let sourceSession=null,sourcePractice=null;
   const examReview=physics?W.GrowingPhysicsExamReview:W.GrowingMathExamReview;
@@ -300,7 +302,8 @@
     if(['basic','improved','advanced'].includes(sourceLocation.level))search.set('sourceLevel',sourceLocation.level);
     if(sourceLocation.resource)search.set('sourceResource',sourceLocation.resource);
    }
-  }if(!physics&&tab==='recall')search.set('recall','1');
+  }if(tab==='recall')search.set('recall','1');
+  if(tab==='duck')search.set('teach','1');
   if(tab==='daily'&&dailyPractices[selected])search.set('daily','1');if(routedViews.includes(view))search.set('view',view);try{history.replaceState(null,'',(physics?'physics-course.html':'math-course.html')+'?'+search+((location.hash.startsWith('#question-'+selected+'-application-')||sourceBank?.questions?.some(q=>location.hash==='#question-'+q.id))?location.hash:''));}catch{}document.title=node().title+' · '+chapter.title+' · 逆流';context();}
   function duck(){try{return (W.GrowingCloudHost?.window||W.top).GrowingDuckCourse||W.GrowingDuckCourse;}catch{return W.GrowingDuckCourse;}}
   function stop(){duck()?.stopTeaching();teachingState='idle';}
@@ -488,7 +491,7 @@
     route();notify();
    },
    openPhotoBank(wrong=false){const route=new URLSearchParams({unit:chapter.id,nodeId:selected,...(wrong?{wrong:'1'}:{})});navigate((W.GrowingNative?'../cloud/index.html':'/')+'?'+route+'#question-bank');},
-   tab(next){if(!valid()||!['learn','recall','practice',...(dailyPractices[selected]?['daily']:[])].includes(next))return;if(lessonTask()?.tab!==next)lessonTaskId=null;stop();tab=next;message='';route();notify();},
+   tab(next){if(!valid()||!['learn','recall','practice',...(teachDuck?['duck']:[]),...(dailyPractices[selected]?['daily']:[])].includes(next))return;if(lessonTask()?.tab!==next)lessonTaskId=null;stop();tab=next;message='';route();notify();},
    draft(value){if(!valid())return;const draft=String(value);if(!store({draft}))records[selected]={...record(),draft};notify();},
    self(values){if(valid()){store({self:values.filter(Number.isInteger)});notify();}},
    markRead(mode){if(!valid())return;const saved=store({seen:true},selected,{kind:'read'});if(saved)pomoRecord({id:'read:'+selected,kind:'read',nodeId:selected,title:node().title+(mode==='video'?' · 视频讲解':' · 图文讲解'),detail:mode==='video'?'已进入复述；观看视频不代表已经掌握。':'已确认阅读并进入复述；阅读完成不代表已经掌握。',status:'read'});tab='recall';message='';stop();route();notify();},

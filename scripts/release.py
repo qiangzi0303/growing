@@ -106,12 +106,13 @@ class Release:
 
     def changed_paths(self):
         baseline = self.state.get('sha') if self.state.get('complete') else self.state.get('base_sha')
-        names = set(self.git('diff', '--name-only', '-z', baseline or 'HEAD').split('\0'))
+        # A rename must also expose the removed path, especially for frozen shell files.
+        names = set(self.git('diff', '--no-renames', '--name-only', '-z', baseline or 'HEAD').split('\0'))
         names.update(self.git('ls-files', '--others', '--exclude-standard', '-z').split('\0'))
         return sorted(names - {''})
 
     def plan_mode(self):
-        requested = getattr(self.args, 'mode', 'full')
+        requested = getattr(self.args, 'mode', 'auto')
         if requested == 'full':
             return 'full'
         paths = self.changed_paths()

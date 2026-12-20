@@ -1,9 +1,10 @@
 <script setup>
 import {computed,ref,shallowRef,watch,nextTick,onMounted,onBeforeUnmount} from 'vue';
-import {checks} from './math-monthly-drills.js';
-import {durations,localDay,readPlan,savePlan,schedule,startCheck,grade} from './math-monthly-plan.js';
+import {durations,localDay,readPlan,savePlan,schedule,startCheck,grade,questionsFor} from './math-monthly-plan.js';
 
-const props=defineProps({context:{type:Object,required:true},compact:Boolean});
+const props=defineProps({context:{type:Object,required:true},compact:Boolean,subject:{type:String,default:'math'}});
+const physics=props.subject==='physics',name=physics?'物理':'数学';
+const figures={24:'水面倒影、镜中烛焰和凸透镜的作图底图',28:'水温随时间变化的空白作图网格'};
 const duckIcon='companion-duck/icon.svg';
 const state=shallowRef(null),today=ref(localDay()),screen=ref('today'),error=ref(''),heading=ref(null);
 const answers=ref([]),resultNo=ref(null),lessonNo=ref(null);
@@ -14,13 +15,14 @@ const task=computed(()=>{
  const no=screen.value==='result'?resultNo.value:screen.value==='lesson'?lessonNo.value:screen.value==='check'?plan.value.draft?.no:null;
  return no?agenda.value.rows.find(r=>r.no===no):agenda.value.lead||agenda.value.followup;
 });
-const questions=computed(()=>checks(task.value.no,screen.value==='result'?task.value.record.round-1:plan.value.draft.round));
+const questions=computed(()=>questionsFor(props.subject,task.value.no,screen.value==='result'?task.value.record.round-1:plan.value.draft.round));
 const summary=computed(()=>agenda.value.days===null?'':agenda.value.days<0?'考试日期已过':agenda.value.days===0?'今天考试':'距考试 '+agenda.value.days+' 天');
-const course=(id,wrong=false)=>'math-course.html?'+new URLSearchParams({chapter:task.value.unit,node:id,...(wrong?{practice:1,sourceView:'wrong',sourceTopic:id}:{})});
+const course=(id,wrong=false)=>props.subject+'-course.html?'+new URLSearchParams({
+ chapter:state.value.evidence[id]?.unit||task.value.unit,node:id,...(wrong?{practice:1,sourceView:'wrong',sourceTopic:id}:{})});
 function refresh(){
  today.value=localDay();
  try{
-  const next=readPlan(props.context.storage,props.context.validGrade);
+  const next=readPlan(props.context.storage,props.context.validGrade,props.subject);
   const changed=JSON.stringify(plan.value)!==JSON.stringify(next.plan);
   state.value=next;
   if(changed||(!task.value||task.value.cleared)&&screen.value==='lesson'){
@@ -28,7 +30,7 @@ function refresh(){
    answers.value=next.plan.draft?.answers.slice()||[];
    error.value='';
   }
- }catch{state.value=null;error.value='暂时无法读取数学计划，请重新打开数学目录。';}
+ }catch{state.value=null;error.value='暂时无法读取'+name+'计划，请重新打开'+name+'目录。';}
 }
 watch(()=>props.context,refresh,{immediate:true});
 let timer;
@@ -40,7 +42,7 @@ function show(name){
 }
 function commit(next){
  try{
-  savePlan(props.context.storage,plan.value,next);
+  savePlan(props.context.storage,plan.value,next,props.subject);
   state.value={...state.value,plan:next};
   error.value='';return true;
  }catch{error.value='这次记录未能保留，请检查是否在其他页面作答。先别离开本页。';return false;}
@@ -65,7 +67,7 @@ function answer(i,value){
 function submit(){
  if(!plan.value.draft||screen.value!=='check')return;
  try{
-  const next=grade({...plan.value,draft:{...plan.value.draft,answers:answers.value.slice()}});
+  const next=grade({...plan.value,draft:{...plan.value.draft,answers:answers.value.slice()}},new Date(),props.subject);
   resultNo.value=task.value.no;
   if(commit(next))show('result');
  }catch(e){error.value=e.message;}
@@ -74,22 +76,22 @@ function setExam(event){
  if(!event.target.validity.valid)return;
  commit({...plan.value,exam:event.target.value});
 }
-const number=no=>no===25?'25（2）':no===23?'23（2）':no;
+const source=row=>row.source||'第 '+(row.no===25?'25（2）':row.no===23?'23（2）':row.no)+' 题';
 </script>
 <template>
- <a v-if="compact&&agenda" class="duck-today" href="units.html?subject=math#math-today">
+ <a v-if="compact&&agenda" class="duck-today" :href="'units.html?subject='+subject+'#'+subject+'-today'">
   <img :src="duckIcon" alt="" width="42" height="42">
-  <span><small>数学 · 12 月月考补弱</small><strong>{{agenda.title}}</strong></span>
+  <span><small>{{name}} · {{physics?'月考与错题补弱':'12 月月考补弱'}}</small><strong>{{agenda.title}}</strong></span>
   <span class="go">{{plan.draft?'继续':agenda.lead?plan.minutes+' 分钟':'看计划'}} →</span>
  </a>
- <section v-else-if="!compact&&agenda" aria-label="小鸭数学计划" class="duck-plan">
-  <header><img :src="duckIcon" width="36" height="36" alt=""><strong>小鸭推荐 · 12 月数学月考</strong>
+ <section v-else-if="!compact&&agenda" :aria-label="'小鸭'+name+'计划'" class="duck-plan">
+  <header><img :src="duckIcon" width="36" height="36" alt=""><strong>小鸭推荐 · {{physics?'物理月考与错题':'12 月数学月考'}}</strong>
    <button v-if="screen!=='today'" @click="show('today')">{{screen==='check'?'稍后继续':'回到计划'}}</button>
-   <span v-else>剩余 {{agenda.weak.length}} / 10</span>
+   <span v-else>剩余 {{agenda.weak.length}} / {{agenda.rows.length}}</span>
   </header>
   <h2 tabindex="-1" ref="heading">{{screen==='check'?(plan.draft.repeat?'隔日独立复测':'独立检验')+' · 两道新题':task?.title||agenda.title}}</h2>
   <template v-if="screen==='today'">
-   <p v-if="task">第 {{number(task.no)}} 题 · {{task.active?'检验还未提交，接着上次的进度做。':task.done?'复测已通过，继续完成未达标的复述或每日一练。':task.reason}}</p>
+   <p v-if="task">{{source(task)}} · {{task.active?'检验还未提交，接着上次的进度做。':task.done?'复测已通过，继续完成未达标的复述或每日一练。':task.reason}}</p>
    <p v-else-if="agenda.next">明天先{{agenda.next.due?'复测':'练'}}「{{agenda.next.title}}」。{{agenda.next.failed?'先回顾方法，再换题检验。':''}}</p>
    <p v-else>本次月考的费曼复述和每日一练都已达标。</p>
    <div class="actions">
@@ -102,7 +104,7 @@ const number=no=>no===25?'25（2）':no===23?'23（2）':no;
     <div class="times" role="group" aria-label="每天可用时间">
      <button v-for="m in durations" :key="m" :aria-pressed="plan.minutes===m" @click="commit({...plan,minutes:m})">{{m}} 分钟</button>
     </div>
-    <label>下次数学考试 <input type="date" :min="today" :value="plan.exam" @change="setExam"></label>
+    <label>下次{{name}}考试 <input type="date" :min="today" :value="plan.exam" @change="setExam"></label>
     <button v-if="plan.exam" @click="commit({...plan,exam:''})">清除日期</button>
     <p>{{agenda.urgent?'临近考试，优先复测和综合题。':'先补反复出错的步骤，隔天换题复测。'}}</p>
     <p v-if="agenda.capacity!==null&&agenda.remaining">考前最多可安排 {{agenda.capacity}} 组次，含复测至少还需 {{agenda.remaining}} 组次。{{agenda.capacity<agenda.remaining?'先做排在前面的任务。':''}}</p>
@@ -110,27 +112,29 @@ const number=no=>no===25?'25（2）':no===23?'23（2）':no;
    <details v-if="agenda.weak.length">
     <summary>查看全部安排 <span>{{agenda.units}} 个单元 · {{agenda.points}} 个知识点</span></summary>
     <ol><li v-for="r in agenda.weak" :key="r.no">
-     <span>第 {{number(r.no)}} 题 · {{r.title}}</span>
-     <button class="row-start" :aria-label="'开始补弱，第 '+number(r.no)+' 题'" @click="lesson(r)">开始补弱</button>
+     <span>{{source(r)}} · {{r.title}}</span>
+     <button class="row-start" :aria-label="'开始补弱，'+source(r)" @click="lesson(r)">开始补弱</button>
      <strong>{{agenda.queue.includes(r)?'今天 · ':''}}{{r.status}}<small v-if="r.record"> · {{r.record.right.filter(Boolean).length}}/2</small></strong>
     </li></ol>
    </details>
    <p class="next" v-if="agenda.queue.length>1">接下来 · {{agenda.queue.slice(1).map(row=>row.title).join('、')}}</p>
   </template>
   <template v-else-if="screen==='lesson'">
-   <p>第 {{number(task.no)}} 题 · {{task.reason}}</p>
+   <p>{{source(task)}} · {{task.reason}}</p>
+   <img v-if="physics&&figures[task.no]" class="drawing" :src="'physics-exam-figures/physics-monthly-202612-q'+task.no+'.svg'" :alt="figures[task.no]" :width="task.no===24?564:250">
    <p class="example">{{task.lesson}}</p>
    <p><b>自己讲一遍</b>　{{task.recall}}</p>
    <div v-for="point in task.points" :key="point.id" class="goal">
     <strong>{{point.title}}</strong>
     <div class="steps">
      <a :href="course(point.id)+'&recall=1'">费曼复述{{point.recall?' · 已达标':' →'}}</a>
+     <a v-if="subject==='math'&&(state.evidence[point.id]?.unit||task.unit)==='math-8a-05'" :href="course(point.id)+'&teach=1'">教会小鸭 →</a>
      <a :href="course(point.id)+'&daily=1'">每日一练{{point.daily?' · 已达标':' →'}}</a>
     </div>
    </div>
    <p class="next">复述达到 8 分且无关键错误，每日一练四题全对后，移出补弱列表。</p>
-   <div class="actions"><a :href="course(task.node)">回课堂学{{task.extra?'乘除':''}}</a><a v-if="task.extra" :href="course(task.extra)">回课堂学加减</a><a :href="course(task.node,true)">去错题库重练</a></div>
-   <p v-if="plan.draft&&!task.active">第 {{number(plan.draft.no)}} 题还有未提交的检验，回到计划可继续。</p>
+   <div class="actions"><a :href="course(task.node)">回课堂学{{!physics&&task.extra?'乘除':''}}</a><a v-if="!physics&&task.extra" :href="course(task.extra)">回课堂学加减</a><a :href="course(task.node,true)">去错题库重练</a></div>
+   <p v-if="plan.draft&&!task.active">{{source(agenda.lead)}}还有未提交的检验，回到计划可继续。</p>
    <button v-else-if="!task.done&&!task.waiting" class="main" @click="begin">{{task.active?'继续检验':'收起讲解，独立检验'}}</button>
    <p v-else>{{task.done?'独立复测已通过':'明天换题复测'}}</p>
   </template>
@@ -192,6 +196,7 @@ const number=no=>no===25?'25（2）':no===23?'23（2）':no;
 @media(max-width:600px){.duck-plan li>span{flex-basis:100%}.steps a{padding:8px;justify-content:center;flex:1;white-space:nowrap}}
 @media(max-width:360px){.duck-plan header img{display:none}.duck-plan li strong{min-width:auto}}
 .duck-plan .example,.duck-plan .review{background:#fff;border-left:3px solid var(--accent);padding:12px 14px;margin:14px 0}
+.drawing{display:block;max-width:100%;height:auto;background:white;margin:12px auto}
 .duck-plan .review p,.duck-plan .next{margin:4px 0}
 .duck-plan fieldset{min-width:0;margin:20px 0;padding:0;border:none}
 .duck-plan legend{font-weight:600;margin:0 0 8px;padding:0}

@@ -21,17 +21,39 @@ test('native uses only current login token and never reads a personal key',async
 
 function localSetup(url='http://127.0.0.1:8797/app-design/english-course.html',cloud){
  const calls=[],window={location:new URL(url),GrowingCloud:cloud};window.top=window;
- let status=200,release,delayed=false;
+ let status=200,release,delayed=false,unavailable=0,billing=false;
  vm.runInNewContext(fs.readFileSync(require.resolve('../app/src/main/assets/web/app-design/course-ai.js'),'utf8'),{window,URL,crypto:require('node:crypto').webcrypto,AbortController,DOMException,setTimeout,clearTimeout,localStorage:{getItem(){throw Error('Local credentials must not be persisted');}},fetch:async(url,options)=>{
   calls.push({url,options});
   if(url.endsWith('/api/local-course-ai/config')){
    if(delayed)await new Promise(resolve=>release=resolve);
-   return {ok:status===200,json:async()=>status===200?{models:[{id:'chat',purpose:'chat',endpoint:'https://provider.test/chat',apiKey:'local-test-secret',model:'managed-local',revision:1}]}:{error:'Cloudflare 本机授权已过期，请重新登录后重试。'}};
+   if(unavailable>0){unavailable--;return {ok:false,status:503,json:async()=>({error:'本机暂时无法读取后台 AI 配置，请检查网络与 Cloudflare 授权后重试。'})};}
+   return {ok:status===200,status,json:async()=>status===200?{models:[{id:'chat',purpose:'chat',endpoint:'https://provider.test/chat',apiKey:'local-test-secret',model:'managed-local',revision:1}]}:{error:'Cloudflare 本机授权已过期，请重新登录后重试。'}};
   }
+  if(billing)return {ok:false,status:402,json:async()=>({error:'private provider details'})};
   return {ok:true,json:async()=>({choices:[{message:{content:'{"meaningPassed":true,"posPassed":true,"feedback":"正确","errors":[]}'}}],usage:{prompt_tokens:1,completion_tokens:2,total_tokens:3}})};
  }});
- return {api:window.GrowingCourseAI,window,calls,fail:()=>status=503,delay:()=>delayed=true,release:()=>release()};
+ return {api:window.GrowingCourseAI,window,calls,fail:()=>status=503,unavailable:n=>unavailable=n,billing:v=>billing=v,delay:()=>delayed=true,release:()=>release()};
 }
+test('local configuration retries one temporary failure without resending the answer',async()=>{
+ const t=localSetup();t.unavailable(1);
+ await t.api.request({task:'grade'});
+ assert.deepEqual(t.calls.map(c=>c.options.method||'GET'),['GET','GET','POST']);
+});
+test('persistent local configuration failure stops before grading and allows manual retry',async()=>{
+ const t=localSetup();t.unavailable(2);
+ await assert.rejects(t.api.request({task:'grade'}),/暂时无法读取 AI 配置/);
+ assert.equal(t.calls.length,2);
+ await t.api.request({task:'retry'});
+ assert.equal(t.calls.length,4);
+});
+test('local provider payment error is actionable, never auto-replayed and refreshes config next time',async()=>{
+ const t=localSetup();t.billing(true);
+ await assert.rejects(t.api.request({task:'grade'}),e=>/额度/.test(e.message)&&!/private|网络/.test(e.message));
+ assert.equal(t.calls.length,2);
+ t.billing(false);
+ await t.api.request({task:'retry'});
+ assert.deepEqual(t.calls.map(c=>c.options.method||'GET'),['GET','POST','GET','POST']);
+});
 test('standalone loopback classroom reads managed config once and directly grades without a cloud login',async()=>{
  const t=localSetup(),signal=new AbortController().signal;
  assert.equal(JSON.parse(await t.api.request({task:'评测学生的词义与词类',format:'json_object',signal})).meaningPassed,true);

@@ -40,7 +40,7 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   if(['handwriting-core.js','handwriting-ai.js','math-source-practice.js','student-handwriting.js','student-english-course.js'].includes(name.split('?')[0])||['english-course','handwriting'].includes(page)&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'typedAnswer=20261202-1';
   if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261130-popup-1&studyMethods=20261219-1';
   if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'dailyPractice=20261208-1';
-  if(file==='physics-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'physicsVideos=20261213-1';
+  if(file==='physics-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'physicsVideos=20261220-2';
   if(file==='english-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-english-course.js'))name+=(name.includes('?')?'&':'?')+'englishDaily=20261208-2&englishVideos=20261213-4&wordFocus=20261216-1&linking=20261215-1';
   if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||['student-math-course.js','math-pomodoro.js','math-pomodoro-session.js','course-pomodoro-plan.js','math-source-practice.js','physics-wrong-bank.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'practiceDetails=20261202-two-mistakes-1';
   if(['math-course','handwriting'].includes(page)&&name.split('?')[0]==='math-source-session.js')name+=(name.includes('?')?'&':'?')+'answerHints=20261202-two-1';
@@ -72,8 +72,10 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   if(name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'englishHelp=20261207-1';
   if(['physics-course.html','handwriting.html'].includes(file)&&(name.startsWith('vendor/learning-ui/')||['student-math-course.js','math-source-session.js','math-source-practice.js','student-handwriting.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'examReview=20261217-1';
   if(['student-math-course.js','student-handwriting.js','jiangnanhui-source-manifest.js'].includes(name.split('?')[0]))name+=(name.includes('?')?'&':'?')+'mathExam=20261218-1';
-  if(['home','catalog'].includes(page)&&name.startsWith('vendor/learning-ui/'))name+='&monthlyPlan=20261218-2';
-  if(name.split('?')[0]==='student-math-course.js')name+='&monthlyRecall=20261218-1';
+  if(['home','catalog'].includes(page)&&name.startsWith('vendor/learning-ui/'))name+='&monthlyPlan=20261219-1';
+  if((page==='catalog'||file==='math-course.html')&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+='&teachDuck=20261220-1';
+  if(name.split('?')[0]==='student-math-course.js')name+='&monthlyRecall=20261219-1';
+  if(file==='math-course.html'&&name.startsWith('vendor/learning-ui/'))name+='&mathPlayer=20261220-4';
   if(loads.has(name))return loads.get(name);
   const promise=new Promise((resolve,reject)=>{const el=document.createElement(css?'link':'script'),url=assetUrl(name);if(name==='student-catalog-model.js'||(['catalog','english-course'].includes(page)&&name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261126-review-dot-1');if(page==='math-course'&&(['math-pomodoro.js','math-pomodoro-session.js','course-pomodoro-plan.js','student-math-course.js'].includes(name)||name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261127-course-markers-1');if(page==='english-course'&&name.startsWith('vendor/learning-ui/'))url.searchParams.set('studentUi','20261127-english-balanced-1');if(name.split('?')[0]==='english-vocabulary.js')url.searchParams.set('studentUi','20261127-english-balanced-1');if(page==='english-course'&&(name==='english-pomodoro.js'||name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261127-english-25min-1');if(file==='physics-course.html'&&name.startsWith('vendor/learning-ui/'))url.searchParams.set('studentUi','20261201-physics-experience-1');if(file==='math-course.html'&&(['student-math-course.js','math-study-focus.js','math-lab-models.js'].includes(name)||name.startsWith('vendor/learning-ui/')))url.searchParams.set('studentUi','20261128-math-study-focus-2');url.searchParams.set('trial','20261130-v1');url.searchParams.set('jnh','20261202-v1');if(css){el.rel='stylesheet';el.href=url;}else el.src=url;el.onload=()=>resolve(!css&&name.startsWith('vendor/learning-ui/')?window.GrowingVantHome:undefined);el.onerror=()=>{el.remove();loads.delete(name);reject(Error('新版学习页面资源暂不可用，已保留原页面。'));};document.head.append(el);});loads.set(name,promise);return promise;
  }
@@ -202,6 +204,10 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
     if(model.todayTasks||(model.kind==='catalog'&&model.subject==='math')){
      model.monthlyMath={storage,needsReview:window.GrowingPracticeProgress?.mathNeedsReview,
       validGrade:window.GrowingMathFeedback?.validGrade,physicsNeedsReview:window.GrowingPracticeProgress?.physicsNeedsReview};
+    }
+    if(model.todayTasks||(model.kind==='catalog'&&model.subject==='physics')){
+     model.monthlyPhysics={storage,needsReview:window.GrowingPracticeProgress?.physicsNeedsReview,
+      validGrade:window.GrowingPracticeProgress?.validPhysicsGrade};
     }
     if(model.kind==='redirect'){
      const href=new URL(model.href,location.href).href;

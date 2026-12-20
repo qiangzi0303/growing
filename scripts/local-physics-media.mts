@@ -10,6 +10,7 @@ import {connect,Store} from '../cloudflare/src/database.ts';
 import {hash} from '../cloudflare/src/auth.ts';
 import {createHandler} from '../cloudflare/src/index.ts';
 import {PhysicsMedia} from '../cloudflare/src/physics-media.ts';
+import {conceptPackage} from './physics-concept-package.mjs';
 import {importLocalMathMedia} from './local-math-question-media.mts';
 import {trialManifest} from '../cloudflare/src/trial-question-boundary.ts';
 const classroom=process.argv.includes('--classroom'),questionPreview=classroom||process.argv.includes('--questions');
@@ -48,8 +49,9 @@ for(const unitId of (await readdir(lessons)).filter(n=>/^physics-8[ab]-\d{2}$/.t
   let verification;try{verification=JSON.parse(await readFile(resolve(unit,node,'v1/verification.json'),'utf8'));}catch(e:any){if(e.code==='ENOENT')continue;throw e;}
   if(verification.status!=='verified-local')continue;
  }
- const folder=resolve(unit,node,'v1/packaged'),manifest=JSON.parse(await readFile(resolve(folder,'manifest.json'),'utf8')),row=await media.register(manifest);
- if(!row.ready){for(const mode of ['concept','solution'] as const)await media.upload(row.id,mode,new Request('http://localhost/upload',{method:'PUT',body:await readFile(resolve(folder,mode+'.html'))}));await media.publish(row.id);}
+ const folder=resolve(unit,node,'v1/packaged'),manifest=JSON.parse(await readFile(resolve(folder,'manifest.json'),'utf8'));
+ const concept=await conceptPackage(root,folder,manifest),row=await media.register(manifest);
+ if(!row.ready){for(const mode of ['concept','solution'] as const)await media.upload(row.id,mode,new Request('http://localhost/upload',{method:'PUT',body:await readFile(mode==='concept'?concept:resolve(folder,'solution.html'))}));await media.publish(row.id);}
  lessonReceipts.push({unitId,nodeId:node,questionId:manifest.question.id,id:row.id,ready:true});
  console.log(node+': local media ready');
  }

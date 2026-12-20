@@ -2,6 +2,7 @@
 import WeakPointMarker from './WeakPointMarker.vue';
 import UnitChat from './UnitChat.vue';
 import RecallChat from './RecallChat.vue';
+import TeachDuck from './TeachDuck.vue';
 import {rubricHtml} from './recall-formula';
 import StudyChoiceGroup from './StudyChoiceGroup.vue';
 import QuestionHelp from './QuestionHelp.vue';
@@ -26,8 +27,8 @@ import PhysicsChapterStory from './PhysicsChapterStory.vue';
 import {chapterNodeIds} from './physics-chapter-stories.js';
 import PhysicsInteractiveLesson from './PhysicsInteractiveLesson.vue';
 import PhysicsThermalStory from './PhysicsThermalStory.vue';
-import PhysicsLessonMedia from './PhysicsLessonMedia.vue';
-import {physicsNodes,hasPhysicsLesson} from './physics-media-client.js';
+import PhysicsConceptVideo from './PhysicsConceptVideo.vue';
+import {hasPhysicsLesson} from './physics-media-client.js';
 import MathProofStory from './MathProofStory.vue';
 import MathStudyGuide from './MathStudyGuide.vue';
 import MathInlineExperiment from './MathInlineExperiment.vue';
@@ -48,11 +49,12 @@ const props=defineProps({controller:{type:Object,required:true}}),m=shallowRef(p
 const feedbackMarkup=computed(()=>rubricHtml(m.value.feedback));
 const dailyHost=ref(),dailyMarkers=ref({}),visitedDaily=shallowRef([]);
 const dailyContext=computed(()=>props.controller.dailyPractices?.[m.value.selected]||null);
+const duckAvailable=computed(()=>m.value.subject==='math'&&m.value.chapter?.id==='math-8a-05');
 const dailyAvailable=computed(()=>!!dailyContext.value);
 const dailyMarker=computed(()=>dailyMarkers.value[m.value.selected]||null);
 watch(dailyContext,context=>{if(context&&!visitedDaily.value.some(c=>c.nodeId===context.nodeId))visitedDaily.value=[...visitedDaily.value,context];},{immediate:true});
 const unsubscribe=props.controller.subscribe(value=>m.value=value);
-const physicsVideo=ref(),physicsVideoReady=ref(false);
+const physicsVideo=ref();
 const motionVideos=[{
  id:'uniform-motion',title:'匀速直线运动 · 五题精讲',seconds:451,
  chapters:[[0,'第6题　水平线上的车'],[85.909,'第8题　路程图和速度图'],[169.414,'第9题　两车追及'],[257.723,'第11题　气泡的运动速度'],[362.918,'第12题　闯关与周期']]
@@ -61,7 +63,6 @@ const hasMotionVideos=computed(()=>m.value.subject==='physics'&&m.value.chapter?
 const physicsVideoAvailable=computed(()=>m.value.subject==='physics'&&hasPhysicsLesson(m.value.chapter?.id,m.value.selected));
 const mathVideoPlayer=ref();
 const mathVideo=computed(()=>m.value.subject==='math'?mathLessonVideos.find(v=>v.unitId===m.value.chapter?.id&&v.id===m.value.selected):null);
-watch(()=>m.value.selected,()=>{physicsVideoReady.value=false;});
 async function openInteractive(){
  if(mathVideo.value){a.open('home');a.tab('learn');await nextTick();mathVideoPlayer.value?.focus();return;}
  if(physicsVideoAvailable.value){a.open('home');a.tab('learn');await nextTick();await physicsVideo.value?.open();}else a.open('interactive');
@@ -108,14 +109,13 @@ function resultState(item){return item.unanswered?'incorrect':item.passed?'corre
 function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirmed.value=false;}}
 </script>
 <style scoped>
-.video-knowledge-notes{margin:16px 0}
 .course-entry-counts{white-space:nowrap;font-variant-numeric:tabular-nums}.course-entry-counts .entry-correct{color:#16803c}.course-entry-counts .entry-incorrect{color:#b42318}
 .math-inline-feedback :deep(.van-radio__label){display:flex;align-items:center;gap:12px;flex:1;min-width:0}.math-inline-feedback .choice-answer{flex:1;min-width:0}.math-inline-feedback .inline-feedback-mark{display:inline-flex;align-items:center;flex:none;gap:5px;margin:0;white-space:nowrap;font-size:14px;font-weight:700;line-height:1.5}.math-inline-feedback .inline-feedback-mark>span{font-size:22px}.math-inline-feedback[data-feedback=correct] .inline-feedback-mark{color:#16803c}.math-inline-feedback[data-feedback=incorrect] .inline-feedback-mark{color:#b42318}.math-inline-feedback :deep(.van-radio){align-items:center}.math-inline-feedback :deep(.van-radio__icon){margin-top:0}
 .student-math-course .math-submit-summary{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;font-size:14px;line-height:1.5}.student-math-course .math-submit-summary p{margin:0;white-space:nowrap}.student-math-course .math-submit-summary .round-score{color:inherit;font-size:14px;font-weight:600}.student-math-course .math-submit-summary .score-low{color:#b42318}.student-math-course .math-submit-summary .score-high{color:#16803c}
 </style>
 <template>
  <nav class="course-return-nav"><Button tag="a" :href="m.backHref" data-growing-back>← 返回上一级</Button></nav>
- <main class="student-math-course course-shell" :class="{'math-course-compact-heading':m.subject==='math'}">
+ <main class="student-math-course course-shell" :class="{'math-course-compact-heading':m.subject==='math','with-duck':duckAvailable}">
   <template v-if="m.kind==='error'"><h1>{{m.title}}</h1><Button :url="m.backHref">返回目录</Button></template>
   <template v-else>
    <header class="course-heading"><div><h1>{{m.chapter.title}}课堂</h1></div><div class="progress-ring"><strong>{{m.read}}/{{m.chapter.nodes.length}}</strong></div></header>
@@ -142,26 +142,28 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
      </Field>
      <div class="lesson-study-meta"><small>累计学习 {{m.metrics?.[index]?.time}}</small><small>{{m.metrics?.[index]?.label}}</small></div></div>
     <nav class="lesson-list" aria-label="本章微课"><h2>按知识点学习</h2><Button v-for="(topic,i) in m.chapter.nodes" :key="topic.id" :data-node="topic.id" :aria-current="topic.id===m.selected?'page':undefined" @click="a.choose(topic.id)"><span class="lesson-name"><span class="section-label">{{sectionLabel(topic.section)}}</span>{{topic.title}}<WeakPointMarker v-if="m.metrics?.[i]?.needsReview"/><PomodoroMarker :target="nodeTarget(topic.id)" :paused="pomoPaused"/></span><span class="lesson-study-meta"><small>累计学习 {{m.metrics?.[i]?.time}}</small><small>{{m.metrics?.[i]?.label}}</small></span></Button></nav>
-    <section class="lesson-panel"><template v-if="!showingSourceBank"><p class="eyebrow">{{sectionLabel(m.node.section)}}</p><h2>{{m.node.title}}<WeakPointMarker v-if="m.metrics?.[index]?.needsReview"/><PomodoroMarker :target="nodeTarget(m.selected)" :paused="pomoPaused"/></h2><StudyChoiceGroup v-if="!(m.sourceEnabled&&m.tab==='practice'&&sourceView==='wrong')" class="lesson-tabs" aria-label="学习步骤"><Button v-for="item in [{id:'learn',title:mathVideo?'视频讲解':'图文讲解'},{id:'recall',title:'闭卷复述'},{id:'practice',title:'应用练习'}]" :key="item.id" :data-step="item.id" :aria-current="m.tab===item.id?'page':undefined" @click="a.tab(item.id)">{{item.title}}<PomodoroMarker :target="nodeTarget(m.selected,item.id)" :paused="pomoPaused"/></Button><Button v-if="dailyAvailable" data-step="daily" :aria-current="m.tab==='daily'?'page':undefined" @click="a.tab('daily')">每日一练<DailyTomato :kind="dailyMarker"/></Button><Button @click="a.open('doubts')">我有疑问</Button></StudyChoiceGroup></template>
+    <section class="lesson-panel"><template v-if="!showingSourceBank"><p class="eyebrow">{{sectionLabel(m.node.section)}}</p><h2>{{m.node.title}}<WeakPointMarker v-if="m.metrics?.[index]?.needsReview"/><PomodoroMarker :target="nodeTarget(m.selected)" :paused="pomoPaused"/></h2><StudyChoiceGroup v-if="!(m.sourceEnabled&&m.tab==='practice'&&sourceView==='wrong')" class="lesson-tabs" aria-label="学习步骤"><Button v-for="item in [{id:'learn',title:mathVideo?'视频讲解':'图文讲解'},{id:'recall',title:duckAvailable?'费曼复述':'闭卷复述'},...(duckAvailable?[{id:'duck',title:'教会小鸭'}]:[]),{id:'practice',title:'应用练习'}]" :key="item.id" :data-step="item.id" :aria-current="m.tab===item.id?'page':undefined" @click="a.tab(item.id)">{{item.title}}<PomodoroMarker :target="nodeTarget(m.selected,item.id)" :paused="pomoPaused"/></Button><Button v-if="dailyAvailable" data-step="daily" :aria-current="m.tab==='daily'?'page':undefined" @click="a.tab('daily')">每日一练<DailyTomato :kind="dailyMarker"/></Button><Button @click="a.open('doubts')">我有疑问</Button></StudyChoiceGroup></template>
     <div ref="dailyHost" v-show="dailyAvailable&&m.tab==='daily'"/>
     <Button v-if="showingSourceBank&&m.sourceResource" @click="a.open('training')">返回专题训练</Button>
     <section v-if="classroomTask" class="classroom-task" aria-label="当前课堂任务"><div><strong>{{classroomTask.title}}</strong><span>{{classroomTask.priorMastery?'已有掌握，略过讲解':classroomTask.done?'已完成':'待完成'}}</span></div><p>{{classroomTask.goal}}</p><template v-if="classroomTask.kind==='review'&&classroomTask.tab==='learn'&&!taskQuestions.length"><Button data-action="review-check" :disabled="!canCheckReview||classroomTask.done" @click="a.pomodoroReviewDone">{{classroomTask.done?'已完成回忆自查':'我已回忆并对照检查'}}</Button><p v-if="!canCheckReview&&!classroomTask.done" class="task-start-hint">开始本轮计时后记录复习自查。</p></template></section>
     <section v-if="m.tab==='learn'" class="course-panel"><template v-if="mathVideo">
-     <section :key="m.selected" class="video-knowledge-notes" aria-label="知识要点">
-      <MathStudyGuide v-if="studyGuide" :node="m.node" :guide="studyGuide"/>
-      <h3 class="minor-title">一步一步理解</h3><ol class="steps"><li v-for="(step,i) in m.node.steps" :key="i" v-html="mathHtml(step)"/></ol>
-      <h3 class="minor-title">跟着例子走一遍</h3><p class="worked" v-html="mathHtml(m.node.example)"/>
-      <p v-if="m.node.pitfall" class="pitfall">易错提醒：<span v-html="mathHtml(m.node.pitfall)"/></p>
-     </section>
+     <MathStudyGuide v-if="studyGuide" :node="m.node" :guide="studyGuide"/>
      <MathLessonVideo ref="mathVideoPlayer" :key="mathVideo.unitId+':'+mathVideo.id+':'+mathVideo.version" :lesson="mathVideo"/>
      <div class="course-actions"><Button type="primary" @click="a.markRead('video')">开始复述</Button></div>
-    </template><template v-else><MathStudyGuide v-if="studyGuide" :node="m.node" :guide="studyGuide"/><MathInlineExperiment v-if="studyGuide?.lab" :key="m.selected" :node-id="m.selected" :guide="studyGuide"/><MathProofStory v-if="m.subject==='math' && proofNodeIds.includes(m.selected)" :key="m.selected" :node-id="m.selected" :show-concepts="false"/><PhysicsTextbookReading v-if="m.node.textbook" :reading="m.node.textbook" :video="physicsVideoReady"/><PhysicsLessonMedia v-if="m.subject==='physics' && physicsNodes.includes(m.selected)" ref="physicsVideo" :key="m.selected" :unit-id="m.chapter.id" :node-id="m.selected" @ready="physicsVideoReady=$event" @recall="a.markRead"><PhysicsThermalStory v-if="thermalNodeIds.includes(m.selected)" :node-id="m.selected"/><PhysicsChapterStory v-else-if="chapterNodeIds.includes(m.selected)" :node-id="m.selected"/><PhysicsInteractiveLesson v-else :node-id="m.selected"/></PhysicsLessonMedia><PhysicsThermalStory v-else-if="m.subject==='physics' && thermalNodeIds.includes(m.selected)" :key="m.selected" :node-id="m.selected"/><PhysicsChapterStory v-else-if="m.subject==='physics' && chapterNodeIds.includes(m.selected)" :key="m.selected" :node-id="m.selected"/><PhysicsInteractiveLesson v-else-if="m.subject==='physics'" :key="m.selected" :node-id="m.selected"/><PhysicsTextbookReading v-if="m.node.textbook" :reading="m.node.textbook" part="details"/><p v-else-if="!studyGuide" class="lesson-copy" v-html="mathHtml(m.node.review)"/><div v-if="m.subject!=='physics' && !proofNodeIds.includes(m.selected) && !studyGuide?.lab" class="course-figure" v-html="m.figure"/><template v-if="!m.node.textbook"><h3 class="minor-title">一步一步理解</h3><ol class="steps"><li v-for="(step,i) in m.node.steps" :key="i" v-html="mathHtml(step)"/></ol></template><h3 class="minor-title">跟着例子走一遍</h3><p class="worked" v-html="mathHtml(m.node.example)"/><p v-if="m.node.pitfall && !m.node.textbook?.mistakes?.length" class="pitfall">易错提醒：<span v-html="mathHtml(m.node.pitfall)"/></p><div class="course-actions"><Button @click="a.teach" :loading="m.teachingState==='connecting'" loading-type="circular" loading-text="正在连接…" :aria-busy="m.teachingState==='connecting'" :aria-pressed="m.teachingState==='playing'">{{m.teachingState==='playing'?'暂停讲课':m.teachingState==='paused'?'继续讲课':'小鸭讲课'}}</Button><Button type="primary" @click="a.markRead">开始复述</Button></div></template></section>
+    </template>
+    <template v-else-if="physicsVideoAvailable">
+     <PhysicsTextbookReading v-if="m.node.textbook" :reading="m.node.textbook" video/>
+     <PhysicsConceptVideo ref="physicsVideo" :key="m.chapter.id+':'+m.selected" :unit-id="m.chapter.id" :node-id="m.selected" :title="m.node.title"/>
+     <div class="course-actions"><Button type="primary" @click="a.markRead('video')">开始复述</Button></div>
+    </template>
+    <template v-else><MathStudyGuide v-if="studyGuide" :node="m.node" :guide="studyGuide"/><MathInlineExperiment v-if="studyGuide?.lab" :key="m.selected" :node-id="m.selected" :guide="studyGuide"/><MathProofStory v-if="m.subject==='math' && proofNodeIds.includes(m.selected)" :key="m.selected" :node-id="m.selected" :show-concepts="false"/><PhysicsTextbookReading v-if="m.node.textbook" :reading="m.node.textbook"/><PhysicsThermalStory v-if="m.subject==='physics' && thermalNodeIds.includes(m.selected)" :key="m.selected" :node-id="m.selected"/><PhysicsChapterStory v-else-if="m.subject==='physics' && chapterNodeIds.includes(m.selected)" :key="m.selected" :node-id="m.selected"/><PhysicsInteractiveLesson v-else-if="m.subject==='physics'" :key="m.selected" :node-id="m.selected"/><PhysicsTextbookReading v-if="m.node.textbook" :reading="m.node.textbook" part="details"/><p v-else-if="!studyGuide" class="lesson-copy" v-html="mathHtml(m.node.review)"/><div v-if="m.subject!=='physics' && !proofNodeIds.includes(m.selected) && !studyGuide?.lab" class="course-figure" v-html="m.figure"/><template v-if="!m.node.textbook"><h3 class="minor-title">一步一步理解</h3><ol class="steps"><li v-for="(step,i) in m.node.steps" :key="i" v-html="mathHtml(step)"/></ol></template><h3 class="minor-title">跟着例子走一遍</h3><p class="worked" v-html="mathHtml(m.node.example)"/><p v-if="m.node.pitfall && !m.node.textbook?.mistakes?.length" class="pitfall">易错提醒：<span v-html="mathHtml(m.node.pitfall)"/></p><div class="course-actions"><Button @click="a.teach" :loading="m.teachingState==='connecting'" loading-type="circular" loading-text="正在连接…" :aria-busy="m.teachingState==='connecting'" :aria-pressed="m.teachingState==='playing'">{{m.teachingState==='playing'?'暂停讲课':m.teachingState==='paused'?'继续讲课':'小鸭讲课'}}</Button><Button type="primary" @click="a.markRead">开始复述</Button></div></template></section>
     <RecallChat v-else-if="m.tab==='recall'" :key="m.selected" :topic="m.node.title" spoken-math
       :prompt="m.node.recall || '先说清条件和方法，再举一个自己的例子。'"
       :draft="m.record.draft" :attempts="m.record.attempts" :busy="m.busy" :message="m.message"
       :minimum="12" :limit="6000" @edit="a.draft" @grade="a.grade()" @cancel="a.cancelGrade()">
      <template v-if="m.feedback" #feedback><div v-html="feedbackMarkup"/></template>
     </RecallChat>
+    <TeachDuck v-else-if="m.tab==='duck'&&duckAvailable" :key="m.selected" :node="m.node" :nodes="m.chapter.nodes" :context="dailyContext"/>
     <template v-else-if="m.tab==='daily'&&dailyAvailable"/>
     <section v-else-if="m.sourceEnabled" class="course-panel"><MathSourcePractice v-if="controller.sourcePractice" :controller="controller.sourcePractice" :review-details="mathExperience" :handwriting-enabled="mathExperience" :context-key="m.selected+':'+m.lessonTask?.id+':'+m.pomodoro?.rounds?.at(-1)?.id"/><p v-else role="alert">{{m.storageError||'原资料练习尚未完整加载，请刷新重试。'}}</p></section>
     <section v-else class="course-panel application-round" :class="{'math-choice-layout':mathExperience}">
@@ -225,6 +227,10 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
 @media(max-width:600px){.student-math-course .course-figure :deep(.lesson-figure svg){height:auto}.student-math-course .mobile-lesson-select :deep(.van-cell__right-icon){transform:rotate(90deg)}.student-math-course .mobile-lesson-select :deep(.van-field){background:#fcf7f0;color:#a95a26}.student-math-course .mobile-lesson-select :deep(.van-field__control){color:inherit}}
 .practice-figure{max-width:100%;margin:16px 0}.practice-figure :deep(.practice-diagram){margin:0;max-width:440px}.practice-figure :deep(svg){display:block;width:100%;height:auto;max-width:440px}.practice-figure :deep(figcaption){margin-top:4px;color:var(--ui-muted);font-size:12px;line-height:1.6}
 .lesson-tabs :deep([aria-current=page] .english-pomo-marker){background:#fff7ec;border-radius:50%}
+@media(max-width:1020px){
+ .student-math-course.with-duck .lesson-panel .lesson-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .student-math-course.with-duck .lesson-panel .lesson-tabs :deep(.van-button){min-width:0;padding:8px 2px;font-size:13px;white-space:normal}
+}
 .student-math-course.math-course-compact-heading{--course-heading-size:26px;padding-top:12px}
 .math-course-compact-heading .course-heading{padding-bottom:12px;gap:12px}
 .math-course-compact-heading .course-heading h1{font-size:var(--course-heading-size);line-height:1.4;margin:0}

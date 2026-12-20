@@ -21,16 +21,23 @@ function dailyPassed(a){
 
 // A paper can use the same point twice, or require two separate points in one question.
 export function mathEvidence(storage,topics,validGrade){
+ return planEvidence(storage,topics,validGrade,drills,'math');
+}
+export function planEvidence(storage,topics,validGrade,groups,subject){
+ const isPhysics=subject==='physics';
+ const catalog=isPhysics?physics:MATH_DAILY_CATALOG;
+ const key=isPhysics?physicsDailyKey:dailyStorageKey;
  const evidence={};
- for(const {unit,node,extra} of drills){
+ for(const {unit,node,extra} of groups){
   for(const id of [node,extra].filter(Boolean)){
    if(evidence[id])continue;
+   const point=catalog.find(c=>c.nodeId===id&&(isPhysics||c.unitId===unit));
+   const unitId=point?.unitId||unit;
    const grades=topics[id]?.attempts;
    const recall=!!validGrade&&Array.isArray(grades)&&grades.filter(validGrade).slice(-20)
     .some(g=>g.score>=8&&!g.criticalErrors.length);
-   const daily=attempts(storage,dailyStorageKey(unit,id),'math',unit,id).some(dailyPassed);
-   const title=MATH_DAILY_CATALOG.find(c=>c.unitId===unit&&c.nodeId===id)?.title;
-   evidence[id]={id,title,recall,daily,passed:recall&&daily};
+   const daily=attempts(storage,key(unitId,id),subject,unitId,id).some(dailyPassed);
+   evidence[id]={id,unit:unitId,title:point?.title,recall,daily,passed:recall&&daily};
   }
  }
  return evidence;

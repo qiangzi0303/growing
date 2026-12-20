@@ -6,6 +6,20 @@ import {JSDOM} from 'jsdom';
 const require=createRequire(import.meta.url),folder='../../app/src/main/assets/web/app-design/';
 const learningClient=require('../../scripts/learning-test-client.cjs');
 
+test('teaching the duck is a separate step exclusive to linear functions',async()=>{
+ for(const [subject,chapterId,enabled] of [['math','math-8a-05',true],['math','math-8a-04',false],['physics','physics-8a-01',false]]){
+  const {controller:c,w}=await fixture({subject,chapterId});
+  try{
+   c.actions.tab('duck');
+   assert.equal(c.snapshot().tab,enabled?'duck':'learn');
+   assert.equal(new URL(w.location.href).searchParams.has('teach'),enabled);
+   c.actions.tab('recall');
+   assert.equal(c.snapshot().tab,'recall');
+   assert.equal(new URL(w.location.href).searchParams.has('teach'),false);
+  }finally{c.destroy();w.close();}
+ }
+});
+
 test('math daily routes cover every curriculum node with isolated account-guarded contexts',async()=>{
  const chapters=require(folder+'math-data.js').chapters;
  let count=0;

@@ -49,7 +49,7 @@ async function printPaper(paper){
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5Z" fill="currentColor"/></svg>视频讲解
     <Icon :name="panel==='video'?'arrow-up':'arrow-down'" aria-hidden="true"/>
    </Button>
-   <Button v-if="hasReview" :aria-expanded="panel==='review'" aria-controls="math-today" @click="toggle('review')">
+   <Button v-if="hasReview" :aria-expanded="panel==='review'" :aria-controls="subject+'-today'" @click="toggle('review')">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>开始补弱
     <Icon :name="panel==='review'?'arrow-up':'arrow-down'" aria-hidden="true"/>
    </Button>
