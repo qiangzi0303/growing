@@ -9,7 +9,7 @@
    budgetGame:ledger.config.gameMinutes,budgetCash:Math.round(ledger.config.cashYuan*100),enabled:ledger.config.enabled,
    progress:{done:ledger.done,total:ledger.total}};
  }
- function create({page='catalog',params=new URLSearchParams(),read=()=>null,storage,load,active=()=>{},wrongSummary=null,wrongError='',now=()=>Date.now()}={}){
+ function create({page='catalog',params=new URLSearchParams(),read=()=>null,storage,load,loadBanks,active=()=>{},wrongSummary=null,wrongError='',now=()=>Date.now()}={}){
   const subject=params.get('subject')||'math',term=params.get('term')||'upper';
   const course=has(root.GrowingCurriculum,subject)?root.GrowingCurriculum[subject]:null;
   const book=has(course?.terms,term)?course.terms[term]:null;
@@ -32,6 +32,8 @@
     active();storage.setItem(key,JSON.stringify(ledger));
     return rewardView(E,ledger);
    }
+   if(loadBanks)await Promise.all([loadBanks(),load('math-source-answer.js')]);
+   active();
    await Promise.all(['math-chapter-score.js','math-wrong-index.js','math-feedback.js','course-tools.js'].map(name=>load(name)));
    if(!root.GrowingMath){
     await Promise.all(['knowledge-data.js','math-builder.js'].map(name=>load(name)));

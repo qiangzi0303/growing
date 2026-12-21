@@ -2,12 +2,13 @@
 import {computed,onBeforeUnmount,ref} from 'vue';
 import RecallChat from './RecallChat.vue';
 import DuckBoard from './DuckBoard.vue';
-import {challenges,checkDrawing,duckNotebook,duckTask,newLesson,parseReply,duckMessages,recordAnswer,firstProbe} from './teach-duck.js';
+import {lessons} from './duck-lessons.js';
+import {currentStep,checkDrawing,duckNotebook,duckTask,newLesson,parseReply,duckMessages,recordAnswer,firstProbe} from './teach-duck.js';
 
 const props=defineProps({node:Object,nodes:Array,context:Object});
-const id=props.node.id, challenge=challenges[id], book=duckNotebook(props.context);
+const id=props.node.id, book=duckNotebook(props.context);
 const row=ref(), notes=ref([]), reading=ref(false), risk=ref(false);
-const session=computed(()=>row.value.session), step=computed(()=>session.value.turns.length);
+const session=computed(()=>row.value.session), step=computed(()=>currentStep(id,session.value));
 const busy=ref(false), speaking=ref(false), fallback=ref(false), issue=ref(''), board=ref(false);
 const messages=computed(()=>duckMessages(id,session.value));
 const titleFor=id=>props.nodes.find(n=>n.id===id)?.title;
@@ -41,10 +42,10 @@ function openBook(){
   try{notes.value=book.notes();reading.value=true;}
   catch{issue.value='笔记暂时打不开，请重新进入课堂。';}
 }
-function respond(reply,understood,self=false){
+function respond(result,localHint){
   const current=session.value;
-  recordAnswer(current,reply,understood,self);
-  if(step.value===3)row.value.notes.push({...current,at:Date.now()});
+  recordAnswer(id,current,result,localHint);
+  if(!step.value)row.value.notes.push({...current,at:Date.now()});
   issue.value='';fallback.value=false;board.value=false;
   save();
 }
@@ -52,15 +53,15 @@ function cancel(){
   request?.abort();request=null;busy.value=false;
 }
 async function send(){
-  if(busy.value||speaking.value||step.value>=3||!props.context.active())return;
+  if(busy.value||speaking.value||!step.value||!props.context.active())return;
   const current=session.value;
   issue.value='';fallback.value=false;
   if(!current.draft.trim()||!save())return;
   const probe=firstProbe(id,current);
-  if(probe){respond(probe,false);return;}
-  if(step.value===1&&current.points.length){
+  if(probe){respond({understood:false},probe);return;}
+  if(step.value.drawing&&current.points.length){
     const correction=checkDrawing(id,current.points);
-    if(correction){respond(correction,false);return;}
+    if(correction){respond({understood:false},correction);return;}
   }
   const job=request=new AbortController();
   const timeout=setTimeout(()=>job.abort(),35000);
@@ -70,8 +71,7 @@ async function send(){
     const raw=await window.GrowingCourseAI.request({task:duckTask(props.node,current),format:'json_object',signal:job.signal});
     if(job!==request||!props.context.active())return;
     if(job.signal.aborted)throw Error('Timeout');
-    const {understood,reply}=parseReply(raw);
-    respond(reply,understood);
+    respond(parseReply(raw));
   }catch{
     if(job===request&&props.context.active())fallback.value=true;
   }finally{
@@ -116,13 +116,15 @@ onBeforeUnmount(()=>{
    <template v-if="reading">
     <p v-if="!notes.length">教会小鸭后，你们的对话和配图会留在这里。</p>
     <details v-for="note in notes" :key="note.id+note.at" class="entry">
-     <summary>{{titleFor(note.id)}} · {{new Date(note.at).toLocaleDateString('zh-CN')}}{{note.turns.some(t=>t.self)?' · 含自查':''}}</summary>
+     <summary>{{titleFor(note.id)}} · {{note.archived?'上次未讲完':new Date(note.at).toLocaleDateString('zh-CN')}}{{note.turns.some(t=>t.self)?' · 含自查':''}}</summary>
      <div v-for="(turn,i) in duckMessages(note.id,note)" :key="i" class="note">
       <div v-if="turn.text" class="uc-user"><div class="uc-bubble" v-html="display(turn.text)"/></div>
       <DuckBoard v-if="turn.points?.length" :id="note.id" :points="turn.points" readonly/>
       <small>{{turn.self?'自查要点':'小鸭'}}</small>
-      <div v-html="display(turn.reply)"/><div v-if="turn.question" v-html="display(turn.question)"/>
+      <div v-if="turn.reply" v-html="display(turn.reply)"/><div v-if="turn.question" v-html="display(turn.question)"/>
      </div>
+     <p v-if="note.archived&&note.draft">我的草稿　{{note.draft}}</p>
+     <DuckBoard v-if="note.archived&&note.turns.length===1&&note.points.length" :id="note.id" :points="note.points" readonly/>
     </details>
    </template>
    <template v-else>
@@ -134,7 +136,8 @@ onBeforeUnmount(()=>{
       </div>
       <div class="uc-assistant">
        <div class="uc-assistant-label">{{turn.self?'自查要点':'小鸭'}}<span v-if="!i">AI</span></div>
-       <div v-html="display(turn.reply)"/>
+       <p v-if="!i" class="duck-goal">今天的目标　{{lessons[id].goal}}</p>
+       <div v-if="turn.reply" v-html="display(turn.reply)"/>
        <div v-if="turn.question" class="next-question" v-html="display(turn.question)"/>
       </div>
      </article>
@@ -143,20 +146,14 @@ onBeforeUnmount(()=>{
       <p role="status">小鸭在想…</p>
      </template>
     </div>
-    <details v-if="step===1" class="board" :open="board" @toggle="board=$event.target.open">
+    <details v-if="step?.drawing" class="board" :open="board" @toggle="board=$event.target.open">
      <summary>{{board?'收起白板':session.points.length?'查看配图':'画图给小鸭看'}}</summary>
      <DuckBoard :id="id" :points="session.points" :inert="busy||undefined" @change="changePoints"/>
     </details>
-    <div v-if="fallback" class="check">
-     <p role="status">小鸭暂时没能回答。可以重新发送，或对照要点自行检查。</p>
-     <details><summary>对照要点</summary>
-      <p>{{challenge.keys[step]}}</p>
-      <button type="button" class="duck-link" :disabled="speaking" @click="respond(challenge.keys[step],true,true)">已自行核对，继续</button>
-     </details>
-    </div>
+    <p v-if="fallback" role="status">小鸭暂时没听到，稍后再发一次吧。</p>
    </template>
   </template>
-  <template v-if="reading||step===3" #footer>
+  <template v-if="reading||!step" #footer>
    <button v-if="!reading" class="duck-link" type="button" @click="restart">再教一次</button>
   </template>
  </RecallChat>
@@ -172,6 +169,7 @@ onBeforeUnmount(()=>{
 .teach-duck .uc-turn:first-child .uc-assistant{margin-top:0}
 .teach-duck .uc-assistant-label,.note small{color:var(--uc-accent);font-size:14px;margin-bottom:5px}
 .next-question{margin-top:6px}
+.teach-duck .duck-goal{margin:0 0 12px;color:var(--uc-secondary);font-size:14px;line-height:1.55}
 .teach-duck .duck-link,.teach-duck summary{color:var(--uc-accent);font-size:14px;font-weight:600;cursor:pointer;padding:10px 4px;min-height:44px}
 .teach-duck .duck-link{border:0;background:none;font-size:14px;font-weight:600}
 .teach-duck .duck-link:disabled{opacity:.6}

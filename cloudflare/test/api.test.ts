@@ -765,6 +765,14 @@ test("courses including encoded paths require a student and receive isolated-sto
     assert.equal(response.headers.get("Cache-Control"), "no-store");
   }
   assert.equal((await call("/learn/missing.html", "GET", undefined, s.token)).status, 404);
+  const rev='?assetRev=0123456789abcdefabcd';
+  const cache=async (path:string,token?:string)=>(await call(path,'GET',undefined,token)).headers.get('Cache-Control');
+  assert.equal(await cache('/app.js'+rev),'public, max-age=31536000, immutable');
+  assert.equal(await cache('/app.js'),'public, no-cache');
+  assert.equal(await cache('/index.html'+rev),'no-store');
+  assert.equal(await cache('/learn/app-design/student-pages.js'+rev,s.token),'private, no-cache');
+  assert.equal(await cache('/learn/app-design/student-pages.js'+rev,p.token),'no-store');
+  assert.equal(await cache('/api/student/state'+rev,s.token),'no-store');
   assert.equal((await call("/")).status, 200);
 });
 test("native CORS is explicit and rate limiting rejects login attempts", async () => {

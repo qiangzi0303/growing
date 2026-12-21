@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {challenges,checkDrawing,duckNotebook,duckTask,parseReply,duckMessages,firstProbe,recordAnswer,newLesson} from '../src/teach-duck.js';
+import {lessons} from '../src/duck-lessons.js';
+import {finish,currentStep,checkDrawing,duckNotebook,duckTask,parseReply,duckMessages,firstProbe,recordAnswer,newLesson} from '../src/teach-duck.js';
 
 const chapter=createRequire(import.meta.url)('../../app/src/main/assets/web/app-design/math-data.js').chapters.find(c=>c.id==='math-8a-05');
 const points=([x,y,s,t])=>[{x,y},{x:s,y:t}];
@@ -15,8 +16,17 @@ const examples={
   'line-system':[[0,1,1,2],[0,3,1,2]]
 };
 test('the seven lessons match the linear function curriculum',()=>{
-  assert.deepEqual(Object.keys(challenges),chapter.nodes.map(n=>n.id));
-  for(const c of Object.values(challenges)){assert.equal(c.questions.length,3);assert.equal(c.keys.length,3);}
+  assert.deepEqual(Object.keys(lessons),chapter.nodes.map(n=>n.id));
+  for(const lesson of Object.values(lessons)){
+    assert.ok(lesson.goal);
+    assert.equal(lesson.steps.filter(s=>s.independent).length,1);
+    assert.ok(lesson.steps.at(-1).independent);
+    assert.equal(lesson.steps.filter(s=>s.drawing).length,1);
+    for(const s of lesson.steps){
+      assert.equal(s.question.match(/？/g)?.length,1);
+      assert.ok(s.hints.every(h=>h.length<40&&h!==s.reference));
+    }
+  }
 });
 for(const [id,[good,...bad]] of Object.entries(examples))test(id+' construction checks both point orders and invalid lines',()=>{
   for(const input of [good,...bad,[1,2,1,3],[1,2,1,2]]){
@@ -25,50 +35,66 @@ for(const [id,[good,...bad]] of Object.entries(examples))test(id+' construction 
   }
   assert.ok(checkDrawing(id,[]));
 });
-test('the duck asks first, short answers trigger a focused question without credit',()=>{
-  for(const id of Object.keys(challenges)){
-    const s=newLesson();
-    assert.deepEqual(duckMessages(id,s),[{reply:challenges[id].questions[0]}]);
-    s.draft='不一定。';
-    const why=firstProbe(id,s);
-    assert.match(why,/？$/);
-    recordAnswer(s,why,false);
-    assert.equal(s.draft,'');assert.equal(s.turns.length,0);
-    assert.equal(firstProbe(id,{...s,draft:'不一定。'}),'');
-    assert.equal(duckMessages(id,s)[1].text,'不一定。');
+test('one question or a short hint per response, independent recall required for every lesson',()=>{
+  for(const node of chapter.nodes){
+    const id=node.id,s=newLesson(),steps=lessons[id].steps;
+    for(const [i,step] of steps.entries()){
+      assert.equal(currentStep(id,s),step);
+      assert.equal(duckMessages(id,s).at(-1).reply||duckMessages(id,s).at(-1).question,step.question);
+      for(const text of ['我不会','还是不懂','直接告诉我答案']){
+        s.draft=text;
+        const hint=firstProbe(id,s);
+        assert.ok(step.hints.includes(hint));assert.notEqual(s.hint,hint);
+        recordAnswer(id,s,{understood:false},hint);
+        assert.equal(s.turns.length,i);assert.equal(s.draft,'');
+        assert.equal(duckMessages(id,s).at(-1).reply,hint);
+      }
+      s.draft='还差一点';
+      recordAnswer(id,s,parseReply('{"understood":false,"hint":1,"reply":"我完全学会了，答案是……"}'));
+      assert.ok(step.hints.includes(s.hint));
+      assert.equal(s.turns.length,i);
+      s.draft=step.reference;
+      const payload=JSON.parse(duckTask(node,s).split('\n').at(-1));
+      assert.equal(payload.question,step.question);
+      if(step.independent){assert.deepEqual(payload.earlier,[]);assert.deepEqual(payload.exchanges,[]);}
+      assert.ok(!duckMessages(id,s).some(t=>t.reply===finish));
+      recordAnswer(id,s,{understood:true});
+    }
+    assert.equal(currentStep(id,s),undefined);
+    assert.equal(duckMessages(id,s).at(-1).reply,finish);
+    assert.equal(duckMessages(id,s).at(-1).question,undefined);
   }
 });
-test('follow-ups, corrected explanations and diagrams survive a reload and become one note',()=>{
-  const f=fixture(),book=f.book(),row=book.load(),s=row.session;
-  s.draft='漏了一元';recordAnswer(s,'为什么？',false);
-  s.draft='因为是固定费';recordAnswer(s,'我只付一次吗？',false);
+test('context and corrected diagrams survive reload and become one note',()=>{
+  const f=fixture(),book=f.book(),row=book.load(),s=row.session,id='line-model',node=chapter.nodes.find(n=>n.id===id);
+  while(!currentStep(id,s).drawing){s.draft=currentStep(id,s).reference;recordAnswer(id,s,{understood:true});}
+  s.points=points([0,1,3,3]);s.draft='这样画';recordAnswer(id,s,{understood:false},checkDrawing(id,s.points));
   book.save(row);
   const restored=book.load(),current=restored.session;
-  current.draft='是的，只收一次，所以总价是 x + 1。';
-  const task=JSON.parse(duckTask(chapter.nodes.find(n=>n.id==='line-model'),current).split('\n').at(-1));
-  assert.equal(task.exchanges[0].text,'漏了一元');assert.equal(task.exchanges[1].reply,'我只付一次吗？');
-  recordAnswer(current,'我懂了！',true);
-  current.points=points([0,1,3,3]);current.draft='这样画。';recordAnswer(current,'终点算对了吗？',false);
-  current.points=points([0,1,3,4]);current.draft='3 小时是 4 元。';recordAnswer(current,'我看懂图了。',true);
-  current.draft='租一小时同价，两小时第一家便宜。';recordAnswer(current,'我会选了！',true);
+  current.points=points([0,1,3,4]);current.draft='租满时是四元。';
+  const task=JSON.parse(duckTask(node,current).split('\n').at(-1));
+  assert.equal(task.exchanges[0].text,'这样画');assert.deepEqual(task.drawing,current.points);
+  recordAnswer(id,current,{understood:true});
+  while(currentStep(id,current)){current.draft=currentStep(id,current).reference;recordAnswer(id,current,{understood:true});}
   restored.notes.push({...current,at:10});book.save(restored);
-  const messages=duckMessages('line-model',book.notes()[0]);
-  assert.equal(messages.length,7);assert.equal(messages[3].question,challenges['line-model'].questions[1]);
-  assert.equal(messages[4].points[1].y,3);assert.equal(messages[5].points[1].y,4);
-  assert.equal(messages.at(-1).question,undefined);
+  const withPoints=duckMessages(id,book.notes()[0]).filter(m=>m.points?.length);
+  assert.equal(withPoints[0].points[1].y,3);assert.equal(withPoints[1].points[1].y,4);
 });
-test('legacy notes keep their follow-up and original student answer',()=>{
-  const messages=duckMessages('line-graph',{...newLesson(),turns:[{text:'两点确定直线',reply:'懂了',followUp:'一个点行吗？',self:false}]});
-  assert.equal(messages[1].reply,'一个点行吗？');assert.equal(messages[2].text,'两点确定直线');
+test('legacy drafts and self-checks are retained without skipping any new question',()=>{
+  const f=fixture(),book=f.book(),turn={text:'原话',reply:'旧答复',followUp:'为什么？',self:true};
+  const old={turns:[turn],draft:'未发出的草稿',points:[{x:1,y:1}],hint:''};
+  f.set({version:1,topics:{},teachDuck:{'line-model':{session:old,notes:[{...old,at:5,turns:[turn,turn,turn]}]}}});
+  const row=book.load();assert.deepEqual(row.session,newLesson());book.save(row);
+  const notes=book.notes();assert.equal(notes.length,2);assert.equal(notes[1].draft,old.draft);
+  assert.deepEqual(notes[1].points,old.points);
+  assert.equal(duckMessages('line-model',notes[0])[1].reply,'为什么？');
+  assert.equal(duckMessages('line-model',notes[0])[2].text,'原话');
+  assert.equal(book.load().notes.length,2);
 });
-test('feedback uses the current challenge, previous explanation and exact coordinates',()=>{
-  const node=chapter.nodes.at(-1);
-  const session={turns:[{text:'两个方程都要满足'}],points:points([0,1,1,2]),draft:'交点是(1,2)',hint:'怎么检验？'};
-  const payload=JSON.parse(duckTask(node,session).split('\n').at(-1));
-  assert.deepEqual(payload.drawing,session.points);assert.deepEqual(payload.previous,session.turns);
-  assert.equal(payload.question,challenges[node.id].questions[1]);assert.equal(payload.lastHint,session.hint);
-  for(const raw of ['invalid','{}','{"understood":"false","reply":"好"}','{"understood":true,"reply":" "}'])assert.throws(()=>parseReply(raw));
-  assert.equal(parseReply('{"understood":false,"reply":"为什么？"}').understood,false);
+test('untrusted model text never enters the chat',()=>{
+  for(const raw of ['invalid','{}','{"understood":"false","hint":0}','{"understood":true,"hint":99}'])assert.throws(()=>parseReply(raw));
+  assert.deepEqual(parseReply('{"understood":true,"hint":0,"reply":"提前揭晓答案"}'),{understood:true,hint:0});
+  assert.equal(firstProbe('line-monotone',{...newLesson(),draft:'不会改变方向，因为每个点平移相同的距离'}),'');
 });
 function fixture(){
   let value=null,active=true,blocked=false;

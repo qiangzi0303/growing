@@ -113,7 +113,7 @@ export function createHandler(database: (env: Env) => Database = env => {
         if (path.startsWith('/console/')) return decorate(await consoleAssets(request, path, env.ASSETS), request);
         // Never let an encoded path be reinterpreted by Static Assets after authorization.
         url.pathname = path === "/" ? "/index.html" : path;
-        return decorate(await env.ASSETS.fetch(new Request(url, request)), request);
+        return staticAsset(await env.ASSETS.fetch(new Request(url, request)), request, path, false);
       }
       db = database(env);
       const store = new Store(db);
@@ -470,6 +470,7 @@ export function createHandler(database: (env: Env) => Database = env => {
         if (!["GET", "HEAD"].includes(request.method)) error(405, "不支持的请求方法。");
         url.pathname = path;
         result = await env.ASSETS.fetch(new Request(url, request));
+        if (/\.(?:js|css|woff2?|webp|png|svg)$/.test(path)) return staticAsset(result, request, path, true);
         if (request.method !== "HEAD" && result.ok && result.headers.get("Content-Type")?.includes("text/html")) {
           const html = (await result.text()).replace(/<head\b[^>]*>/i, '$&<script src="/cloud-storage.js?v=20261125-embedded-rewards-1"></script>');
           const headers = new Headers(result.headers); headers.delete("Content-Length"); headers.delete("ETag"); headers.delete("Content-Encoding");
@@ -520,6 +521,18 @@ export function createHandler(database: (env: Env) => Database = env => {
       if (db) ctx.waitUntil(db.close().catch(() => undefined));
     }
   };
+}
+function staticAsset(response: Response, request: Request, path: string, gated: boolean) {
+  const result = decorate(response, request);
+  if (![200, 304].includes(result.status) || result.headers.has('Set-Cookie') ||
+      !/\.(?:js|css|woff2?|webp|png|svg)$/.test(path) ||
+      result.headers.get('Content-Type')?.includes('text/html')) return result;
+  const version = new URL(request.url).searchParams.get('assetRev') || '';
+  const stamped = /^\/[\w.-]+\.(js|css)$/.test(path) && /^[a-f0-9]{20}$/.test(version);
+  // Revalidate protected files through the authenticated route on every reuse.
+  result.headers.set('Cache-Control', gated ? 'private, no-cache' :
+    stamped ? 'public, max-age=31536000, immutable' : 'public, no-cache');
+  return result;
 }
 function decorate(response: Response, request: Request, preserveCache = false) {
   const headers = new Headers(response.headers);

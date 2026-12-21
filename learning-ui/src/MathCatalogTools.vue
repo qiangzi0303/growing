@@ -13,8 +13,10 @@ const entries=props.modelId
  ? [['geometry-model-'+String(props.modelId).padStart(2,'0'),'model-'+props.modelId]]
  : [
     ['triangle-centers','triangle-centers','知识点'],
+    ['cup-ant-16',16,'第16题','math-8a-03'],
     ['triangle-example-18',18,'第18题'],
     ['triangle-example-22',22,'第22题'],
+    ['isosceles-24',24,'第24题'],
     ...[32,34,21].map(n=>['review-example-'+n,'review-'+n,'周练 '+n]),
     ['review-example-19','review-19','坐标卷 19','math-8a-04'],
    ];

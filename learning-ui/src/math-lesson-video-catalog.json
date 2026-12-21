@@ -385,6 +385,14 @@
   },
   {
     "unitId": "math-8a-01",
+    "id": "isosceles-24",
+    "title": "等腰三角形中的两条高",
+    "version": "20261220-v1",
+    "duration": 159.08,
+    "mediaId": "c6d721ff421302e7cccd8b88d69a61c5b50714255f30efe86a2212dc7d95162d"
+  },
+  {
+    "unitId": "math-8a-01",
     "id": "isosceles",
     "title": "等腰三角形",
     "version": "20261207-video-v1",
@@ -518,6 +526,14 @@
     "version": "20261207-video-v1",
     "duration": 75.218,
     "mediaId": "8d30c72c8e815de10e6c0b1c8b92ba0f93acdbc32ad1388f71f24b066a94f151"
+  },
+  {
+    "unitId": "math-8a-03",
+    "id": "cup-ant-16",
+    "title": "蚂蚁与蜂蜜",
+    "version": "20261220-v1",
+    "duration": 273.432,
+    "mediaId": "c985f5c3a0064fb13012138bbe4ac0952d76c67eeeecdc143122b728ce88f018"
   },
   {
     "unitId": "math-8a-03",

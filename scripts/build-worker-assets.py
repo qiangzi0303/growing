@@ -5,6 +5,7 @@ import subprocess
 import runpy
 import os
 from resource_assets import copy_asset
+from stamp_public_assets import stamp_public_assets
 
 repo = Path(__file__).resolve().parents[1]
 subprocess.run(['node', str(repo / 'scripts/build-learning-ui.mjs')], check=True)
@@ -35,6 +36,7 @@ def copy(source, destination):
 for file in (repo / 'platform-web').iterdir():
     if file.suffix in ('.html', '.css', '.js'):
         copy(file, target / file.name)
+stamp_public_assets(target)
 for file in (repo / 'platform-web/vendor').rglob('*'):
     if file.is_file():
         copy(file, target / file.relative_to(repo / 'platform-web'))

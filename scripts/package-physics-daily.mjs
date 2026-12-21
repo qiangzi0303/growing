@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {Script} from 'node:vm';
 import {createHash} from 'node:crypto';
+import {physicsHash} from '../shared/physics-media.mjs';
 
 const repo=fileURLToPath(new URL('../',import.meta.url));
 const root=path.resolve(repo,'..','物理/知识点视频');
@@ -12,14 +13,23 @@ const catalog=JSON.parse(fs.readFileSync(path.join(repo,'learning-ui/src/physics
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const data=(bytes,mime)=>'data:'+mime+';base64,'+bytes.toString('base64');
 const read=file=>fs.readFileSync(file,'utf8');
-function pack(node,{unitId,contentHash}){
- const folder=path.join(root,'每日一练版',unitId,node);
+async function pack(node,{unitId,contentHash}){
+ if(!/^physics-8[ab]-\d{2}$/.test(unitId)||!/^phy-[a-z0-9-]+$/.test(node))throw Error('无效的课程编号');
+ const base=path.join(root,unitId,node);
+ const manifest=JSON.parse(read(path.join(base,'v1/packaged/manifest.json')));
+ if(manifest.nodeId!==node||manifest.unitId!==unitId||await physicsHash(manifest.question)!==contentHash)
+  throw Error('配套题版本不匹配');
+ const version=JSON.parse(read(path.join(base,'v1/lesson.json'))).concept.sourceVersion;
+ if(!/^[a-z0-9-]+$/.test(version||''))throw Error('缺少概念视频源版本');
+ const folder=path.join(base,version,'concept');
+ const out=path.join(base,'v1/packaged');
  function resource(name){
   const file=fs.realpathSync(path.resolve(folder,name));
   if(!file.startsWith(root+path.sep))throw Error('课件路径越界');
   return file;
  }
- const raw=read(resource('index.html'));
+ const raw=read(resource('index.html')).replace('<audio id="au"','<audio id="au" data-track="build/mix.wav"');
+ if(!raw.includes('src="diagnosis.js"')||!raw.includes('src="diagnosis-map.js"'))throw Error('缺少片尾诊断');
  const identity=JSON.stringify({type:'physics-lesson',mode:'concept',unitId,nodeId:node,contentHash});
  const audio=resource(raw.match(/data-track="([^"]+)"/)[1]);
  const mp3=execFileSync(process.env.FFMPEG||'ffmpeg',['-nostdin','-v','error','-i',audio,'-codec:a','libmp3lame','-b:a','96k','-f','mp3','pipe:1'],{maxBuffer:16000000});
@@ -62,14 +72,14 @@ function pack(node,{unitId,contentHash}){
  html=html.replace('</audio>',()=>'</audio>'+bridge);
  const bytes=Buffer.from(html);
  if(bytes.length>=25*1024*1024||!html.includes('const notify=sendLesson;')||!html.includes('quizStorage.getItem'))throw Error('课堂播放器打包失败');
- const meta={nodeId:node,unitId,contentHash,sha256:hash(bytes),sizeBytes:bytes.length};
- fs.writeFileSync(path.join(folder,'concept.html'),bytes);
- fs.writeFileSync(path.join(folder,'concept.json'),JSON.stringify(meta,null,2)+'\n');
+ manifest.concept={sha256:hash(bytes),sizeBytes:bytes.length};
+ fs.writeFileSync(path.join(out,'concept.html'),bytes);
+ fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
  return bytes.length;
 }
 let count=0,total=0;
 for(const [node,lesson] of Object.entries(catalog)){
- try{total+=pack(node,lesson);count++;}
+ try{total+=await pack(node,lesson);count++;}
  catch(e){console.error(node,e.name,e.message.split('\n')[0].split('data:')[0]);process.exitCode=1;}
 }
 console.log('课堂课件',count,'题目',count*4,'字节',total);

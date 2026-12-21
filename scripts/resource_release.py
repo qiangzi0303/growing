@@ -39,7 +39,8 @@ def classify_changes(paths):
         elif path.startswith('platform-web/') and PurePosixPath(path).suffix in ('.html', '.css', '.js'):
             mode = 'resources'
         elif (path.startswith(('cloudflare/src/', 'cloudflare/migrations/', 'console-web/src/', 'server/'))
-              or path in ('scripts/build-photo-learning-catalog.cjs', 'scripts/export-english-rules.cjs')):
+              or path in ('scripts/build-photo-learning-catalog.cjs', 'scripts/export-english-rules.cjs',
+                          'scripts/stamp_public_assets.py')):
             if mode == 'none':
                 mode = 'web'
         elif path.startswith(('learning-ui/test/', 'cloudflare/test/', 'console-web/test/')) or path.startswith('scripts/test_') or path.endswith(('.test.js', '.test.cjs', '.test.ts')):

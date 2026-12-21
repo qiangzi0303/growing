@@ -48,7 +48,7 @@ function reviseHtml(path,names){
   if(/(?:math|physics)-course\.html$/.test(path)&&name==='student-pages.js')params.set('topicMarker','20261218-1');
   if(path.endsWith('units.html')&&name==='student-pages.js')params.set('mathVideos','20261218-1');
   if(path.endsWith('math-course.html')&&name==='student-pages.js')params.set('mathPlayer','20261220-4');
-  if(/(?:units|math-course)\.html$/.test(path)&&name==='student-pages.js')params.set('teachDuck','20261220-1');
+  if(/(?:units|math-course)\.html$/.test(path)&&name==='student-pages.js')params.set('teachDuck','20261221-1');
   if(path.endsWith('units.html')&&name==='student-pages.js')params.set('printPapers','20261218-1');
   if(path.endsWith('geometry-models.html')&&name==='student-pages.js')params.set('geometryVideo','20261215-2');
   if(path.endsWith('units.html')&&['student-pages.js','student-catalog-model.js','catalog.js'].includes(name))params.set('grammar','20261215-3');

@@ -229,6 +229,10 @@ class ResourceBundleTests(unittest.TestCase):
         self.assertEqual(classify_changes(['unknown/config.json']), 'full')
         self.assertEqual(classify_changes(['learning-ui/package.json']), 'full')
         self.assertEqual(classify_changes(['cloudflare/src/index.ts','learning-ui/src/QuestionHelp.vue']), 'resources')
+        stamp = 'scripts/stamp_public_assets.py'
+        self.assertEqual(classify_changes([stamp]), 'web')
+        self.assertEqual(classify_changes([stamp, 'scripts/build-worker-assets.py']), 'resources')
+        self.assertEqual(classify_changes([stamp, 'platform-web/sync-core.js']), 'full')
 
     def test_incremental_inputs_and_release_tools(self):
         for path in ('scripts/build-learning-ui.mjs', 'scripts/build-jiangnanhui-source-bank.cjs',

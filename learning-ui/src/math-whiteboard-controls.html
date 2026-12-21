@@ -7,7 +7,11 @@ body.pv :is(.unit-nav,.video-heading,.viewing-hint,#bigplay) {display:none!impor
 body.pv .shell h1.ctrl {margin:0;padding:10px 14px;font:500 14px/1.4 system-ui,sans-serif;color:#eee}
 body.pv #vp {border-radius:0;box-shadow:none}
 body.pv div.ctrl {display:none}
-#lesson-controls {--accent:#ff204d;padding:0 12px 6px;position:relative;background:#141518;font:500 14px/1.3 system-ui,sans-serif;color:white}
+#lesson-controls {--accent:#ff204d;padding:0 12px 6px;position:absolute;inset:auto 0 0;z-index:40;background:#141518f5;font:500 14px/1.3 system-ui,sans-serif;color:white;cursor:default;opacity:0;transition:opacity .14s ease}
+#lesson-controls.shown {opacity:1}
+#lesson-controls:not(.shown) * {pointer-events:none}
+#vp:has(#lesson-controls.shown) .stage .cap {translate:0 var(--caption-lift,0px)}
+@media(prefers-reduced-motion:reduce){#lesson-controls{transition:none}}
 #lesson-controls #bar {height:36px;margin:0 6px;touch-action:none}
 #lesson-controls #bar::before,#lesson-controls #bar .fill,#lesson-controls #bar .mk {
  top:50%;height:5px;transform:translateY(-50%);border-radius:3px;background:#777980
@@ -35,7 +39,7 @@ body.pv div.ctrl {display:none}
 #lesson-controls input {display:none;accent-color:white;cursor:pointer;width:84px;height:40px;margin:0 14px 0 0}
 #lesson-controls .sound:is(:hover,:focus-within) input {display:block}
 body.pv.wide {height:100dvh;display:grid;place-items:center}
-body.pv.wide .shell {width:min(100vw,calc((100dvh - 86px) * 16 / 9))}
+body.pv.wide .shell {width:min(100vw,calc(100dvh * 16 / 9))}
 body.pv.wide :is(h1.ctrl,#readalong) {display:none!important}
 @media(max-width:500px){
  #lesson-controls {padding:0 5px 5px;font-size:12px}
@@ -91,9 +95,56 @@ body.pv.wide :is(h1.ctrl,#readalong) {display:none!important}
  const {scenes,duration,meta}=LESSON;
  const titles=Array.from(document.querySelectorAll('.chapters button'),b=>b.textContent.replace(/^\d+\.\s*/,''));
  document.querySelectorAll('.lesson-reference,.video-tools,.chapters,#exit-fullscreen').forEach(node=>node.remove());
- document.getElementById('vp').after(controls);
+ const viewport=document.getElementById('vp');
+ viewport.append(controls);
  // Keep the engine's drag target, fill and knob so seeking updates narration, subtitles and drawing together.
  controls.prepend(bar);
+ // Keep the bottom strip hit-testable. A first tap reveals it without seeking or pausing.
+ let hideTimer,hovered=false,press=null,keyboard=false;
+ function reveal(){
+  clearTimeout(hideTimer);
+  controls.classList.add('shown');
+ }
+ function scheduleHide(){
+  clearTimeout(hideTimer);
+  if(hovered||press!==null||keyboard)return;
+  hideTimer=setTimeout(()=>controls.classList.remove('shown'),2000);
+ }
+ controls.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='touch')return;
+  hovered=true;reveal();
+ });
+ controls.addEventListener('pointerleave',()=>{
+  hovered=false;scheduleHide();
+ });
+ controls.addEventListener('pointerdown',e=>{
+  keyboard=false;press=e.pointerId;reveal();
+ });
+ function releasePress(e){
+  if(press!==e.pointerId)return;
+  press=null;
+  hovered=e.pointerType!=='touch'&&controls.contains(document.elementFromPoint(e.clientX,e.clientY));
+  scheduleHide();
+ }
+ for(const event of ['pointerup','pointercancel'])window.addEventListener(event,releasePress,true);
+ controls.addEventListener('click',e=>{
+  e.stopPropagation();reveal();scheduleHide();
+ });
+ controls.addEventListener('focusin',e=>{
+  keyboard=press===null&&e.target.matches(':focus-visible');
+  reveal();scheduleHide();
+ });
+ controls.addEventListener('keydown',()=>{keyboard=true;reveal()});
+ controls.addEventListener('focusout',e=>{
+  if(!controls.contains(e.relatedTarget)){keyboard=false;scheduleHide()}
+ });
+ window.addEventListener('blur',()=>{
+  hovered=false;press=null;keyboard=false;scheduleHide();
+ });
+ // The board uses a scaled 1280px coordinate system.
+ new ResizeObserver(()=>{
+  if(viewport.clientWidth)viewport.style.setProperty('--caption-lift',-controls.offsetHeight*1280/viewport.clientWidth+'px');
+ }).observe(controls);
  const label=(button,text)=>{button.title=text;button.setAttribute('aria-label',text)};
  const toggle=el('.toggle'),mute=el('.sound button'),volume=el('input');
  toggle.onclick=()=>play.click();

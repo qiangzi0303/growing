@@ -72,7 +72,8 @@
     generation++;teardown();pending=ctx;const version=generation;
     document.querySelector('[data-vant-load-error]')?.remove();
     try{
-      await Promise.all([window.GrowingVantHome||load('vendor/learning-ui/learning-ui.js'),load('vendor/learning-ui/learning-ui.css','style'),window.GrowingCourseAI||load('course-ai.js?v=unified-account-1')]);
+      const ui=window.GrowingStudentPages?.loadLearningUI?.()||Promise.all([window.GrowingVantHome||load('vendor/learning-ui/learning-ui.js'),load('vendor/learning-ui/learning-ui.css','style')]);
+      await Promise.all([ui,window.GrowingCourseAI||load('course-ai.js?v=unified-account-1')]);
       if(version!==generation||!same(context(),ctx))return;
       const root=document.createElement(ctx.standalone?'nav':'span');root.dataset.vantHomeRoot='';root.setAttribute('aria-label','首页设置');if(ctx.standalone)root.className='vant-sample-entry';
       ctx.legacy.after(root);
