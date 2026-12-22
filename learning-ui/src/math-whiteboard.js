@@ -1,6 +1,16 @@
 // Use the same SV player in the offline lesson and in previously packaged classroom media.
 export function withWhiteboardControls(html,controls){
- if(html.includes('id="lesson-controls"'))return html;
+ const bar=html.indexOf('id="lesson-controls"');
+ if(bar!==-1){
+  // Published SV lessons can embed an older copy. Replace only our marked
+  // player block, keeping the engine before it and the classroom bridge after it.
+  const start=html.lastIndexOf('<!-- Loaded inside the sandbox, after the lesson has installed its playback and resize handlers. -->',bar);
+  if(start===-1||html.startsWith(controls,start))return html;
+  const script=html.indexOf('<script>',bar);
+  const end=html.indexOf('</script>',bar);
+  if(script===-1||end<script||html.indexOf('<script>',start)!==script)return html;
+  return html.slice(0,start)+controls+html.slice(end+'</script>'.length);
+ }
  if(!html.includes('SV.preview(LESSON)')||!html.includes('window.lessonVideo')||!html.includes('</body>')){
   throw new Error('缺少白板视频播放引擎');
  }
