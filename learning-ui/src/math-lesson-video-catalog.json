@@ -3,57 +3,57 @@
     "unitId": "math-8a-01",
     "id": "angle-bisector",
     "title": "角平分线的等距性质",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 75.314,
-    "mediaId": "52537eb21eb6fee6b4985ad3927d43628a9acf907609ce94467aacb4309e6cec"
+    "mediaId": "928a3ca8579778920affb9ac9b2bc9cb172af98892ae0fe82e662c1eabfc80bb"
   },
   {
     "unitId": "math-8a-01",
     "id": "cong-asa",
     "title": "角边角与角角边",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.234,
-    "mediaId": "3aa85dc49734970862638ec4ea06daf8d4626f1edb2e4fc2b58b7accbe7305b6"
+    "mediaId": "dedff3c858db9e8d2313fe17550f5e8bd69b60361967180f780c5386ef9ba092"
   },
   {
     "unitId": "math-8a-01",
     "id": "cong-hl",
     "title": "直角三角形 HL",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.498,
-    "mediaId": "bd5d30b6362ec488aea83eda06de018f6474fb2d294c06fa782cf9f841990184"
+    "mediaId": "574dceee777c4b888864ced1d9eea627fac3c768074fa02a15dc30e5589970bc"
   },
   {
     "unitId": "math-8a-01",
     "id": "cong-sas",
     "title": "边角边判定 SAS",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 71.066,
-    "mediaId": "19b4174d22058fa2165bce71d6a510d22c1aec34b8e325695e7980c5556c7db2"
+    "mediaId": "ebc2ba47ab6f979f042426ca19813a0e331e57833715ca0c1993acec777d97dd"
   },
   {
     "unitId": "math-8a-01",
     "id": "cong-sss",
     "title": "边边边判定 SSS",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 70.202,
-    "mediaId": "21bec50f28fe4bf1a0884e51d1436e6354944380e7f108301b5270a078644d80"
+    "mediaId": "5bd16644bd4ada20763e8a0eb4e6a292a33dfcbbe899064eda787e7d4162da1a"
   },
   {
     "unitId": "math-8a-01",
     "id": "congruence",
     "title": "全等与对应关系",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 76.85,
-    "mediaId": "e7f73dd805f49fd442361d3ed26ff1eae580d2154d4949d9174ba0cdb4a87896"
+    "mediaId": "f251aeff0d36e21456e09df2db370392e7998d3b416295506939dba5eb2f276b"
   },
   {
     "unitId": "math-8a-01",
     "id": "equilateral",
     "title": "等边三角形",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 70.946,
-    "mediaId": "97de8b4816e6c125cc00f70cc2dab79933b6b53f5907f77c379d8286b5c00e8b"
+    "mediaId": "3311496eaf1f85d1ef7b398d48d77def7eac4c5943386b9fb33527a316196969"
   },
   {
     "unitId": "math-8a-01",
@@ -395,17 +395,17 @@
     "unitId": "math-8a-01",
     "id": "isosceles",
     "title": "等腰三角形",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.762,
-    "mediaId": "896b96364bca6a9ba377e9a5b87454e082ba1513bc95780ff7b5cd355a93108d"
+    "mediaId": "147928127ab2619556a89653fa9e290e6c7b58453f8dab4acd2bd90e2787419f"
   },
   {
     "unitId": "math-8a-01",
     "id": "perp-bisector",
     "title": "线段垂直平分线",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 81.314,
-    "mediaId": "d2725d8aaef3e97fbd1926ae7143de67b1288166ca6ec7145799e0a2b3f0a52a"
+    "mediaId": "bc8e23c7c92c9552553ad09eb827d6084d55ca847de5c1eec3eb7d52e0cf43f3"
   },
   {
     "unitId": "math-8a-01",
@@ -435,25 +435,25 @@
     "unitId": "math-8a-01",
     "id": "tri-angles",
     "title": "三角形内角与外角",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.954,
-    "mediaId": "37ad2a8899bb999be86f76ab9210cac1b4848ea0bbaa18e13a7cc8c170378311"
+    "mediaId": "6d2b543229d2d6bde7b9775226e79bff0d8bf2a08fecb84df180ad6f75797eb4"
   },
   {
     "unitId": "math-8a-01",
     "id": "tri-inequality",
     "title": "三角形三边关系",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 73.73,
-    "mediaId": "03377cfb8dac4beb0fe7368b0b9b685397f89e65cd7220e06b4d82e05e9c775b"
+    "mediaId": "9769413253655626cb3175790525b6246f80b67544a532e7688296286515deec"
   },
   {
     "unitId": "math-8a-01",
     "id": "tri-lines",
     "title": "中线、高与角平分线",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 82.006,
-    "mediaId": "dde7476fc73bf9fcd39a2c05d8e028f03da9d9f5c9a12211f07cf588375b5eec"
+    "mediaId": "21d121366ddade01d9f8f76830b5a85d5aa0b6754ff33fad0fd2d8a842fc729f"
   },
   {
     "unitId": "math-8a-01",
@@ -483,49 +483,49 @@
     "unitId": "math-8a-02",
     "id": "approximate",
     "title": "近似值与精确度",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 72.242,
-    "mediaId": "01de66198b14fe8c684ab2ef2b9354a5cfa63e4c308b2386fd8b513a618b41ef"
+    "mediaId": "6ee91f07f737c9f35fcc1ad0f77f29c1b48236700e203b2ae078aa38e151afc2"
   },
   {
     "unitId": "math-8a-02",
     "id": "cube-root",
     "title": "立方根",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 67.01,
-    "mediaId": "7f21f2396d5000b5b48f069b90ded92fe60314eff128e67d79c794b598b79076"
+    "mediaId": "20687789f1f6232ceb422f83acadc9ffcf66def414fc068be42135af3eee132e"
   },
   {
     "unitId": "math-8a-02",
     "id": "real-line",
     "title": "实数与数轴",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 67.994,
-    "mediaId": "9560996c2b68012cce4877ebddbe8154c779d98ee4783783b1cdc11b2e019aee"
+    "mediaId": "557d49ca1075c3bd0ba09105ae2ff9b9341b06e45c01cb7555c0edf6cc381ef0"
   },
   {
     "unitId": "math-8a-02",
     "id": "real-types",
     "title": "有理数与无理数",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 73.178,
-    "mediaId": "b855d4cc900205b0a0471d4811cbc14fa7c1c203cf942dd26c5673ba0d6a88ba"
+    "mediaId": "5b9cc8d551bea63f5fe0035c2c24c2bee21ad0f88f79bd37510357c90231c51e"
   },
   {
     "unitId": "math-8a-02",
     "id": "root-estimate",
     "title": "估计平方根",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 69.362,
-    "mediaId": "c81974a5a8410111a1f8cb6d2a2d43417e49bd7b50a3c2d64d6fb068ee303db3"
+    "mediaId": "5ccbee4a9e356cf48747a0853fdd6674995446c6af4cfec19dc4241584656794"
   },
   {
     "unitId": "math-8a-02",
     "id": "square-root",
     "title": "平方根与算术平方根",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 75.218,
-    "mediaId": "8d30c72c8e815de10e6c0b1c8b92ba0f93acdbc32ad1388f71f24b066a94f151"
+    "mediaId": "65eab1972a1abcf85496050a19b1f7c33e5882ee63583156f9e9d9129c93676d"
   },
   {
     "unitId": "math-8a-03",
@@ -539,49 +539,49 @@
     "unitId": "math-8a-03",
     "id": "pyth-apply",
     "title": "勾股定理的应用",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 80.834,
-    "mediaId": "ed423cdbe126682bff4fffa398916ad656cf533e4b091466fb585b393ddcf31d"
+    "mediaId": "532d79c7264f1f4f3510fc1f14e732e37abd255b60f899ca64e2e231805b25a6"
   },
   {
     "unitId": "math-8a-03",
     "id": "pyth-converse",
     "title": "勾股定理的逆定理",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 75.218,
-    "mediaId": "2725d623fdeb7c9c11fa6584a6a9865ebb8d954d117b52627eb05ef805c93ef5"
+    "mediaId": "1f7531fb5ae13d9e3b1f049136ed4754cd824e3e27a86f03756e46f3b08f5301"
   },
   {
     "unitId": "math-8a-03",
     "id": "pythagoras",
     "title": "勾股定理",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 71.906,
-    "mediaId": "cea8752810294e983a39269029320ae3667225fbf64705668917808b6900a34d"
+    "mediaId": "e04c9c65638aaeaf68fc8895d7eab4254f4a97893b9bca5517461158b91a65ec"
   },
   {
     "unitId": "math-8a-04",
     "id": "coordinates",
-    "title": "认识坐标",
-    "version": "20261205-video-v1",
+    "title": "有序数对与坐标",
+    "version": "20261220-player-v2",
     "duration": 143.552,
-    "mediaId": "be4fefa361021c596ce65a65120f4769f7321d62b7558b0e8c5d64d710cccd20"
+    "mediaId": "d1cdfd22e42c38b2c0b2455cb07d75ecf19050fc3f669eb4fb0497380a45e344"
   },
   {
     "unitId": "math-8a-04",
     "id": "quadrants",
-    "title": "辨认象限",
-    "version": "20261205-video-v1",
+    "title": "象限与坐标轴",
+    "version": "20261220-player-v2",
     "duration": 131.342,
-    "mediaId": "8eba34310710a32ff10a4d90ded14806be99a0b46b27b7c3082c6352b000dca6"
+    "mediaId": "e946cb5f0439b2fd1839f6b801db7aecce083af1fc9a43fbb8c4e3f703e7a085"
   },
   {
     "unitId": "math-8a-04",
     "id": "reflection",
-    "title": "理解对称",
-    "version": "20261205-video-v1",
+    "title": "轴对称与坐标变化",
+    "version": "20261220-player-v2",
     "duration": 144.686,
-    "mediaId": "55c5d0d4d778760bdd139f205b6a021e05a44d3756ea3883de3113b01c60bba2"
+    "mediaId": "1e893406059f9f5fac4b11e4683fe03ceef4c9ac8559ad2b00733f56f1775cd3"
   },
   {
     "unitId": "math-8a-04",
@@ -594,353 +594,353 @@
   {
     "unitId": "math-8a-04",
     "id": "translation",
-    "title": "探索平移",
-    "version": "20261205-video-v1",
+    "title": "平移与坐标变化",
+    "version": "20261220-player-v2",
     "duration": 149.574,
-    "mediaId": "ec1862cf52fe1d17a187f28997acf02b7df8a3cb4510bc33f94e217eb77a9e8d"
+    "mediaId": "a2d1d97128891e43ad9191013876636f74b261bd785a9a3bd0df073c1579b26c"
   },
   {
     "unitId": "math-8a-05",
     "id": "function-variable",
     "title": "变量、常量与函数",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 76.682,
-    "mediaId": "6bbb74a6e7e6cc81c313a70697b5521eef20ffd32763622cdfe55497109a92f1"
+    "mediaId": "881eb775e599d5924dee5517c5f76a709617da9823ca175e1c69134bb558205a"
   },
   {
     "unitId": "math-8a-05",
     "id": "line-coefficients",
     "title": "待定系数求解析式",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 76.346,
-    "mediaId": "93d9bf8a1099cd5de53cc74aa284a844e92ed7528d9f48c31f552c182d458511"
+    "mediaId": "8e20715ca4d960df70d9f8ff4f311d3d45e937ed4d7943fcd40527380df4c1e6"
   },
   {
     "unitId": "math-8a-05",
     "id": "line-graph",
     "title": "一次函数的图象",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.57,
-    "mediaId": "430f2e193e8e6c92e78a09c9dbac11d53c9a02a2031e25a85591149a2e12a30c"
+    "mediaId": "0e3ba16d41e05a50e3abbf28c8bb8f711b669b76a59359fc962b990c4d298075"
   },
   {
     "unitId": "math-8a-05",
     "id": "line-model",
     "title": "一次函数解决实际问题",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 79.106,
-    "mediaId": "a4da9b5ad6e2f20d90f1665b1353cce6ac5ffea2006af8d2890041555278c926"
+    "mediaId": "e6547b3fcdfbcd6636729622cfb3353e2ada9eae79f6bb0459d85fff8dc5c944"
   },
   {
     "unitId": "math-8a-05",
     "id": "line-monotone",
     "title": "一次函数的增减性",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 73.01,
-    "mediaId": "46300c77b5db49a9936a010f2da9758d2a6183f66cab1e74230ae6438526dcc9"
+    "mediaId": "9a33b7346f428424b7999cb7b3c604cc19b949d3a054ec0cf71ca0c3f28e4573"
   },
   {
     "unitId": "math-8a-05",
     "id": "line-system",
     "title": "一次函数与二元一次方程",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.234,
-    "mediaId": "d5f07431f8cb25dfea5e8e937670d645cca2296734c79bb2b5b9e8f7258569b1"
+    "mediaId": "0af8779281cbd7ba69d28c7071ef0b80c83c08934534d0ed2b132f7e8831eb11"
   },
   {
     "unitId": "math-8a-05",
     "id": "linear-function",
     "title": "一次函数与正比例函数",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 78.458,
-    "mediaId": "c26cb8034c27a92207b3840f1173dc5708c426d601db46c88632e0ebf83ab05c"
+    "mediaId": "866a50fd1d7cf07eb64bea8418ec38ede9bb9e826e5393889d0f1cdd3a9fe76c"
   },
   {
     "unitId": "math-8b-06",
     "id": "charts",
     "title": "统计图的选择与阅读",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 79.97,
-    "mediaId": "3db8af2485d5b57be7ef15181176657e3591b397ff4a1adb363fa37b37dde3aa"
+    "mediaId": "66a858db4952900a4cf2469d8e622d39e3122e7a767843ad5c154ea9b04022c3"
   },
   {
     "unitId": "math-8b-06",
     "id": "frequency",
     "title": "频数与频率",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 68.258,
-    "mediaId": "77730a4b6d8ff1a2b031b934571e6ba20620c6b5901d22d48a9a8d69c927964b"
+    "mediaId": "ddb2c200cd5327346203f5e33730e3fa1e74147af8eb46050b77ebc236174881"
   },
   {
     "unitId": "math-8b-06",
     "id": "histogram",
     "title": "频数分布表与直方图",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 76.178,
-    "mediaId": "a5a58623a8ef70fbc9bcb19e8dbd06380af9b5685566d8e7dfc129fccf60f389"
+    "mediaId": "b3c87c10137ac40c75c228bb89036a9441fc3f0d515e02791fde25bab708e0f2"
   },
   {
     "unitId": "math-8b-06",
     "id": "price-study",
     "title": "货比三家：可比的数据",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 75.77,
-    "mediaId": "55b2a68aa8dad9ba6b6a151189f479ac571dc9873d2a81014fe95563d24f4f0e"
+    "mediaId": "52b8c4cccff7c0fb7e8ad2c4e29ad250ed1ae43122670f9112e24e1f83212ecb"
   },
   {
     "unitId": "math-8b-06",
     "id": "survey",
     "title": "普查与抽样调查",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 79.682,
-    "mediaId": "3911dadc9159c269ca431bf1ba66e5377294d84a98e8bfed23e3d59f00d57cb7"
+    "mediaId": "d3971a55992980fa71fee66d912b4314f4e580cab6bb09f15a6f07d98028ed53"
   },
   {
     "unitId": "math-8b-06",
     "id": "vision-study",
     "title": "视力调查：从数据到结论",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 76.946,
-    "mediaId": "ae9406f3b53f5a9984ade1827a4b1016b488d9fd14a21303f87d0b80981344d8"
+    "mediaId": "82db95757b7781cbde924b07be007ef9f886a269f55ab8109d7b271579f99a71"
   },
   {
     "unitId": "math-8b-07",
     "id": "frequency-prob",
     "title": "用频率估计概率",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.834,
-    "mediaId": "e3c7380a28d12d8ba1d2a50d26376604bb015f7876278aad2678f826db643929"
+    "mediaId": "15ab89cf77f660bcfe55d1b9ca8c882a4484974d5aad026b8756efbfa63d2039"
   },
   {
     "unitId": "math-8b-07",
     "id": "probability",
     "title": "等可能情形下的概率",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 77.834,
-    "mediaId": "eac5f70952a5166d93f1b3235a3ff6aeee9c47a7b0e30770ad22872fddb25938"
+    "mediaId": "92fc8b819add6ecfa1c27f334f13c09997b5c8bb3563ecf9c936a1ad0cb993a6"
   },
   {
     "unitId": "math-8b-07",
     "id": "random-event",
     "title": "必然、不可能与随机事件",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.498,
-    "mediaId": "95492fcccc81377a5c4453c29db34f811230acf56a85bf28cf45e06000e0c6f4"
+    "mediaId": "b29d6c21807c57cc34f7fe7e5d1236d38c01cce0840fb3933624bf5f0d7a1077"
   },
   {
     "unitId": "math-8b-08",
     "id": "iso-trapezoid",
     "title": "等腰梯形",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 68.33,
-    "mediaId": "a065f51ff2a38593adede9a6bd9bf64bf28ff6a810d4945b21d17bb319f06ee7"
+    "mediaId": "2e04ce1b4f4e213b72f1a60aba8385ecb3753f656110bbce49d672abcc1b78d8"
   },
   {
     "unitId": "math-8b-08",
     "id": "midline",
     "title": "三角形的中位线",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 75.53,
-    "mediaId": "793d220f29ea1b0790d67de41aefae1862338159cb19b337dc9d5c99bd4ea0b7"
+    "mediaId": "9444e7fd5d359349e1840e0557fefb85bbea8c1278eda0d45d06e4b799504f9b"
   },
   {
     "unitId": "math-8b-08",
     "id": "parallel-judge",
     "title": "平行四边形的判定",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 79.706,
-    "mediaId": "1b22131321ded8de0f7f3b4b3e8dc7c57ccc55c3e81455b8b0d2d072b99bd15c"
+    "mediaId": "2a365aaa509f5e30236c019b78f450acf2a19081878eb6ad90ec931170d67819"
   },
   {
     "unitId": "math-8b-08",
     "id": "parallelogram",
     "title": "平行四边形的性质",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.09,
-    "mediaId": "e5ade4611a678def91535ea6d669805c5b195fdde9c30a4fbc47203a2db24f6e"
+    "mediaId": "df42bab75bb7cfb10ff75e2b782949994903f8c51067bb5aa17f8a9c9b44dbe8"
   },
   {
     "unitId": "math-8b-08",
     "id": "rectangle",
     "title": "矩形",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.69,
-    "mediaId": "c98017386e4ce257ef5e0491843f48e3aeb62b5727e814606f5055e907b1a353"
+    "mediaId": "a55cbc97d1ae8e50050283c301f2abd0b8c14888ef4e80bc8d9fe579aada4b67"
   },
   {
     "unitId": "math-8b-08",
     "id": "rhombus",
     "title": "菱形",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 69.674,
-    "mediaId": "28a419b0c3f06346669072d6e2fc12c2b8cf1089fbf45ffde216af07c36d9c1b"
+    "mediaId": "ea5d7450e88153ecc417523c1653863a09d5c7bda1ceaa0dcde1448a5711ebe7"
   },
   {
     "unitId": "math-8b-08",
     "id": "square",
     "title": "正方形与特殊四边形关系",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 76.322,
-    "mediaId": "babf262fc28f88fe88fc9d67822e3853fc3bc64d00eab0192e8a66684abefcfb"
+    "mediaId": "4e773c5529c4f00066712ef8369c48a0ea300267a7d3c99c3ec600c4439eeb37"
   },
   {
     "unitId": "math-8b-08",
     "id": "trapezoid",
     "title": "梯形及其面积",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 76.01,
-    "mediaId": "61e2653b3bfce3eb1ef411e840e6e0f8007d09f770222b43e45256299eea5f1e"
+    "mediaId": "e55cafdde0de3b4ff732e43e7335d3ee69b3adee69163c154da569f24c602154"
   },
   {
     "unitId": "math-8b-09",
     "id": "factor-concept",
     "title": "因式分解的概念",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 71.306,
-    "mediaId": "85f637a492ec6f7b1bd062e753d25b311aaddec23709b58375f83ec918a2979d"
+    "mediaId": "f0a8b0e86715342abba9e358580efb7d1a785eeed8e237593a9991af2f905ed7"
   },
   {
     "unitId": "math-8b-09",
     "id": "factor-difference",
     "title": "平方差公式分解",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 72.914,
-    "mediaId": "04c11d7cde700bb0cfee02dbfd911430b1395f131ad667ae0ebb0b3d3968310e"
+    "mediaId": "1279134cb75438cebd33282156811bfc8a47a3b4d9a922d7945535d5e1e4e28f"
   },
   {
     "unitId": "math-8b-09",
     "id": "factor-perfect",
     "title": "完全平方公式分解",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 71.858,
-    "mediaId": "7c111abb929b9a13a984d7420cec6dbb6f9a4641909511648a5b034f8b85ceb7"
+    "mediaId": "bcd51de01ac5ddbf88fbc11bfd1b40e5532551b58699508b05b5587854d6c1d6"
   },
   {
     "unitId": "math-8b-09",
     "id": "factor",
     "title": "提公因式法",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 76.514,
-    "mediaId": "e5457277eae5196e38a49e64388896752e48455a50f5e60317944d90783e2aa2"
+    "mediaId": "be294ac4bd131ea4f98fed201f95a219790759ec22e41e2c68ec2a4c6abeb1bc"
   },
   {
     "unitId": "math-8b-10",
     "id": "add",
     "title": "分式加减",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 70.706,
-    "mediaId": "f16db705735ca5de9b4c1623f23f3b823dfd98ceb474c5b35520136765c1ec87"
+    "mediaId": "a78a3c4b60f1552561414286e2291e0aabd5fabe199b2b9cbea556dd804bae40"
   },
   {
     "unitId": "math-8b-10",
     "id": "common",
     "title": "通分与公分母",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 68.09,
-    "mediaId": "bc6790c1f3f395a4712126b97784164c5495c4cc5e8d8a481e03c5e58fee2704"
+    "mediaId": "c7607cae971fdab64ac628c39df1d5892ec28281f01a1cc3ea5660fe0a527df2"
   },
   {
     "unitId": "math-8b-10",
     "id": "definition",
     "title": "分式的定义",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 75.386,
-    "mediaId": "fe8ce0916fc358eac0f0ed75f74dabb773fba155cb9615f7a3851c81d89becdc"
+    "mediaId": "0e924147d5a28e2d117c70d5ca5a5ce5421a84bf5ab96e3613861994eb5f656a"
   },
   {
     "unitId": "math-8b-10",
     "id": "equation",
     "title": "分式方程",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 72.794,
-    "mediaId": "532870d4ee1d7ea0ed84594c1b25bae7d939224490a91764c8b971c41dce8d69"
+    "mediaId": "44f2385712827d988cad90755bef992317d56d455822c73b652d81b9821c451e"
   },
   {
     "unitId": "math-8b-10",
     "id": "extraneous",
     "title": "增根与检验",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 74.786,
-    "mediaId": "782fba3b7b37ac8b193b5de7a36eebb7c5f7656af9be227229c97e0da9e042a8"
+    "mediaId": "b56fb613dd53fa1d547074dc2c64197318b717b345a6e473905e129a83a93218"
   },
   {
     "unitId": "math-8b-10",
     "id": "meaning",
     "title": "分式有意义",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 70.658,
-    "mediaId": "35252afac0eb30d1d1c0c4b4285acbc1d99ec46219a0edfd741e11f0456e0138"
+    "mediaId": "5658fa721c8c74a2f7ebd86cd1bcc8c56ced1343408acc3312bb2d75f3b9860c"
   },
   {
     "unitId": "math-8b-10",
     "id": "multiply",
     "title": "分式乘除",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 72.266,
-    "mediaId": "827d4f4e619c2c2227fbd8a10ef441fd8064e0fdf1032305e3f2a5dc24a37a8e"
+    "mediaId": "ed055fb145f902f88705447ece420b86ab18bef75cccee4aa0e1fdf080f0dd4d"
   },
   {
     "unitId": "math-8b-10",
     "id": "property",
     "title": "分式基本性质",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 72.674,
-    "mediaId": "ba9092282ceaf68f11cd19929db61d2110c4ce9c23ae8ba8b7399d373188f81b"
+    "mediaId": "a023ed7a0dc1d3b5570bf5ac7ef8bfa7eea7e1e7dfb79af8ae108f82f676e977"
   },
   {
     "unitId": "math-8b-10",
     "id": "reduce",
     "title": "分式约分",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 73.802,
-    "mediaId": "069714b401e557fe1d3c9fd2daa290daf1eb8d718995a7cedcf9344b017d4105"
+    "mediaId": "ed39840ee47940bc1e7b2d65218b174a8a602adb9701573b2285d7fd75927e44"
   },
   {
     "unitId": "math-8b-10",
     "id": "sign",
     "title": "分式符号变化",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 71.57,
-    "mediaId": "cbb5de8d826936cf906c5b4e96850fcd51d22108fb9fa71549ba67f91ed068ac"
+    "mediaId": "83a9d982e15c1136fa03a05bddfae17bb753af401896f7e061b8227a67ff5c0b"
   },
   {
     "unitId": "math-8b-10",
     "id": "zero",
     "title": "分式的值为零",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 70.778,
-    "mediaId": "14b9f21480cff5b96392bc8d741a8d14342f91ba89a45b55758a2d79eadb9c0e"
+    "mediaId": "bb043e30815b490fe66d00e478fb96116b56313d938ed1c0944e3816edbecf79"
   },
   {
     "unitId": "math-8b-11",
     "id": "radical-add",
     "title": "二次根式的加减",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 69.458,
-    "mediaId": "2ac05524a851802339eb44d81339a269105ce506d1400a0bfd5ef168f182b860"
+    "mediaId": "c4a9edb050a87293a45b90b68e7180e3ddb8b32ed26c126421cc7f85dcc4da86"
   },
   {
     "unitId": "math-8b-11",
     "id": "radical-domain",
     "title": "二次根式与有意义条件",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 71.282,
-    "mediaId": "b2dc4418fbbabd6f864bb8575193b441d54cf8607261b0bde035f23f75e6fb21"
+    "mediaId": "778175b0173b7d8fe1b5aec6b2c381b7db74d23fa387127a5220c435b40423ef"
   },
   {
     "unitId": "math-8b-11",
     "id": "radical-multiply",
     "title": "二次根式的乘除",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 73.85,
-    "mediaId": "f2c08ea09095a5d6ff3d2940bbf307c0c2fb4d0956d9ae7e870bcc4647d9efe0"
+    "mediaId": "3e6483519f13f82fc8330bcf8a4c0e452d23a705d7a3fa85bc6ad5c179afcfc0"
   },
   {
     "unitId": "math-8b-11",
     "id": "radical-simplify",
     "title": "二次根式的性质与化简",
-    "version": "20261207-video-v1",
+    "version": "20261220-player-v2",
     "duration": 73.082,
-    "mediaId": "7d3e04083dc827e89f5d1b64066f171f375fc83096966e607861edff909d5471"
+    "mediaId": "f24fbabd07cb243c5e7982f0c9ed3800260e59d2c7bd756eea136bd327e807c8"
   }
 ]

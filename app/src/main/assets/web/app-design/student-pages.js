@@ -119,9 +119,20 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
  function hide(el){if(!el||root?.contains(el))return;hidden.push([el,el.style.display]);el.style.display='none';}
  function cleanup(){document.documentElement.classList.remove('student-vue-active');version++;routeSubscription?.();routeSubscription=null;calendarApp?.destroy();calendarApp=null;calendarHost?.remove();calendarHost=null;actionError?.remove();actionError=null;app?.destroy();app=null;controller?.destroy();controller=null;if(ownedAccount&&window.GrowingCourseAccount===ownedAccount)delete window.GrowingCourseAccount;ownedAccount=null;root?.remove();root=null;for(const [el,display] of hidden.splice(0))el.style.display=display;}
  function fallback(error){if(disposed||failed)return;failed=true;cleanup();if(!trialPage)for(const render of legacyRenders)render();const note=document.createElement('p');note.dataset.studentFallback='';note.setAttribute('role','status');note.textContent=trialPage?'试点题库加载失败，请刷新后重试。'+(error.message||''):error.message||'新版学习页面暂不可用，已保留原页面。';document.body.append(note);}
- let loadingTimer,indicator;
+ let loadingTimer,indicator,geometryPending;
+ function beginLoading(){
+  if(loadingTimer!==undefined)return;
+  if(file==='geometry-models.html'){
+   // The deferred bootstrap runs before the model data and DOMContentLoaded.
+   geometryPending=document.createElement('style');
+   geometryPending.textContent='body>main.shell>:not(.top){display:none!important}';
+   document.head.append(geometryPending);
+  }
+  loadingTimer=setTimeout(showLoading,300);
+ }
  function stopLoading(){
-  clearTimeout(loadingTimer);
+  clearTimeout(loadingTimer);loadingTimer=undefined;
+  geometryPending?.remove();geometryPending=null;
   indicator?.remove();indicator=null;
  }
  function showLoading(){
@@ -130,9 +141,11 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   indicator.style.cssText='position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:1000;pointer-events:none;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:16px;background:#fff;color:#243749;box-shadow:0 4px 24px #17283a1a;font:500 16px/1.5 system-ui,sans-serif';
   // Vant CircularIcon (MIT, vendor/learning-ui/LICENSES.txt) before Vue is available.
   indicator.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="25 25 50 50" style="color:#1766a1"><circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="90 150"/></svg>加载中';
+  // Geometry diagrams apply their canvas dimensions and background to all SVGs.
+  const ring=indicator.querySelector('svg');
+  Object.assign(ring.style,{width:'24px',height:'24px',flex:'none',background:'none'});
   document.body.append(indicator);
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const ring=indicator.querySelector('svg');
    ring.animate?.([{transform:'rotate(360deg)'}],{duration:2000,iterations:Infinity});
    ring.firstElementChild.animate?.([
     {strokeDasharray:'1 200',strokeDashoffset:'0',easing:'ease-in-out'},
@@ -149,12 +162,12 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   if(page==='midterm')params.set('kind',file==='math-exam-midterm-graph.html'?'graph':'original');
   const run=++startup;
   const sessionActive=()=>{active();if(run!==startup)throw Error('学习页面已重新打开。');};
-  const fail=error=>{if(run===startup)fallback(error);};
+  const fail=error=>{if(run===startup){stopLoading();fallback(error);}};
   let storage,cloud,eventHost=window;
   try{const host=window.GrowingCloudHost;cloud=host?.cloud||window.GrowingCloud||window.top.GrowingCloud;storage=cloud?.storage?cloud.storage(window):localStorage;eventHost=host?.window||(window.GrowingCloud?window:window.top);}catch(error){if(error.name!=='SecurityError'){fail(error);return;}storage=localStorage;}
   const read=key=>{sessionActive();const raw=storage.getItem(key);return raw===null?null:JSON.parse(raw);};
   try{
-   loadingTimer=setTimeout(showLoading,300);
+   beginLoading();
    const uiReady=window.GrowingStudentPages.loadLearningUI();
    const needsBanks=!['home','catalog','math-labs','physics-labs','english-labs','triangle-centers'].includes(page);
    if(needsBanks)preload(requiredBanks());
@@ -315,6 +328,7 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   finally{if(run===startup)stopLoading();}
  }
  window.addEventListener('pagehide',stopLoading);
+ if(file==='geometry-models.html'&&document.body)beginLoading();
  window.addEventListener('pagehide',()=>{try{controller?.beforeLeave?.();}finally{disposed=true;startup++;cleanup();document.documentElement.classList.remove('student-vue-active');}});
  window.addEventListener('pageshow',event=>{if(event.persisted&&disposed){disposed=false;failed=false;start();}});
  if(document.readyState==='loading'||document.readyState!=='complete'&&document.currentScript?.defer)document.addEventListener('DOMContentLoaded',start,{once:true});else start();
