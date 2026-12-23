@@ -106,7 +106,7 @@
     function studyMessage(event){if(event.origin===location.origin&&event.source===study?.querySelector('iframe')?.contentWindow&&event.data?.type==='photo-study:back')closeStudy();}
     window.addEventListener('message',studyMessage);
     function openStudy(href){
-      if(!/^(app-design|word-ops-unit3)\/[a-zA-Z0-9_.-]+\.html(?:[?#].*)?$/.test(href))throw Error('复习链接无效，请刷新本题。');
+      if(!/^app-design\/[a-zA-Z0-9_.-]+\.html(?:[?#].*)?$/.test(href))throw Error('复习链接无效，请刷新本题。');
       const url=new URL(window.GrowingNative?'../'+href:'/learn/'+href,location.href);if(url.origin!==location.origin)throw Error('复习链接无效。');
       closeStudy();study=document.createElement('dialog');study.className='photo-study';study.setAttribute('aria-label','知识点与模型复习');
       const close=document.createElement('button');close.type='button';close.textContent='← 返回当前题目';close.addEventListener('click',closeStudy);

@@ -4,12 +4,12 @@ import {Button} from 'vant';
 import {lookupPhysics,loadPhysics} from './physics-media-client.js';
 import {isolatedMediaHtml} from './question-media-client.js';
 
-const props=defineProps({unitId:String,nodeId:String,title:String});
+const props=defineProps({unitId:String,nodeId:String,title:String,localSrc:String});
 const panel=ref(),frame=ref(),html=ref(''),height=ref(0),failed=ref(false);
 let request,record,timer,deadline,storageKey;
 const active=()=>record&&record.context.active?.()!==false;
 function pause(){
- frame.value?.contentWindow?.postMessage({type:'physics-lesson-control',action:'pause'},'*');
+ frame.value?.contentWindow?.postMessage({type:props.localSrc?'physics-video-control':'physics-lesson-control',action:'pause'},'*');
 }
 function dispose(){
  clearTimeout(deadline);
@@ -26,7 +26,7 @@ async function load(){
  const current=request=new AbortController();
  deadline=setTimeout(()=>{if(request===current)fail();},60000);
  try{
-  const lesson=await lookupPhysics(props);
+  const lesson=await lookupPhysics({...props,previewConcept:true});
   if(request!==current)return;
   if(!lesson||lesson.unitId!==props.unitId||lesson.nodeId!==props.nodeId)return fail();
   record=lesson;
@@ -60,9 +60,10 @@ function open(){
 }
 defineExpose({open});
 onMounted(()=>{
- window.addEventListener('message',message);
  window.addEventListener('duck:stop-course-audio',pause);
  window.addEventListener('pagehide',pause);
+ if(props.localSrc)return;
+ window.addEventListener('message',message);
  timer=setInterval(()=>{if(record&&!active())fail();},400);
  load();
 });
@@ -77,7 +78,9 @@ onBeforeUnmount(()=>{
 
 <template>
  <section ref="panel" class="physics-concept" tabindex="-1" aria-label="知识点视频">
-  <iframe v-if="html" ref="frame" :title="title+' · 视频讲解'" :srcdoc="html"
+  <iframe v-if="localSrc" ref="frame" :title="title+' · 视频讲解'" :src="localSrc"
+    allow="microphone; fullscreen" allowfullscreen referrerpolicy="no-referrer"/>
+  <iframe v-else-if="html" ref="frame" :title="title+' · 视频讲解'" :srcdoc="html"
     sandbox="allow-scripts" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"
     :style="height?{height:height+'px'}:{}"/>
   <div v-else-if="failed" role="alert">视频暂时无法播放。<Button @click="load">重新加载</Button></div>

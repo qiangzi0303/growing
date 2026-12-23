@@ -3302,6 +3302,79 @@
   "physics": {
     "version": "suke-physics8a-2025-1",
     "variableQuestionNodes": [
+      "phy-mass",
+      "phy-balance",
+      "phy-density",
+      "phy-measure-density",
+      "phy-density-use",
+      "phy-properties",
+      "phy-insulation",
+      "phy-force",
+      "phy-elastic",
+      "phy-gravity",
+      "phy-force-draw",
+      "phy-friction",
+      "phy-friction-use",
+      "phy-interaction",
+      "phy-equilibrium",
+      "phy-force-pairs",
+      "phy-newton",
+      "phy-inertia",
+      "phy-resultant",
+      "phy-motion-force",
+      "phy-bridge",
+      "phy-pressure-force",
+      "phy-pressure",
+      "phy-liquid-pressure",
+      "phy-vessels",
+      "phy-atmosphere",
+      "phy-flow-pressure",
+      "phy-buoyancy",
+      "phy-archimedes",
+      "phy-floating",
+      "phy-hydrometer",
+      "phy-molecules",
+      "phy-molecular-force",
+      "phy-charge",
+      "phy-transfer",
+      "phy-atom",
+      "phy-solar",
+      "phy-universe",
+      "phy-lever-arm",
+      "phy-lever-balance",
+      "phy-lever-use",
+      "phy-pulley-fixed",
+      "phy-pulley-group",
+      "phy-mechanical-work",
+      "phy-work-power",
+      "phy-machine-efficiency",
+      "phy-lifting-design",
+      "phy-kinetic",
+      "phy-potential",
+      "phy-energy-change",
+      "phy-internal-energy",
+      "phy-heat-transfer",
+      "phy-specific-heat",
+      "phy-heat-quantity",
+      "phy-heat-engine",
+      "phy-circuit-loop",
+      "phy-circuit-symbols",
+      "phy-series-parallel",
+      "phy-current",
+      "phy-ammeter",
+      "phy-voltmeter",
+      "phy-current-law",
+      "phy-voltage-law",
+      "phy-circuit-design",
+      "phy-resistance",
+      "phy-rheostat",
+      "phy-ohm-lab",
+      "phy-ohm-law",
+      "phy-measure-resistor",
+      "phy-equivalent-series",
+      "phy-equivalent-parallel",
+      "phy-circuit-fault",
+      "phy-sensor-design",
       "phy-source",
       "phy-medium",
       "phy-echo",
@@ -3543,6 +3616,371 @@
         "id": "phy-reference",
         "title": "先选参照物再说动静",
         "criterion": "明确研究对象与参照物，不能选研究对象自身来研究它的运动；相对位置改变为运动，不改变为静止；通常可选地面作参照物；相对静止不等于宇宙中绝对不动；同车乘客可相对车厢静止、相对地面运动。"
+      },
+      {
+        "id": "phy-mass",
+        "title": "质量与单位估测",
+        "criterion": "质量表示物体所含物质的多少。质量用 m 表示，1 t＝1000 kg，1 kg＝1000 g，1 g＝1000 mg。没有物质进出时，改变形状、物态或所在地点，质量不变。把敞口水杯放到水变少再称，杯中水质量减小是因为有水蒸气离开。"
+      },
+      {
+        "id": "phy-balance",
+        "title": "托盘天平与累积测量",
+        "criterion": "空盘时先调平衡，称量时用砝码和游码配平。左盘放物体，右盘用镊子从大到小试加砝码，再调游码。读游码左边缘对应的示数。被测质量等于右盘砝码总质量加游码示数，先看量程与分度值。称量时指针偏左表示物体一侧偏重，应增加右侧砝码或右移游码，不再动平衡螺母。"
+      },
+      {
+        "id": "phy-density",
+        "title": "密度与质量体积图像",
+        "criterion": "同种均匀物质在相同状态和温度下，质量与体积的比值通常不变。密度 ρ＝m/V。1 g/cm³＝1000 kg/m³，水的密度约为 1.0×10³ kg/m³。在横轴为体积、纵轴为质量的图中，过原点的直线越陡，密度越大。质量大可能只是体积大。比较密度可以固定体积或直接求比值。"
+      },
+      {
+        "id": "phy-measure-density",
+        "title": "测量固体与液体密度",
+        "criterion": "所称质量和所读体积必须属于同一份物质。先称干石块质量，再用两次读数之差求体积。1 mL＝1 cm³。液体用差量法。称杯与液体总质量，倒一部分到量筒，再称杯和剩余液体。石块表面附着气泡使测得体积偏大，算出的石块密度偏小。"
+      },
+      {
+        "id": "phy-density-use",
+        "title": "鉴别物质与空心判断",
+        "criterion": "先求材料实际占有的体积，再与整个物体的外形体积比较。已知材料密度时，V材料＝m/ρ材料。仅有单一材料与空腔且忽略腔内气体质量时，差值就是空腔体积。均匀材料可用 m＝ρV 估算大件质量，等截面细丝的长度为材料体积除以截面积。密度接近只能作为鉴别证据，还要考虑误差、杂质及不同材料密度可能相近。"
+      },
+      {
+        "id": "phy-properties",
+        "title": "从物理属性选择材料",
+        "criterion": "选材要先明确用途，再比较硬度、导热性、导电性、磁性和延展性等属性。硬度反映抵抗划伤等局部形变的能力。导热性描述传递热的快慢。比较单一属性时要控制形状、尺寸、初温和接触条件，分别记录观察证据。硬度大不一定耐摔，玻璃难划伤却可能碎裂。室内金属摸着更凉也不能说明它的初温更低。"
+      },
+      {
+        "id": "phy-insulation",
+        "title": "跨学科实践 · 设计制作保温盒",
+        "criterion": "用相同时间内的温度变化检验保温效果，还要考虑防水、抗压与运输。使用同规格容器，固定水量、初温、环境和测温位置，只改变一种夹层或密封方式。比较各组的温降和重复测量结果，再针对漏热处改进。比较终温前要核对初温与水量。隔热只能延缓热传递，不能保证温度永远不变。"
+      },
+      {
+        "id": "phy-force",
+        "title": "力的作用与形变",
+        "criterion": "力是物体对物体的作用，能改变物体的形状或运动状态。力常用 F 表示，国际单位是牛顿，简称牛，符号 N。接触不是产生力的必要条件。磁体隔着纸也能吸起回形针。物体保持静止不能证明没受力，桌面可以托住受到重力的书。"
+      },
+      {
+        "id": "phy-elastic",
+        "title": "弹力与弹簧测力计",
+        "criterion": "发生弹性形变的物体要恢复原状，会对与它接触的物体产生弹力。在一定的弹性范围内，同一根弹簧的伸长量与所受拉力成正比。测量前查量程、分度值，按使用方向调零。拉力沿弹簧轴线，不超量程，待稳定后平视读数。不能把弹簧总长当成伸长量。两端受到大小各为 3 N 的平衡拉力时，测力计读 3 N。"
+      },
+      {
+        "id": "phy-gravity",
+        "title": "重力、质量与重心",
+        "criterion": "地球附近的物体受到地球的吸引，重力方向竖直向下。同一地点重力与质量成正比，G＝mg。m 用 kg，g 约为 9.8 N/kg，按题设取值。重心是重力的等效作用点。形状规则且密度均匀的物体，重心在几何中心。竖直向下并不总是垂直接触面。质量的单位是千克，重力的单位是牛顿。"
+      },
+      {
+        "id": "phy-force-draw",
+        "title": "力的三要素与示意图",
+        "criterion": "力的大小、方向和作用点共同决定作用效果，画力前先选研究对象。从作用点沿力的方向画带箭头的线段，在线旁标力的名称、数值和单位。同一图中较大的力用较长的线段表示；在初中受力简图中按题意把作用点移到重心表示。书压桌面的力作用在桌面上，不能画在书的受力图里。运动方向也不是一支力箭头。"
+      },
+      {
+        "id": "phy-friction",
+        "title": "滑动摩擦力的探究",
+        "criterion": "滑动摩擦力阻碍接触面间的相对滑动。其他条件相同时，压力越大或接触面越粗糙，滑动摩擦力通常越大。只改变木块上砝码的数量，保持接触面不变，研究压力因素。换用粗糙程度不同的平面，保持压力相同，再比较稳定示数。加速拉动时拉力不再等于摩擦力。比较时同时增加压力和粗糙程度，无法区分各自影响。"
+      },
+      {
+        "id": "phy-friction-use",
+        "title": "增大和减小摩擦",
+        "criterion": "先判断摩擦是帮助还是妨碍目标运动，再选择增大或减小摩擦的方法。增大压力或使表面更粗糙能增强防滑作用，润滑、滚动或让接触面分离可减小阻力。先确定两个接触物体，再判断相对滑动或相对滑动趋势。摩擦力可能是动力，不能一律画成与物体相对地面的运动方向相反。"
+      },
+      {
+        "id": "phy-interaction",
+        "title": "相互作用力的辨认",
+        "criterion": "两个物体间的相互作用力同时产生、大小相等、方向相反，在同一直线上，分别作用在两个物体上。相互作用不要求接触。两块磁铁间的吸引同样是相互的。两个力的作用效果还与受力物体的质量和其他受力有关，不能从形变大小推断谁的力大。两个力作用在不同物体上，不能作为同一物体上互相抵消的一对力。"
+      },
+      {
+        "id": "phy-equilibrium",
+        "title": "平衡状态与二力平衡",
+        "criterion": "同一物体只受两个力时，等大、反向、共线才会平衡。先确定受力物体，再逐个标出外力，检查是否同体、等大、反向、共线。两个方向相反的力若作用线错开，仍可能使物体转动。物体在运动也可能平衡。列车沿弯轨匀速前进时，速度方向在变，不能判为平衡。"
+      },
+      {
+        "id": "phy-force-pairs",
+        "title": "平衡力与相互作用力",
+        "criterion": "看力落在哪个物体上，就能区分平衡力与相互作用力。一本书放在水平桌面上，书的重力和桌面对书的支持力作用在书上，两力平衡。桌面对书的支持力与书对桌面的压力，是同一次相互作用中的两个力。压力与重力即使恰好等大也不能看作同一个力，它们的施力物体和受力物体都不同。"
+      },
+      {
+        "id": "phy-newton",
+        "title": "阻力实验与牛顿第一定律",
+        "criterion": "物体不受外力时，总保持静止状态或匀速直线运动状态。只改变水平面的粗糙程度，记录小车从同一起点到停止位置的距离。阻力越小，小车速度减小得越慢。推理到阻力为零且其他力平衡，速度就不会改变。没有持续推力并不等于没有速度。实验观察到小车停下，理想无阻力运动要靠推理得到。"
+      },
+      {
+        "id": "phy-inertia",
+        "title": "惯性与乘车安全",
+        "criterion": "物体保持原来运动状态的性质叫惯性。惯性的大小只与质量有关。身体其他部分由于惯性仍倾向于保持原来的速度，于是相对车厢出现前倾或后仰。物体静止时也有惯性。车速升高会影响制动距离，不能据此判断惯性变大。惯性是一种性质，不给物体施加一个向前的“惯性力”。"
+      },
+      {
+        "id": "phy-resultant",
+        "title": "同一直线上力的合成",
+        "criterion": "如果一个力能产生与几个力共同作用相同的效果，这个力就是它们的合力。同一直线上同向相加，反向相减。反向时合力方向与较大的力相同，等大反向时合力为零。合力是对原来几个力的等效替代，列式时不能同时再把原来的力重复加进去。两个力如果不在同一直线上，不能直接套用加减法。"
+      },
+      {
+        "id": "phy-motion-force",
+        "title": "合力怎样改变运动",
+        "criterion": "合力改变运动状态，不能只凭运动方向判断合力方向。合力与速度同向时速度增大，反向时先减速。合力不沿运动直线时，运动方向可以改变。速度大小不变但方向变化，也属于运动状态改变。物体向右运动但减速时，合力可以向左。力与速度的方向不能混为一谈。"
+      },
+      {
+        "id": "phy-bridge",
+        "title": "跨学科实践 · 桥梁调查与模型制作",
+        "criterion": "用相同跨度和加载方式比较桥梁模型，观察载荷怎样经桥面和支撑传至桥墩。选定场景，按比例计算桥长与桥宽，画出受力与尺寸草图，并明确允许的变形和通行宽度。小组用纸或木条制作，在桥面中央逐次加轻质载荷，达到变形限值就停止，记录下挠量。一次测试下挠较小不能直接推出最大承载力，更不能把模型承重按长度比例换成实桥承重。"
+      },
+      {
+        "id": "phy-pressure-force",
+        "title": "压力与受力面积",
+        "criterion": "压力是垂直作用在物体表面并指向受压物体的力。在水平面上静止且竖直方向只有重力和支持力时，物体对面的压力大小才可直接用自身重力表示。接触面积取实际承受压力的面积，注意两只脚、四个轮子或多根柱子的总面积。压力不总是竖直向下，放在斜面上的物体对面的压力垂直于斜面。"
+      },
+      {
+        "id": "phy-pressure",
+        "title": "压强计算与增减方法",
+        "criterion": "压强表示压力的作用效果，等于压力与受力面积之比。p＝F/S，单位帕斯卡，1 Pa＝1 N/m²。1 cm²＝0.0001 m²。要增大压强，可以在压力不变时减小受力面积；要减小压强，做相反调整。面积换算要把长度进率平方。压强大不一定压力大，还要比较面积。"
+      },
+      {
+        "id": "phy-liquid-pressure",
+        "title": "液体压强与深度",
+        "criterion": "静止的同种液体中，同一深度向各方向的压强相等，越深压强越大。先检查压强计两管液面是否齐平并检查气密性。金属盒受压越强，U 形管液面高度差越大。同一液体中改变深度；再固定深度改变橡皮膜方向；最后在相同深度比较清水和浓盐水。容器越宽不代表同一深度的压强越大。压强计管内的高度差也不是探头的浸入深度。"
+      },
+      {
+        "id": "phy-vessels",
+        "title": "连通器与船闸",
+        "criterion": "上端开口、下部相连的容器，装同一种静止液体且各液面上方气压相同时，液面相平。同一水平位置两侧压力作用平衡；若液面有高度差，液体会流动直至平衡。船闸先让闸室与目标河段连通，水位相平后再开相应闸门。液面相平指相对同一水平基准的高度相同。两端装不同液体或一端封闭时不能照用。"
+      },
+      {
+        "id": "phy-atmosphere",
+        "title": "大气压与估测",
+        "criterion": "空气会对接触面产生压强，许多吸附现象来自内外气压差。外部大气压较大时产生指向低压一侧的合力。标准大气压约为 1.013×10⁵ Pa，海拔升高时气压通常减小。用无针注射器估测时，排尽空气并封口，缓慢水平拉活塞。用刻度容积除以对应刻度长度估算活塞面积。吸盘没有主动把墙吸过来。漏气会使压差减小，若未扣除摩擦力，估算值可能偏大。"
+      },
+      {
+        "id": "phy-flow-pressure",
+        "title": "流速与压强的关系",
+        "criterion": "在适用的稳定流动条件下，同一流线附近等高处，流速较大的地方静压较小。纸间空气流速增大，压强降低，两张纸受到外侧较大的压强而靠拢。分析时先标出快慢区域，再标高压与低压，最后判断合力方向。下面有风不等于必定向上托。要比较两侧压强及受力，不能把这一规律直接套到静止液体中。"
+      },
+      {
+        "id": "phy-buoyancy",
+        "title": "称重法与浮力方向",
+        "criterion": "浸在液体或气体中的物体通常受到竖直向上的浮力，静止悬挂时可用称重法测量。忽略空气浮力时，由 G＝F＋F浮 得 F浮＝G－F。规则方块下表面比上表面更深，在液体中受到向上的压力更大，压力差形成浮力。示数减小不表示重力减小。物体触底后还有支持力，不能直接用示数差当浮力。"
+      },
+      {
+        "id": "phy-archimedes",
+        "title": "阿基米德原理与排水量",
+        "criterion": "浮力大小等于物体排开的液体或气体所受重力，F浮＝G排＝ρ液gV排。用称重法测浮力，同时称出接水杯增加的重力，比较两者是否在误差范围内相等。液体密度取周围液体的密度。部分浸入时只计算液面下排开的体积，完全浸没后再下潜，刚性物体排液体积不变。排水量通常指排开水的质量，单位可为吨，计算浮力还要乘以 g。"
+      },
+      {
+        "id": "phy-floating",
+        "title": "浮沉条件与漂浮应用",
+        "criterion": "只受重力和浮力的物体从静止释放时，浮力大于重力就上浮，小于重力就下沉，二力相等时保持平衡。漂浮时露出一部分，悬浮时全部浸没，两者静止时均有 F浮＝G。轮船从河里驶入海里，质量不变、浮力不变，海水密度大，排开体积变小。潜水艇可改变自身重力来调节浮沉。上浮是运动过程，漂浮是平衡状态。沉底后有支持力，不能再简单写浮力等于重力。"
+      },
+      {
+        "id": "phy-hydrometer",
+        "title": "跨学科实践 · 设计制作简易密度计",
+        "criterion": "同一支密度计竖直漂浮时重力不变，液体越密，浸入越浅，液面在杆上的读数位置越靠下。若浸入部分截面积恒为 S，忽略封口体积，有 ρ液Sh＝m，浸入深度 h 与液体密度成反比。先在水中标出 1.0 g/cm³ 刻线，再利用不同比例的已知密度液体标定。高密度一端刻度更密。密度计浮得越高，液面在管身上的位置反而越靠下。不能把密度刻度等距平分。"
+      },
+      {
+        "id": "phy-molecules",
+        "title": "分子间隙与扩散",
+        "criterion": "物质由微粒构成，分子间有空隙，分子一直在做无规则运动。水与酒精混合后总体积小于原来体积之和，支持微粒间有空隙的模型；不能说有一部分物质消失了。温度越高，分子热运动通常越剧烈。用静置、初温均匀的样品比较扩散，尽量减小对流影响。光束中飞舞的灰尘是大量分子组成的颗粒，肉眼没有直接看见单个分子。"
+      },
+      {
+        "id": "phy-molecular-force",
+        "title": "分子作用力与纳米尺度",
+        "criterion": "分子间同时存在引力和斥力，距离改变时两种作用的强弱变化不同。固体液体很难继续压缩，说明距离过小时分子间的斥力作用显著。分子间的吸引需要距离足够近。1 nm＝10⁻⁹ m，日常看到的细小裂缝在分子尺度上仍可能很宽。分子间有空隙和液体难以压缩并不矛盾，距离减小到一定程度时斥力迅速增强。"
+      },
+      {
+        "id": "phy-charge",
+        "title": "电荷种类与相互作用",
+        "criterion": "同种电荷互相排斥，异种电荷互相吸引，带电体还可以吸引轻小的中性物体。两个已知都带电的物体相互吸引时，电性相反。若其中一个是否带电未知，单凭吸引不能定性。验电器金属箔带同种电荷而张开。只看张角，通常不能判断带正电还是负电。吸引不一定是异种电荷造成的，排斥才是判断二者带同种电荷的有力证据。"
+      },
+      {
+        "id": "phy-transfer",
+        "title": "摩擦起电与静电防护",
+        "criterion": "常见的摩擦起电是电子在两种材料间转移，系统的电荷总量保持不变。失去电子的物体带正电，得到电子的物体带负电。原子核中的质子通常不会在摩擦中转移。分开两物体后，检查增加的电子数与减少的电子数是否相等，注意是否存在接地等其他转移途径。摩擦没有凭空产生电荷。潮湿环境中电荷更容易泄漏，现象不明显也不能据此否定电子转移。"
+      },
+      {
+        "id": "phy-atom",
+        "title": "原子结构与散射证据",
+        "criterion": "原子由原子核与核外电子构成，原子核很小，集中了正电荷和原子的绝大部分质量。大量粒子近直穿过说明原子内部空间很大，极少数强烈偏转支持正电荷集中在很小的区域。质子带正电，中子不带电，电子带负电。中性原子中质子数等于电子数，质子和中子还可再分。原子整体电中性不等于内部没有带电粒子。电子不是由质子和中子组成。"
+      },
+      {
+        "id": "phy-solar",
+        "title": "日心说与太阳系",
+        "criterion": "地球是绕太阳公转的行星，月球是绕地球运行的天然卫星，太阳是一颗恒星。地心说与日心说对行星运动的解释不同。新的观测证据和预测效果推动模型更新。八大行星由近及远为水星、金星、地球、火星、木星、土星、天王星、海王星。太阳不在宇宙中心。能反射太阳光并不意味着自己发光。月亮虽亮，仍属于卫星。"
+      },
+      {
+        "id": "phy-universe",
+        "title": "宇宙层次与光年",
+        "criterion": "光年是光在真空中一年传播的距离。看得越远，接收到的往往是越早发出的光。光速约 3×10⁸ m/s，距离等于速度乘时间。1 光年约为 9.46×10¹⁵ m。许多遥远星系的光谱存在红移，结合距离等观测可研究宇宙膨胀。望远镜和空间探测器拓展可观测范围。光年里虽然有年，却表示长度。太阳系只是银河系的一部分，银河系也不等于整个宇宙。"
+      },
+      {
+        "id": "phy-lever-arm",
+        "title": "支点和力臂",
+        "criterion": "力臂是支点到力的作用线的垂直距离。先找支点，再沿力的方向画出完整的作用线。从 O 向作用线作垂线，标垂足和直角。用尺模拟门板，在同一点分别垂直推和朝铰链推，比较转动效果。从支点连到用力处得到的线段只有垂直于力时才是力臂。"
+      },
+      {
+        "id": "phy-lever-balance",
+        "title": "探究杠杆平衡条件",
+        "criterion": "两力使杠杆向相反方向转动且平衡时，F₁l₁＝F₂l₂。挂上钩码后，改变钩码数量或悬挂位置使杠杆重新平衡。竖直拉水平杆时，刻度距离等于力臂。记录多组力与力臂，比较两侧乘积。在同一点把竖直拉力改为斜拉，力臂缩短，要维持平衡就需增大拉力。挂码后再调螺母会改变原先调好的条件。一次平衡也不足以得出普遍规律。"
+      },
+      {
+        "id": "phy-lever-use",
+        "title": "省力与省距离",
+        "criterion": "平衡时动力臂越长，克服同样阻力和阻力臂所需的动力越小。确定支点，区分手施力和物体施力。比较两条力臂，结合平衡式判断力的大小。在直尺不同位置做标记，让直尺绕一端转过同一小角度，观察两点走过的弧长。省力与省距离不能同时获得，不能只按工具名称分类。"
+      },
+      {
+        "id": "phy-pulley-fixed",
+        "title": "定滑轮与动滑轮",
+        "criterion": "理想定滑轮改变用力方向，单个动滑轮由两段竖直绳承重时可省一半力。先看轮轴相对地面是否移动。匀速提升时圈出随物体移动的整体，比较向上拉力总和与总重。用两支铅笔模拟轮轴，沿绳追踪固定端和自由端，区分哪几段向上拉动轮。定滑轮两侧都有绳，不能据此认定它能省一半力。"
+      },
+      {
+        "id": "phy-pulley-group",
+        "title": "滑轮组的绳段与距离",
+        "criterion": "竖直承重绳有 n 段时，物体上升 h，自由端移动 s＝nh。框出动滑轮和货物，数跨过边界向上的绳段。忽略绳重和摩擦，匀速时 nF＝G物＋G动。画出动轮上移前后的位置，在每段绳旁写出它缩短了多少。只改变拉力方向的那段绳不一定承重，不能拿滑轮个数代替 n。"
+      },
+      {
+        "id": "phy-mechanical-work",
+        "title": "判断力是否做功",
+        "criterion": "物体受到力，并在该力的方向上通过距离，这个力才对物体做功。说清哪个力对哪个物体做功。画力和运动方向，检查该方向有无位移。比较提包上楼、站立等车、提包沿水平路匀速走三种情况中向上提力的功。人感觉疲劳不能证明某一个力对物体做了功。"
+      },
+      {
+        "id": "phy-work-power",
+        "title": "功率与做功快慢",
+        "criterion": "功率表示做功的快慢，平均功率 P＝W/t。在同一时间段内取功和时间。比较相同功所用的时间，或比较相同时间做的功。测上楼的竖直高度和用时，用体重对应的重力乘高度，估算克服重力做功的功率。楼梯斜长不能代替上升高度。做功多也可能是因为用时长。"
+      },
+      {
+        "id": "phy-machine-efficiency",
+        "title": "有用功与机械效率",
+        "criterion": "机械效率是有用功占总功的比例，η＝W有用/W总×100%。先写使用机械的目的，分别找物体和绳端的位移。匀速拉绳时读取测力计，同步量出 h 和 s，计算 Gh/(Fs)。使用同一滑轮组改变物重，比较各次效率，保持提升高度和拉动方式相同。功率描述快慢，效率描述有用功比例。拉得更快不保证效率提高。"
+      },
+      {
+        "id": "phy-lifting-design",
+        "title": "跨学科实践 · 设计提物装置",
+        "criterion": "比较提升方案要同时考虑拉力大小、拉绳距离、稳定性和效率。画出直接提、定滑轮和动滑轮三种方案，预测拉力及绳端行程。固定支架，用轻物反复匀速提升，记录物重、拉力、提升高度和拉绳距离。提交装置图、三组数据及改进理由。若实测效率超过 100%，先核对读数和距离对应关系。仅以拉力最小为最终标准，可能忽略行程不足或支架失稳。"
+      },
+      {
+        "id": "phy-kinetic",
+        "title": "动能与速度、质量",
+        "criterion": "物体因运动具有动能。质量相同时，速度越大，动能越大。比较速度的影响，用同一小球从斜面不同高度由静止释放。比较质量的影响，需让不同质量的小球到达水平面时速度相同。使用同一木块和水平面，标出木块每次的起点、终点并记录滑行距离。木块换成更轻的，或水平面变得更光滑，滑行距离就不能直接比较。"
+      },
+      {
+        "id": "phy-potential",
+        "title": "重力势能和弹性势能",
+        "criterion": "被举高的物体有重力势能，发生弹性形变的物体有弹性势能。先统一高度基准，再比较质量和高度。让同一小球从不同高度落到沙面，观察凹痕深浅。保持小车不变，改变同一弹簧的压缩量，观察小车在同一水平面滑行的距离。弹簧的总长度不等于形变量，要与原长比较。"
+      },
+      {
+        "id": "phy-energy-change",
+        "title": "机械能的转化与守恒",
+        "criterion": "只有动能和势能相互转化时，机械能总量保持不变。从摆球最高点向最低点看，高度减小，速度增大。比较两侧最高点。若高度逐渐减小，要寻找空气阻力、轴摩擦等原因。在同一高度标两条刻线，让摆球从静止释放，记录连续三次能到达的高度。摆球经过最低点时速度最大，不能因为高度最小就说机械能最小。"
+      },
+      {
+        "id": "phy-internal-energy",
+        "title": "内能和温度的区别",
+        "criterion": "物体内部所有分子热运动的动能与分子势能的总和叫作内能。同一物体在物态不变时，升温通常伴随内能增加。比较不同物体的内能还要考虑质量、物质种类和状态。观察冰水混合物吸热熔化的过程，记录温度与冰量如何变化。0 ℃ 并不表示分子停止热运动，静止的冰块也有内能。"
+      },
+      {
+        "id": "phy-heat-transfer",
+        "title": "热传递的方向与热量",
+        "criterion": "发生热传递时，能量自发地由高温处传向低温处，直到温度相同。用温度差判断传热方向。若系统对外无热交换且没有其他能量变化，放出的热量等于吸收的热量。把金属勺放入温水，比较勺柄和水的初温、末温，指出传热方向。物体具有内能，热量描述转移过程，不能说物体含有多少热量。"
+      },
+      {
+        "id": "phy-specific-heat",
+        "title": "比较不同物质的吸热能力",
+        "criterion": "单位质量的某种物质温度升高 1 ℃ 所吸收的热量，叫作这种物质的比热容。相同时间吸热近似相同，升温较少的比热容较大。升高相同温度时，需要加热更久的吸热更多。用温度计测水和食用油的温度，每隔相同时间记录一次。比较两条温度曲线的斜率。相同体积不一定质量相同。不能只比较末温而忽略初温。"
+      },
+      {
+        "id": "phy-heat-quantity",
+        "title": "吸热与放热的计算",
+        "criterion": "物态不变且比热容近似不变时，吸收或放出的热量大小为 Q＝cmΔt。先检查物态与质量单位，再求温度变化量。用 J/(kg·℃) 乘 kg 和 ℃，结果单位为 J。用恒温热水袋给手取暖，列出水放热量的计算式，再分析为什么手吸收的热量会小一些。“升高到 60 ℃”是末温，“升高了 60 ℃”才直接给出温差。"
+      },
+      {
+        "id": "phy-heat-engine",
+        "title": "做功、热机与燃料热值",
+        "criterion": "摩擦或压缩可以使机械能转化为内能，气体膨胀对外做功时内能可转化为机械能。压缩冲程活塞对气体做功，做功冲程高温燃气推动活塞。用有效利用的能量除以燃料完全燃烧释放的能量计算效率。用手搓热和用温水暖手，比较两种方式改变内能的机制。燃料燃烧不充分会减少实际放热量，但不会因此改变燃料本身的热值。"
+      },
+      {
+        "id": "phy-circuit-loop",
+        "title": "电路组成与通断",
+        "criterion": "电源、用电器、开关和导线构成简单电路。形成闭合通路，电源才可能持续供电。从电源正极出发，沿导线追踪能否经过用电器回到负极。检查是否有绕过用电器的导线，尤其要排查直接连接两极的路径。在纸上比较正常接线与断开开关的情况。实验只用低压电池，接线前断开开关。电源短路可能引起大电流、发热和损坏。不能用短接电源的方法检查电池。"
+      },
+      {
+        "id": "phy-circuit-symbols",
+        "title": "从实物连接到电路图",
+        "criterion": "用统一符号表示元件，画图时要保留每个元件两端的实际连接关系。给元件编号，把由理想导线直接连在一起的端点视为同一个节点。沿每一条支路核对元件顺序、开关位置和电源极性。把灯泡符号移到图的另一边，若仍接在原来的两个节点间，电路关系不变。元件在纸面上挨得近，不代表它们的接线柱相连。"
+      },
+      {
+        "id": "phy-series-parallel",
+        "title": "辨认串联与并联",
+        "criterion": "串联元件依次相接，电流只有一条路径。并联支路的两端分别接在相同的两个节点上。找分流点和汇合点，数完整的电流路径。在只有两盏灯的基本电路中，断开其中一盏，观察另一盏能否形成通路。在纸上分别把开关放在干路和一条支路，预测它能控制哪些灯并解释原因。一个开关能同时控制两灯，既可能因为两灯串联，也可能因为开关在并联电路的干路。"
+      },
+      {
+        "id": "phy-current",
+        "title": "电流方向和大小",
+        "criterion": "电荷的定向移动形成电流。规定正电荷定向移动的方向为电流方向。先查通路，再在每条外电路支路标出电流方向。金属导体中的自由电子带负电，定向移动方向与规定的电流方向相反。用同一单位比较 80 mA 和 0.12 A，说明哪一个电流较大。导体中电荷的无规则运动本身不会形成持续电流。"
+      },
+      {
+        "id": "phy-ammeter",
+        "title": "电流表的接法与读数",
+        "criterion": "测哪一段的电流，就把电流表串联在那一段里。断开开关，检查指针零点，估计电流，不确定时在安全范围内先用大量程试触。以指针正对的刻线读数，记录单位和量程。在两支路低压电路图上，分别标出测总电流和测第一支路电流的接入位置。不能把电流表直接并在电源两端，也不能在通电时改线。"
+      },
+      {
+        "id": "phy-voltmeter",
+        "title": "电压和电压表",
+        "criterion": "电压是使电路中电荷发生定向移动的原因。要有持续电流还需要通路。测量一段电路两端电压时，电压表与该段并联。用手指沿两根表线分别找到实际接入的两个节点。按量程和格数确定分度值，正对表盘读数，不能超量程。只使用实验电池，先测单节电池两端电压，再测两节同向串联的总电压。电源两端有电压，即使外电路断开也可以没有持续电流。"
+      },
+      {
+        "id": "phy-current-law",
+        "title": "串并联中的电流规律",
+        "criterion": "串联电路中电流处处相等，并联电路中干路电流等于各支路电流之和。标出待测点属于干路还是支路。用不同规格的小灯泡重复测量，避免把偶然相等当成规律。断电后逐次移动电流表，在同一供电条件下比较三个读数，记录测量误差。并联支路电流不一定相等。用电器消耗的是电能，电流不会经过一个灯就少一点。"
+      },
+      {
+        "id": "phy-voltage-law",
+        "title": "串并联中的电压规律",
+        "criterion": "串联各段电压之和等于总电压，并联各支路两端电压相等。圈出电压表跨接的两个节点，找这两点之间的元件。测总电压后分别测各段，换不同规格元件再次比较。使用同一电压表改测另一段时，先断开开关，再重新核对正负接线柱。串联不代表平均分压。用同规格灯泡做一次实验，结论可能过窄。"
+      },
+      {
+        "id": "phy-circuit-design",
+        "title": "跨学科实践 · 设计双灯信号装置",
+        "criterion": "把控制要求转化为每个开关需要切断的路径，才能设计出可检验的电路。列出总开关断开、单灯亮、两灯亮、两灯灭的开关状态。两灯分别置于两条支路，支路开关串入各自支路，总开关接在干路。交付标注节点的电路图和开关状态实测表。逐项对照，检查是否有绕过灯泡的导线。在并联电路中将总开关放在某一支路，只会控制该支路。"
+      },
+      {
+        "id": "phy-resistance",
+        "title": "电阻及其影响因素",
+        "criterion": "电阻表示导体对电流阻碍作用的大小，单位是欧姆。同材料、同温度、同横截面积时，均匀导线越长，电阻越大。只改变横截面积，越粗的均匀导线电阻越小。将不同导线依次接入同一限流电路，控制被测导线两端电压相同，记录电流。导体断开后没有电流，仍有电阻。不能用灯泡亮度比较不同电压下任意导体的电阻。"
+      },
+      {
+        "id": "phy-rheostat",
+        "title": "滑动变阻器的接线与调节",
+        "criterion": "滑动变阻器通过改变接入电路的电阻丝长度来改变电阻。找接入的下接线柱，沿电阻丝追到滑片，确定有效长度。闭合开关前把滑片放在有效阻值最大处，保护电路。在断电的电路图上换用另一只下接线柱，重新判断向右移动时有效长度的变化。同时接两个下接线柱时整段电阻丝接入，移动滑片通常无法调节电流。"
+      },
+      {
+        "id": "phy-ohm-lab",
+        "title": "探究电流与电压、电阻的关系",
+        "criterion": "一次只改变一个因素，才能从多组数据判断电流随电压或电阻的变化规律。电流表串联，电压表并联在被测定值电阻两端。第一组比较 I/U 是否相同，第二组比较 IR 是否相同。换电阻前断开开关。换上较大电阻后，在电源电压不变的串联分压电路中应增大变阻器阻值以恢复原电压。电源电压不变，不代表被测电阻两端电压不变。"
+      },
+      {
+        "id": "phy-ohm-law",
+        "title": "欧姆定律与图像",
+        "criterion": "对温度等条件保持不变的定值电阻，电流与两端电压成正比，I＝U/R。把电压、电流、电阻分别换成 V、A、Ω。在同一电压下比较电流。I－U 图线上越陡的直线对应电阻越小。用两组数据分别计算 U/I，检验是否可视为定值电阻。R＝U/I 是计算式，不能推出电阻随电压增大而增大。横纵轴互换后斜率含义也改变。"
+      },
+      {
+        "id": "phy-measure-resistor",
+        "title": "伏安法测电阻",
+        "criterion": "用电压表和电流表同时测同一电阻的电压和电流，由 R＝U/I 求阻值。开关断开接线，变阻器调至最大阻值，检查量程、接线柱和电表零点。闭合后逐次调节滑片，待示数稳定，同时记录电压和电流。按每组数据分别求电阻，比较离群读数，分析接线或读表错误后再处理数据。小灯泡灯丝温度改变时阻值明显变化，不能把不同工作状态的电阻简单平均当作固定值。"
+      },
+      {
+        "id": "phy-equivalent-series",
+        "title": "串联电阻与分压",
+        "criterion": "串联电路中总电阻等于各电阻之和，电阻越大分得的电压越大。利用总电压等于各段电压之和，写成 IR＝IR₁＋IR₂。先求总电阻，再求电流，最后算分电压并核对总和。在定值电阻和变阻器串联的电路中，滑片使变阻器阻值增大时，总电流变小，定值电阻分压减小。求某一电阻的电流时，不能把整个电源的电压除以该电阻。"
+      },
+      {
+        "id": "phy-equivalent-parallel",
+        "title": "并联电阻与分流",
+        "criterion": "并联增加了导电通路，总电阻小于其中任一支路的正电阻。取同一对节点之间的电压为 U，列出 U/R＝U/R₁＋U/R₂。先算各支路电流，再求总电流，最后用电源电压除以总电流。电源电压恒定时，断开一条支路，另一支路电流不变，但干路电流减小。并联支路多时总电流反而可能更大，接入前必须先检查电源和导线的安全限值。"
+      },
+      {
+        "id": "phy-circuit-fault",
+        "title": "从电表示数定位故障",
+        "criterion": "先查电流能否通过，再判断电压表跨接了哪些节点，才能缩小故障范围。确认电源、仪表、接线和量程正常，明确题设允许几处故障。先假设一个元件断路或短路，逐一预测两个表的示数，再与观察结果对照。只做纸面推理，实际排查时先断电检查接线，不用导线短接电源。仅看到电压表示数为零，不能立即判定被测元件短路。"
+      },
+      {
+        "id": "phy-sensor-design",
+        "title": "跨学科实践 · 设计简易温度指示器",
+        "criterion": "把温度变化转成电阻变化，再用串联分压把变化显示为电压读数。电压表跨接在定值电阻两端。温度升高，热敏电阻变小，电流增大，定值电阻两端电压升高。先核算最大电流，使用低压限流电路。用密封探头测温，电源和裸露接点保持干燥。提交接线图、标定表和未知温度的估读结果，与温度计比较，分析探头滞后或自身发热的影响。若电压表改接热敏电阻两端，读数变化方向相反。刻度也不一定均匀。"
       }
     ],
     "edges": [
@@ -3803,6 +4241,528 @@
         "to": "phy-average",
         "strength": "hard",
         "reason": "平均速度仍是对应总路程与总时间之比。"
+      },
+      {
+        "from": "phy-mass",
+        "to": "phy-balance",
+        "strength": "hard",
+        "reason": "用“质量与单位估测”解释本课中的“托盘天平与累积测量”。"
+      },
+      {
+        "from": "phy-mass",
+        "to": "phy-density",
+        "strength": "hard",
+        "reason": "用“质量与单位估测”解释本课中的“密度与质量体积图像”。"
+      },
+      {
+        "from": "phy-balance",
+        "to": "phy-measure-density",
+        "strength": "hard",
+        "reason": "用“托盘天平与累积测量”解释本课中的“测量固体与液体密度”。"
+      },
+      {
+        "from": "phy-density",
+        "to": "phy-measure-density",
+        "strength": "hard",
+        "reason": "用“密度与质量体积图像”解释本课中的“测量固体与液体密度”。"
+      },
+      {
+        "from": "phy-density",
+        "to": "phy-density-use",
+        "strength": "hard",
+        "reason": "用“密度与质量体积图像”解释本课中的“鉴别物质与空心判断”。"
+      },
+      {
+        "from": "phy-properties",
+        "to": "phy-insulation",
+        "strength": "hard",
+        "reason": "用“从物理属性选择材料”解释本课中的“跨学科实践 · 设计制作保温盒”。"
+      },
+      {
+        "from": "phy-force",
+        "to": "phy-elastic",
+        "strength": "hard",
+        "reason": "用“力的作用与形变”解释本课中的“弹力与弹簧测力计”。"
+      },
+      {
+        "from": "phy-mass",
+        "to": "phy-gravity",
+        "strength": "hard",
+        "reason": "用“质量与单位估测”解释本课中的“重力、质量与重心”。"
+      },
+      {
+        "from": "phy-elastic",
+        "to": "phy-gravity",
+        "strength": "hard",
+        "reason": "用“弹力与弹簧测力计”解释本课中的“重力、质量与重心”。"
+      },
+      {
+        "from": "phy-gravity",
+        "to": "phy-force-draw",
+        "strength": "hard",
+        "reason": "用“重力、质量与重心”解释本课中的“力的三要素与示意图”。"
+      },
+      {
+        "from": "phy-elastic",
+        "to": "phy-friction",
+        "strength": "hard",
+        "reason": "用“弹力与弹簧测力计”解释本课中的“滑动摩擦力的探究”。"
+      },
+      {
+        "from": "phy-friction",
+        "to": "phy-friction-use",
+        "strength": "hard",
+        "reason": "用“滑动摩擦力的探究”解释本课中的“增大和减小摩擦”。"
+      },
+      {
+        "from": "phy-force-draw",
+        "to": "phy-interaction",
+        "strength": "hard",
+        "reason": "用“力的三要素与示意图”解释本课中的“相互作用力的辨认”。"
+      },
+      {
+        "from": "phy-force-draw",
+        "to": "phy-equilibrium",
+        "strength": "hard",
+        "reason": "用“力的三要素与示意图”解释本课中的“平衡状态与二力平衡”。"
+      },
+      {
+        "from": "phy-uniform",
+        "to": "phy-equilibrium",
+        "strength": "hard",
+        "reason": "用“匀速直线运动”解释本课中的“平衡状态与二力平衡”。"
+      },
+      {
+        "from": "phy-equilibrium",
+        "to": "phy-force-pairs",
+        "strength": "hard",
+        "reason": "用“平衡状态与二力平衡”解释本课中的“平衡力与相互作用力”。"
+      },
+      {
+        "from": "phy-interaction",
+        "to": "phy-force-pairs",
+        "strength": "hard",
+        "reason": "用“相互作用力的辨认”解释本课中的“平衡力与相互作用力”。"
+      },
+      {
+        "from": "phy-friction",
+        "to": "phy-newton",
+        "strength": "hard",
+        "reason": "用“滑动摩擦力的探究”解释本课中的“阻力实验与牛顿第一定律”。"
+      },
+      {
+        "from": "phy-equilibrium",
+        "to": "phy-newton",
+        "strength": "hard",
+        "reason": "用“平衡状态与二力平衡”解释本课中的“阻力实验与牛顿第一定律”。"
+      },
+      {
+        "from": "phy-newton",
+        "to": "phy-inertia",
+        "strength": "hard",
+        "reason": "用“阻力实验与牛顿第一定律”解释本课中的“惯性与乘车安全”。"
+      },
+      {
+        "from": "phy-mass",
+        "to": "phy-inertia",
+        "strength": "hard",
+        "reason": "用“质量与单位估测”解释本课中的“惯性与乘车安全”。"
+      },
+      {
+        "from": "phy-equilibrium",
+        "to": "phy-resultant",
+        "strength": "hard",
+        "reason": "用“平衡状态与二力平衡”解释本课中的“同一直线上力的合成”。"
+      },
+      {
+        "from": "phy-resultant",
+        "to": "phy-motion-force",
+        "strength": "hard",
+        "reason": "用“同一直线上力的合成”解释本课中的“合力怎样改变运动”。"
+      },
+      {
+        "from": "phy-newton",
+        "to": "phy-motion-force",
+        "strength": "hard",
+        "reason": "用“阻力实验与牛顿第一定律”解释本课中的“合力怎样改变运动”。"
+      },
+      {
+        "from": "phy-equilibrium",
+        "to": "phy-bridge",
+        "strength": "hard",
+        "reason": "用“平衡状态与二力平衡”解释本课中的“跨学科实践 · 桥梁调查与模型制作”。"
+      },
+      {
+        "from": "phy-resultant",
+        "to": "phy-bridge",
+        "strength": "hard",
+        "reason": "用“同一直线上力的合成”解释本课中的“跨学科实践 · 桥梁调查与模型制作”。"
+      },
+      {
+        "from": "phy-force-pairs",
+        "to": "phy-pressure-force",
+        "strength": "hard",
+        "reason": "用“平衡力与相互作用力”解释本课中的“压力与受力面积”。"
+      },
+      {
+        "from": "phy-pressure-force",
+        "to": "phy-pressure",
+        "strength": "hard",
+        "reason": "用“压力与受力面积”解释本课中的“压强计算与增减方法”。"
+      },
+      {
+        "from": "phy-pressure",
+        "to": "phy-liquid-pressure",
+        "strength": "hard",
+        "reason": "用“压强计算与增减方法”解释本课中的“液体压强与深度”。"
+      },
+      {
+        "from": "phy-density",
+        "to": "phy-liquid-pressure",
+        "strength": "hard",
+        "reason": "用“密度与质量体积图像”解释本课中的“液体压强与深度”。"
+      },
+      {
+        "from": "phy-liquid-pressure",
+        "to": "phy-vessels",
+        "strength": "hard",
+        "reason": "用“液体压强与深度”解释本课中的“连通器与船闸”。"
+      },
+      {
+        "from": "phy-pressure",
+        "to": "phy-atmosphere",
+        "strength": "hard",
+        "reason": "用“压强计算与增减方法”解释本课中的“大气压与估测”。"
+      },
+      {
+        "from": "phy-atmosphere",
+        "to": "phy-flow-pressure",
+        "strength": "hard",
+        "reason": "用“大气压与估测”解释本课中的“流速与压强的关系”。"
+      },
+      {
+        "from": "phy-equilibrium",
+        "to": "phy-buoyancy",
+        "strength": "hard",
+        "reason": "用“平衡状态与二力平衡”解释本课中的“称重法与浮力方向”。"
+      },
+      {
+        "from": "phy-liquid-pressure",
+        "to": "phy-buoyancy",
+        "strength": "hard",
+        "reason": "用“液体压强与深度”解释本课中的“称重法与浮力方向”。"
+      },
+      {
+        "from": "phy-buoyancy",
+        "to": "phy-archimedes",
+        "strength": "hard",
+        "reason": "用“称重法与浮力方向”解释本课中的“阿基米德原理与排水量”。"
+      },
+      {
+        "from": "phy-density",
+        "to": "phy-archimedes",
+        "strength": "hard",
+        "reason": "用“密度与质量体积图像”解释本课中的“阿基米德原理与排水量”。"
+      },
+      {
+        "from": "phy-archimedes",
+        "to": "phy-floating",
+        "strength": "hard",
+        "reason": "用“阿基米德原理与排水量”解释本课中的“浮沉条件与漂浮应用”。"
+      },
+      {
+        "from": "phy-motion-force",
+        "to": "phy-floating",
+        "strength": "hard",
+        "reason": "用“合力怎样改变运动”解释本课中的“浮沉条件与漂浮应用”。"
+      },
+      {
+        "from": "phy-floating",
+        "to": "phy-hydrometer",
+        "strength": "hard",
+        "reason": "用“浮沉条件与漂浮应用”解释本课中的“跨学科实践 · 设计制作简易密度计”。"
+      },
+      {
+        "from": "phy-measure-density",
+        "to": "phy-hydrometer",
+        "strength": "hard",
+        "reason": "用“测量固体与液体密度”解释本课中的“跨学科实践 · 设计制作简易密度计”。"
+      },
+      {
+        "from": "phy-molecules",
+        "to": "phy-molecular-force",
+        "strength": "hard",
+        "reason": "用“分子间隙与扩散”解释本课中的“分子作用力与纳米尺度”。"
+      },
+      {
+        "from": "phy-charge",
+        "to": "phy-transfer",
+        "strength": "hard",
+        "reason": "用“电荷种类与相互作用”解释本课中的“摩擦起电与静电防护”。"
+      },
+      {
+        "from": "phy-transfer",
+        "to": "phy-atom",
+        "strength": "hard",
+        "reason": "用“摩擦起电与静电防护”解释本课中的“原子结构与散射证据”。"
+      },
+      {
+        "from": "phy-reference",
+        "to": "phy-solar",
+        "strength": "hard",
+        "reason": "用“参照物”解释本课中的“日心说与太阳系”。"
+      },
+      {
+        "from": "phy-solar",
+        "to": "phy-universe",
+        "strength": "hard",
+        "reason": "用“日心说与太阳系”解释本课中的“宇宙层次与光年”。"
+      },
+      {
+        "from": "phy-speed",
+        "to": "phy-universe",
+        "strength": "hard",
+        "reason": "用“速度计算”解释本课中的“宇宙层次与光年”。"
+      },
+      {
+        "from": "phy-lever-arm",
+        "to": "phy-lever-balance",
+        "strength": "hard",
+        "reason": "按垂距计算两侧力臂"
+      },
+      {
+        "from": "phy-lever-balance",
+        "to": "phy-lever-use",
+        "strength": "hard",
+        "reason": "用平衡式比较动力与阻力"
+      },
+      {
+        "from": "phy-lever-balance",
+        "to": "phy-pulley-fixed",
+        "strength": "hard",
+        "reason": "把滑轮的轮和轴看成杠杆"
+      },
+      {
+        "from": "phy-pulley-fixed",
+        "to": "phy-pulley-group",
+        "strength": "hard",
+        "reason": "区分动轮整体和固定轮"
+      },
+      {
+        "from": "phy-mechanical-work",
+        "to": "phy-work-power",
+        "strength": "hard",
+        "reason": "功率比较单位时间的功"
+      },
+      {
+        "from": "phy-speed",
+        "to": "phy-work-power",
+        "strength": "hard",
+        "reason": "用速度联系距离与时间"
+      },
+      {
+        "from": "phy-pulley-group",
+        "to": "phy-machine-efficiency",
+        "strength": "hard",
+        "reason": "分清自由端与货物位移"
+      },
+      {
+        "from": "phy-mechanical-work",
+        "to": "phy-machine-efficiency",
+        "strength": "hard",
+        "reason": "分别计算输入功和有用功"
+      },
+      {
+        "from": "phy-machine-efficiency",
+        "to": "phy-lifting-design",
+        "strength": "hard",
+        "reason": "用效率评价提物方案"
+      },
+      {
+        "from": "phy-mechanical-work",
+        "to": "phy-kinetic",
+        "strength": "hard",
+        "reason": "借助做功效果比较能量"
+      },
+      {
+        "from": "phy-kinetic",
+        "to": "phy-energy-change",
+        "strength": "hard",
+        "reason": "用速度判断动能变化"
+      },
+      {
+        "from": "phy-potential",
+        "to": "phy-energy-change",
+        "strength": "hard",
+        "reason": "用高度判断重力势能变化"
+      },
+      {
+        "from": "phy-melting",
+        "to": "phy-internal-energy",
+        "strength": "hard",
+        "reason": "用熔化辨析温度和内能"
+      },
+      {
+        "from": "phy-internal-energy",
+        "to": "phy-heat-transfer",
+        "strength": "hard",
+        "reason": "说明转移的是内能"
+      },
+      {
+        "from": "phy-heat-transfer",
+        "to": "phy-specific-heat",
+        "strength": "hard",
+        "reason": "用吸收热量解释升温差异"
+      },
+      {
+        "from": "phy-specific-heat",
+        "to": "phy-heat-quantity",
+        "strength": "hard",
+        "reason": "理解每千克升温一度所需的热量"
+      },
+      {
+        "from": "phy-internal-energy",
+        "to": "phy-heat-engine",
+        "strength": "hard",
+        "reason": "比较做功前后的内能"
+      },
+      {
+        "from": "phy-machine-efficiency",
+        "to": "phy-heat-engine",
+        "strength": "hard",
+        "reason": "识别有效输出和总输入"
+      },
+      {
+        "from": "phy-circuit-loop",
+        "to": "phy-circuit-symbols",
+        "strength": "hard",
+        "reason": "沿通路识别元件"
+      },
+      {
+        "from": "phy-circuit-symbols",
+        "to": "phy-series-parallel",
+        "strength": "hard",
+        "reason": "按节点而非外形判断连接"
+      },
+      {
+        "from": "phy-circuit-loop",
+        "to": "phy-current",
+        "strength": "hard",
+        "reason": "先判断能否形成持续电流"
+      },
+      {
+        "from": "phy-current",
+        "to": "phy-ammeter",
+        "strength": "hard",
+        "reason": "确定正负端和电流单位"
+      },
+      {
+        "from": "phy-ammeter",
+        "to": "phy-voltmeter",
+        "strength": "hard",
+        "reason": "对比电流表的接入方式"
+      },
+      {
+        "from": "phy-series-parallel",
+        "to": "phy-current-law",
+        "strength": "hard",
+        "reason": "定位分支"
+      },
+      {
+        "from": "phy-ammeter",
+        "to": "phy-current-law",
+        "strength": "hard",
+        "reason": "正确接表"
+      },
+      {
+        "from": "phy-voltmeter",
+        "to": "phy-voltage-law",
+        "strength": "hard",
+        "reason": "识别测量端点"
+      },
+      {
+        "from": "phy-series-parallel",
+        "to": "phy-voltage-law",
+        "strength": "hard",
+        "reason": "判断节点关系"
+      },
+      {
+        "from": "phy-series-parallel",
+        "to": "phy-circuit-design",
+        "strength": "hard",
+        "reason": "根据控制要求安排干路和支路"
+      },
+      {
+        "from": "phy-voltage-law",
+        "to": "phy-resistance",
+        "strength": "hard",
+        "reason": "保持导体两端电压相同"
+      },
+      {
+        "from": "phy-resistance",
+        "to": "phy-rheostat",
+        "strength": "hard",
+        "reason": "利用长度改变电阻"
+      },
+      {
+        "from": "phy-rheostat",
+        "to": "phy-ohm-lab",
+        "strength": "hard",
+        "reason": "利用变阻器控制电压"
+      },
+      {
+        "from": "phy-ammeter",
+        "to": "phy-ohm-lab",
+        "strength": "hard",
+        "reason": "测量通过电阻的电流"
+      },
+      {
+        "from": "phy-ohm-lab",
+        "to": "phy-ohm-law",
+        "strength": "hard",
+        "reason": "从控制变量实验归纳比例关系"
+      },
+      {
+        "from": "phy-ohm-law",
+        "to": "phy-measure-resistor",
+        "strength": "hard",
+        "reason": "根据同一工作状态的电压和电流求阻值"
+      },
+      {
+        "from": "phy-ohm-law",
+        "to": "phy-equivalent-series",
+        "strength": "hard",
+        "reason": "电压表示成电流乘电阻"
+      },
+      {
+        "from": "phy-voltage-law",
+        "to": "phy-equivalent-series",
+        "strength": "hard",
+        "reason": "各段电压相加"
+      },
+      {
+        "from": "phy-ohm-law",
+        "to": "phy-equivalent-parallel",
+        "strength": "hard",
+        "reason": "同压下比较支路电流"
+      },
+      {
+        "from": "phy-current-law",
+        "to": "phy-equivalent-parallel",
+        "strength": "hard",
+        "reason": "支路电流求和"
+      },
+      {
+        "from": "phy-measure-resistor",
+        "to": "phy-circuit-fault",
+        "strength": "hard",
+        "reason": "先识别两只电表测量对象"
+      },
+      {
+        "from": "phy-equivalent-series",
+        "to": "phy-sensor-design",
+        "strength": "hard",
+        "reason": "把电阻变化转化为分压变化"
       }
     ],
     "questions": [

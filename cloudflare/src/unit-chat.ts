@@ -1,5 +1,5 @@
 // Account ownership and revision checks are provided by /student/state.
-export const chatKey=/^growing-unit-chat-v1:(?:math-8[ab]-\d{2}|physics-8a-0[1-5]|english-8a-0[1-8]):(?:draft|\d{13}-[a-f0-9-]{36})$/;
+export const chatKey=/^growing-unit-chat-v1:(?:math-8[ab]-\d{2}|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4])|english-8a-0[1-8]):(?:draft|\d{13}-[a-f0-9-]{36})$/;
 export function validChatDocument(key:string,data:any):boolean {
  const text=(value:unknown,max:number)=>typeof value==='string'&&value.length<=max;
  if(!data||typeof data.id!=='string'||!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(data.id)||!Number.isSafeInteger(data.at)||data.at<=0)return false;

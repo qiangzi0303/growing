@@ -1,0 +1,105 @@
+#stage.assessing {position:relative;overflow:hidden}
+#stage.assessing canvas {object-fit:cover;pointer-events:none}
+#exam {position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;max-width:1140px;margin-inline:auto;padding:clamp(12px,3vh,32px) clamp(16px,4vw,48px);font-size:17px;line-height:1.55}
+#exam header,.meta,.actions,.scores button,.score,.reason {display:flex;align-items:center;justify-content:space-between;gap:12px}
+#exam header {font-size:16px;color:#c3d8ea;padding-bottom:12px}
+#exam header strong {color:#89d8ff;font-variant-numeric:tabular-nums}
+#exam .progress {display:flex;gap:6px}
+.progress i {height:4px;flex:1;background:#34526f;border-radius:4px}
+.progress .past {background:#77dab6}
+.progress .here {background:#ffd166}
+.columns {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:clamp(16px,3vh,36px)}
+#exam h1 {margin:12px 0;font-size:clamp(24px,3vw,34px);line-height:1.35;letter-spacing:.02em}
+#exam p {margin:12px 0}
+#exam h1:focus,#response:focus {outline:none}
+.meta,.note {font-size:15px;color:#b4ccdf}
+.prompt p {font-size:clamp(17px,1.55vw,21px);line-height:1.8}
+#exam .columns>section {min-width:0;overflow-wrap:anywhere}
+#exam .figure {display:block;max-width:100%;height:auto;background:white;border-radius:6px;padding:6px;margin:12px auto}
+#exam .choices img {margin:0;max-height:132px;max-width:65%;object-fit:contain}
+#exam .data {overflow-x:auto}
+#exam table {border-collapse:collapse;font-variant-numeric:tabular-nums}
+#exam td {border:1px solid #64809c;padding:6px;text-align:center;white-space:nowrap}
+#exam :is(.blank,textarea,select) {font:inherit;min-height:44px;padding:7px 10px;border:1px solid #7191ad;border-radius:8px;background:#112e48;color:inherit}
+#exam textarea {width:100%;display:block;resize:vertical;margin-block:8px;line-height:1.5}
+#exam textarea::placeholder {color:#b4ccdf}
+#exam .blank {cursor:text;max-width:100%;width:8em;margin:3px 5px}
+#exam select {margin-left:8px}
+#exam :is(textarea,select):focus-visible {outline:3px solid #ffd166}
+#exam .paper {display:block;width:100%;background:#fff;border-radius:8px;margin:12px 0}
+#exam recall-voice {--uc-secondary:#c3d8ea;margin-top:12px}
+#exam summary {cursor:pointer;padding-block:10px}
+#exam .paper path {fill:none;stroke:#1253bf;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#exam .primary:disabled {background:#243e55;color:#adc2d4;border-color:transparent;cursor:default}
+.curve {display:block;width:100%;max-width:500px;fill:#e3f2ff;font-size:15px;margin:18px auto 0}
+.choices,.scores {display:grid;gap:10px}
+.choices button,.scores button {border-radius:12px;text-align:left;padding:14px 16px}
+.choices button {display:flex;align-items:center;gap:12px;line-height:1.5;min-height:54px;padding-block:10px}
+.choices b {color:#9cdbff;font-weight:600;flex:0 0 1.2em;text-align:center}
+.choices em {margin-left:auto;font-size:14px;white-space:nowrap;font-style:normal}
+.choices button:disabled {cursor:default;background:#122c46}
+.choices .right:disabled {border-color:#78e8bf;background:#103d40;color:#bcffe1}
+.choices .wrong:disabled {border-color:#ef9879;color:#ffd1bf;background:#3a2b31}
+.choices :disabled b {color:inherit}
+#response {padding-top:10px}
+#response strong {color:#93deff}
+#response .hint {color:#ffdb91}
+.reason {font-size:15px;text-align:center;margin:14px 0;background:#102d48;border-radius:10px;padding:12px;gap:6px}
+.reason span {flex:1}
+.reason b {color:#ffd166;font-weight:500}
+.actions {margin-top:20px;flex-wrap:wrap}
+.actions button {flex:1;min-height:48px}
+#exam .primary {background:#9edeff;border-color:#9edeff;color:#09223c;font-weight:650}
+.summary {max-width:920px;margin:12px auto}
+.score {font-size:32px;color:#91e8c8;font-weight:650}
+.score span {font-size:17px;color:#d1eaff}
+.scores {margin-top:20px;gap:6px}
+.scores button {font-size:16px;padding-block:11px}
+.scores button span:last-child {white-space:nowrap;color:#b9e6ff;font-size:15px}
+.scores small {display:block;color:#bdd5ec;font-size:14px;margin-top:3px}
+.dx-links {margin:16px 0 20px}
+.dx-links .note {margin-inline-start:10px;display:inline-block}
+.dx-links button {display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:8px;text-align:left}
+.dx-links button span:last-child {font-size:15px;color:#b9e6ff;flex:none}
+.diagnosis {max-width:720px;margin:0 auto;overflow-wrap:anywhere}
+.diagnosis .meta button,.diagnosis #dxDone {flex:none}
+.diagnosis h2 {font-size:clamp(18px,2vw,22px);line-height:1.55;margin:20px 0 12px}
+.dx-guide,.dx-feedback {padding-left:16px;border-left:3px solid #89d8ff;margin-top:16px}
+.dx-guide button {font-size:16px;color:#b9e6ff;font-variant-numeric:tabular-nums}
+.dx-feedback strong {color:#b9e6ff}
+.dx-feedback:focus {outline:none}
+.diagnosis .actions button {flex-basis:140px}
+@media(prefers-reduced-motion:no-preference){
+  .marker,.reason span:last-child {animation:reveal .65s ease-out both}
+  .marker:last-child {animation-delay:.45s}
+  @keyframes reveal {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+@media(min-width:801px){
+  .scores {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .diagnosis {max-width:780px}
+  #exam .diagnosis h1 {font-size:28px;margin-block:6px}
+  #exam .diagnosis p {margin-block:8px}
+  .diagnosis h2 {margin-block:14px 10px}
+}
+@media(max-width:900px){
+  #stage.assessing canvas {min-height:65vh;min-height:65dvh}
+}
+@media(max-width:800px){
+  #exam {font-size:16px;padding-top:12px}
+  #exam header {padding-bottom:6px;font-size:15px}
+  .columns {grid-template-columns:1fr;gap:18px;margin-top:16px}
+  .meta {font-size:14px}
+  #exam h1 {margin:8px 0}
+  .prompt p {margin-bottom:0;line-height:1.65}
+  .choices button {min-height:52px;padding:12px;gap:10px}
+  .choices {gap:8px}
+  .scores button {padding:10px 8px;font-size:15px}
+  .scores button span:last-child {font-size:14px}
+  .diagnosis .meta {gap:6px}
+  .diagnosis .choices button {flex-wrap:wrap}
+  .diagnosis .choices button span {flex:1 1 65%}
+  .curve {margin-top:10px;max-width:390px}
+}
+@media(max-height:500px){
+  #stage.assessing canvas {height:calc(100vh - 112px);height:calc(100dvh - 112px);min-height:200px;max-height:none}
+}

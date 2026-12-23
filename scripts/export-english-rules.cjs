@@ -5,22 +5,12 @@ for(const file of ['english-vocabulary.js','trial-english-bank.js','english-less
 const rules=Object.fromEntries(Object.entries(context.window.GrowingEnglishVocabulary).map(([number,words])=>['english-8a-'+number.padStart(2,'0'),{
   wordCount:words.length,allWords:words.map(w=>({...wordRules.describe(w),optional:!!w.optional})),words:words.filter(w=>!w.optional).map(w=>wordRules.describe(w)),lessons:(context.window.GrowingEnglishLessons[number]||[]).map(l=>({id:l.id,title:l.title,legacyQuestionCount:l.legacyQuestionCount,answers:l.questions.map(q=>q.answer),...(l.bankRevision?{bankRevision:l.bankRevision,questionIds:l.questionIds,pointQuestionIds:l.pointQuestionIds}:{})}))
 }]));
-const legacy=vm.createContext({window:{}});
-const wordHtml=fs.readFileSync(path.join(root,'app/src/main/assets/web/word-ops-unit3/index.html'),'utf8');
-const wordScript=[...wordHtml.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(match=>match[1]).find(script=>/window\.UNIT3\s*=/.test(script));
-if(!wordScript)throw Error('Unit 3 course data script was not found');
-vm.runInContext(wordScript,legacy);
-const unit=legacy.window.UNIT3;
 const sentenceData=require(path.join(web,'english-sentence-data.js'));
 const sentenceRules=Object.fromEntries(Object.values(sentenceData.units).map(u=>[u.id,u.topics.flatMap(t=>t.sentences.map(({id,en})=>({id,en})))]));
 const sentenceTarget=path.join(root,'cloudflare/src/english-sentence-rules.json'),sentenceOutput=JSON.stringify(sentenceRules,null,2)+'\n';
 if(!fs.existsSync(sentenceTarget)||fs.readFileSync(sentenceTarget,'utf8')!==sentenceOutput)fs.writeFileSync(sentenceTarget,sentenceOutput);
-const summaryLegacy={words:unit.words.map(({id,en,cn,pos})=>({id,en,cn,pos})),lessons:unit.lessons.map(({id,title})=>({id,title}))};
-const summaryTarget=path.join(web,'unit-summary-legacy.js'),summaryOutput='/* Generated from the original Unit 3 classroom. */\nwindow.GrowingSummaryLegacy='+JSON.stringify(summaryLegacy)+';\n';
-if(!fs.existsSync(summaryTarget)||fs.readFileSync(summaryTarget,'utf8')!==summaryOutput)fs.writeFileSync(summaryTarget,summaryOutput);
-rules.__legacy={fractionTopics:[],lessons:summaryLegacy.lessons,words:unit.words.map(w=>wordRules.describe(w)),
-  seenIds:[...unit.words.map(w=>w.id),...unit.lessons.flatMap(l=>l.cards.map(c=>c.id))],tests:[...unit.groups,...unit.lessons].map(l=>l.id)};
-const math=require(path.join(web,'math-data.js')),physics=require(path.join(web,'physics-data.js'));
+rules.__legacy={fractionTopics:[]};
+const math=require(path.join(web,'math-data.js')),physics=require(path.join(web,'physics-data.js')).allVolumes;
 const diagnosis=Object.fromEntries(Object.entries({math,physics}).map(([name,data])=>[name,{
   version:data.version,variableQuestionNodes:data.variableQuestionNodes||[],nodes:data.nodes.map(({id,title,criterion})=>({id,title,criterion})),edges:data.edges,questions:data.questions
 }]));

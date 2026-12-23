@@ -34,7 +34,7 @@ POST /api/question-bank/import
 
 ## Task 2: 复用页面与导航（独立实现代理）
 
-**Files:** `platform-web/my-papers.js`、`platform-web/app.js`、`platform-web/legacy-navigation.js`、`platform-web/index.html`、`console-web/src/features/legacy/links.ts`；`app/src/main/assets/web/app-design/catalog.js`、`units.html`、新增 `english-resources.html`、`course-navigation.js`、`english-course.js`、`english-course.html`、`math-resources.html`；原 Unit 3 `app/src/main/assets/web/word-ops-unit3/index.html`；按需新增 `scripts/english-papers-ui.test.cjs`。
+**Files:** `platform-web/my-papers.js`、`platform-web/app.js`、`platform-web/legacy-navigation.js`、`platform-web/index.html`、`console-web/src/features/legacy/links.ts`；`app/src/main/assets/web/app-design/catalog.js`、`units.html`、新增 `english-resources.html`、`course-navigation.js`、`english-course.js`、`english-course.html`、`math-resources.html`；原 Unit 3 `app/src/main/assets/web/app-design/english-course.html?unit=english-8a-03`；按需新增 `scripts/english-papers-ui.test.cjs`。
 
 1. 先写并运行失败的导航/挂载行为测试，覆盖英语入口传递 subject、列表过滤、上传 subject、旧导航返回及无授权入口的实际错误提示。
 2. 英语目录增加“试卷”，资源页沿用 math-resources.html 的“我的试卷 / 拍照导入”入口；英语课堂和原 Unit 3 都可进入，保留单元及返回。

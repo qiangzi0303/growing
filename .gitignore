@@ -25,3 +25,8 @@ server/**/.keys/
 cloudflare/public/
 console-web/dist/
 private/
+/.nmai/
+/物理/
+/workspace/skills/**/.env*
+/workspace/skills/**/.cache/
+/workspace/skills/**/dist/

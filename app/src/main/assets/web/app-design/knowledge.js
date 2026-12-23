@@ -17,10 +17,11 @@
   chapter.nodes.forEach(n=>includePre(n.id));
   const availableNodes=D.nodes.filter(n=>availableIds.has(n.id));
   document.title=chapter.title+'知识图谱与诊断 · 逆流';
-  document.getElementById('knowledge-meta').textContent=`${physics?(chapter.term==='upper'?'苏科版2025年第4版':'苏科版2012年第3版（2015年印刷）'):'苏科版'} · 八年级${chapter.term==='upper'?'上':'下'}册 · 第${chapter.number}章 · ${chapter.title}`;
+  const termLabel=c=>c.term==='nineUpper'?'九年级上册':c.term==='upper'?'八年级上册':'八年级下册';
+  document.getElementById('knowledge-meta').textContent=`${physics?(chapter.term==='lower'?'苏科版2012年第3版（2015年印刷）':'苏科版2025年第4版'):'苏科版'} · ${termLabel(chapter)} · 第${chapter.number}章 · ${chapter.title}`;
   document.getElementById('chapter-number').textContent=chapter.number;
   document.getElementById('scope-note').textContent='';
-  document.getElementById('chapter-select').innerHTML=D.chapters.map(c=>`<option value="${c.id}" ${c.id===chapter.id?'selected':''}>${c.term==='upper'?'上册':'下册'} · 第${c.number}章 ${esc(c.title)}</option>`).join('');
+  document.getElementById('chapter-select').innerHTML=D.chapters.map(c=>`<option value="${c.id}" ${c.id===chapter.id?'selected':''}>${termLabel(c)} · 第${c.number}章 ${esc(c.title)}</option>`).join('');
   document.getElementById('catalog-back').href='units.html?subject='+subject+'&term='+chapter.term;
   document.getElementById('catalog-back').textContent='← '+subjectName+'目录';
   document.getElementById('chapter-study').href=studyLink();

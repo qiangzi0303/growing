@@ -23,7 +23,7 @@
 
 ## 已知旧测试问题
 
-额外运行的 `learning-ui/test/student-unit3-controller.test.js` 与 `student-unit3-component.test.js` 共 18 项失败。旧夹具按固定脚本下标读取历史独立 Unit 3 页面；该页面在本次任务前已加入跳转到统一课堂的脚本，使脚本下标失配，报 `Cannot set properties of undefined (setting 'wordFocus')`。
+独立课堂测试已随旧版移除，当前回归使用 english-unit3-shared.test.cjs。
 
 本次未恢复旧独立课堂或更改其测试夹具。当前统一 Unit 3 已在上述全单元控制器和正式浏览器检查中通过。
 

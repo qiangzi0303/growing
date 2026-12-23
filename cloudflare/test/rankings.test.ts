@@ -33,14 +33,14 @@ test('all eight units agree across browser vocabulary, rankings and reports incl
  const context=vm.createContext({window:{}}) as any;
  for(const file of ['english-vocabulary.js','trial-english-bank.js','english-lessons.js','english-unit3-data.js'])vm.runInContext(readFileSync(new URL('../../app/src/main/assets/web/app-design/'+file,import.meta.url),'utf8'),context);
  for(const u of catalog.filter(u=>u.subject==='english')){
-  const legacy=u.kind==='legacy-english',number=Number(u.id.slice(-2)),vocabulary=legacy?context.window.GrowingSummaryLegacy.words:context.window.GrowingEnglishVocabulary[number],lessons=legacy?context.window.GrowingSummaryLegacy.lessons:context.window.GrowingEnglishLessons[number],l=lessons[0];
+  const number=Number(u.id.slice(-2)),vocabulary=context.window.GrowingEnglishVocabulary[number],lessons=context.window.GrowingEnglishLessons[number],l=lessons[0];
   const wrong=vocabulary.find((w:any)=>w.optional)||vocabulary[0];
-  const state:any={feynman:{[l.id]:{bestFeynman:good}},lessons:{[l.id]:{protocol:'three-question-attempt',answers:legacy?[]:l.questions.map((q:any,i:number)=>i===2?'incorrect':q.answer)}},best:{[l.id]:80},learningTime:{days:{'2026-11-25':600000}},wordReview:{[wrong.id]:{failedDay:'2026-11-24'}}};
+  const state:any={feynman:{[l.id]:{bestFeynman:good}},lessons:{[l.id]:{protocol:'three-question-attempt',answers:l.questions.map((q:any,i:number)=>i===2?'incorrect':q.answer)}},best:{[l.id]:80},learningTime:{days:{'2026-11-25':600000}},wordReview:{[wrong.id]:{failedDay:'2026-11-24'}}};
   if(l.bankRevision)Object.assign(state.lessons[l.id],{bankRevision:l.bankRevision,questionIds:l.questions.map((q:any)=>q.id)});
-  const records=Object.fromEntries(vocabulary.filter((w:any)=>!w.optional).map((w:any)=>[w.id,{protocol:'seven-recalls',answers:Array(7).fill(w.word||w.en)}]));state[legacy?'mastered':'words']=records;
+  const records=Object.fromEntries(vocabulary.filter((w:any)=>!w.optional).map((w:any)=>[w.id,{protocol:'seven-recalls',answers:Array(7).fill(w.word||w.en)}]));state['words']=records;
   const sentences=(sentenceRules as any)[u.id],saved={version:1,sentences:{[sentences[0].id]:{protocol:'sentence-typing-v1',answer:sentences[0].en,wrong:0,hints:0,revealed:false,at:1}}};
-  const browser=englishScore.summary(vocabulary,records,sentences,saved,legacy,{state,lessons});
-  const docs=[doc(legacy?'wordops_8A_unit3':'growing-english-course-v1:'+u.id,state),doc('growing-english-sentences-v1:'+u.id,saved)];
+  const browser=englishScore.summary(vocabulary,records,sentences,saved,false,{state,lessons});
+  const docs=[doc('growing-english-course-v1:'+u.id,state),doc('growing-english-sentences-v1:'+u.id,saved)];
   assert.equal(browser.parts.wrong,0);assert.equal(masteryBoards(docs).find(r=>r.id===u.id)!.score,browser.points,u.id);assert.equal(buildUnitReports(docs).units.find(r=>r.id===u.id)!.masteryPercent,browser.score,u.id);
   const report=buildReport(docs);assert.equal(report.englishScores.find(r=>r.id===u.id)!.score,browser.score);assert.equal(report.subjects.find(r=>r.subject==='英语')!.mastered,browser.words.completed+browser.sentences.completed+browser.lessons.mastered);
  }
@@ -139,8 +139,8 @@ test('Unit 3 shared scores replace the retired standalone classroom without impo
 test('all eight English units and their semester use fixed four-part weights, including shared Unit 3',()=>{
   const all:Document[]=[];
   for(const u of catalog.filter(u=>u.subject==='english')){
-    const legacy=u.kind==='legacy-english',words=legacy?englishRules.__legacy.words:u.rules!.words;
-    const course=doc(legacy?'wordops_8A_unit3':'growing-english-course-v1:'+u.id,{[legacy?'mastered':'words']:Object.fromEntries(words.map(w=>[w.id,{protocol:'seven-recalls',answers:Array(7).fill(w.word)}]))});
+    const words=u.rules!.words;
+    const course=doc('growing-english-course-v1:'+u.id,{['words']:Object.fromEntries(words.map(w=>[w.id,{protocol:'seven-recalls',answers:Array(7).fill(w.word)}]))});
     const items=(sentenceRules as Record<string,{id:string;en:string}[]>)[u.id];
     const sentence=doc('growing-english-sentences-v1:'+u.id,{version:1,sentences:Object.fromEntries(items.map(s=>[s.id,{protocol:'sentence-typing-v1',answer:s.en,wrong:0,hints:0,revealed:false,at:1}]))});
     for(const [docs,points] of [[[course],4500],[[sentence],3500],[[course,sentence],7000]] as const)assert.equal(masteryBoards([...docs]).find(r=>r.id===u.id)!.score,points,u.id);

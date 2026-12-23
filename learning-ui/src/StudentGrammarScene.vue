@@ -5,7 +5,7 @@ const props=defineProps({unit:{type:String,default:'english-8a-05'},lesson:{type
 const frame=ref(null),height=ref(850);
 const src=computed(()=>{
  const loader=document.querySelector('script[src*="student-pages.js"]');
- const base=loader?new URL('./',loader.src):new URL(location.pathname.includes('/word-ops-unit3/')?'../app-design/':'./',location.href);
+ const base=loader?new URL('./',loader.src):new URL('./',location.href);
  return new URL('english-point-scenes.html?'+new URLSearchParams({embed:'1',unit:props.unit,lesson:props.lesson,v:'20261207-english-help-1',...(props.practiceOnly?{practice:'1',point:props.target?.pointId||''}:{})}),base).href;
 });
 let observer,connected=null,lastRequest=null,removeReady;

@@ -4,7 +4,6 @@ import diagnosisData from './diagnosis-rules.json';
 import diagnosis from '../../app/src/main/assets/web/app-design/diagnosis-engine.js';
 import practice from '../../app/src/main/assets/web/app-design/practice-progress.js';
 import englishScore from '../../app/src/main/assets/web/app-design/english-score.js';
-import englishData from './english-rules.json';
 import sentenceData from './english-sentence-rules.json';
 import trialManifest from './trial-question-manifest.json';
 import { HttpError, type Database, type Document, type Statement } from './database';
@@ -60,10 +59,10 @@ export function masteryBoards(docs: Document[]): Mastery[] {
         }
       }
     } else {
-      const legacy=unit.kind==='legacy-english',state=states.get(legacy?'wordops_8A_unit3':'growing-english-course-v1:'+unit.id)??{};
-      const vocabulary=legacy?englishData.__legacy.words:unit.rules.allWords,records=legacy?object(state.mastered):object(state.words);
+      const state=states.get('growing-english-course-v1:'+unit.id)??{};
+      const vocabulary=unit.rules.allWords,records=object(state.words);
       const saved=states.get('growing-english-sentences-v1:'+unit.id),sentences=(sentenceData as Data)[unit.id]??[];
-      const marks=englishScore.summary(vocabulary,records,sentences,saved,legacy,{state,lessons:legacy?englishData.__legacy.lessons:unit.rules.lessons});englishPoints=marks.points;
+      const marks=englishScore.summary(vocabulary,records,sentences,saved,false,{state,lessons:unit.rules.lessons});englishPoints=marks.points;
       conceptDone=marks.words.completed;conceptTotal=marks.words.total;testDone=marks.sentences.completed;testTotal=marks.sentences.total;
       started=marks.started;
     }

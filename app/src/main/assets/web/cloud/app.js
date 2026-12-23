@@ -240,14 +240,13 @@
     $('#download-apk').hidden=isNative||!home||!!$('#question-bank-page')||!!$('#photo-bank-page')||!!$('#unit-reports-page')||$('#photo-dialog').open;studentNavModel?.update({canDownload:!$('#download-apk').hidden});
     $('#question-bank').hidden=!user||needsRole(user)||user.role==='Student'||!!$('#course');
     const own=doc?.defaultView.GrowingCourseAccount;
-    const legacy=href.includes('/fraction-ops/')||href.includes('/word-ops-unit3/');
+    const legacy=href.includes('/fraction-ops/');
     document.querySelector('[data-account-view=settings]').hidden=!own&&!legacy&&!doc?.querySelector('[data-view=settings]');
     document.querySelector('[data-account-view=calendar]').hidden=!doc||!user||needsRole(user);
   }
   function photoUnit(href){
     const url=new URL(href||location.href,location.href);
     if(url.pathname.includes('/fraction-ops/'))return 'math-8b-10';
-    if(url.pathname.includes('/word-ops-unit3/'))return 'english-8a-03';
     return url.searchParams.get('chapter')||url.searchParams.get('unit')||'';
   }
   function courseReady(href){

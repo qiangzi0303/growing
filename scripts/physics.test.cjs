@@ -67,10 +67,13 @@ for(const c of D.chapters){
     for(const e of D.edges)if(state.path.includes(e.from)&&state.path.includes(e.to))assert(state.path.indexOf(e.from)<state.path.indexOf(e.to));
   });
 }
-test('physics catalogue opens upper volume and defers lower volume',()=>{
+test('physics catalogue opens both grade eight volumes',()=>{
   const scope={window:{}};vm.runInNewContext(fs.readFileSync(require.resolve('../app/src/main/assets/web/app-design/curriculum.js'),'utf8'),scope);
   const p=scope.window.GrowingCurriculum.physics;
   const book=p.terms.upper;assert.equal(book.verified,true);assert.equal(book.units.length,5);assert(book.edition.includes('2025年第4版'));
   book.units.forEach(u=>{const c=D.chapters.find(c=>c.id===u.id);assert.equal(c.term,'upper');assert.equal(u.title,c.title);assert.deepEqual(Array.from(u.outline),c.sections.map(s=>s.replace(/^\d+\.\d+ /,'')));assert.equal(u.entry,'physics-course.html?chapter='+u.id);});
-  assert.equal(p.terms.lower.verified,false);assert.equal(p.terms.lower.units.length,0);
+  const lower=p.terms.lower;
+  assert.equal(lower.verified,true);
+  assert.deepEqual(Array.from(lower.units,u=>u.id),['physics-8b-06','physics-8b-07','physics-8b-08','physics-8b-09','physics-8b-10']);
+  for(const unit of lower.units)assert.equal(unit.entry,'physics-course.html?chapter='+unit.id);
 });

@@ -9,7 +9,7 @@
   questions.push(...clone(pack.questions).map(q=>({...q,...(pack.aliases?.[q.id]?{sourceAliases:[...(q.sourceAliases||[]),...clone(pack.aliases[q.id])]}:{}),bankRevision:revision})));
   const resources=new Map((base?.resources||[]).map(r=>[String(r.documentId),clone(r)]));
   for(const resource of pack.resources)resources.set(resource.documentId,{...resources.get(resource.documentId),...clone(resource)});
-  return {...(base||{}),unit,subject:pack.subject,revision,nodes:base?.nodes?.slice()||pack.nodes.slice(),questions,...(base&&!base.preserveDiagnostics?{diagnosticQuestions:clone(base.questions)}:{}),resources:[...resources.values()],preserveHistory:true,preserveDiagnostics:base?!!base.preserveDiagnostics:true,variableCount:base?!!base.variableCount:true,...(pack.questions.some(q=>q.application)?{applicationVersion:data.revision+'-'+pack.applicationVersion}:{})};
+  return {...(base||{}),unit,dailyNodes:pack.dailyNodes||[],subject:pack.subject,revision,nodes:base?.nodes?.slice()||pack.nodes.slice(),questions,...(base&&!base.preserveDiagnostics?{diagnosticQuestions:clone(base.questions)}:{}),resources:[...resources.values()],preserveHistory:true,preserveDiagnostics:base?!!base.preserveDiagnostics:true,variableCount:base?!!base.variableCount:true,...(pack.questions.some(q=>q.application)?{applicationVersion:data.revision+'-'+pack.applicationVersion}:{})};
  }
  return {revision:data?.revision,has:unit=>!!data?.units[unit],bank,unitForNode:node=>Object.keys(data?.units||{}).find(unit=>data.units[unit].nodes.includes(node))};
 });

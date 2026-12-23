@@ -28,7 +28,19 @@ window.GrowingCurriculum={
       {id:'physics-8a-03',number:3,title:'光的折射 透镜',summary:'折射 · 透镜成像 · 人眼与光学仪器 · 不可见光',outline:['光的折射','透镜','凸透镜成像的规律','透镜的应用','人眼看不见的光']},
       {id:'physics-8a-04',number:4,title:'物态变化',summary:'温度测量 · 六种物态变化 · 水循环',outline:['物质的三态 温度的测量','汽化和液化','熔化和凝固','升华和凝华','水循环']},
       {id:'physics-8a-05',number:5,title:'物体的运动',summary:'长度与时间 · 速度 · 直线运动 · 运动的相对性',outline:['长度与时间的测量','速度','直线运动','运动的相对性']},
-    ]},lower:{name:'八年级下册',verified:false,units:[]}},
+    ]},lower:{name:'八年级下册',edition:'苏科版2025年第4版',verified:true,units:[
+      {"id":"physics-8b-06","number":6,"title":"物质的物理属性","summary":"质量与密度 · 测量方法 · 保温盒","outline":["质量及其测量","密度","密度知识的应用","物质的物理属性","跨学科实践"]},
+      {"id":"physics-8b-07","number":7,"title":"力","summary":"弹力与重力 · 摩擦力 · 相互作用","outline":["力 弹力","重力 力的示意图","摩擦力","力的作用是相互的"]},
+      {"id":"physics-8b-08","number":8,"title":"力与运动","summary":"平衡与惯性 · 合力 · 桥梁模型","outline":["二力平衡","牛顿第一定律","力与运动的关系","跨学科实践"]},
+      {"id":"physics-8b-09","number":9,"title":"压强和浮力","summary":"压强 · 阿基米德原理 · 浮沉条件","outline":["压强","液体的压强","气体的压强","浮力","物体的浮与沉","跨学科实践"]},
+      {"id":"physics-8b-10","number":10,"title":"从粒子到宇宙","summary":"分子与原子 · 静电 · 太阳系与宇宙","outline":["走进分子世界","静电现象","探索更小的微粒","日心说与太阳系","宇宙探秘"]}
+    ]},
+    nineUpper:{name:'九年级上册',edition:'苏科版2025年第4版',verified:true,units:[
+      {id:'physics-9a-11',number:11,title:'简单机械和功',summary:'杠杆与滑轮 · 功和功率 · 机械效率',outline:['杠杆','滑轮','功','功率','机械效率','跨学科实践']},
+      {id:'physics-9a-12',number:12,title:'机械能和内能',summary:'机械能转化 · 热传递 · 比热容与热机',outline:['机械能','内能 热传递','物质的比热容','机械能与内能的相互转化']},
+      {id:'physics-9a-13',number:13,title:'简单电路',summary:'电路连接 · 电表读数 · 串并联规律',outline:['初识家用电器和电路','电路连接的基本方式','电流和电流表','电压和电压表','串、并联电路的特点','跨学科实践']},
+      {id:'physics-9a-14',number:14,title:'欧姆定律',summary:'电阻与变阻器 · 控制变量 · 伏安法与电路分析',outline:['电阻','变阻器','欧姆定律','欧姆定律的应用','跨学科实践']}
+    ]}},
   },
   english:{
     name:'英语',edition:'译林版',label:'单元',

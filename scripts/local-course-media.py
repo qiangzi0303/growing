@@ -10,7 +10,8 @@ import time
 from urllib.request import build_opener,ProxyHandler,Request
 from urllib.error import HTTPError
 
-ROOT=Path(__file__).resolve().parents[2]
+REPO=Path(__file__).resolve().parents[1]
+ROOT=REPO.parent if (REPO.parent/'一键提交发布.bat').is_file() and (REPO.parent/'app-design/student-pages.js').is_file() else REPO
 ORIGIN='http://127.0.0.1:62966'
 OPENER=build_opener(ProxyHandler({}))
 LOCK=threading.Lock()
@@ -29,7 +30,7 @@ def ensure():
         if ready():return
         logs=ROOT/'.nmai/tmp';logs.mkdir(exist_ok=True,parents=True)
         with (logs/'local-course-media.log').open('ab') as log:
-            child=subprocess.Popen([shutil.which('node') or 'node',str(ROOT/'growing/cloudflare/node_modules/tsx/dist/cli.mjs'),str(ROOT/'growing/scripts/local-physics-media.mts'),'--classroom'],cwd=ROOT,stdin=subprocess.DEVNULL,stdout=log,stderr=log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            child=subprocess.Popen([shutil.which('node') or 'node',str(REPO/'cloudflare/node_modules/tsx/dist/cli.mjs'),str(REPO/'scripts/local-physics-media.mts'),'--classroom'],cwd=ROOT,stdin=subprocess.DEVNULL,stdout=log,stderr=log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         for _ in range(120):
             if ready():return
             if child.poll() is not None:break

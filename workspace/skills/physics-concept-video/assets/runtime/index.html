@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>物理知识点 · 动画精讲</title>
+<style>
+@font-face{font-family:Kuaile;src:url(fonts/ZCOOLKuaiLe-Regular.ttf)}@font-face{font-family:PHand;src:url(fonts/PatrickHand-Regular.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#0b1f36;color:#e8f1ff;font:15px/1.5 system-ui,'Microsoft YaHei',sans-serif}button,input{font:inherit}button{border:1px solid #466587;border-radius:7px;background:#173852;color:inherit;min-height:42px;padding:7px 12px;cursor:pointer}button:hover{background:#244d6a}button:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}#stage{overflow:auto;width:100%;background:#0b1f36}canvas{display:block;width:100%;max-height:calc(100vh - 174px);object-fit:contain;margin:auto;aspect-ratio:16/9}#stage.zoom canvas{min-width:960px;max-height:none}#controls{max-width:1280px;margin:auto;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}#seek{min-width:90px;flex:1;accent-color:#6cc8ff}#tm{font-variant-numeric:tabular-nums;font-size:13px}#line{min-height:32px;text-align:center;padding:4px 16px;font-size:17px;color:#d5eaff}#scenes{display:flex;gap:6px;overflow:auto;padding:5px 14px 12px;max-width:1280px;margin:auto}#scenes button{white-space:nowrap;font-size:13px;min-height:36px}#scenes button[aria-current=true]{background:#b9e6ff;color:#0b1f36;border-color:#b9e6ff}#error{margin:8px;color:#ffc9bf}#volume{width:70px;accent-color:#6cc8ff}.export #controls,.export #line,.export #scenes{display:none}.export canvas{max-height:none}
+@media(max-width:600px){canvas{max-height:none}#controls{padding:8px;gap:6px}#line{font-size:16px;min-height:58px}#volume{width:56px}#tm{width:78px}button{padding:6px 10px}#scenes{padding:3px 8px 8px}}
+</style></head><body>
+<div id="stage"><canvas id="c" width="1920" height="1080" aria-label="物理概念与过程动画"></canvas></div>
+<div id="controls"><button id="play" aria-label="播放动画">播放</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放进度"><span id="tm">0:00</span><button id="mute" aria-label="静音">声音开</button><input id="volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="音量"><button id="zoom" aria-pressed="false">放大画面</button><button id="fullscreen">全屏</button></div>
+<div id="line" aria-live="off">正在加载讲解…</div><nav id="scenes" aria-label="讲解分幕"></nav><p id="error" role="status"></p>
+<audio id="au" preload="metadata"></audio>
+<script src="build/timeline.js"></script><script src="engine.js"></script><script src="phys.js"></script><script src="anim.js"></script><script src="player.js"></script>
+</body></html>

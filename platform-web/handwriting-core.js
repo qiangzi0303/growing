@@ -13,7 +13,7 @@
     '171018':['focus2-example4','focus2-variant4-1','focus3-variant4-1','focus3-variant4-2','advanced-8','advanced-9','advanced-10','advanced-12'],
     '170698':['common-5','common-7','common-9','common-19','common-20','common-21','comprehensive-3','comprehensive-10']
   }).flatMap(([document,ids])=>ids.map(id=>'jnhthermal-'+document+'-'+id)));
-  const units=s=>s==='math'?['01','02','03','04','05'].map(n=>'math-8a-'+n).concat(['06','07','08','09','10','11'].map(n=>'math-8b-'+n)):s==='physics'?['01','02','03','04','05'].map(n=>'physics-8a-'+n):s==='english'?Array.from({length:8},(_,i)=>'english-8a-0'+(i+1)):[];
+  const units=s=>s==='math'?['01','02','03','04','05'].map(n=>'math-8a-'+n).concat(['06','07','08','09','10','11'].map(n=>'math-8b-'+n)):s==='physics'?Object.keys(knowledgeUnits).filter(id=>id.startsWith('physics-')):s==='english'?Array.from({length:8},(_,i)=>'english-8a-0'+(i+1)):[];
   const str=(v,n)=>typeof v==='string'&&v.length<=n;
   const integer=(v,n)=>Number.isInteger(v)&&v>=0&&v<=n;
   const strings=(v,n,max)=>Array.isArray(v)&&v.length<=n&&v.every(x=>str(x,max));
@@ -21,6 +21,15 @@
   const timestamp=v=>str(v,30)&&Number.isFinite(Date.parse(v));
   // IDs and titles mirror the existing course nodes; links never come from a model.
   const knowledgeUnits={
+    'physics-8b-06':{"phy-mass":"质量与单位估测","phy-balance":"托盘天平与累积测量","phy-density":"密度与质量体积图像","phy-measure-density":"测量固体与液体密度","phy-density-use":"鉴别物质与空心判断","phy-properties":"从物理属性选择材料","phy-insulation":"跨学科实践 · 设计制作保温盒"},
+    'physics-8b-07':{"phy-force":"力的作用与形变","phy-elastic":"弹力与弹簧测力计","phy-gravity":"重力、质量与重心","phy-force-draw":"力的三要素与示意图","phy-friction":"滑动摩擦力的探究","phy-friction-use":"增大和减小摩擦","phy-interaction":"相互作用力的辨认"},
+    'physics-8b-08':{"phy-equilibrium":"平衡状态与二力平衡","phy-force-pairs":"平衡力与相互作用力","phy-newton":"阻力实验与牛顿第一定律","phy-inertia":"惯性与乘车安全","phy-resultant":"同一直线上力的合成","phy-motion-force":"合力怎样改变运动","phy-bridge":"跨学科实践 · 桥梁调查与模型制作"},
+    'physics-8b-09':{"phy-pressure-force":"压力与受力面积","phy-pressure":"压强计算与增减方法","phy-liquid-pressure":"液体压强与深度","phy-vessels":"连通器与船闸","phy-atmosphere":"大气压与估测","phy-flow-pressure":"流速与压强的关系","phy-buoyancy":"称重法与浮力方向","phy-archimedes":"阿基米德原理与排水量","phy-floating":"浮沉条件与漂浮应用","phy-hydrometer":"跨学科实践 · 设计制作简易密度计"},
+    'physics-8b-10':{"phy-molecules":"分子间隙与扩散","phy-molecular-force":"分子作用力与纳米尺度","phy-charge":"电荷种类与相互作用","phy-transfer":"摩擦起电与静电防护","phy-atom":"原子结构与散射证据","phy-solar":"日心说与太阳系","phy-universe":"宇宙层次与光年"},
+    'physics-9a-11':{"phy-lever-arm":"支点和力臂","phy-lever-balance":"探究杠杆平衡条件","phy-lever-use":"省力与省距离","phy-pulley-fixed":"定滑轮与动滑轮","phy-pulley-group":"滑轮组的绳段与距离","phy-mechanical-work":"判断力是否做功","phy-work-power":"功率与做功快慢","phy-machine-efficiency":"有用功与机械效率","phy-lifting-design":"跨学科实践 · 设计提物装置"},
+    'physics-9a-12':{"phy-kinetic":"动能与速度、质量","phy-potential":"重力势能和弹性势能","phy-energy-change":"机械能的转化与守恒","phy-internal-energy":"内能和温度的区别","phy-heat-transfer":"热传递的方向与热量","phy-specific-heat":"比较不同物质的吸热能力","phy-heat-quantity":"吸热与放热的计算","phy-heat-engine":"做功、热机与燃料热值"},
+    'physics-9a-13':{"phy-circuit-loop":"电路组成与通断","phy-circuit-symbols":"从实物连接到电路图","phy-series-parallel":"辨认串联与并联","phy-current":"电流方向和大小","phy-ammeter":"电流表的接法与读数","phy-voltmeter":"电压和电压表","phy-current-law":"串并联中的电流规律","phy-voltage-law":"串并联中的电压规律","phy-circuit-design":"跨学科实践 · 设计双灯信号装置"},
+    'physics-9a-14':{"phy-resistance":"电阻及其影响因素","phy-rheostat":"滑动变阻器的接线与调节","phy-ohm-lab":"探究电流与电压、电阻的关系","phy-ohm-law":"欧姆定律与图像","phy-measure-resistor":"伏安法测电阻","phy-equivalent-series":"串联电阻与分压","phy-equivalent-parallel":"并联电阻与分流","phy-circuit-fault":"从电表示数定位故障","phy-sensor-design":"跨学科实践 · 设计简易温度指示器"},
     'math-8a-01':{'tri-lines':'中线、高与角平分线','tri-angles':'三角形内角与外角','tri-inequality':'三角形三边关系',congruence:'全等与对应关系','cong-sss':'边边边判定 SSS','cong-sas':'边角边判定 SAS','cong-asa':'角边角与角角边','cong-hl':'直角三角形 HL','perp-bisector':'线段垂直平分线','angle-bisector':'角平分线的等距性质',isosceles:'等腰三角形',equilateral:'等边三角形'},
     'math-8a-02':{'square-root':'平方根与算术平方根','root-estimate':'估计平方根','cube-root':'立方根','real-types':'有理数与无理数','real-line':'实数与数轴',approximate:'近似值与精确度'},
     'math-8a-03':{pythagoras:'勾股定理','pyth-converse':'勾股定理的逆定理','pyth-apply':'勾股定理的应用'},
@@ -49,7 +58,6 @@
   const knowledgeNodes=Object.assign({},...Object.values(knowledgeUnits));
   const nodeUnit=id=>Object.keys(knowledgeUnits).find(unit=>Object.hasOwn(knowledgeUnits[unit],id));
   function knowledgeLink(id){const unit=nodeUnit(id);if(!unit)return null;
-    if(unit==='english-8a-03')return '../word-ops-unit3/index.html';
     if(unit.startsWith('english'))return 'english-course.html?unit='+unit+'&node='+encodeURIComponent('lesson:'+id.replace(/^eng\d+-/,''));
     return (unit.startsWith('physics')?'physics-course.html':'math-course.html')+'?chapter='+unit+'&node='+encodeURIComponent(id);
   }

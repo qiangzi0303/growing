@@ -585,6 +585,9 @@ class Release:
 
 
 def main():
+    if not ((ROOT / '一键提交发布.bat').is_file() and (ROOT / 'app-design/student-pages.js').is_file()):
+        print('Release requires the configured publishing workspace. See 协同开发说明.md.')
+        return 1
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Validate without publishing')
     parser.add_argument('--offline', action='store_true', help='Skip remote preflight (requires --check)')

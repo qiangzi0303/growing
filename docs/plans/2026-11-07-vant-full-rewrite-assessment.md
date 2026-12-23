@@ -103,7 +103,7 @@ Vant 用于按钮、表单、导航、列表、弹窗、选择器、上传和反
 ## 参考入口
 
 - 学生云端与同步：platform-web/app.js、platform-web/sync-core.js、platform-web/cloud-storage.js。
-- 课程、题库和专业组件：app/src/main/assets/web/app-design/、fraction-ops/、word-ops-unit3/。
+- 课程、题库和专业组件：app/src/main/assets/web/app-design/、fraction-ops/。
 - Android：app/src/main/java/com/qiangzi0303/growing/MainActivity.java 及相关存储、语音、账号类。
 - 家长与管理员边界：console-web/src/features/session/、family/、students/、history/、reports/、rewards/。
 - 云端数据与业务规则：cloudflare/src/、cloudflare/test/。

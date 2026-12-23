@@ -1,5 +1,6 @@
 /** Loopback-only, isolated D1/R2 classroom preview. Never connects to production. */
 import {createServer} from 'node:http';
+import {existsSync} from 'node:fs';
 import {readFile,readdir,mkdir} from 'node:fs/promises';
 import {resolve,dirname,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -14,7 +15,9 @@ import {conceptPackage} from './physics-concept-package.mjs';
 import {importLocalMathMedia} from './local-math-question-media.mts';
 import {trialManifest} from '../cloudflare/src/trial-question-boundary.ts';
 const classroom=process.argv.includes('--classroom'),questionPreview=classroom||process.argv.includes('--questions');
-const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),root=dirname(repo),lessons=resolve(root,'物理/知识点视频'),assets=resolve(repo,'app/src/main/assets/web'),work=resolve(root,classroom?'.nmai/local-course-media':questionPreview?'.nmai/tmp/physics-question-media/classroom':'.nmai/tmp/physics-media-preview');
+const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const root=existsSync(resolve(repo,'../一键提交发布.bat')) && existsSync(resolve(repo,'../app-design/student-pages.js')) ? dirname(repo) : repo;
+const lessons=resolve(root,'物理/知识点视频'),assets=resolve(repo,'app/src/main/assets/web'),work=resolve(root,classroom?'.nmai/local-course-media':questionPreview?'.nmai/tmp/physics-question-media/classroom':'.nmai/tmp/physics-media-preview');
 await mkdir(work,{recursive:true});
 const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2026-10-22',d1Databases:['DB'],r2Buckets:['MEDIA'],d1Persist:resolve(work,'d1'),r2Persist:resolve(work,'r2')}));
 const db=connect(await mf.getD1Database('DB')),bucket=await mf.getR2Bucket('MEDIA');

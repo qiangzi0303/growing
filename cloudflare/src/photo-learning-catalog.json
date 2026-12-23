@@ -2,6 +2,517 @@
   "version": 1,
   "knowledge": [
     {
+      "id": "phy-mass",
+      "title": "质量与单位估测",
+      "unitId": "physics-8b-06",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-06&node=phy-mass"
+    },
+    {
+      "id": "phy-balance",
+      "title": "托盘天平与累积测量",
+      "unitId": "physics-8b-06",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-06&node=phy-balance"
+    },
+    {
+      "id": "phy-density",
+      "title": "密度与质量体积图像",
+      "unitId": "physics-8b-06",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-06&node=phy-density"
+    },
+    {
+      "id": "phy-measure-density",
+      "title": "测量固体与液体密度",
+      "unitId": "physics-8b-06",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-06&node=phy-measure-density"
+    },
+    {
+      "id": "phy-density-use",
+      "title": "鉴别物质与空心判断",
+      "unitId": "physics-8b-06",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-06&node=phy-density-use"
+    },
+    {
+      "id": "phy-properties",
+      "title": "从物理属性选择材料",
+      "unitId": "physics-8b-06",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-06&node=phy-properties"
+    },
+    {
+      "id": "phy-insulation",
+      "title": "跨学科实践 · 设计制作保温盒",
+      "unitId": "physics-8b-06",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-06&node=phy-insulation"
+    },
+    {
+      "id": "phy-force",
+      "title": "力的作用与形变",
+      "unitId": "physics-8b-07",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-07&node=phy-force"
+    },
+    {
+      "id": "phy-elastic",
+      "title": "弹力与弹簧测力计",
+      "unitId": "physics-8b-07",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-07&node=phy-elastic"
+    },
+    {
+      "id": "phy-gravity",
+      "title": "重力、质量与重心",
+      "unitId": "physics-8b-07",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-07&node=phy-gravity"
+    },
+    {
+      "id": "phy-force-draw",
+      "title": "力的三要素与示意图",
+      "unitId": "physics-8b-07",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-07&node=phy-force-draw"
+    },
+    {
+      "id": "phy-friction",
+      "title": "滑动摩擦力的探究",
+      "unitId": "physics-8b-07",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-07&node=phy-friction"
+    },
+    {
+      "id": "phy-friction-use",
+      "title": "增大和减小摩擦",
+      "unitId": "physics-8b-07",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-07&node=phy-friction-use"
+    },
+    {
+      "id": "phy-interaction",
+      "title": "相互作用力的辨认",
+      "unitId": "physics-8b-07",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-07&node=phy-interaction"
+    },
+    {
+      "id": "phy-equilibrium",
+      "title": "平衡状态与二力平衡",
+      "unitId": "physics-8b-08",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-08&node=phy-equilibrium"
+    },
+    {
+      "id": "phy-force-pairs",
+      "title": "平衡力与相互作用力",
+      "unitId": "physics-8b-08",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-08&node=phy-force-pairs"
+    },
+    {
+      "id": "phy-newton",
+      "title": "阻力实验与牛顿第一定律",
+      "unitId": "physics-8b-08",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-08&node=phy-newton"
+    },
+    {
+      "id": "phy-inertia",
+      "title": "惯性与乘车安全",
+      "unitId": "physics-8b-08",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-08&node=phy-inertia"
+    },
+    {
+      "id": "phy-resultant",
+      "title": "同一直线上力的合成",
+      "unitId": "physics-8b-08",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-08&node=phy-resultant"
+    },
+    {
+      "id": "phy-motion-force",
+      "title": "合力怎样改变运动",
+      "unitId": "physics-8b-08",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-08&node=phy-motion-force"
+    },
+    {
+      "id": "phy-bridge",
+      "title": "跨学科实践 · 桥梁调查与模型制作",
+      "unitId": "physics-8b-08",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-08&node=phy-bridge"
+    },
+    {
+      "id": "phy-pressure-force",
+      "title": "压力与受力面积",
+      "unitId": "physics-8b-09",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-09&node=phy-pressure-force"
+    },
+    {
+      "id": "phy-pressure",
+      "title": "压强计算与增减方法",
+      "unitId": "physics-8b-09",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-09&node=phy-pressure"
+    },
+    {
+      "id": "phy-liquid-pressure",
+      "title": "液体压强与深度",
+      "unitId": "physics-8b-09",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-09&node=phy-liquid-pressure"
+    },
+    {
+      "id": "phy-vessels",
+      "title": "连通器与船闸",
+      "unitId": "physics-8b-09",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-09&node=phy-vessels"
+    },
+    {
+      "id": "phy-atmosphere",
+      "title": "大气压与估测",
+      "unitId": "physics-8b-09",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-09&node=phy-atmosphere"
+    },
+    {
+      "id": "phy-flow-pressure",
+      "title": "流速与压强的关系",
+      "unitId": "physics-8b-09",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-09&node=phy-flow-pressure"
+    },
+    {
+      "id": "phy-buoyancy",
+      "title": "称重法与浮力方向",
+      "unitId": "physics-8b-09",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-09&node=phy-buoyancy"
+    },
+    {
+      "id": "phy-archimedes",
+      "title": "阿基米德原理与排水量",
+      "unitId": "physics-8b-09",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-09&node=phy-archimedes"
+    },
+    {
+      "id": "phy-floating",
+      "title": "浮沉条件与漂浮应用",
+      "unitId": "physics-8b-09",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-09&node=phy-floating"
+    },
+    {
+      "id": "phy-hydrometer",
+      "title": "跨学科实践 · 设计制作简易密度计",
+      "unitId": "physics-8b-09",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-09&node=phy-hydrometer"
+    },
+    {
+      "id": "phy-molecules",
+      "title": "分子间隙与扩散",
+      "unitId": "physics-8b-10",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-10&node=phy-molecules"
+    },
+    {
+      "id": "phy-molecular-force",
+      "title": "分子作用力与纳米尺度",
+      "unitId": "physics-8b-10",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-10&node=phy-molecular-force"
+    },
+    {
+      "id": "phy-charge",
+      "title": "电荷种类与相互作用",
+      "unitId": "physics-8b-10",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-10&node=phy-charge"
+    },
+    {
+      "id": "phy-transfer",
+      "title": "摩擦起电与静电防护",
+      "unitId": "physics-8b-10",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-10&node=phy-transfer"
+    },
+    {
+      "id": "phy-atom",
+      "title": "原子结构与散射证据",
+      "unitId": "physics-8b-10",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-10&node=phy-atom"
+    },
+    {
+      "id": "phy-solar",
+      "title": "日心说与太阳系",
+      "unitId": "physics-8b-10",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-10&node=phy-solar"
+    },
+    {
+      "id": "phy-universe",
+      "title": "宇宙层次与光年",
+      "unitId": "physics-8b-10",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-8b-10&node=phy-universe"
+    },
+    {
+      "id": "phy-lever-arm",
+      "title": "支点和力臂",
+      "unitId": "physics-9a-11",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-11&node=phy-lever-arm"
+    },
+    {
+      "id": "phy-lever-balance",
+      "title": "探究杠杆平衡条件",
+      "unitId": "physics-9a-11",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-11&node=phy-lever-balance"
+    },
+    {
+      "id": "phy-lever-use",
+      "title": "省力与省距离",
+      "unitId": "physics-9a-11",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-11&node=phy-lever-use"
+    },
+    {
+      "id": "phy-pulley-fixed",
+      "title": "定滑轮与动滑轮",
+      "unitId": "physics-9a-11",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-11&node=phy-pulley-fixed"
+    },
+    {
+      "id": "phy-pulley-group",
+      "title": "滑轮组的绳段与距离",
+      "unitId": "physics-9a-11",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-11&node=phy-pulley-group"
+    },
+    {
+      "id": "phy-mechanical-work",
+      "title": "判断力是否做功",
+      "unitId": "physics-9a-11",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-11&node=phy-mechanical-work"
+    },
+    {
+      "id": "phy-work-power",
+      "title": "功率与做功快慢",
+      "unitId": "physics-9a-11",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-11&node=phy-work-power"
+    },
+    {
+      "id": "phy-machine-efficiency",
+      "title": "有用功与机械效率",
+      "unitId": "physics-9a-11",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-11&node=phy-machine-efficiency"
+    },
+    {
+      "id": "phy-lifting-design",
+      "title": "跨学科实践 · 设计提物装置",
+      "unitId": "physics-9a-11",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-11&node=phy-lifting-design"
+    },
+    {
+      "id": "phy-kinetic",
+      "title": "动能与速度、质量",
+      "unitId": "physics-9a-12",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-12&node=phy-kinetic"
+    },
+    {
+      "id": "phy-potential",
+      "title": "重力势能和弹性势能",
+      "unitId": "physics-9a-12",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-12&node=phy-potential"
+    },
+    {
+      "id": "phy-energy-change",
+      "title": "机械能的转化与守恒",
+      "unitId": "physics-9a-12",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-12&node=phy-energy-change"
+    },
+    {
+      "id": "phy-internal-energy",
+      "title": "内能和温度的区别",
+      "unitId": "physics-9a-12",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-12&node=phy-internal-energy"
+    },
+    {
+      "id": "phy-heat-transfer",
+      "title": "热传递的方向与热量",
+      "unitId": "physics-9a-12",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-12&node=phy-heat-transfer"
+    },
+    {
+      "id": "phy-specific-heat",
+      "title": "比较不同物质的吸热能力",
+      "unitId": "physics-9a-12",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-12&node=phy-specific-heat"
+    },
+    {
+      "id": "phy-heat-quantity",
+      "title": "吸热与放热的计算",
+      "unitId": "physics-9a-12",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-12&node=phy-heat-quantity"
+    },
+    {
+      "id": "phy-heat-engine",
+      "title": "做功、热机与燃料热值",
+      "unitId": "physics-9a-12",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-12&node=phy-heat-engine"
+    },
+    {
+      "id": "phy-circuit-loop",
+      "title": "电路组成与通断",
+      "unitId": "physics-9a-13",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-13&node=phy-circuit-loop"
+    },
+    {
+      "id": "phy-circuit-symbols",
+      "title": "从实物连接到电路图",
+      "unitId": "physics-9a-13",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-13&node=phy-circuit-symbols"
+    },
+    {
+      "id": "phy-series-parallel",
+      "title": "辨认串联与并联",
+      "unitId": "physics-9a-13",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-13&node=phy-series-parallel"
+    },
+    {
+      "id": "phy-current",
+      "title": "电流方向和大小",
+      "unitId": "physics-9a-13",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-13&node=phy-current"
+    },
+    {
+      "id": "phy-ammeter",
+      "title": "电流表的接法与读数",
+      "unitId": "physics-9a-13",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-13&node=phy-ammeter"
+    },
+    {
+      "id": "phy-voltmeter",
+      "title": "电压和电压表",
+      "unitId": "physics-9a-13",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-13&node=phy-voltmeter"
+    },
+    {
+      "id": "phy-current-law",
+      "title": "串并联中的电流规律",
+      "unitId": "physics-9a-13",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-13&node=phy-current-law"
+    },
+    {
+      "id": "phy-voltage-law",
+      "title": "串并联中的电压规律",
+      "unitId": "physics-9a-13",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-13&node=phy-voltage-law"
+    },
+    {
+      "id": "phy-circuit-design",
+      "title": "跨学科实践 · 设计双灯信号装置",
+      "unitId": "physics-9a-13",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-13&node=phy-circuit-design"
+    },
+    {
+      "id": "phy-resistance",
+      "title": "电阻及其影响因素",
+      "unitId": "physics-9a-14",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-14&node=phy-resistance"
+    },
+    {
+      "id": "phy-rheostat",
+      "title": "滑动变阻器的接线与调节",
+      "unitId": "physics-9a-14",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-14&node=phy-rheostat"
+    },
+    {
+      "id": "phy-ohm-lab",
+      "title": "探究电流与电压、电阻的关系",
+      "unitId": "physics-9a-14",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-14&node=phy-ohm-lab"
+    },
+    {
+      "id": "phy-ohm-law",
+      "title": "欧姆定律与图像",
+      "unitId": "physics-9a-14",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-14&node=phy-ohm-law"
+    },
+    {
+      "id": "phy-measure-resistor",
+      "title": "伏安法测电阻",
+      "unitId": "physics-9a-14",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-14&node=phy-measure-resistor"
+    },
+    {
+      "id": "phy-equivalent-series",
+      "title": "串联电阻与分压",
+      "unitId": "physics-9a-14",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-14&node=phy-equivalent-series"
+    },
+    {
+      "id": "phy-equivalent-parallel",
+      "title": "并联电阻与分流",
+      "unitId": "physics-9a-14",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-14&node=phy-equivalent-parallel"
+    },
+    {
+      "id": "phy-circuit-fault",
+      "title": "从电表示数定位故障",
+      "unitId": "physics-9a-14",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-14&node=phy-circuit-fault"
+    },
+    {
+      "id": "phy-sensor-design",
+      "title": "跨学科实践 · 设计简易温度指示器",
+      "unitId": "physics-9a-14",
+      "subject": "physics",
+      "href": "app-design/physics-course.html?chapter=physics-9a-14&node=phy-sensor-design"
+    },
+    {
       "id": "tri-lines",
       "title": "中线、高与角平分线",
       "unitId": "math-8a-01",
@@ -954,14 +1465,14 @@
       "title": "副词比较级与最高级",
       "unitId": "english-8a-03",
       "subject": "english",
-      "href": "word-ops-unit3/index.html"
+      "href": "app-design/english-course.html?unit=english-8a-03&node=lesson%3Aadverbs"
     },
     {
       "id": "eng3-reflexives",
       "title": "反身代词",
       "unitId": "english-8a-03",
       "subject": "english",
-      "href": "word-ops-unit3/index.html"
+      "href": "app-design/english-course.html?unit=english-8a-03&node=lesson%3Areflexives"
     },
     {
       "id": "eng4-reading",

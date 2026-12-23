@@ -225,6 +225,141 @@
     ]
   },
   {
+    "id": "physics-8b-06",
+    "title": "物质的物理属性",
+    "subject": "physics",
+    "subjectName": "物理",
+    "termName": "八年级下册",
+    "summary": "质量与密度 · 测量方法 · 保温盒",
+    "outline": [
+      "质量及其测量",
+      "密度",
+      "密度知识的应用",
+      "物质的物理属性",
+      "跨学科实践"
+    ]
+  },
+  {
+    "id": "physics-8b-07",
+    "title": "力",
+    "subject": "physics",
+    "subjectName": "物理",
+    "termName": "八年级下册",
+    "summary": "弹力与重力 · 摩擦力 · 相互作用",
+    "outline": [
+      "力 弹力",
+      "重力 力的示意图",
+      "摩擦力",
+      "力的作用是相互的"
+    ]
+  },
+  {
+    "id": "physics-8b-08",
+    "title": "力与运动",
+    "subject": "physics",
+    "subjectName": "物理",
+    "termName": "八年级下册",
+    "summary": "平衡与惯性 · 合力 · 桥梁模型",
+    "outline": [
+      "二力平衡",
+      "牛顿第一定律",
+      "力与运动的关系",
+      "跨学科实践"
+    ]
+  },
+  {
+    "id": "physics-8b-09",
+    "title": "压强和浮力",
+    "subject": "physics",
+    "subjectName": "物理",
+    "termName": "八年级下册",
+    "summary": "压强 · 阿基米德原理 · 浮沉条件",
+    "outline": [
+      "压强",
+      "液体的压强",
+      "气体的压强",
+      "浮力",
+      "物体的浮与沉",
+      "跨学科实践"
+    ]
+  },
+  {
+    "id": "physics-8b-10",
+    "title": "从粒子到宇宙",
+    "subject": "physics",
+    "subjectName": "物理",
+    "termName": "八年级下册",
+    "summary": "分子与原子 · 静电 · 太阳系与宇宙",
+    "outline": [
+      "走进分子世界",
+      "静电现象",
+      "探索更小的微粒",
+      "日心说与太阳系",
+      "宇宙探秘"
+    ]
+  },
+  {
+    "id": "physics-9a-11",
+    "title": "简单机械和功",
+    "subject": "physics",
+    "subjectName": "物理",
+    "termName": "九年级上册",
+    "summary": "杠杆与滑轮 · 功和功率 · 机械效率",
+    "outline": [
+      "杠杆",
+      "滑轮",
+      "功",
+      "功率",
+      "机械效率",
+      "跨学科实践"
+    ]
+  },
+  {
+    "id": "physics-9a-12",
+    "title": "机械能和内能",
+    "subject": "physics",
+    "subjectName": "物理",
+    "termName": "九年级上册",
+    "summary": "机械能转化 · 热传递 · 比热容与热机",
+    "outline": [
+      "机械能",
+      "内能 热传递",
+      "物质的比热容",
+      "机械能与内能的相互转化"
+    ]
+  },
+  {
+    "id": "physics-9a-13",
+    "title": "简单电路",
+    "subject": "physics",
+    "subjectName": "物理",
+    "termName": "九年级上册",
+    "summary": "电路连接 · 电表读数 · 串并联规律",
+    "outline": [
+      "初识家用电器和电路",
+      "电路连接的基本方式",
+      "电流和电流表",
+      "电压和电压表",
+      "串、并联电路的特点",
+      "跨学科实践"
+    ]
+  },
+  {
+    "id": "physics-9a-14",
+    "title": "欧姆定律",
+    "subject": "physics",
+    "subjectName": "物理",
+    "termName": "九年级上册",
+    "summary": "电阻与变阻器 · 控制变量 · 伏安法与电路分析",
+    "outline": [
+      "电阻",
+      "变阻器",
+      "欧姆定律",
+      "欧姆定律的应用",
+      "跨学科实践"
+    ]
+  },
+  {
     "id": "english-8a-01",
     "title": "Friendship",
     "subject": "english",

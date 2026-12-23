@@ -34,7 +34,7 @@
         <div class="subject-stamp" aria-hidden="true">${subject==='physics'?'v = s/t':hasGraph?'x²':'Aa'}</div>
       </header>
       <div class="catalog-actions">
-        <nav class="term-switch" aria-label="选择学期">${Object.entries(course.terms).map(([key,value])=>`<a href="${catalogLink(key)}" ${key===term?'aria-current="page"':''}>${value.name}<span>${key==='upper'?'上学期':'下学期'}</span></a>`).join('')}</nav>
+        <nav class="term-switch" aria-label="选择学期">${Object.entries(course.terms).map(([key,value])=>`<a href="${catalogLink(key)}" ${key===term?'aria-current="page"':''}>${value.name}</a>`).join('')}</nav>
         ${subject==='math'?`<a class="resources-link" href="math-resources.html?term=${term}">试卷和推导 <span aria-hidden="true">→</span></a>`:`<a class="resources-link" href="${subject}-resources.html?term=${term}">试卷 <span aria-hidden="true">→</span></a>`}
       </div>
       ${subject==='english'?`<nav class="catalog-tools" aria-label="英语学习工具">

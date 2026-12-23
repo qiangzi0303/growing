@@ -21,7 +21,8 @@ for name in ('course-ai.js', 'course-ai.css'):
     shared = repo / 'app/src/main/assets/web/app-design' / name
     shutil.copyfile(shared, repo / 'platform-web' / name)
     shutil.copyfile(shared, repo / 'app/src/main/assets/web/cloud' / name)
-    shutil.copyfile(shared, repo.parent / 'cloud' / name)
+    if (repo.parent / '一键提交发布.bat').is_file() and (repo.parent / 'app-design/student-pages.js').is_file():
+        shutil.copyfile(shared, repo.parent / 'cloud' / name)
 subprocess.run(['node', str(repo / 'scripts/export-english-rules.cjs')], check=True)
 subprocess.run(['node', str(repo / 'scripts/build-english-visual-atlas.cjs')], check=True)
 subprocess.run(['node', str(repo / 'scripts/vendor-math-format.cjs')], check=True)

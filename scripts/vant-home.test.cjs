@@ -9,7 +9,7 @@ async function setup({enabled=true,shell=false,native=false,fail=false,rankings=
  w.GrowingCourseAI=ai;w.GrowingRealtime={info:()=>({base:'https://dashscope.aliyuncs.com',voice:'Tina',configured:true}),save(){},clear(){},voices:['Tina'],connectionInfo:async()=>({configured:true})};
  w.GrowingCurriculum={english:{name:'英语',terms:{upper:{verified:true,name:'上册',units:[{id:'english-8a-03',number:3,title:'Unit 3'}]},lower:{verified:false,name:'下册',units:[{id:'unverified'}]}}}};
  w.GrowingHandwriting={knowledgeNodes:{test:'Topic'},nodeUnit:()=> 'english-8a-03'};
- w.GrowingUnitCalendar={collect:(id,read,topics)=>{assert.equal(id,'english-8a-03');read('wordops_8A_unit3');return {days:{},baseline:2,datedMastery:true};}};
+ w.GrowingUnitCalendar={collect:(id,read,topics)=>{assert.equal(id,'english-8a-03');read('growing-english-course-v1:english-8a-03');return {days:{},baseline:2,datedMastery:true};}};
  if(shell){w.GrowingCloud={storage:()=>store};const frame=w.document.querySelector('#course');Object.defineProperty(frame,'contentDocument',{value:{location:{href:'http://learn.test/learn/app-design/index.html',pathname:'/learn/app-design/index.html'}},configurable:true});}
  if(native){w.GrowingNative={identityAccount:()=> 'student',configureDevice(){}};w.localStorage.setItem('growing-cloud-session-v1',JSON.stringify({user:{id:'student'}}));}
  if(shell||native){w.document.querySelector('#my-rankings').hidden=!rankings;w.document.querySelector('#my-rankings').onclick=()=>calls.rankings++;w.document.querySelector('#open-device-settings').onclick=()=>calls.device++;}
@@ -31,7 +31,7 @@ test('shell sample binds settings and calendar to its captured account store',as
  const s=await setup({shell:true});try{await until(()=>s.calls.mounted===1);const a=s.calls.adapter;
  a.deepseek.save({apiKey:'fixture-only'});assert.equal(s.calls.saved,1);assert.equal(s.w.GrowingCourseAIStorage,undefined);
  const units=await a.calendar.units();assert.equal(units.length,1);assert.equal(units[0].id,'english-8a-03');
- const data=await a.calendar.read('english-8a-03');assert.equal(data.baseline,2);assert.ok(s.calls.reads.includes('wordops_8A_unit3'));
+ const data=await a.calendar.read('english-8a-03');assert.equal(data.baseline,2);assert.ok(s.calls.reads.includes('growing-english-course-v1:english-8a-03'));
  assert.equal(await a.deepseek.test(new AbortController().signal),undefined);
  a.actions.rankings();assert.equal(s.calls.rankings,1);
 }finally{s.w.dispatchEvent(new s.w.Event('pagehide'));s.dom.window.close();}

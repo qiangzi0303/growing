@@ -51,7 +51,7 @@ test('routing refuses unknown units and topics and keeps all selected rounds iso
       assert(round.results.every(r=>r.id.startsWith(unit.id+'-'+topic.id+'-')));
     }
   }
-  assert.match(D.getPractice('english-8a-03','reading').backHref,/word-ops-unit3/);
+  assert.match(D.getPractice('english-8a-03','reading').backHref,/unit=english-8a-03/);
   assert.match(D.getPractice('english-8a-08','reading').backHref,/unit=english-8a-08/);
   assert.equal(D.getPractice().topic.id,'reading');
 });

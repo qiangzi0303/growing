@@ -27,18 +27,11 @@
  function bestQuiz(lesson,record,attempt){
   return [record,record?.bestQuiz,attempt].filter(r=>r&&(!lesson.bankRevision||validQuiz(lesson,r))).sort((a,b)=>quizCorrect(lesson,b)-quizCorrect(lesson,a))[0];
  }
- function lessonResult(lesson,state,legacy){
+ function lessonResult(lesson,state){
   const r=state.feynman?.[lesson.id]||{},grades=[r.bestFeynman,...array(r.attempts)].filter(validGrade);
-  if(legacy){
-   // Old Unit 3 daily bests were validated 0–100 assessments without a critical-error field.
-   for(const d of Object.values(state.studyHistory?.days||{})){
-    const g=d?.feynman?.[lesson.id];
-    if(g?.attempts>0&&Number.isInteger(g.best)&&g.best>=0&&g.best<=100)grades.push({score:g.best/10,criticalErrors:[],feedback:'历史评分'});
-   }
-  }
-  const feynman=Math.max(0,...grades.map(gradeScore)),quiz=legacy?ratio(num(state.best?.[lesson.id])/100):Math.max(quizCorrect(lesson,state.lessons?.[lesson.id]),quizCorrect(lesson,state.lessons?.[lesson.id]?.bestQuiz))/3;
-  const studied=grades.length>0||(legacy?typeof state.best?.[lesson.id]==='number'&&state.best[lesson.id]>=0&&state.best[lesson.id]<=100:validQuiz(lesson,state.lessons?.[lesson.id])||validQuiz(lesson,state.lessons?.[lesson.id]?.bestQuiz));
-  return {id:lesson.id,title:lesson.title||lesson.id,feynman,quiz,studied,mastered:grades.some(g=>g.score>=8&&!g.criticalErrors.length)&&quiz>=(legacy?.8:1)};
+  const feynman=Math.max(0,...grades.map(gradeScore)),quiz=Math.max(quizCorrect(lesson,state.lessons?.[lesson.id]),quizCorrect(lesson,state.lessons?.[lesson.id]?.bestQuiz))/3;
+  const studied=grades.length>0||(validQuiz(lesson,state.lessons?.[lesson.id])||validQuiz(lesson,state.lessons?.[lesson.id]?.bestQuiz));
+  return {id:lesson.id,title:lesson.title||lesson.id,feynman,quiz,studied,mastered:grades.some(g=>g.score>=8&&!g.criticalErrors.length)&&quiz>=1};
  }
  function hasSavedPractice(vocabulary,lessons,state){
   const wordStudy=vocabulary.some(w=>{
@@ -58,10 +51,10 @@
      a?.checked===true&&Number.isInteger(a.choice)&&a.choice>=0&&a.choice<4;
    })));
  }
- function compute({words,sentences,lessons=[],state={},vocabulary=[],legacy=false}){
+ function compute({words,sentences,lessons=[],state={},vocabulary=[]}){
   const ms=Object.entries(state.learningTime?.days||{}).reduce((sum,[day,value])=>sum+(validDay(day)?Math.max(0,Math.min(86400000,num(value))):0),0);
   const timeRatio=lessons.length?ratio(ms/(lessons.length*CONFIG.minutesPerLesson*60000)):0;
-  const items=lessons.map(l=>{const r=lessonResult(l,state,legacy);return {...r,score:CONFIG.lessons/lessons.length*(CONFIG.feynman*r.feynman/10+CONFIG.quiz*r.quiz+CONFIG.time*timeRatio)};});
+  const items=lessons.map(l=>{const r=lessonResult(l,state);return {...r,score:CONFIG.lessons/lessons.length*(CONFIG.feynman*r.feynman/10+CONFIG.quiz*r.quiz+CONFIG.time*timeRatio)};});
   const wrongIds=[...new Set(vocabulary.map(w=>w.id))].filter(id=>validDay(state.wordReview?.[id]?.failedDay));
   const wrong={total:wrongIds.length,conquered:wrongIds.filter(id=>conquered(state.wordReview[id])).length};
   const started=words.completed>0||sentences.completed>0||ms>0||items.some(i=>i.studied)||hasSavedPractice(vocabulary,lessons,state);

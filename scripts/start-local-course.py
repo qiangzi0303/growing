@@ -7,7 +7,9 @@ import sys
 import time
 from urllib.request import urlopen
 
-root = Path(__file__).resolve().parents[2]
+root = Path(__file__).resolve().parents[1]
+if (root.parent / '一键提交发布.bat').is_file() and (root.parent / 'app-design/student-pages.js').is_file():
+    root = root.parent
 parser = argparse.ArgumentParser(description='Start a local classroom with managed AI on its existing port.')
 parser.add_argument('--port', type=int, default=8797)
 options = parser.parse_args()

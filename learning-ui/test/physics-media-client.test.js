@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {lookupPhysics,loadPhysics,refreshPhysicsState} from '../src/physics-media-client.js';
 import catalog from '../src/physics-media-catalog.json' with {type:'json'};
 
@@ -47,4 +48,36 @@ test('late evidence cannot cross a lesson or account switch',async t=>{
  assert.equal(await refreshPhysicsState(r,()=>true),undefined);
  await assert.rejects(loadPhysics(r,'concept'),/账号/);
  assert.equal(f.calls.length,1);
+});
+
+test('standalone preview only opens matching loopback concepts and checks package integrity',async t=>{
+ const f=fixture(t),nodeId='phy-source';
+ const {unitId,contentHash}=catalog[nodeId];
+ const packageHash=createHash('sha256').update('concept').digest('hex');
+ const entry={unitId,contentHash,packageHash};
+ const props={unitId,nodeId,previewConcept:true};
+ window.location={hostname:'127.0.0.1'};
+ window.GrowingLocalPhysics={[nodeId]:entry};
+ // An active student session retains its normal server-backed identity.
+ assert.equal((await lookupPhysics(props)).context.studentId,'local');
+ assert.equal(f.calls.length,1);
+ window.GrowingQuestionAttempts.context=async()=>null;
+ assert.equal(await lookupPhysics({unitId,nodeId}),null);
+ window.location.hostname='example.com';
+ assert.equal(await lookupPhysics(props),null);
+ window.location.hostname='localhost';
+ entry.contentHash='stale';
+ assert.equal(await lookupPhysics(props),null);
+ entry.contentHash=contentHash;
+ const record=await lookupPhysics(props);
+ let body='concept';
+ const requests=t.mock.method(globalThis,'fetch',async path=>{
+  assert.equal(path,`/p8a/${unitId}/${nodeId}/${packageHash}/concept.html`);
+  return new Response(body);
+ });
+ await assert.rejects(loadPhysics(record,'solution'),/仅支持/);
+ assert.equal(requests.mock.callCount(),0);
+ assert.equal(await loadPhysics(record,'concept'),'concept');
+ body='changed';
+ await assert.rejects(loadPhysics(record,'concept'),/版本不匹配/);
 });

@@ -15,7 +15,7 @@ test('resources retain subject, semester, Unit 3 and original maths destinations
  assert.deepEqual(Array.from(math.groups.flatMap(g=>g.links.map(l=>l.href))),['paper-downloads/coordinate-exam-20261130.docx','paper-downloads/coordinate-answers-20261130.docx','paper-downloads/radical-exam-20261201.docx','paper-downloads/radical-answers-20261201.docx','math-week13.html','math-week13.html?wrong=1','math-week13-graph.html','math-exam-midterm.html','math-exam-practice.html','math-exam-midterm-graph.html']);
  for(const subject of ['english','physics'])assert.equal(factory.create({subject}).groups.length,0);
  await math.openPapers();assert.deepEqual(opened,['math']);
- assert.equal(factory.create({subject:'english',params:new URLSearchParams('unit=english-8a-03')}).backHref,'../word-ops-unit3/index.html');
+ assert.equal(factory.create({subject:'english',params:new URLSearchParams('unit=english-8a-03')}).backHref,'english-course.html?unit=english-8a-03');
  assert.equal(factory.create({subject:'physics',params:new URLSearchParams('unit=physics-8a-02')}).backHref,'physics-course.html?chapter=physics-8a-02');
  assert.equal(factory.create({subject:'english',params:new URLSearchParams('unit=not-a-course')}).backHref,'units.html?subject=english&term=upper');
 });

@@ -38,13 +38,13 @@ for name in ['math-format.js','math-format.css','vendor/katex/katex.min.js','ven
 if not (web/'app-design/math-wrong-questions-transcribed.js').is_file():raise SystemExit('Missing standard math question transcriptions')
 for name in ['math-explore-lab.html','math-lab.css','math-lab-models.js','math-lab.js','triangle-centers.html','triangle-centers.css']:
     if not (web/'app-design'/name).is_file():raise SystemExit('Missing Math interactive asset: '+name)
-for name in ['unit-summary.html','unit-summary.css','unit-summary-core.js','unit-summary.js','unit-summary-legacy.js']:
+for name in ['unit-summary.html','unit-summary.css','unit-summary-core.js','unit-summary.js']:
     if not (web/'app-design'/name).is_file():raise SystemExit('Missing unit summary asset: '+name)
 for name in ['english-course.html','english-course.css','english-course.js','english-vocabulary.js','english-lessons.js','english-engine.js','word-mastery-rules.js','word-mastery.js','word-mastery.css','english-visual-lab.html','english-visual-lab.css','english-visual-lab.js','english-visual-data.js']:
     if not (web/'app-design'/name).is_file():raise SystemExit('Missing English learning asset: '+name)
 for name in ['physics-course.html','physics-knowledge.html','physics-sound-lab.html','physics-explore-lab.html','physics-course.css','physics-builder.js','physics-data.js','physics-figures.js']+['physics-'+chapter+'.js' for chapter in ['sound','light','lenses','thermal','motion']]:
     if not (web/'app-design'/name).is_file():raise SystemExit('Missing Physics learning asset: '+name)
-for name in ['app-design/index.html','app-design/home.css','app-design/units.html','app-design/study.html','app-design/knowledge.html','app-design/panorama.js','app-design/math-data.js','app-design/math-course.html','app-design/reward-engine.js','app-design/unit-rewards.js','word-ops-unit3/index.html']:
+for name in ['app-design/index.html','app-design/home.css','app-design/units.html','app-design/study.html','app-design/knowledge.html','app-design/panorama.js','app-design/math-data.js','app-design/math-course.html','app-design/reward-engine.js','app-design/unit-rewards.js']:
     path=web/name
     if not path.is_file():raise SystemExit('Missing required learning asset: '+name)
 for path in web.rglob('*'):

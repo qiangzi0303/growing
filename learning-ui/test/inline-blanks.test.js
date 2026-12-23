@@ -9,6 +9,13 @@ import {JSDOM} from 'jsdom';
 import {blankLayout,blankValues,blankAnswer,hasPrintedBlanks} from '../src/inline-blanks.js';
 const require=createRequire(import.meta.url);
 
+test('八下密度题的单位和输入位置分别保留',()=>{
+ const result=blankLayout('密度是________ g/cm³，质量是________ g。',{html:s=>s});
+ assert.equal(result.slots.length,2);
+ assert.match(result.html,/GROWINGBLANK0END\s*g\/cm³/);
+ assert.match(result.html,/GROWINGBLANK1END/);
+});
+
 test('mixed solutions expose only printed blanks and preserve other subquestions',()=>{
  const q=require('../../app/src/main/assets/web/app-design/trial-source-bank.js').bank('math-8a-04').questions.find(q=>q.id==='ms26-19-22-1');
  assert.ok(hasPrintedBlanks(q.prompt));assert.equal(blankLayout(q.prompt,undefined,{onlyPrinted:true}).slots.length,2);

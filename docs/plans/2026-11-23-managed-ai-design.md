@@ -25,7 +25,7 @@
 - 设置入口分布于旧页面 api-settings.js、home-settings/vant-home、learning-ui 的连接表单、console-web/account，以及 Android LearningBridge 与原生账号菜单。
 - APK 已有云账号身份与会话接口，须沿用账号隔离和退出后失效机制；不得根据客户端提交的 accountId 记账。
 - app-design 等源文件通过 growing/scripts/sync-web.py 等脚本生成打包资产，不能只改某一份产物。
-- 额外排查到原英语 Unit 3（word-ops-unit3/app.js/index.html）和原分式（fraction-ops/minute-deepseek.js、minute-app.js 及入口 HTML）仍有连接相关代码；要逐条判断适配/回退路径，不能遗漏这些旧课堂。
+- 额外排查到原分式（fraction-ops/minute-deepseek.js、minute-app.js 及入口 HTML）仍有连接相关代码；要逐条判断适配/回退路径，不能遗漏这些旧课堂。
 - learning-ui 的可编辑源代码在 growing/learning-ui/src，构建后的 vendor/learning-ui 由脚本分发；不要直接修改压缩 bundle。
 
 ## 管理后台

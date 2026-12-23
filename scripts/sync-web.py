@@ -6,6 +6,8 @@ import runpy,subprocess
 repo=Path(__file__).resolve().parents[1]
 project=repo.parent
 web=repo/'app/src/main/assets/web'
+if not ((project/'一键提交发布.bat').is_file() and (project/'app-design/student-pages.js').is_file()):
+    raise SystemExit('Standalone checkout: edit app/src/main/assets/web directly and run node scripts/build-learning-ui.mjs')
 runpy.run_path(str(repo/'scripts/stage-math-papers.py'))
 subprocess.run(['node',str(repo/'scripts/build-parallel-links.cjs')],check=True)
 subprocess.run(['node',str(repo/'scripts/build-wrong-question-links.cjs')],check=True)
@@ -20,7 +22,6 @@ for name in sorted(deferred):
         backup=project/'.nmai/tmp/physics-lower-deferred-assets'/name
         backup.parent.mkdir(parents=True,exist_ok=True)
         if not backup.exists():previous.rename(backup)
-files += [Path('word-ops-unit3/index.html')]
 for page in range(1,9):
     name='geometry-source-'+str(page)+'.webp'
     shutil.copyfile(project/'app-design'/name,web/'app-design'/name)

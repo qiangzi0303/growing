@@ -34,11 +34,8 @@ test('all Unit 1 textbook entries have an illustrated study card',()=>{
 test('all eight units register complete isolated illustrated cards without replacing Unit 1',()=>{
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync(path.join(base,'english-vocabulary.js'),'utf8'),context);
-  const html=fs.readFileSync(path.join(base,'../word-ops-unit3/index.html'),'utf8');
-  const unit3=html.match(/<script data-source="data\.js">([\s\S]*?)<\/script>/);
-  assert.ok(unit3,'original Unit 3 data script');
-  vm.runInNewContext(unit3[1],context);
-  const originals={...context.window.GrowingEnglishVocabulary,3:context.window.UNIT3.words.map(w=>({id:w.id,word:w.en}))};
+  for(const file of ['english-lessons.js','english-unit3-data.js'])vm.runInNewContext(fs.readFileSync(path.join(base,file),'utf8'),context);
+  const originals=context.window.GrowingEnglishVocabulary;
   const browser={};
   vm.runInNewContext(fs.readFileSync(path.join(base,'english-word-study-data.js'),'utf8'),browser);
   const unit1=browser.GrowingEnglishWordStudyData;

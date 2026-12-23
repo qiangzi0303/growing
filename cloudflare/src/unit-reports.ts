@@ -1,7 +1,6 @@
 import catalogData from './ranking-rules.json';
 import mathFeedback from '../../app/src/main/assets/web/app-design/math-feedback.js';
 import wordMastery from '../../app/src/main/assets/web/app-design/word-mastery-rules.js';
-import englishData from './english-rules.json';
 import englishScore from '../../app/src/main/assets/web/app-design/english-score.js';
 import sentenceRules from './english-sentence-rules.json';
 import sentenceProgress from '../../app/src/main/assets/web/app-design/english-sentence-progress.js';
@@ -24,12 +23,10 @@ const dayOf = (v: any) => {
   return Number.isFinite(n) && Math.abs(n + 8 * 3600000) <= 8640000000000000 ? new Date(n + 8 * 3600000).toISOString().slice(0, 10) : null;
 };
 const norm = (v: any) => String(v ?? '').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/…/g, '...').replace(/\s*\.\.\.\s*/g, ' ... ').replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ').trim();
-export function wordPassed(w: any, r: any, legacy = false) {
+export function wordPassed(w: any, r: any) {
   if(r?.protocol==='word-mastery-v2')return wordMastery.passed(w,r);
   const variants: Data = { humour: ['humour', 'humor'], programme: ['programme', 'program'], 'sec.': ['sec.', 'sec'] };
-  const oldNorm = (v: string) => v.normalize('NFKC').trim().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
-  return r?.protocol === 'seven-recalls' && arr(r.answers).length === 7 && r.answers.every((a: any) => typeof a === 'string' && (legacy ?
-    (w.id === 'w34' ? oldNorm(a) === oldNorm(w.word) : oldNorm(a).toLowerCase() === oldNorm(w.word).toLowerCase()) :
+  return r?.protocol === 'seven-recalls' && arr(r.answers).length === 7 && r.answers.every((a: any) => typeof a === 'string' && (
     (variants[w.word] ?? [w.word]).some((v: string) => norm(v) === norm(a))));
 }
 
@@ -42,7 +39,6 @@ export function buildUnitReports(docs: Document[]) {
   }
   const boards = new Map(masteryBoards(docs).filter(b => b.kind === 'unit').map(b => [b.id, b]));
   const graphs = Object.fromEntries(Object.entries(diagnosisData).map(([k, v]) => [k, diagnosis.graph(v)]));
-  const legacy = englishData.__legacy;
   const units = (catalogData as Data[]).flatMap(unit => {
     const board = boards.get(unit.id);
     let started = !!board, mastered = 0, total = 0, minutes = 0, hasTime = false;
@@ -90,22 +86,13 @@ export function buildUnitReports(docs: Document[]) {
         if (r) remember(r.at); attempts(s.feynman?.[l.id]);
       }
       for (const [d, ms] of Object.entries(obj(s.learningTime?.days))) time(d, ms);
-    } else {
-      const s = states.get('wordops_8A_unit3') ?? {};
-      total = legacy.words.length + unit.tests.length;
-      for (const w of legacy.words) { const r = s.mastered?.[w.id]; if (wordPassed(w, r, true)) mastered++; if (r) remember(r.at); }
-      words = { mastered, total: legacy.words.length };
-      for (const id of unit.tests) if (typeof s.best?.[id] === 'number' && s.best[id] >= 80 && s.best[id] <= 100) mastered++;
-      arr(s.records).forEach(r => remember(r?.at));
-      for (const [d, ms] of Object.entries(obj(s.learningTime?.days))) time(d, ms);
-      for (const [d, row] of Object.entries(obj(s.studyHistory?.days))) if (validDay(d) && ['words','cards','quizzes','feynman'].some(k => Object.keys(obj(row)[k] ?? {}).length)) { dates.add(d); started = true; }
     }
     if (unit.subject === 'english') {
       const rules = (sentenceRules as Record<string, { id: string; en: string }[]>)[unit.id] ?? [];
       const saved = states.get(sentenceProgress.key(unit.id));
       sentences = sentenceProgress.summary(rules, saved);
-      const old=unit.kind==='legacy-english',state=states.get(old?'wordops_8A_unit3':'growing-english-course-v1:'+unit.id)??{};
-      englishDetails=englishScore.summary(old?legacy.words:unit.rules.allWords,old?state.mastered:state.words,rules,saved,old,{state,lessons:old?legacy.lessons:unit.rules.lessons});
+      const state=states.get('growing-english-course-v1:'+unit.id)??{};
+      englishDetails=englishScore.summary(unit.rules.allWords,state.words,rules,saved,false,{state,lessons:unit.rules.lessons});
       started=englishDetails.started;
       mastered=englishDetails.words.completed+sentences.completed+englishDetails.lessons.mastered;
       total=englishDetails.words.total+sentences.total+englishDetails.lessons.total;

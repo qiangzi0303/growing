@@ -23,9 +23,9 @@ test("activity preserves historical days and avoids counting old timers twice", 
   assert.equal(r.subjects[0].activeMinutes, 11); assert.equal(r.subjects[1].activeMinutes, 1);
 });
 test("retired Unit 3 archive is not imported into shared classroom reports", () => {
-  const word = rules.__legacy.words[0];
+  const word = {id:'w1',word:'learner'};
   const r = buildReport([
-    doc("wordops_8A_unit3", { seen: [word.id], mastered: { [word.id]: { protocol: "seven-recalls", answers: Array(7).fill(word.word) } }, best: { [rules.__legacy.tests[0]]: 80 }, learningTime: { days: { "2026-10-22": 120000 } } }),
+    doc("wordops_8A_unit3", { seen: [word.id], mastered: { [word.id]: { protocol: "seven-recalls", answers: Array(7).fill(word.word) } }, best: { adverbs: 80 }, learningTime: { days: { "2026-10-22": 120000 } } }),
   ]);
   assert.equal(r.subjects[1].mastered, 0); assert.equal(r.subjects[1].activeMinutes, 0);
   const next=buildReport([doc('growing-english-course-v1:english-8a-03',{words:{w1:{protocol:'seven-recalls',answers:Array(7).fill('learner')}},learningTime:{days:{'2026-10-22':120000}}})]);

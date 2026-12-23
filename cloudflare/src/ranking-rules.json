@@ -424,6 +424,269 @@
     ]
   },
   {
+    "id": "physics-8b-06",
+    "title": "物质的物理属性",
+    "subject": "physics",
+    "subjectName": "物理",
+    "term": "lower",
+    "termName": "八年级下册",
+    "kind": "physics",
+    "topics": [
+      "phy-mass",
+      "phy-balance",
+      "phy-density",
+      "phy-measure-density",
+      "phy-density-use",
+      "phy-properties",
+      "phy-insulation"
+    ],
+    "diagnosisTopics": [
+      "phy-mass",
+      "phy-balance",
+      "phy-density",
+      "phy-measure-density",
+      "phy-density-use",
+      "phy-properties",
+      "phy-insulation"
+    ]
+  },
+  {
+    "id": "physics-8b-07",
+    "title": "力",
+    "subject": "physics",
+    "subjectName": "物理",
+    "term": "lower",
+    "termName": "八年级下册",
+    "kind": "physics",
+    "topics": [
+      "phy-force",
+      "phy-elastic",
+      "phy-gravity",
+      "phy-force-draw",
+      "phy-friction",
+      "phy-friction-use",
+      "phy-interaction"
+    ],
+    "diagnosisTopics": [
+      "phy-force",
+      "phy-elastic",
+      "phy-gravity",
+      "phy-force-draw",
+      "phy-friction",
+      "phy-friction-use",
+      "phy-interaction"
+    ]
+  },
+  {
+    "id": "physics-8b-08",
+    "title": "力与运动",
+    "subject": "physics",
+    "subjectName": "物理",
+    "term": "lower",
+    "termName": "八年级下册",
+    "kind": "physics",
+    "topics": [
+      "phy-equilibrium",
+      "phy-force-pairs",
+      "phy-newton",
+      "phy-inertia",
+      "phy-resultant",
+      "phy-motion-force",
+      "phy-bridge"
+    ],
+    "diagnosisTopics": [
+      "phy-equilibrium",
+      "phy-force-pairs",
+      "phy-newton",
+      "phy-inertia",
+      "phy-resultant",
+      "phy-motion-force",
+      "phy-bridge"
+    ]
+  },
+  {
+    "id": "physics-8b-09",
+    "title": "压强和浮力",
+    "subject": "physics",
+    "subjectName": "物理",
+    "term": "lower",
+    "termName": "八年级下册",
+    "kind": "physics",
+    "topics": [
+      "phy-pressure-force",
+      "phy-pressure",
+      "phy-liquid-pressure",
+      "phy-vessels",
+      "phy-atmosphere",
+      "phy-flow-pressure",
+      "phy-buoyancy",
+      "phy-archimedes",
+      "phy-floating",
+      "phy-hydrometer"
+    ],
+    "diagnosisTopics": [
+      "phy-pressure-force",
+      "phy-pressure",
+      "phy-liquid-pressure",
+      "phy-vessels",
+      "phy-atmosphere",
+      "phy-flow-pressure",
+      "phy-buoyancy",
+      "phy-archimedes",
+      "phy-floating",
+      "phy-hydrometer"
+    ]
+  },
+  {
+    "id": "physics-8b-10",
+    "title": "从粒子到宇宙",
+    "subject": "physics",
+    "subjectName": "物理",
+    "term": "lower",
+    "termName": "八年级下册",
+    "kind": "physics",
+    "topics": [
+      "phy-molecules",
+      "phy-molecular-force",
+      "phy-charge",
+      "phy-transfer",
+      "phy-atom",
+      "phy-solar",
+      "phy-universe"
+    ],
+    "diagnosisTopics": [
+      "phy-molecules",
+      "phy-molecular-force",
+      "phy-charge",
+      "phy-transfer",
+      "phy-atom",
+      "phy-solar",
+      "phy-universe"
+    ]
+  },
+  {
+    "id": "physics-9a-11",
+    "title": "简单机械和功",
+    "subject": "physics",
+    "subjectName": "物理",
+    "term": "nineUpper",
+    "termName": "九年级上册",
+    "kind": "physics",
+    "topics": [
+      "phy-lever-arm",
+      "phy-lever-balance",
+      "phy-lever-use",
+      "phy-pulley-fixed",
+      "phy-pulley-group",
+      "phy-mechanical-work",
+      "phy-work-power",
+      "phy-machine-efficiency",
+      "phy-lifting-design"
+    ],
+    "diagnosisTopics": [
+      "phy-lever-arm",
+      "phy-lever-balance",
+      "phy-lever-use",
+      "phy-pulley-fixed",
+      "phy-pulley-group",
+      "phy-mechanical-work",
+      "phy-work-power",
+      "phy-machine-efficiency",
+      "phy-lifting-design"
+    ]
+  },
+  {
+    "id": "physics-9a-12",
+    "title": "机械能和内能",
+    "subject": "physics",
+    "subjectName": "物理",
+    "term": "nineUpper",
+    "termName": "九年级上册",
+    "kind": "physics",
+    "topics": [
+      "phy-kinetic",
+      "phy-potential",
+      "phy-energy-change",
+      "phy-internal-energy",
+      "phy-heat-transfer",
+      "phy-specific-heat",
+      "phy-heat-quantity",
+      "phy-heat-engine"
+    ],
+    "diagnosisTopics": [
+      "phy-kinetic",
+      "phy-potential",
+      "phy-energy-change",
+      "phy-internal-energy",
+      "phy-heat-transfer",
+      "phy-specific-heat",
+      "phy-heat-quantity",
+      "phy-heat-engine"
+    ]
+  },
+  {
+    "id": "physics-9a-13",
+    "title": "简单电路",
+    "subject": "physics",
+    "subjectName": "物理",
+    "term": "nineUpper",
+    "termName": "九年级上册",
+    "kind": "physics",
+    "topics": [
+      "phy-circuit-loop",
+      "phy-circuit-symbols",
+      "phy-series-parallel",
+      "phy-current",
+      "phy-ammeter",
+      "phy-voltmeter",
+      "phy-current-law",
+      "phy-voltage-law",
+      "phy-circuit-design"
+    ],
+    "diagnosisTopics": [
+      "phy-circuit-loop",
+      "phy-circuit-symbols",
+      "phy-series-parallel",
+      "phy-current",
+      "phy-ammeter",
+      "phy-voltmeter",
+      "phy-current-law",
+      "phy-voltage-law",
+      "phy-circuit-design"
+    ]
+  },
+  {
+    "id": "physics-9a-14",
+    "title": "欧姆定律",
+    "subject": "physics",
+    "subjectName": "物理",
+    "term": "nineUpper",
+    "termName": "九年级上册",
+    "kind": "physics",
+    "topics": [
+      "phy-resistance",
+      "phy-rheostat",
+      "phy-ohm-lab",
+      "phy-ohm-law",
+      "phy-measure-resistor",
+      "phy-equivalent-series",
+      "phy-equivalent-parallel",
+      "phy-circuit-fault",
+      "phy-sensor-design"
+    ],
+    "diagnosisTopics": [
+      "phy-resistance",
+      "phy-rheostat",
+      "phy-ohm-lab",
+      "phy-ohm-law",
+      "phy-measure-resistor",
+      "phy-equivalent-series",
+      "phy-equivalent-parallel",
+      "phy-circuit-fault",
+      "phy-sensor-design"
+    ]
+  },
+  {
     "id": "english-8a-01",
     "title": "Friendship",
     "subject": "english",

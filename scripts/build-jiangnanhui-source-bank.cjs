@@ -2,6 +2,11 @@
 const fs=require('node:fs'),path=require('node:path');
 const web=path.join(__dirname,'../app/src/main/assets/web/app-design');
 const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/jiangnanhui-20261202/reviewed-sources.json'),'utf8'));
+const lower=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/jiangnanhui-20261222-physics8b/reviewed-sources.json'),'utf8'));
+for(const [unit,pack] of Object.entries(lower.units)){
+ if(data.units[unit])throw Error('Duplicate source unit: '+unit);
+ data.units[unit]=pack;
+}
 for(const pack of Object.values(data.units))pack.applicationVersion=require('node:crypto').createHash('sha256').update(JSON.stringify(pack.questions.filter(q=>q.application).map(q=>[q.id,q.signature]))).digest('hex').slice(0,12);
 function write(name,global,value){
  fs.writeFileSync(path.join(web,name),`/* Generated from reviewed source data. Original papers remain local. */\n(function(root,data){if(typeof module==='object'&&module.exports)module.exports=data;else root.${global}=data;})(globalThis,${JSON.stringify(value)});\n`);

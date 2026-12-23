@@ -90,7 +90,7 @@ function reset(){
  request=account=null;
  html.value=error.value='';
  lesson.value=null;
- dialog.value?.close();
+ if(dialog.value?.open)dialog.value.close();
 }
 function show(video){
  emit('open');

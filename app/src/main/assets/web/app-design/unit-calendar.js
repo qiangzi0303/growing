@@ -33,14 +33,6 @@
       const ids=new Set(topics.filter(t=>t.unitId===unitId).map(t=>t.id)),allowed=id=>ids.has(id);
       logs(raw?.tools?.days,allowed);mastery(raw?.tools?.mastery,allowed);
       if(!raw?.tools)for(const [id,r] of entries(raw?.topics))if(allowed(id))for(const a of Array.isArray(r.attempts)?r.attempts:[]){if(dated(a.at)){const row=add(day(a.at));if(row)row.grades++;}}
-    }else if(unitId==='english-8a-03'){
-      const raw=read('wordops_8A_unit3');times(raw?.learningTime?.days);
-      for(const [date,r] of entries(raw?.studyHistory?.days)){
-        const row=add(date);if(!row)continue;
-        row.words=entries(r.words).length;row.reads=Array.isArray(r.cards)?r.cards.length:0;
-        row.practice=entries(r.quizzes).reduce((n,[,q])=>n+count(q?.attempts),0);
-        row.grades=entries(r.feynman).reduce((n,[,q])=>n+count(q?.attempts),0);row.lessons=entries(r.points).length;
-      }
     }else if(unitId.startsWith('english-')){
       const raw=read('growing-english-course-v1:'+unitId);times(raw?.learningTime?.days);
       for(const r of Object.values(object(raw?.words)))if(dated(r?.at)){const row=add(day(r.at));if(row)row.words++;}

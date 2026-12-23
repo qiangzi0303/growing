@@ -75,7 +75,7 @@ export function radicalMath(value){
  while(i<text.length){
   const open=['\\(','\\[','$$','$'].find(s=>text.startsWith(s,i));
   if(open){const close=open==='\\('? '\\)':open==='\\['?'\\]':open,end=text.indexOf(close,i+open.length);if(end>=0){out+=text.slice(i,end+close.length);i=end+close.length;continue;}}
-  const protectedText=text.slice(i).match(/^(?:https?:\/\/[^\s，。；]+|\d{4}\/\d{1,2}\/\d{1,2}(?!\d)|(?:km|cm|mm|m)\/(?:h|min|s)|and\/or)/);
+  const protectedText=text.slice(i).match(/^(?:GROWINGBLANK\d+END|[ \t]*(?:kg|g|N)\/(?:cm|dm|m)[²³]?|https?:\/\/[^\s，。；]+|\d{4}\/\d{1,2}\/\d{1,2}(?!\d)|(?:km|cm|mm|m)\/(?:h|min|s)|and\/or)/);
   if(protectedText){out+=protectedText[0];i+=protectedText[0].length;continue;}
   const word=text.slice(i).match(/^[a-zA-Z]{2,}/);
   if(word&&!symbols.test(word[0])){out+=word[0];i+=word[0].length;continue;}

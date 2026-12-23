@@ -1,3 +1,4 @@
+import lower from './physics-daily-catalog-8b.js';
 import sound from './physics-daily-catalog-01.js';
 import light from './physics-daily-catalog-02.js';
 import lenses from './physics-daily-catalog-03.js';
@@ -6,7 +7,7 @@ import motion from './physics-daily-catalog-05.js';
 import {physicsDailyQuestions as lengthQuestions,selectPhysicsDailyQuestions as selectLengthQuestions} from './physics-daily-practice.js';
 import {reviewedPhysicsDailyPools,chooseReviewedDailySet} from './physics-daily-selector.js';
 
-export const PHYSICS_DAILY_CATALOG=[...sound,...light,...lenses,...thermal,...motion];
+export const PHYSICS_DAILY_CATALOG=[...sound,...light,...lenses,...thermal,...motion,...lower];
 const configs=new Map(PHYSICS_DAILY_CATALOG.map(c=>[`${c.unitId}:${c.nodeId}`,c]));
 const pilot=c=>c.unitId==='physics-8a-05'&&c.nodeId==='phy-length';
 export const physicsDailyKey=(unitId,nodeId)=>`${unitId==='physics-8a-05'&&nodeId==='phy-length'?'growing-physics-daily-pilot-v1':'growing-physics-daily-v1'}:${unitId}:${nodeId}`;

@@ -56,7 +56,7 @@ def check():
         counts = {'units': 0, 'topics': 0, 'sentences': 0, 'tasks': 0}
         for unit in units:
             uid = unit['id']
-            entry = 'word-ops-unit3/index.html' if unit['number'] == 3 else 'app-design/english-course.html?unit=' + uid
+            entry = 'app-design/english-course.html?unit=' + uid
             page.goto(BASE + entry)
             link = page.get_by_role('link', name='句子闯关', exact=True)
             assert ('unit=' + uid) in link.get_attribute('href')

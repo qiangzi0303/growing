@@ -2694,7 +2694,7 @@ window.GrowingEnglishAudio={
     "voice": "en-GB-RyanNeural",
     "audioSha256": "6c70b7c718964b9201db657fe6a85ef3ce12ace29969da46403a1bce48b37ca9"
   },
-  "set apart": {
+  "set ... apart": {
     "file": "english-audio/9fd08ba9c8f123fef6e91dda.mp3",
     "duration": 1.92,
     "voice": "en-GB-RyanNeural",
@@ -3048,7 +3048,7 @@ window.GrowingEnglishAudio={
     "voice": "en-GB-RyanNeural",
     "audioSha256": "439227c60183db31ba97dc3710b679a4e0d74b9be2bb91e8719c4c6996378163"
   },
-  "as often as possible": {
+  "as ... as possible": {
     "file": "english-audio/04a7000feec312b10dce2dfe.mp3",
     "duration": 2.376,
     "voice": "en-GB-RyanNeural",
@@ -3186,7 +3186,7 @@ window.GrowingEnglishAudio={
     "voice": "en-GB-RyanNeural",
     "audioSha256": "b7173335fd88d58e97806cfdf1155e852777c2c9e3584faadbfc9abd2649153a"
   },
-  "to my surprise": {
+  "to one's surprise": {
     "file": "english-audio/fdc4d0742716f869cec8ad6d.mp3",
     "duration": 2.184,
     "voice": "en-GB-RyanNeural",
@@ -3233,5 +3233,35 @@ window.GrowingEnglishAudio={
     "duration": 3.504,
     "voice": "en-GB-RyanNeural",
     "audioSha256": "c8973920cfa28de3ebddf41e7dc99084db363cc90488d54e2d1a68ab872996e1"
+  },
+  "I improve my English by reading aloud in order to speak more clearly.": {
+    "file": "english-audio/3390e71befcadc3072882813.mp3",
+    "duration": 5.008667,
+    "voice": "Microsoft Zira Desktop",
+    "audioSha256": "3390e71befcadc30728828135158d449a4e54ee91fd6bca40a95712411c3f9fd"
+  },
+  "Amy is a careful reader. She reads more carefully than before.": {
+    "file": "english-audio/6c833ab4b5cdfd8b23f30ce8.mp3",
+    "duration": 5.413792,
+    "voice": "Microsoft Zira Desktop",
+    "audioSha256": "6c833ab4b5cdfd8b23f30ce84fd8fe25b589553d9c696c4312c7385ca3850a23"
+  },
+  "My brother taught me English. I taught myself English.": {
+    "file": "english-audio/d7df2d9750eb79073e3281bb.mp3",
+    "duration": 5.183875,
+    "voice": "Microsoft Zira Desktop",
+    "audioSha256": "d7df2d9750eb79073e3281bbf77b8a73c90737c5b770b198b791e5a920db7db5"
+  },
+  "The winner is a young pianist. An inventor makes new things.": {
+    "file": "english-audio/8be4ef338b1af92854fd4d79.mp3",
+    "duration": 5.329958,
+    "voice": "Microsoft Zira Desktop",
+    "audioSha256": "8be4ef338b1af92854fd4d797cf4c09ff161b08c9401d4edb5ba055d445fdb74"
+  },
+  "He saw learning as an exciting journey and kept learning throughout his life.": {
+    "file": "english-audio/4217e3354aa7e72d3d2ebde6.mp3",
+    "duration": 4.783875,
+    "voice": "Microsoft Zira Desktop",
+    "audioSha256": "4217e3354aa7e72d3d2ebde6d6202821256dd205a2b786134bcfb0a0bbd0790b"
   }
 };

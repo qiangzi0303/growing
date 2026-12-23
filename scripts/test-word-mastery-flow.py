@@ -60,7 +60,7 @@ def check():
         page.on('pageerror', lambda e: errors.append(str(e)))
 
         def goto(unit, word):
-            url = f'word-ops-unit3/index.html?node=word:{word}' if unit == 3 else f'app-design/english-course.html?unit=english-8a-{unit:02}&node=word:{word}'
+            url = f'app-design/english-course.html?unit=english-8a-{unit:02}&node=word:{word}'
             page.goto(BASE + url)
             page.wait_for_selector('#english-course')
 
@@ -73,7 +73,7 @@ def check():
             submit('[data-word-oral]', answer)
 
         def key(unit):
-            return 'wordops_8A_unit3' if unit == 3 else f'growing-english-course-v1:english-8a-{unit:02}'
+            return f'growing-english-course-v1:english-8a-{unit:02}'
 
         def read(unit):
             return page.evaluate('k=>JSON.parse(localStorage.getItem(k)||"null")', key(unit))
@@ -81,16 +81,14 @@ def check():
         def seed(unit, word):
             # Seed valid spelling evidence only; oral grading still uses the actual request path.
             page.evaluate('''({unit,id,key})=>{
-                const legacy=unit===3,w=(legacy?UNIT3.words:GrowingEnglishVocabulary[unit]).find(w=>w.id===id);
+                const w=GrowingEnglishVocabulary[unit].find(w=>w.id===id);
                 const d=WordMasteryRules.describe(w),practice={answers:Array(7).fill(d.word),pluralAnswer:d.plurals[0]||'',draft:''};
-                const state=JSON.parse(localStorage.getItem(key)||'null')||(legacy?{}:{version:1,words:{},lessons:{},feynman:{}});
-                if(legacy){state.wordRuns??={};state.wordRuns[id]={phase:'verify',answers:practice.answers,mastery:practice,seconds:15};}
-                else state.words[id]={...state.words[id],practice};
+                const state=JSON.parse(localStorage.getItem(key)||'null')||({version:1,words:{},lessons:{},feynman:{}});
+                state.words[id]={...state.words[id],practice};
                 localStorage.setItem(key,JSON.stringify(state));
             }''', {'unit': unit, 'id': word, 'key': key(unit)})
             goto(unit, word)
-            if unit != 3:
-                page.locator('[data-action=recall]').click()
+            page.locator('[data-action=recall]').click()
             expect(page.locator('.word-mastery')).to_have_attribute('data-stage', 'oral')
 
         def result():
@@ -167,7 +165,7 @@ def check():
 
         # All ordinary classrooms share the new flow, including their final word.
         mode = 'good'
-        for unit in (1, 2, 4, 5, 6, 7, 8):
+        for unit in range(1, 9):
             goto(unit, 'unused')
             last = page.evaluate('(n)=>GrowingEnglishVocabulary[n].at(-1).id', unit)
             seed(unit, last)
@@ -177,42 +175,6 @@ def check():
             page.locator('[data-word-next]').click()
             expect(page.locator('.word-card').first).to_be_visible()
         checks.append('last word returns to current unit across all seven ordinary classrooms')
-
-        # Legacy classroom must also read the account key and retain its result.
-        goto(3, 'w2')
-        seed(3, 'w2')
-        rewards = read(3)['rewards']
-        page.evaluate('''()=>{window.legacySavedSet=Storage.prototype.setItem;window.blockLegacy=true;Storage.prototype.setItem=function(k,v){
-            if(blockLegacy&&k==='wordops_8A_unit3'&&JSON.parse(v).mastered?.w2?.protocol==='word-mastery-v2')throw Error('test quota');
-            return legacySavedSet.call(this,k,v);
-        };}''')
-        oral('喂养，提供食物，是动词')
-        result()
-        expect(page.locator('[data-word-next]')).to_be_disabled()
-        assert not read(3)['mastered'].get('w2')
-        assert read(3)['rewards'] == rewards
-        page.evaluate('window.blockLegacy=false')
-        page.locator('[data-word-finish]').click()
-        result()
-        assert read(3)['mastered']['w2']['protocol'] == 'word-mastery-v2'
-        expect(page.locator('.word-mastery h2')).to_have_text('feed')
-        page.locator('[data-word-next]').click()
-        expect(page.locator('#cardScene')).to_contain_text('钓鱼')
-        checks.append('Unit 3 account settings, save failure rollback/retry, v2 mastery, retained feedback and explicit next')
-
-        goto(3, 'w1')
-        last = page.evaluate('UNIT3.words.at(-1).id')
-        seed(3, last)
-        shell.set_viewport_size({'width': 390, 'height': 844})
-        page.locator('.word-mastery').screenshot(path=str(OUT / 'phone-oral.png'))
-        oral('测试词义以及词类')
-        result()
-        expect(page.locator('[data-word-next]')).to_have_text('返回本单元')
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        page.locator('.word-mastery').screenshot(path=str(OUT / 'phone-result.png'))
-        page.locator('[data-word-next]').click()
-        expect(page.locator('#libraryScene')).to_be_visible()
-        checks.append('Unit 3 final word returns to its library; 390px layout')
 
         # Neither another account nor logout may fall back to unscoped settings.
         shell.evaluate("testAccount='b'")

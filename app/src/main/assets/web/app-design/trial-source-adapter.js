@@ -3,7 +3,7 @@
  'use strict';
  function apply(data){
   if(!B)throw Error('试点题库尚未加载');
-  const banks=data.chapters.map(c=>B.bank(c.id)).filter(Boolean),nodes=new Set(banks.flatMap(b=>b.nodes));
+  const banks=data.chapters.map(c=>B.bank(c.id)).filter(Boolean),nodes=new Set([...(data.variableQuestionNodes||[]),...banks.flatMap(b=>b.nodes)]);
   const replaced=banks.filter(b=>!b.preserveDiagnostics),replacedNodes=new Set(replaced.flatMap(b=>b.nodes));
   for(const chapter of data.chapters){const bank=B.bank(chapter.id);if(!bank)continue;
    chapter.bankRevision=bank.revision;chapter.variableCount=true;

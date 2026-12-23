@@ -4,7 +4,7 @@ export type Draft={id:string;at:number;text:string;images:ChatImage[]};
 export type Turn={version:1;id:string;at:number;context:string;question:string;images:ChatImage[];answer:string;status:'streaming'|'done'|'stopped'|'error';error:string};
 export type ChatStorage=Pick<Storage,'length'|'key'|'getItem'|'setItem'>;
 export interface ChatOptions {storage:ChatStorage;active():unknown;ai?:ManagedAI;onStart?():((turn:Turn)=>void)|undefined}
-const units=/^(?:math-8[ab]-\d{2}|physics-8a-0[1-5]|english-8a-0[1-8])$/;
+const units=/^(?:math-8[ab]-\d{2}|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4])|english-8a-0[1-8])$/;
 const uid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const blank=():Draft=>({id:crypto.randomUUID(),at:Date.now(),text:'',images:[]});
 function images(value:unknown):value is ChatImage[]{return Array.isArray(value)&&value.length<=4&&value.every(x=>x&&typeof x.id==='string'&&uid.test(x.id)&&typeof x.name==='string'&&x.name.length<=160&&typeof x.data==='string'&&x.data.length<=180000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(x.data));}

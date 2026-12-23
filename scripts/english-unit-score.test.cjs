@@ -76,11 +76,6 @@ test('wrong-word conquest needs independent success on a later day, survives rel
 test('wrong words count only actual vocabulary; optional review failures still count',()=>{
  const m=marks({wordReview:{one:{failedDay:'2026-11-24',conqueredDay:'2026-11-25'},optional:{failedDay:'2026-11-25'},alien:{failedDay:'2026-11-25'}}});assert.deepEqual(m.wrong,{total:2,conquered:1});assert.equal(m.parts.wrong,5);
 });
-test('Unit3 converts historical0-100 grades, best/100 quiz,80% threshold and LearningTime',()=>{
- const state={mastered:full().words,best:{l1:80,l2:100},studyHistory:{version:1,days:{'2026-11-24':{feynman:{l1:{attempts:1,best:85},l2:{attempts:2,best:100}}}}},learningTime:{days:{'2026-11-25':40*60000}}};
- const m=S.summary(words,state.mastered,items,saved,true,{state,lessons});assert.equal(m.lessons.items[0].feynman,8.5);assert.equal(m.lessons.items[0].quiz,.8);assert.equal(m.cleared,true);assert.equal(m.score,97.6);
- state.best.l1=79;assert.equal(S.summary(words,state.mastered,items,saved,true,{state,lessons}).cleared,false);
-});
 test('70 points grants56minutes and112yuan; decreasing progress never retracts rewards',()=>{
  let d=E.accrue(E.restore(null,null,U.defaults),560,1000);assert.deepEqual(E.amounts(d),{game:56,cash:11200,availableGame:56,availableCash:11200});
  d=E.accrue(d,80,1000);assert.equal(E.amounts(d).game,56);

@@ -31,13 +31,10 @@ test('optional practice earns no reward; historical mastery is retained without 
   const raw={version:1,words:{shelf:{...historical,practice:R.restore(word,{answers:Array(7).fill('shelf'),pluralAnswer:'shelves',draft:'架子，名词'})}},lessons:{}};
   const restored=E.restore(JSON.parse(JSON.stringify(raw)));assert.deepEqual(restored.words,raw.words);assert(!restored.words.shelf.oral);assert.equal(R.stage(word,restored.words.shelf.practice),'oral');
 });
-test('pending practice is not passed in ordinary or legacy summaries',()=>{
+test('pending practice is not passed in shared summaries',()=>{
   const raw={version:1,words:{shelf:{practice:{answers:good.answers}}},lessons:{}};
   assert.equal(S.english({words:[word],lessons:[],raw,engine:E}).rows[0].status,'pending');
   raw.words.shelf=good;assert.equal(S.english({words:[word],lessons:[],raw,engine:E}).rows[0].status,'passed');
-  const w={id:'w1',en:'shelf',cn:'架子',pos:'n.'},data={words:[w],lessons:[]};
-  assert.equal(S.legacyEnglish({data,raw:{wordRuns:{w1:{phase:'verify',answers:good.answers}}}}).rows[0].status,'pending');
-  assert.equal(S.legacyEnglish({data,raw:{mastered:{w1:good}}}).rows[0].status,'passed');
 });
 test('corrupt partial attempts reset safely while preserving valid drafts and accepted spelling variants',()=>{
   assert.deepEqual(R.restore(word,{answers:['wrong'],draft:'架子'}).answers,[]);

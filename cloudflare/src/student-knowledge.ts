@@ -1,7 +1,6 @@
 import catalogData from './ranking-rules.json';
 import practice from '../../app/src/main/assets/web/app-design/practice-progress.js';
 import graphsData from './diagnosis-rules.json';
-import english from './english-rules.json';
 import titlesData from './knowledge-titles.json';
 import mathQuestions from './math-wrong-question-rules.json';
 import feedback from '../../app/src/main/assets/web/app-design/math-feedback.js';
@@ -98,20 +97,18 @@ export function buildKnowledge(docs: Document[], wrongQuestions: Data[] = [], no
   catch { warnings.push('一份记录无法读取，原记录保留。'); }
   const topics: KnowledgeTopic[] = [];
   for (const unit of catalog) {
-    const old = unit.kind === 'fraction', legacyEnglish = unit.kind === 'legacy-english';
-    const key = old ? 'fraction-minute-v1' : legacyEnglish ? 'wordops_8A_unit3' : unit.kind === 'english' ? 'growing-english-course-v1:' + unit.id : `growing-${unit.subject}-lessons-v1`;
+    const old = unit.kind === 'fraction';
+    const key = old ? 'fraction-minute-v1' : unit.kind === 'english' ? 'growing-english-course-v1:' + unit.id : `growing-${unit.subject}-lessons-v1`;
     const state = states.get(key) ?? {};
-    const entries: Data[] = unit.kind === 'english' ? [...unit.rules.words.map((w: Data) => ({...w, type: 'word'})), ...unit.rules.lessons.map((l: Data) => ({...l, type: 'lesson'}))] : legacyEnglish ? [...english.__legacy.words.map(w => ({...w, type: 'legacyWord'})), ...unit.tests.map((id: string) => ({id, type: 'legacyTest'}))] : unit.topics.map((id: string) => ({id, type: 'topic'}));
+    const entries: Data[] = unit.kind === 'english' ? [...unit.rules.words.map((w: Data) => ({...w, type: 'word'})), ...unit.rules.lessons.map((l: Data) => ({...l, type: 'lesson'}))] : unit.topics.map((id: string) => ({id, type: 'topic'}));
     for (const item of entries) {
-      const id = item.id, r = obj(item.type === 'word' ? state.words?.[id] : item.type === 'lesson' ? state.lessons?.[id] : item.type === 'legacyWord' ? state.mastered?.[id] : item.type === 'legacyTest' ? undefined : state.topics?.[id]);
+      const id = item.id, r = obj(item.type === 'word' ? state.words?.[id] : item.type === 'lesson' ? state.lessons?.[id] : state.topics?.[id]);
       const attempts = arr(item.type === 'lesson' ? state.feynman?.[id]?.attempts : r.attempts).filter(a => old ? a?.valid === true && typeof a.score === 'number' && a.score >= 0 && a.score <= 10 && Array.isArray(a.criticalErrors) : feedback.validGrade(a));
       const ordered = attempts.map((a, i) => ({a, i, at: iso(a.at)})).sort((a, b) => (a.at ?? '').localeCompare(b.at ?? '') || a.i - b.i);
       const latest = ordered.at(-1)?.a;
       const concept = attempts.some(a => a.score >= 8 && !a.criticalErrors.length);
       let mastered = false;
       if (item.type === 'word') mastered = wordPassed(item, r);
-      else if (item.type === 'legacyWord') mastered = wordPassed(item, r, true);
-      else if (item.type === 'legacyTest') mastered = typeof state.best?.[id] === 'number' && state.best[id] >= 80 && state.best[id] <= 100;
       else if (item.type === 'lesson') mastered = r.protocol === 'three-correct' && Array.isArray(r.answers) && (r.answers.length === item.answers.length || r.answers.length === item.legacyQuestionCount) && r.answers.every((a: any, i: number) => typeof a === 'string' && a === item.answers[i]);
       else if (old) mastered = (concept || Object.hasOwn(obj(state.learning?.mastery), id)) && practice.result(r).passed;
       else mastered = concept && practice.result(r).passed;
@@ -132,7 +129,7 @@ export function buildKnowledge(docs: Document[], wrongQuestions: Data[] = [], no
         if (credit !== undefined) { diagnostic = credit === 1 ? 'passed' : credit === .5 ? 'shaky' : 'weak'; evidence.push('完整图谱诊断：' + ({passed: '初筛通过', shaky: '不稳', weak: '薄弱'}[diagnostic])); }
       } catch { /* Partial or corrupted paths provide no diagnostic conclusion. */ }
       const weak = latest && (latest.score < 8 || latest.criticalErrors.length > 0) || diagnostic === 'shaky' || diagnostic === 'weak' || r.oral?.meaningPassed === false || r.oral?.posPassed === false;
-      const started = Object.keys(r).length > 0 || attempts.length > 0 || diagnostic !== null || item.type === 'legacyTest' && Object.hasOwn(obj(state.best), id);
+      const started = Object.keys(r).length > 0 || attempts.length > 0 || diagnostic !== null;
       const status = weak ? mastered ? 'review' : 'weak' : mastered ? 'mastered' : started ? 'learning' : 'unknown';
       topics.push({id, unitId: unit.id, unitTitle: unit.title, subject: unit.subject, title: item.word ?? titles[unit.id + ':' + id] ?? titles[(old ? 'fraction:' : '') + id] ?? id,
         status, courseMastered: mastered, diagnosis: diagnostic, evidence: evidence.filter(Boolean).slice(0, 10), lastEvidenceAt: ordered.at(-1)?.at ?? iso(r.at)});
