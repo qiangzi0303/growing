@@ -135,6 +135,17 @@
       const query=new URLSearchParams({studentId:id});if(selectedSubject)query.set('subject',selectedSubject);
       const [rows,jobs]=await Promise.all([api('/question-bank/papers?'+query),api('/question-bank/import-jobs?'+query)]);if(!valid()||id!==studentId||selectedSubject!==subject||seq!==sequence)return;
       jobsHost.innerHTML=jobs.filter(job=>job.status!=='complete').map(jobCard).join('');
+      const sprint=context.sprint;
+      delete context.sprint;
+      if(sprint?.match){
+        const normalize=s=>String(s).replace(/\s/g,'').toLowerCase();
+        const matches=rows.filter(p=>p.subject===subject&&normalize(p.title).includes(normalize(sprint.match)));
+        if(matches.length===1){
+          context.paperId=matches[0].id;
+          context.sprintNumber=sprint.number;
+          return open(context.paperId);
+        }
+      }
       updateSubject();
       jobsHost.hidden=false;
       $('[data-list]').innerHTML=rows.length?`<div class="papers-list">${rows.map(p=>`<button class="papers-card" data-open="${esc(p.id)}"><strong>${esc(p.title)}</strong><span>${p.questionCount} 道题 · ${esc(p.createdAt.slice(0,10))}${p.mode==='paper-draft'?' · 待核对':''}</span><span>${esc(subjectName(p.subject||'math'))} · ${esc(classificationSummary(p))}</span><span>打开试卷 →</span></button>`).join('')}</div>`:'<p class="muted">拍下试卷，整理后保存在这里。</p>';message('');
@@ -184,6 +195,10 @@
       renderUnitChoices(classification(paper).unitIds);
       paperReview=GrowingPaperAI.mount($('[data-sheet]'),api,esc,valid,studentId,paper,q=>$('[data-q="'+q.id+'"]'));
       applyWrongFilter();
+      if(context.paperId===paper.id&&context.sprintNumber){
+        context.questionId=paper.questions.find(q=>Number(q.number)===context.sprintNumber)?.id;
+        delete context.sprintNumber;
+      }
       if(context.paperId===paper.id&&context.questionId){
         const target=[...root.querySelectorAll('[data-q]')].find(card=>card.dataset.q===context.questionId);
         if(target){onlyWrong=false;$('[data-only-wrong]').checked=false;applyWrongFilter();target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start'});}

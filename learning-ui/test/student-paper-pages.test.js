@@ -1,5 +1,13 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import vm from 'node:vm';
 const file=new URL('../../platform-web/student-paper-pages.js',import.meta.url);
+test('sprint opens a unique matching paper and locates the requested question',async()=>{
+ const {controller:c}=await setup(async path=>{
+  if(path.startsWith('/question-bank/papers?'))return [{subject:'physics',id:'p1',title:'匀速直线运动'}];
+  if(path.includes('/papers/p1'))return {subject:'physics',id:'p1',questions:[{id:'q3',number:3}],pages:[]};
+  return [];
+ },undefined,{subject:'physics',sprint:{match:'匀速直线运动',number:3}});
+ try{assert.equal(c.model.paper?.id,'p1');assert.equal(c.model.questionId,'q3')}finally{c.destroy()}
+});
 
 test('list read failures expose retryable errors and successful empty retry clears them',async()=>{
  let fail=false,finish;

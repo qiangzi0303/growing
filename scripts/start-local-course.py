@@ -13,6 +13,8 @@ if (root.parent / '一键提交发布.bat').is_file() and (root.parent / 'app-de
 parser = argparse.ArgumentParser(description='Start a local classroom with managed AI on its existing port.')
 parser.add_argument('--port', type=int, default=8797)
 options = parser.parse_args()
+if options.port == 8798:  # former physics-only shortcut
+    options.port = 8797
 if not 1 <= options.port <= 65535:
     parser.error('--port must be between 1 and 65535')
 origin = f'http://127.0.0.1:{options.port}'
@@ -22,7 +24,12 @@ health = origin + '/api/local-course-ai/health'
 def ready():
     try:
         with urlopen(health, timeout=2) as response:
-            return json.load(response).get('service') == 'growing-local-course'
+            info = json.load(response)
+            if info.get('service') != 'growing-local-course':
+                return False
+            if info.get('version', 0) < 4:
+                raise SystemExit(f'{options.port} 仍在运行旧版课堂，请关闭旧课堂进程后重启。')
+            return True
     except (OSError, ValueError):
         return False
 
@@ -43,4 +50,4 @@ if not ready():
         time.sleep(.25)
     else:
         raise SystemExit(f'本地课堂尚未就绪，请查看 {log_path}')
-print(f'本地课堂已就绪：{origin}/app-design/english-course.html')
+print(f'本地课堂已就绪：{origin}/app-design/index.html')

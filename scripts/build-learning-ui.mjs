@@ -8,6 +8,23 @@ import {mathStudyGuides} from '../learning-ui/src/math-study-guides.js';
 
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),project=dirname(repo),ui=join(repo,'learning-ui');
 const vite=join(ui,'node_modules/vite/bin/vite.js');
+// AGENTS.md §6. Check authored UI before generating or copying assets.
+function checkLinkArrows(dir){
+  for(const entry of readdirSync(dir,{withFileTypes:true})){
+    const path=join(dir,entry.name);
+    if(entry.isDirectory()){
+      if(!['vendor','node_modules','.git','dist','build'].includes(entry.name))checkLinkArrows(path);
+    }else if(entry.isFile()&&/\.(vue|[cm]?[jt]sx?|css|html?|svg|xml|kt|java)$/i.test(entry.name)){
+      const text=readFileSync(path,'utf8');
+      const match=/↗|&#(?:0*8599|x0*2197);|&nearr;|arrow-up-right|north_east|open-in-new/i.exec(text);
+      if(match)throw Error(path+':'+text.slice(0,match.index).split('\n').length+' 禁止用右上斜箭头提示跳转，请使用文字操作。');
+    }
+  }
+}
+for(const root of ['learning-ui/src','platform-web','console-web/src','app/src/main']){
+  const dir=join(repo,root);
+  if(existsSync(dir))checkLinkArrows(dir);
+}
 execFileSync(process.execPath,[join(repo,'scripts/build-jiangnanhui-source-bank.cjs')],{cwd:repo,stdio:'inherit'});
 execFileSync(process.execPath,[join(repo,'scripts/build-english-daily.cjs')],{cwd:repo,stdio:'inherit'});
 execFileSync(process.execPath,[join(repo,'scripts/build-week13.cjs')],{cwd:repo,stdio:'inherit'});
@@ -84,7 +101,7 @@ function reviseHtml(path,names){
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-data.js','physics-data.js','diagnosis-engine.js'].includes(name))params.set('trial','20261130-v1');
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-chapter-score.js','course-pomodoro-plan.js'].includes(name))params.set('mathSource','20261130-native-1');
   if(['student-pages.js','student-english-course.js','student-math-course.js','math-pomodoro-session.js','app.js','pomodoro-sync.js'].includes(name))params.set('pomodoro','20261129-sync-1');
-  if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');params.set('studyMethods','20261219-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
+  if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');params.set('studyMethods','20261223-1');params.set('sprint','20261223-5');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if((name==='student-pages.js'&&path.endsWith('units.html'))||name==='student-catalog-model.js'){params.set('rewards','20261129-cache-fix-2');}
   if(name==='student-pages.js'&&(path.endsWith('math-course.html')||path.endsWith('handwriting.html'))){params.set('studentUi','20261208-daily-pilot-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(name==='student-pages.js'&&path.endsWith('english-course.html')){params.set('studentUi','20261130-practice-entry-1');return attr+'='+quote+base+'?'+params+fragment+quote;}

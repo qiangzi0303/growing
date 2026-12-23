@@ -91,7 +91,7 @@ function onKey(e){
 </script>
 
 <template>
- <section class="unit-chat unit-chat-wide recall-chat" :aria-label="title">
+ <section class="unit-chat unit-chat-wide recall-chat lesson-chat" :aria-label="title">
   <div class="uc-main">
    <header class="uc-header"><slot name="header"><h2>{{title}}</h2></slot></header>
    <div class="uc-conversation" ref="thread" :aria-label="$slots.conversation?title+'对话':'历史复述记录'">
@@ -146,7 +146,6 @@ function onKey(e){
 </template>
 
 <style>
-.unit-chat.recall-chat{height:clamp(380px,63dvh,680px);margin:16px auto 0;max-width:900px}
 .recall-chat .uc-header{min-height:56px;justify-content:center}
 .recall-chat .uc-header h2{margin:0;font-size:1.0625rem}
 .recall-chat .uc-empty{padding:clamp(10px,6vh,80px) 0 12px}
@@ -170,7 +169,6 @@ function onKey(e){
 .recall-chat .uc-assistant{min-width:0;overflow-x:auto}
 .recall-chat .uc-composer-region:has(.recall-preview){max-height:65%}
 @media(max-height:740px){
-  .unit-chat.recall-chat{height:clamp(420px,76dvh,555px)}
   .recall-chat .uc-empty{padding:4px 0}
   .recall-chat .uc-composer-region{padding:6px 10px 10px}
   .recall-chat .uc-composer:has(.recall-preview) .recall-preview{max-height:58px}

@@ -1,4 +1,5 @@
 import importlib.util
+from http.client import HTTPConnection
 import json
 from pathlib import Path
 import threading
@@ -56,6 +57,42 @@ class LocalPreviewTests(unittest.TestCase):
         self.assertEqual(self.get('/app-design/english-course.html')[0], 200)
         for path in ['/.nmai/duck-realtime.json', '/growing/cloudflare/.dev.vars', '/%2e%2e/%2e%2e/.dev.vars', '/app-design/tests/course-ai.test.cjs']:
             self.assertEqual(self.get(path)[0], 404)
+
+    def test_all_subjects_share_the_classroom_and_only_registered_assets_are_served(self):
+        url = '/p8b/phy-mass/concept/abc/index.html'
+        self.server.physics = ({'phy-mass': {'concept': url}}, {})
+        for subject in ('math', 'english', 'physics'):
+            code, _, body = self.get('/app-design/' + subject + '-course.html')
+            self.assertEqual(code, 200)
+            self.assertEqual('window.GrowingLocalPhysics=' in body, subject == 'physics')
+            if subject == 'physics':
+                self.assertIn(url, body)
+        self.assertEqual(self.get('/p8b/phy-mass/production/lesson.json')[0], 404)
+        self.assertEqual(self.get('/p8a/physics-8a-01/phy-source/solution.html')[0], 404)
+        self.assertEqual(self.get(preview.MEDIA_PREFIX+'/lesson-media/'+'a'*64)[0], 403)
+        previous=preview.MEDIA['request']
+        try:
+            preview.MEDIA['request']=lambda path,method,body,key:(200,'text/html',b'math-lesson-embed')
+            status,_,data=self.get(preview.MEDIA_PREFIX+'/lesson-media/'+'a'*64,{'X-Local-Classroom-Key':'b'*64})
+            self.assertEqual((status,data),(200,'math-lesson-embed'))
+        finally:
+            preview.MEDIA['request']=previous
+
+    def test_old_physics_port_redirects_deep_links_without_serving_another_classroom(self):
+        with preview.ThreadingHTTPServer(('127.0.0.1', 0), preview.OldPhysicsLinks) as old:
+            thread = threading.Thread(target=old.serve_forever, daemon=True)
+            thread.start()
+            conn = HTTPConnection('127.0.0.1', old.server_port, timeout=3)
+            try:
+                path = '/app-design/math-course.html?chapter=math-8a-05&node=line-monotone'
+                conn.request('GET', path)
+                response = conn.getresponse()
+                self.assertEqual(response.status, 302)
+                self.assertEqual(response.getheader('Location'), f'http://127.0.0.1:{preview.CLASSROOM_PORT}' + path)
+            finally:
+                conn.close()
+                old.shutdown()
+                thread.join()
 
     def test_classroom_scripts_refresh_even_with_old_conditional_cache_headers(self):
         for path in ['/app-design/physics-course.html?practice=1','/app-design/student-pages.js','/app-design/vendor/learning-ui/learning-ui.js']:

@@ -9,7 +9,7 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
  const component=fileURLToPath(new URL('../src/StudentMathCourse.vue',import.meta.url));
  const result=await build({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,logLevel:'silent',plugins:[vue(),{name:'math-class-test-entry',enforce:'pre',resolveId:id=>id.endsWith('math-class-test-entry')?'\0math-class-test-entry':null,load:id=>id==='\0math-class-test-entry'?`import {createApp} from 'vue';import Component from ${JSON.stringify(component)};export function mount(el,controller){return createApp(Component,{controller});}`:null}],build:{write:false,lib:{entry:'math-class-test-entry',name:'MathClassTest',formats:['iife']},minify:false},define:{'process.env.NODE_ENV':JSON.stringify('production')}});
  const code=(Array.isArray(result)?result:[result]).flatMap(item=>item.output).find(item=>item.type==='chunk').code;
- const dom=new JSDOM('<div id="root"></div>',{runScripts:'dangerously',pretendToBeVisual:true,url:'https://example.test'}),w=dom.window;w.matchMedia=()=>({matches:false,addListener(){},removeListener(){}});w.eval(code);
+ const dom=new JSDOM('<div id="root"></div>',{runScripts:'dangerously',pretendToBeVisual:true,url:'https://example.test'}),w=dom.window;w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.eval(code);
  w.URL.createObjectURL=()=> 'blob:test-photo';w.URL.revokeObjectURL=()=>{};
  w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
  w.eval(await readFile(new URL('../../app/src/main/assets/web/app-design/student-physics-labs.js',import.meta.url),'utf8'));
@@ -22,7 +22,18 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
  assert.equal(w.document.querySelectorAll('.lesson-tabs .van-button').length,4);assert.equal(w.document.querySelectorAll('select').length,0);
  const lessonButtons=[...w.document.querySelectorAll('.lesson-tabs button')];
  assert.deepEqual(lessonButtons.slice(-2).map(el=>el.textContent),['应用练习','我有疑问']);
- let opened;actions.open=value=>opened=value;lessonButtons.at(-1).click();assert.equal(opened,'doubts');
+ state.chapter.id='math-8a-01';
+ w.HTMLElement.prototype.scrollTo=()=>{};
+ const ask=lessonButtons.at(-1);
+ ask.click();await new Promise(r=>setTimeout(r,30));
+ assert.equal(tab,'doubts');
+ assert.equal(ask.getAttribute('aria-current'),'page');
+ assert.ok(ask.isConnected);
+ const questions=w.document.querySelector('.lesson-panel .unit-chat[aria-label="单元答疑"]');
+ assert.ok(questions);
+ assert.equal(w.document.querySelector('.application-round'),null);
+ questions.querySelector('[aria-label="收起答疑"]').click();await new Promise(r=>setTimeout(r,30));
+ assert.equal(tab,'learn');
  assert.equal(w.document.querySelector('.course-more'),null);
  assert.equal(w.document.querySelectorAll('[data-pomodoro-target]').length,0);
  state.sourceCounts={bank:{correct:3,incorrect:9,total:99},training:{correct:4,incorrect:8,total:100},wrong:{remaining:3,total:10}};

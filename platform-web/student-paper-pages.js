@@ -61,7 +61,12 @@
    emit();if(id)await load();
   }
   async function loadStudents(){guard();const e=epoch;if(user.role==='Student'){await window.GrowingLegacy.target([],user,api,context);guard();await selectStudent(user.id);return;}const admin=user.role==='Admin',d=await call(admin?'/admin/members?'+new URLSearchParams({role:'Student',q:studentQuery,page:studentPage}):'/parent/children');if(!current(e))return;const children=admin?d.rows:d;const selected=await window.GrowingLegacy.target(children,user,api,context);if(!current(e))return;delete context.studentId;students=children;studentTotal=admin?d.total:children.length;studentPageSize=admin?d.pageSize:20;await selectStudent(selected||'');}
-  async function open(id,reload=false){guard();if(!closeReview())return;const e=epoch,s=studentId,n=++listSeq;notice='正在打开试卷…';emit();const loaded=await call('/question-bank/papers/'+id+'?'+new URLSearchParams({studentId:s}),reload?{cache:'reload'}:undefined);if(!current(e,s)||n!==listSeq)return;if(!subjects[loaded.subject||'math'])throw Error('试卷学科无效。');const questions=await Promise.all(loaded.questions.map(async q=>{try{return {...q,diagrams:await figures(q,loaded,reload)};}catch(error){return {...q,diagrams:[],figureError:error.message};}}));if(!current(e,s)||n!==listSeq)return;paper={...loaded,subject:loaded.subject||'math',questions};view='paper';paperVersion++;original=false;notice='';emit();}
+  async function open(id,reload=false){guard();if(!closeReview())return;const e=epoch,s=studentId,n=++listSeq;notice='正在打开试卷…';emit();const loaded=await call('/question-bank/papers/'+id+'?'+new URLSearchParams({studentId:s}),reload?{cache:'reload'}:undefined);if(!current(e,s)||n!==listSeq)return;if(!subjects[loaded.subject||'math'])throw Error('试卷学科无效。');const questions=await Promise.all(loaded.questions.map(async q=>{try{return {...q,diagrams:await figures(q,loaded,reload)};}catch(error){return {...q,diagrams:[],figureError:error.message};}}));if(!current(e,s)||n!==listSeq)return;paper={...loaded,subject:loaded.subject||'math',questions};
+    if(context.sprint?.number&&loaded.subject===subject){
+      context.questionId=questions.find(q=>Number(q.number)===context.sprint.number)?.id;
+      delete context.sprint;
+    }
+    view='paper';paperVersion++;original=false;notice='';emit();}
   const wait=ms=>new Promise(resolve=>{const item={resolve,timer:setTimeout(()=>{waits.delete(item);resolve();},ms)};waits.add(item);});
   async function runJob(initial){guard();const s=studentId,e=epoch,generation=++jobGeneration,valid=()=>current(e,s)&&generation===jobGeneration;running=true;busy=true;progress=initial;emit();let job=initial,recoveries=0;
    try{while(valid()){if(job.status==='complete'){window.top.dispatchEvent(new CustomEvent('growing:knowledge-changed',{detail:{studentId:s}}));running=false;busy=false;progress=null;if(kind==='bank'&&window.GrowingCloud?.openPapers)await window.GrowingCloud.openPapers({studentId:s,paperId:job.paperId});else await open(job.paperId);return;}
@@ -86,7 +91,14 @@
    progress=next;emit();if(next.status==='failed')throw Error(next.error);
    await runJob(next);
   });
-  const ready=(async()=>{try{units=await call('/question-bank/catalog');await loadStudents();if(context.paperId&&studentId)await open(context.paperId);}catch(error){if(current()){notice='试卷暂时无法打开：'+error.message;emit();}throw error;}})();
+  const ready=(async()=>{try{units=await call('/question-bank/catalog');await loadStudents();
+    if(context.paperId&&studentId)await open(context.paperId);
+    else if(kind==='papers'&&studentId&&context.sprint?.match){
+      const normalize=s=>String(s).replace(/\s/g,'').toLowerCase();
+      const candidates=rows.filter(p=>p.subject===subject&&normalize(p.title).includes(normalize(context.sprint.match)));
+      if(candidates.length===1)await open(candidates[0].id);
+    }
+    }catch(error){if(current()){notice='试卷暂时无法打开：'+error.message;emit();}throw error;}})();
   model=snapshot();return {get model(){return model;},get api(){return api;},get active(){return guard;},ready,subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn);},actions,canLeave,beforeLeave(){if(!canLeave())return false;stopJob();review?.beforeLeave?.();return true;},destroy(){dead=true;epoch++;jobGeneration++;closeReview(true);for(const w of waits){clearTimeout(w.timer);w.resolve();}waits.clear();listeners.clear();}};
  }
  const loads=new Map();

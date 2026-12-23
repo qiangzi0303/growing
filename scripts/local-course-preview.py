@@ -4,9 +4,10 @@ Only public web assets are served. Configuration is read through the developer's
 Cloudflare authorization and kept in memory; no cloud login or learning data is changed.
 """
 import argparse
+import io
 import json
 import os
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
 import subprocess
@@ -20,8 +21,11 @@ REPO = Path(__file__).resolve().parents[1]
 PUBLIC = REPO / 'app/src/main/assets/web'
 CONFIG_ROUTE = '/api/local-course-ai/config'
 MEDIA = runpy.run_path(str(Path(__file__).with_name('local-course-media.py')))
+physics_index = runpy.run_path(str(Path(__file__).with_name('local-course-physics.py')))['index']
 MEDIA_PREFIX = '/api/local-course-media'
 GRADE_LOCK = threading.BoundedSemaphore(2)
+CLASSROOM_PORT = 8797
+LEGACY_PORT = 8798
 
 
 def grade_handwriting(body):
@@ -90,7 +94,8 @@ class Handler(SimpleHTTPRequestHandler):
         if path.startswith(MEDIA_PREFIX+'/'):
             return self.media_request()
         if path == '/api/local-course-ai/health':
-            return self.json_response(200, {'service': 'growing-local-course', 'version': 3, 'physicsMedia': True, 'handwriting': True})
+            return self.json_response(200, {'service': 'growing-local-course', 'version': 4, 'physicsMedia': True, 'handwriting': True,
+                                            'localPhysics': len(self.server.physics[0])})
         if path == CONFIG_ROUTE:
             if self.headers.get('X-Growing-Local') != '1':
                 return self.json_response(403, {'error': '请从本机课堂页面读取 AI 配置。'})
@@ -160,6 +165,21 @@ class Handler(SimpleHTTPRequestHandler):
 
     def send_head(self):
         relative = unquote(urlsplit(self.path).path).lstrip('/')
+        if relative.startswith(('p8a/', 'p8b/')):
+            target = self.server.physics[1].get('/' + relative)
+            if not self.local_request() or not target or not target.is_file() or not target.resolve().is_relative_to(MEDIA['ROOT'] / '物理'):
+                self.send_error(404)
+                return None
+            stream = target.open('rb')
+            self.send_response(200)
+            self.send_header('Content-Type', self.guess_type(str(target)))
+            self.send_header('Content-Length', str(os.fstat(stream.fileno()).st_size))
+            self.send_header('Cache-Control', 'no-cache')
+            self.send_header('X-Content-Type-Options', 'nosniff')
+            if relative.startswith('p8a/'):
+                self.send_header('Content-Security-Policy', "sandbox; default-src 'none'")
+            self.end_headers()
+            return stream
         parts = Path(relative).parts
         file = (PUBLIC / relative).resolve()
         if (not self.local_request() or '\\' in relative or ':' in relative
@@ -168,8 +188,11 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(404)
             return None
         if file.suffix in ('.html','.js','.css'):
-            import io
             data=file.read_bytes()
+            if relative == 'app-design/physics-course.html':
+                catalog = json.dumps(self.server.physics[0], separators=(',', ':')).replace('<', r'\u003c')
+                script = '<script>window.GrowingLocalPhysics=' + catalog + '</script>'
+                data = data.replace(b'</head>', script.encode() + b'</head>', 1)
             if file.name=='question-attempts.js':
                 data+=b'\n'+Path(__file__).with_name('local-course-media-context.js').read_bytes()
             self.send_response(200)
@@ -184,17 +207,51 @@ class Handler(SimpleHTTPRequestHandler):
         pass  # Do not log classroom prompts, credentials or request URLs.
 
 
-def create_server(port=8797, config_loader=load_config, grade_loader=grade_handwriting):
+class OldPhysicsLinks(BaseHTTPRequestHandler):
+    """Keep old bookmarks, including chapter, node and exercise parameters."""
+    def do_GET(self):
+        if self.headers.get('Host') not in (f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}'):
+            return self.send_error(403)
+        path = urlsplit(self.path)
+        if path.scheme or path.netloc or (path.path != '/' and not path.path.startswith(('/app-design/', '/p8a/', '/p8b/'))):
+            return self.send_error(404)
+        self.send_response(302)
+        self.send_header('Location', f'http://127.0.0.1:{CLASSROOM_PORT}' + self.path)
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+
+    do_HEAD = do_GET
+
+    def log_message(self, *_):
+        pass
+
+
+def create_server(port=CLASSROOM_PORT, config_loader=load_config, grade_loader=grade_handwriting):
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     server.config_loader = config_loader
     server.grade_loader = grade_loader
+    server.physics = physics_index(REPO, MEDIA['ROOT'])
     return server
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--port', type=int, default=8797)
+    parser.add_argument('--port', type=int, default=CLASSROOM_PORT)
     options = parser.parse_args()
     with create_server(options.port) as server:
-        print(f'Local classrooms: http://127.0.0.1:{server.server_port}/app-design/english-course.html', flush=True)
-        server.serve_forever()
+        legacy = None
+        if options.port == CLASSROOM_PORT:
+            try:
+                legacy = ThreadingHTTPServer(('127.0.0.1', LEGACY_PORT), OldPhysicsLinks)
+            except OSError as exc:
+                print(f'Legacy link port {LEGACY_PORT} unavailable: {exc}', flush=True)
+            else:
+                threading.Thread(target=legacy.serve_forever, daemon=True).start()
+        print(f'Local classrooms: http://127.0.0.1:{server.server_port}/app-design/index.html', flush=True)
+        try:
+            server.serve_forever()
+        finally:
+            if legacy:
+                legacy.shutdown()
+                legacy.server_close()

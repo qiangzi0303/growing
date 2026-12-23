@@ -519,6 +519,7 @@
   }
   if(params.get('daily')==='1'&&dailyPractice){m.view='daily';m.practiceGroup=null;}
   else if(params.get('videos')==='1'&&m.videos.length){m.view='videos';m.practiceGroup=null;}
+  else if(params.get('sentences')==='1'&&!linkedLesson&&!linkedWord&&m.view==='words')navigate('sentences');
   sourceRouteReady=true;
   const progress=()=>{check();const sentences=window.SentenceDemo?.units[id]?.topics.flatMap(t=>t.sentences)||[];return E.progress(words,lessons,state,sentences,JSON.parse(storage.getItem(sentenceKey)||'null'));};
   window.UnitRewards?.register(id,{title:`Unit ${unit.number} ${unit.title}`,defaults:window.GrowingEnglishUnitScore.defaults,describe:()=>window.GrowingEnglishUnitScore.describe(window.GrowingEnglishScore.summary(words,state.words,(window.SentenceDemo?.units[id]?.topics.flatMap(t=>t.sentences)||[]),JSON.parse(storage.getItem(sentenceKey)||'null'),false,{state,lessons})),progress,mastery:()=>window.GrowingEnglishScore.summary(words,state.words,(window.SentenceDemo?.units[id]?.topics.flatMap(t=>t.sentences)||[]),JSON.parse(storage.getItem(sentenceKey)||'null'),false,{state,lessons}).score});

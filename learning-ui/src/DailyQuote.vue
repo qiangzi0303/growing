@@ -107,7 +107,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div v-if="quote || loading || notice" class="daily-quote-entry">
-    <button type="button" class="daily-quote-reopen" :disabled="loading" @click="open">每日一句<span>{{ loading ? '正在读取…' : quote ? '再读一遍 ↗' : '重试' }}</span></button>
+    <button type="button" class="daily-quote-reopen" :disabled="loading" @click="open">每日一句<span>{{ loading ? '正在读取…' : quote ? '再读一遍' : '重试' }}</span></button>
     <p v-if="notice" class="daily-quote-notice" role="status">{{ notice }}</p>
   </div>
   <dialog ref="dialog" class="daily-quote-dialog" tabindex="-1" aria-label="每日一句阅读" :data-quote-id="quote?.id" @cancel.prevent>

@@ -1,10 +1,12 @@
 import {drills,checks} from './math-monthly-drills.js';
 import {drills as physicsDrills,checks as physicsChecks} from './physics-monthly-drills.js';
+import {drills as englishDrills,checks as englishChecks} from './english-monthly-drills.js';
 import {planEvidence} from './today-tasks.js';
 
 const subjects={
  math:{drills,checks,urgent:[24,17,23,15,16,4,6,9,3,25]},
- physics:{drills:physicsDrills,checks:physicsChecks,urgent:[28,24,26,27,17,'chase',21,8,29,12,23,15,'ratio',22,13,'paper',25]}
+ physics:{drills:physicsDrills,checks:physicsChecks,urgent:[28,24,26,27,17,'chase',21,8,29,12,23,15,'ratio',22,13,'paper',25]},
+ english:{drills:englishDrills,checks:englishChecks,urgent:[1,4,9,2,6,10,3,7,5,8]}
 };
 export const questionsFor=(subject,no,round)=>subjects[subject].checks(no,round);
 const FIELD='monthlyPlan202612';

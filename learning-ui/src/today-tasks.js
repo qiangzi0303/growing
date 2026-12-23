@@ -13,10 +13,19 @@ function attempts(storage,key,subject,unitId,nodeId){
  }catch{return [];}
 }
 
+const english=Object.entries(englishDailyUnits).sort(([a],[b])=>a.localeCompare(b))
+ .map(([unitId,title])=>({unitId,title,nodeId:'unit-daily'}));
+const physics=[{unitId:'physics-8a-05',nodeId:'phy-length',title:'刻度尺读数与单位'},...PHYSICS_DAILY_CATALOG];
+
 function dailyPassed(a){
  return a.status==='graded'&&a.marker==='good'&&a.score===10&&
   Array.isArray(a.questions)&&a.questions.length===4&&new Set(a.questions.map(q=>q?.id)).size===4&&
   a.questions.every(q=>q?.id&&a.results?.[q.id]?.correct===true&&!a.results[q.id].pending&&a.results[q.id].score===q.points);
+}
+
+// English's daily set is graded by englishResult (score out of q.points), not the 4-question all-correct shape above.
+function englishDailyPassed(a){
+ return a.status==='graded'&&a.marker==='good'&&a.score===10;
 }
 
 // A paper can use the same point twice, or require two separate points in one question.
@@ -24,28 +33,27 @@ export function mathEvidence(storage,topics,validGrade){
  return planEvidence(storage,topics,validGrade,drills,'math');
 }
 export function planEvidence(storage,topics,validGrade,groups,subject){
- const isPhysics=subject==='physics';
- const catalog=isPhysics?physics:MATH_DAILY_CATALOG;
- const key=isPhysics?physicsDailyKey:dailyStorageKey;
+ const isPhysics=subject==='physics',isEnglish=subject==='english';
+ const catalog=isPhysics?physics:isEnglish?null:MATH_DAILY_CATALOG;
+ const key=isPhysics?physicsDailyKey:isEnglish?(unitId=>englishDailyKey(unitId)):dailyStorageKey;
+ const passed=isEnglish?englishDailyPassed:dailyPassed;
  const evidence={};
  for(const {unit,node,extra} of groups){
   for(const id of [node,extra].filter(Boolean)){
    if(evidence[id])continue;
-   const point=catalog.find(c=>c.nodeId===id&&(isPhysics||c.unitId===unit));
+   // English has no fine-grained knowledge-point catalog yet; the unit itself is the smallest tracked unit.
+   const point=isEnglish?{unitId:unit,title:english.find(u=>u.unitId===unit)?.title}:catalog.find(c=>c.nodeId===id&&(isPhysics||c.unitId===unit));
    const unitId=point?.unitId||unit;
+   // English has no Feynman-recall concept yet, so recall never blocks english evidence.
    const grades=topics[id]?.attempts;
-   const recall=!!validGrade&&Array.isArray(grades)&&grades.filter(validGrade).slice(-20)
+   const recall=isEnglish?true:!!validGrade&&Array.isArray(grades)&&grades.filter(validGrade).slice(-20)
     .some(g=>g.score>=8&&!g.criticalErrors.length);
-   const daily=attempts(storage,key(unitId,id),subject,unitId,id).some(dailyPassed);
+   const daily=attempts(storage,key(unitId,id),subject,unitId,id).some(passed);
    evidence[id]={id,unit:unitId,title:point?.title,recall,daily,passed:recall&&daily};
   }
  }
  return evidence;
 }
-
-const english=Object.entries(englishDailyUnits).sort(([a],[b])=>a.localeCompare(b))
- .map(([unitId,title])=>({unitId,title,nodeId:'unit-daily'}));
-const physics=[{unitId:'physics-8a-05',nodeId:'phy-length',title:'刻度尺读数与单位'},...PHYSICS_DAILY_CATALOG];
 
 export function subjectTask(subject,storage,physicsNeedsReview,now=Date.now()){
  const isEnglish=subject==='english',today=dayKey(now);

@@ -268,7 +268,7 @@ async function init() {
       const url=URL.createObjectURL(new Blob([result],{type:'model/gltf-binary'}));
       const a=document.createElement('a');a.href=url;a.download='study-duck-'+palette+'.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
     } catch(error){console.error(error);$('#state-description').textContent='模型导出失败，请重试。';}
-    finally{button.disabled=false;button.innerHTML='下载模型 <span>↗</span>';}
+    finally{button.disabled=false;button.innerHTML='下载模型';}
   });
 
   const clock=new THREE.Clock();

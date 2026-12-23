@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {dates,active,agenda,writeSprint,readSprint,nextDay,tasks,matchesPattern} from '../src/final-sprint.js';
+import {createRequire} from 'node:module';
+const sync=createRequire(import.meta.url)('../../platform-web/sync-core.js');
+test('Unit 7 page 112 opens the correct three sentence patterns per day',()=>{
+ const groups=tasks.filter(t=>t.patternGroup);
+ assert.deepEqual(groups.map(t=>t.id),['0-2-1','1-2-0']);
+ assert.ok(groups.every(t=>!t.match&&!t.href&&t.items.length===3));
+ const items=groups.flatMap(t=>t.items);
+ assert.deepEqual(items.map(item=>item[0][0]),['1','2','3','4','5','6']);
+ assert.deepEqual(items.map(item=>item[1]),['SVOO','SV','SVO','SVOC','SVP','SVOO']);
+ assert.ok(matchesPattern('s + v＋o + o','SVOO'));
+ assert.ok(!matchesPattern('SVOC','SVOO'));
+ assert.ok(!matchesPattern('S++V','SV'));
+});
+test('motion tasks display the original question by number, including on retry',()=>{
+ const motion=tasks.filter(t=>t.match==='匀速直线运动');
+ assert.equal(new Set(motion.map(t=>t.question.stem)).size,7);
+ const [third,fourth]=motion;
+ assert.match(third.question.stem,/300 m.*10 s/);
+ assert.match(fourth.question.stem,/2∶3.*时间之比/);
+ assert.equal(third.question.options[2],'2.5 m/s');
+ assert.equal(fourth.question.options[3],'4∶3');
+ assert.deepEqual([third.items[0][1],fourth.items[0][1]],['C','D']);
+ const rows=agenda({[fourth.id]:{done:true,weak:true,due:1}},1);
+ assert.equal(rows.find(t=>t.retry).question,fourth.question);
+});
+test('physics titles address a lesson independently of the original paper',()=>{
+ const papers=tasks.filter(t=>t.subject===1&&t.match);
+ assert.deepEqual(papers.map(t=>t.number),[3,4,6,8,9,11,12,6,5]);
+ for(const t of papers){
+  const url=new URL(t.href,'https://example.org/');
+  assert.equal(url.pathname,'/physics-course.html');
+  assert.equal(url.searchParams.get('chapter'),'physics-8a-05');
+  assert.equal(url.searchParams.get('node'),{'匀速直线运动':'phy-uniform','测量':'phy-error','速度':'phy-speed'}[t.match]);
+ }
+ assert.equal(tasks.find(t=>t.id==='0-1-2').href,papers[0].href+'&recall=1');
+});
+test('calendar boundaries and three separate final papers',()=>{
+ assert.equal(dates.length,31);
+ assert.equal(dates.at(-1),'2027-01-23');
+ assert.ok(active('2026-12-23')&&!active('2027-01-24'));
+ assert.equal(tasks.filter(t=>t.day===0).length,7);
+ assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);
+ assert.deepEqual(tasks.filter(t=>t.day>=21&&t.exam).map(t=>dates[t.day]),['2027-01-16','2027-01-18','2027-01-19']);
+ assert.equal(nextDay(2),4);
+ assert.equal(nextDay(29),null);
+});
+test('retry skips rest days, preserves original and stops after passing',()=>{
+ const r={'0-1-0':{done:true,due:1,weak:true,errors:2}};
+ const rows=agenda(r,3).filter(t=>t.id==='0-1-0');
+ assert.equal(rows.length,2);
+ assert.equal(rows[1].day,4);
+ assert.match(rows[1].title,/口述/);
+ r['0-1-0'].pass=true;
+ assert.equal(agenda(r,4).filter(t=>t.retry).length,0);
+});
+test('course storage preserves other fields, accounts, drafts and transport round trip',()=>{
+ const old={version:1,topics:{example:{score:9}},monthlyPlan202612:{records:{}}};
+ const store=()=>({value:JSON.stringify(old),getItem(){return this.value},setItem(k,v){this.value=v}});
+ const a=store(),b=store(),key='growing-math-lessons-v1';
+ writeSprint(a,'5-2-0',{draft:['wolf']});
+ writeSprint(a,'0-0-0',{done:true});
+ assert.deepEqual(readSprint(b),{});
+ a.value=sync.restore(key,sync.clean(key,a.value),a.value);
+ assert.deepEqual(readSprint(a)['5-2-0'].draft,['wolf']);
+ assert.deepEqual(JSON.parse(a.value).topics,old.topics);
+ assert.deepEqual(JSON.parse(a.value).monthlyPlan202612,old.monthlyPlan202612);
+ a.value='broken';
+ assert.throws(()=>writeSprint(a,'x',{}));
+ assert.equal(a.value,'broken');
+});

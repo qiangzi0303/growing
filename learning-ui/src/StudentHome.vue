@@ -6,8 +6,20 @@ import DailyQuote from './DailyQuote.vue';
 import StudyMethods from './StudyMethods.vue';
 import MathMonthlyPlan from './MathMonthlyPlan.vue';
 import {subjectTask} from './today-tasks.js';
-import {computed} from 'vue';
+import {computed,ref,onMounted,onUnmounted} from 'vue';
+import FinalSprint from './FinalSprint.vue';
+import {active} from './final-sprint.js';
+import {localDay} from './math-monthly-plan.js';
 const props=defineProps({model:{type:Object,required:true}});
+const date=ref(localDay());
+const sprint=computed(()=>active(date.value));
+let timer;
+function refresh(){
+ date.value=localDay();
+ if(props.model.todayTasks)document.title=(sprint.value?'期末冲刺':'今日任务')+' · 逆流';
+}
+onMounted(()=>{refresh();timer=setInterval(refresh,30000);window.addEventListener('pageshow',refresh)});
+onUnmounted(()=>{clearInterval(timer);window.removeEventListener('pageshow',refresh)});
 const daily=computed(()=>['english','physics'].map(id=>({
  name:id==='english'?'英语':'物理',
  ...subjectTask(id,props.model.dailyQuoteStorage,props.model.monthlyMath?.physicsNeedsReview)
@@ -15,11 +27,13 @@ const daily=computed(()=>['english','physics'].map(id=>({
 </script>
 <template>
  <StudyMethods v-if="model.studyMethods" />
+ <FinalSprint v-else-if="model.todayTasks&&sprint" :key="date" :date="date" :storage="model.dailyQuoteStorage" :papers="model.openPapers"/>
  <section v-else-if="model.todayTasks" class="today-tasks" aria-labelledby="today-title">
   <a href="index.html" class="home-link">← 返回首页</a>
   <h1 id="today-title">今日任务</h1>
   <MathMonthlyPlan v-if="model.monthlyMath" :context="model.monthlyMath" compact/>
   <MathMonthlyPlan v-if="model.monthlyPhysics" :context="model.monthlyPhysics" subject="physics" compact/>
+  <MathMonthlyPlan v-if="model.monthlyEnglish" :context="model.monthlyEnglish" subject="english" compact/>
   <a v-for="item in daily" :key="item.name" class="daily-link" :href="item.href">
    <span><small>{{item.name}} · {{item.detail}}</small><strong>{{item.title}}</strong></span>
    <span>{{item.action}} →</span>
@@ -40,7 +54,7 @@ const daily=computed(()=>['english','physics'].map(id=>({
       <rect x="6" y="8" width="36" height="34" rx="7"/><path d="M15 5v7m18-7v7M6 18h36M16 29l5 5 11-11"/>
      </svg>
     </span>
-    <div class="subject-copy"><h3 id="tasks-title">今日任务</h3><p id="tasks-topic">三科学习安排</p></div>
+    <div class="subject-copy"><h3 id="tasks-title">{{sprint?'期末冲刺':'今日任务'}}</h3><p id="tasks-topic">{{sprint?'31 天 · 三科冲刺计划':'三科学习安排'}}</p></div>
    </Cell>
    <Cell tag="a" href="index.html?view=study-methods" class="subject-card student-subject study-methods" aria-labelledby="methods-title methods-topic">
     <span class="subject-icon" aria-hidden="true">

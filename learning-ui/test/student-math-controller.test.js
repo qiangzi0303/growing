@@ -6,6 +6,27 @@ import {JSDOM} from 'jsdom';
 const require=createRequire(import.meta.url),folder='../../app/src/main/assets/web/app-design/';
 const learningClient=require('../../scripts/learning-test-client.cjs');
 
+test('questions stay in the current math or physics lesson and preserve the recall draft',async()=>{
+ for(const subject of ['math','physics']){
+  const {controller:c,w}=await fixture({subject});
+  try{
+   const selected=c.snapshot().selected;
+   c.actions.tab('recall');
+   c.actions.draft('复述草稿');
+   const length=w.history.length;
+   c.actions.tab('doubts');
+   assert.equal(c.snapshot().view,'home');
+   assert.equal(c.snapshot().tab,'doubts');
+   assert.equal(c.snapshot().selected,selected);
+   assert.equal(w.history.length,length);
+   assert.equal(new URL(w.location.href).searchParams.get('doubts'),'1');
+   c.actions.tab('recall');
+   assert.equal(c.snapshot().record.draft,'复述草稿');
+   assert.equal(new URL(w.location.href).searchParams.has('doubts'),false);
+  }finally{c.destroy();w.close();}
+ }
+});
+
 test('teaching the duck is a separate step exclusive to linear functions',async()=>{
  for(const [subject,chapterId,enabled] of [['math','math-8a-05',true],['math','math-8a-04',false],['physics','physics-8a-01',false]]){
   const {controller:c,w}=await fixture({subject,chapterId});

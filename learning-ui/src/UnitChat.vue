@@ -11,7 +11,7 @@ import {recallHtml} from './recall-formula';
 import './unit-chat.css';
 const props=defineProps<{unit:string;title:string;subject:string;context:string;options?:ChatOptions}>();
 const emit=defineEmits<{close:[]}>();
-const revision=ref(0),historyOpen=ref(false),sidebar=ref(true),uploading=ref(false),uploadError=ref(''),input=ref<HTMLTextAreaElement>(),scroll=ref<HTMLElement>(),fileInput=ref<HTMLInputElement>(),cameraInput=ref<HTMLInputElement>();
+const revision=ref(0),historyOpen=ref(false),sidebar=ref(false),uploading=ref(false),uploadError=ref(''),scroll=ref<HTMLElement>(),fileInput=ref<HTMLInputElement>(),cameraInput=ref<HTMLInputElement>();
 const chat=createUnitChat(props.unit,props.options||{storage:window.localStorage,active:()=>true},()=>{revision.value++;});
 const state=computed(()=>{revision.value;return {...chat.state,turns:[...chat.state.turns]};});
 const formatted=new Map<string,{source:string;html:string}>();
@@ -52,12 +52,12 @@ function keydown(event:KeyboardEvent){
 function escapeHistory(event:KeyboardEvent){if(event.key==='Escape'&&historyOpen.value){event.preventDefault();historyOpen.value=false;}}
 // Stream updates follow the tail only while the reader is already there.
 watch(()=>state.value.turns.at(-1)?.answer,()=>{if(latest.value)bottom();});
-onMounted(()=>{media.addEventListener('change',resize);document.addEventListener('keydown',escapeHistory);input.value?.focus({preventScroll:true});bottom();});
-onBeforeUnmount(()=>{stopped=true;media.removeEventListener('change',resize);document.removeEventListener('keydown',escapeHistory);chat.dispose();if(trigger?.isConnected)trigger.focus({preventScroll:true});});
+onMounted(()=>{media.addEventListener('change',resize);document.addEventListener('keydown',escapeHistory);bottom();});
+onBeforeUnmount(()=>{stopped=true;media.removeEventListener('change',resize);document.removeEventListener('keydown',escapeHistory);chat.dispose();if(trigger?.isConnected&&root.value?.contains(document.activeElement))trigger.focus({preventScroll:true});});
 const date=(at:number)=>new Date(at).toLocaleDateString('zh-CN',{month:'long',day:'numeric'});
 </script>
 <template>
-  <section ref="root" class="unit-chat" :class="{'unit-chat-wide':!sidebar||mobile}" aria-label="单元答疑">
+  <section ref="root" class="unit-chat lesson-chat" :class="{'unit-chat-wide':!sidebar||mobile}" aria-label="单元答疑">
    <aside v-if="sidebar&&!mobile" class="uc-sidebar" aria-label="本单元历史">
     <div class="uc-brand">逆流 <span>AI</span></div><p class="uc-subject">{{subject}}</p><h2>{{title}}</h2>
     <h3>本单元历史</h3><p v-if="!state.turns.length" class="uc-muted">还没有提问</p>
@@ -86,7 +86,7 @@ const date=(at:number)=>new Date(at).toLocaleDateString('zh-CN',{month:'long',da
       <p v-if="state.notice||uploadError" class="uc-notice" role="status">{{uploadError||state.notice}} <button v-if="state.unsaved" @click="chat.retrySave">重试保存</button></p>
       <form class="uc-composer" @submit.prevent="send">
        <div v-if="state.draft.images.length" class="uc-thumbs"><div v-for="(img,i) in state.draft.images" :key="img.id"><button type="button" :aria-label="'预览附件 '+(i+1)" @click="preview(state.draft.images,i)"><img :src="img.data" :alt="img.name"/></button><button type="button" :aria-label="'移除附件 '+(i+1)" :disabled="state.busy" @click="chat.draft(state.draft.text,state.draft.images.filter(x=>x.id!==img.id))">×</button></div></div>
-       <textarea ref="input" aria-label="你的问题" placeholder="写下你的问题…" rows="2" maxlength="8000" :value="state.draft.text" :disabled="state.busy||state.blocked" @input="edit" @keydown="keydown"/>
+       <textarea aria-label="你的问题" placeholder="写下你的问题…" rows="2" maxlength="8000" :value="state.draft.text" :disabled="state.busy||state.blocked" @input="edit" @keydown="keydown"/>
        <div class="uc-compose-actions"><input ref="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden @change="attach"/><input ref="cameraInput" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden @change="attach"/>
         <button type="button" class="uc-icon" aria-label="添加图片" :disabled="state.busy||uploading||state.blocked" @click="fileInput?.click()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg></button>
         <button type="button" class="uc-icon" aria-label="拍照提问" :disabled="state.busy||uploading||state.blocked" @click="cameraInput?.click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 9 3h6l1 2h3a2 2 0 0 1 2 2v12H3V7a2 2 0 0 1 2-2z"/><circle cx="12" cy="12" r="4"/></svg></button>

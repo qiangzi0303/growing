@@ -25,6 +25,10 @@ const props=defineProps({controller:{type:Object,required:true}}),m=shallowRef(p
 const sentenceOpened=ref(false);
 const dailyMarker=ref(null);
 const chatContext=ref('');
+let beforeDoubts='lessons';
+watch(()=>m.value.view,(view,previous)=>{
+ if(view==='doubts')beforeDoubts=['words','lessons','videos','feynman','daily','sentences'].includes(previous)?previous:'lessons';
+});
 watch(()=>[m.value.view,m.value.lesson?.id,m.value.word?.id],()=>{const s=m.value;if(s.view==='doubts')return;chatContext.value=(['words','word','recall','review'].includes(s.view)?[s.word?.word||s.unit?.title,s.word?.meaning]:[s.lesson?.title||s.unit?.title,...(s.lesson?.points||[])]).filter(Boolean).join('\n');},{immediate:true});
 watch(()=>m.value.view,view=>{if(view==='sentences')sentenceOpened.value=true;},{immediate:true});
 const unsubscribe=props.controller.subscribe(value=>m.value=value);
@@ -48,7 +52,7 @@ function submitRecall(){const before=m.value.stage;a.submitRecall(recallAnswer.v
   <template v-if="m.kind==='error'"><h1>{{ m.title }}</h1><p role="status">{{ m.message }}</p><a :href="m.backHref">返回英语目录</a></template>
   <template v-else>
    <header class="student-english-header unit-header"><h1>Unit {{ m.unit.number }}<br>{{ m.unit.title }}</h1></header>
-   <StudyChoiceGroup class="student-english-links tabs" aria-label="英语学习工具"><Button v-for="item in [{id:'words',text:m.studyEnabled?'单词学习':'单词与默写'},{id:'lessons',text:'阅读与语法'},...(m.videos?.length?[{id:'videos',text:'视频讲解'}]:[]),{id:'feynman',text:'概念复述'}]" :key="item.id" :aria-current="mainTab===item.id?'page':undefined" @click="a.navigate(item.id)">{{item.text}}</Button><Button v-if="m.practiceGroups?.length" :aria-current="mainTab==='practice'?'page':undefined" @click="a.practice()">应用练习</Button><Button v-if="m.dailyAvailable" data-step="daily" :aria-current="m.view==='daily'?'page':undefined" @click="a.navigate('daily')">每日一练<DailyTomato :kind="dailyMarker" count-label="本次练习"/></Button><Button :aria-current="m.view==='doubts'?'page':undefined" @click="a.navigate('doubts')">我有疑问</Button><Button v-if="m.hasSourceBank" :aria-current="mainTab==='source-bank'?'page':undefined" @click="a.sourceBank()">真题题库</Button><Button v-if="m.hasSourceBank&&m.sourceResources?.length" :aria-current="mainTab==='source-topics'?'page':undefined" @click="a.sourceTopics()">专题训练</Button><Button v-if="m.unit.number===1&&!m.studyEnabled" :aria-current="mainTab==='pilot'?'page':undefined" @click="a.navigate('pilot')">10词试学</Button><Button :aria-current="m.view==='sentences'?'page':undefined" @click="a.navigate('sentences')">句子闯关</Button></StudyChoiceGroup>
+   <StudyChoiceGroup class="student-english-links tabs" aria-label="英语学习工具"><Button v-for="item in [{id:'words',text:m.studyEnabled?'单词学习':'单词与默写'},{id:'lessons',text:'阅读与语法'},...(m.videos?.length?[{id:'videos',text:'视频讲解'}]:[]),{id:'feynman',text:'概念复述'}]" :key="item.id" :aria-current="mainTab===item.id?'page':undefined" @click="a.navigate(item.id)">{{item.text}}</Button><Button v-if="m.practiceGroups?.length" :aria-current="mainTab==='practice'?'page':undefined" @click="a.practice()">应用练习</Button><Button v-if="m.dailyAvailable" data-step="daily" :aria-current="m.view==='daily'?'page':undefined" @click="a.navigate('daily')">每日一练<DailyTomato :kind="dailyMarker" count-label="本次练习"/></Button><Button data-step="doubts" :aria-current="mainTab==='doubts'?'page':undefined" @click="a.navigate('doubts')">我有疑问</Button><Button v-if="m.hasSourceBank" :aria-current="mainTab==='source-bank'?'page':undefined" @click="a.sourceBank()">真题题库</Button><Button v-if="m.hasSourceBank&&m.sourceResources?.length" :aria-current="mainTab==='source-topics'?'page':undefined" @click="a.sourceTopics()">专题训练</Button><Button v-if="m.unit.number===1&&!m.studyEnabled" :aria-current="mainTab==='pilot'?'page':undefined" @click="a.navigate('pilot')">10词试学</Button><Button :aria-current="m.view==='sentences'?'page':undefined" @click="a.navigate('sentences')">句子闯关</Button></StudyChoiceGroup>
    <StudentEnglishPomodoro v-if="m.pomodoro&&m.view!=='daily'" :model="m.pomodoro" :actions="a" :unit="m.unit" :view="m.view"/>
    <EnglishDailyPractice v-if="controller.dailyPractice" :context="controller.dailyPractice" :visible="m.view==='daily'" @marker="dailyMarker=$event"/>
    <EnglishLessonVideos v-if="m.view==='videos' && m.videos?.length" :key="m.unit.id" :videos="m.videos" :practice="m.videoPractice"/>
@@ -82,7 +86,7 @@ function submitRecall(){const before=m.value.stage;a.submitRecall(recallAnswer.v
      submit-label="AI评阅概念复述" @edit="a.feynmanDraft" @grade="a.gradeFeynman()" @cancel="a.cancel()">
     <template v-if="m.validExplanation&&last" #feedback><StudentConceptFeedback :result="last"/></template>
    </RecallChat>
-   <UnitChat v-else-if="m.view==='doubts'" :key="m.unit.id" :unit="m.unit.id" :title="'Unit '+m.unit.number+' · '+m.unit.title" subject="英语" :context="chatContext||m.unit.title" :options="controller.unitChat" @close="a.navigate('lessons')"/>
+   <UnitChat v-else-if="m.view==='doubts'" :key="m.unit.id" :unit="m.unit.id" :title="'Unit '+m.unit.number+' · '+m.unit.title" subject="英语" :context="chatContext||m.unit.title" :options="controller.unitChat" @close="a.navigate(beforeDoubts)"/>
    <StudentWordPilot v-else-if="m.view==='pilot'&&m.pilot" :controller="m.pilot"/>
    <Popup v-model:show="filterPicker" position="bottom" round teleport="body"><Picker title="词条筛选" :columns="filters" :model-value="[m.filter]" @confirm="({selectedValues})=>{filterPicker=false;a.filter(selectedValues[0])}" @cancel="filterPicker=false"><template #cancel><span class="van-icon van-icon-cross" role="img" aria-label="关闭词条筛选"></span></template></Picker></Popup>
   </template>

@@ -3,7 +3,7 @@ import {computed,ref,shallowRef,watch,nextTick,onMounted,onBeforeUnmount} from '
 import {durations,localDay,readPlan,savePlan,schedule,startCheck,grade,questionsFor} from './math-monthly-plan.js';
 
 const props=defineProps({context:{type:Object,required:true},compact:Boolean,subject:{type:String,default:'math'}});
-const physics=props.subject==='physics',name=physics?'物理':'数学';
+const physics=props.subject==='physics',english=props.subject==='english',name=physics?'物理':english?'英语':'数学';
 const figures={24:'水面倒影、镜中烛焰和凸透镜的作图底图',28:'水温随时间变化的空白作图网格'};
 const duckIcon='companion-duck/icon.svg';
 const state=shallowRef(null),today=ref(localDay()),screen=ref('today'),error=ref(''),heading=ref(null);
@@ -17,7 +17,8 @@ const task=computed(()=>{
 });
 const questions=computed(()=>questionsFor(props.subject,task.value.no,screen.value==='result'?task.value.record.round-1:plan.value.draft.round));
 const summary=computed(()=>agenda.value.days===null?'':agenda.value.days<0?'考试日期已过':agenda.value.days===0?'今天考试':'距考试 '+agenda.value.days+' 天');
-const course=(id,wrong=false)=>props.subject+'-course.html?'+new URLSearchParams({
+const course=(id,wrong=false)=>english?props.subject+'-course.html?'+new URLSearchParams({
+ unit:state.value.evidence[id]?.unit||task.value.unit,...(wrong?{practice:1,sourceView:'wrong',sourceTopic:id}:{})}):props.subject+'-course.html?'+new URLSearchParams({
  chapter:state.value.evidence[id]?.unit||task.value.unit,node:id,...(wrong?{practice:1,sourceView:'wrong',sourceTopic:id}:{})});
 function refresh(){
  today.value=localDay();
@@ -81,11 +82,11 @@ const source=row=>row.source||'第 '+(row.no===25?'25（2）':row.no===23?'23（
 <template>
  <a v-if="compact&&agenda" class="duck-today" :href="'units.html?subject='+subject+'#'+subject+'-today'">
   <img :src="duckIcon" alt="" width="42" height="42">
-  <span><small>{{name}} · {{physics?'月考与错题补弱':'12 月月考补弱'}}</small><strong>{{agenda.title}}</strong></span>
+  <span><small>{{name}} · {{physics?'月考与错题补弱':english?'期末冲刺·语法补弱':'12 月月考补弱'}}</small><strong>{{agenda.title}}</strong></span>
   <span class="go">{{plan.draft?'继续':agenda.lead?plan.minutes+' 分钟':'看计划'}} →</span>
  </a>
  <section v-else-if="!compact&&agenda" :aria-label="'小鸭'+name+'计划'" class="duck-plan">
-  <header><img :src="duckIcon" width="36" height="36" alt=""><strong>小鸭推荐 · {{physics?'物理月考与错题':'12 月数学月考'}}</strong>
+  <header><img :src="duckIcon" width="36" height="36" alt=""><strong>小鸭推荐 · {{physics?'物理月考与错题':english?'期末冲刺语法补弱':'12 月数学月考'}}</strong>
    <button v-if="screen!=='today'" @click="show('today')">{{screen==='check'?'稍后继续':'回到计划'}}</button>
    <span v-else>剩余 {{agenda.weak.length}} / {{agenda.rows.length}}</span>
   </header>
