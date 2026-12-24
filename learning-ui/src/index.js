@@ -24,9 +24,9 @@ export {englishDailyUnits} from './english-daily-practice.js';
 export {default as englishLessonVideos} from './english-lesson-videos.json';
 export {grammarScore} from './video-challenge.js';
 export function mount(target,adapter,options={}){
- const app=createApp(HomeSample,{adapter,...options});
+ const app=createApp(HomeSample,{adapter,sheetOnly:options.sheetOnly||options.calendarOnly});
  let instance;try{instance=app.mount(target);}catch(error){try{app.unmount();}catch{}throw error;}let destroyed=false;
- return {close(){if(!destroyed)instance.close();},openCalendar(){if(!destroyed)return instance.openCalendar();},isOpen(){return !destroyed&&instance.isOpen();},destroy(){if(destroyed)return;destroyed=true;instance.close();app.unmount();}};
+ return {close(){if(!destroyed)instance.close();},openCalendar(){if(!destroyed)return instance.openCalendar();},openContact(){if(!destroyed)instance.openContact();},isOpen(){return !destroyed&&instance.isOpen();},destroy(){if(destroyed)return;destroyed=true;instance.close();app.unmount();}};
 }
 export function mountStudent(target,page,model){
  const components={home:StudentHome,catalog:StudentCatalog,study:StudentCatalog,summary:StudentSummary,resources:StudentResources,'english-course':StudentEnglishCourse,'math-course':StudentMathCourse,knowledge:StudentKnowledge,handwriting:StudentHandwriting,'english-labs':StudentEnglishLabs,'math-resources-workbench':StudentMathResources,'math-labs':StudentMathLabs,'physics-labs':StudentPhysicsLabs,'triangle-centers':StudentTriangleCenters,midterm:StudentMidterm,'platform-auth':StudentPlatform,'platform-navigation':StudentPlatform,'platform-rankings':StudentPlatform,'photo-review':StudentPhotoReview,'paper-pages':StudentPaperPages};

@@ -1,0 +1,54 @@
+<style>
+#lesson-intro{position:absolute;inset:0;z-index:44;display:grid;grid-template-columns:60% 40%;align-content:center;align-items:center;text-align:left;padding:4% 5%;background:#102e38;color:#fff;font:500 clamp(12px,2.2vw,26px)/1.45 system-ui;border:0;width:100%;height:100%;cursor:pointer}
+#lesson-intro:focus-visible{outline:3px solid #ffc666;outline-offset:-5px}
+#lesson-intro strong,#lesson-intro b,#lesson-intro small{display:block}
+#lesson-intro strong{font-size:1.58em;margin:0 0 .35em}
+#lesson-intro b{font-size:1.2em;color:#ffda8b;margin:.55em 0}
+#lesson-intro small{grid-column:1/-1;color:#c4dedf;font-size:.88em;line-height:1.4;margin-top:2%}
+#lesson-intro i{font-style:normal;color:#0e3642;background:#caf5e3;border-radius:2em;padding:.32em 1em;display:inline-block}
+#lesson-intro svg{width:100%}
+#vp:has(#lesson-intro) #lesson-controls{visibility:hidden}
+body.pv:has(#lesson-intro) :is(h1.ctrl,#readalong){display:none!important}
+@media(max-width:520px){
+ body.pv #vp:has(#lesson-intro){min-height:232px}
+ #lesson-intro i{min-height:44px;display:inline-flex;align-items:center;padding:0 1em}
+ #lesson-intro small{font-size:12px}
+}
+@media(max-width:420px){#lesson-intro{font-size:clamp(10px,3.45vw,13px);padding:2% 4%}#lesson-intro strong{font-size:1.27em}#lesson-intro b{margin:.28em 0}}
+</style>
+<button id="lesson-intro" type="button">
+ <span><strong></strong><span id="lesson-goal"></span><b></b><i>开始播放</i></span>
+ <svg viewBox="0 0 200 160" aria-hidden="true">
+  <path d="M39 22V130H183Z" fill="#1d4954" stroke="#a9ead8" stroke-width="3"/>
+  <path d="M39 116H53V130" fill="none" stroke="#a9ead8" stroke-width="2"/>
+  <path d="M39 22L183 130" stroke="#ffda8b" stroke-width="4"/>
+  <g fill="white" font-family="system-ui" font-size="19"><text x="15" y="83">a</text><text x="104" y="152">b</text><text x="119" y="67" fill="#ffda8b">c</text></g>
+ </svg>
+ <small></small>
+</button>
+<script>
+(()=>{
+ const intro=document.getElementById('lesson-intro'),audio=document.getElementById('audio'),play=document.getElementById('play');
+ const data=__INTRO_DATA__;
+ const nodeId=LESSON.meta.knowledgeId;
+ intro.querySelector('strong').textContent=data.section;
+ intro.querySelector('#lesson-goal').textContent=data.question;
+ intro.querySelector('b').textContent=data.formula;
+ intro.querySelector('small').textContent=data.lead;
+ if(nodeId==='pyth-apply')intro.querySelectorAll('text').forEach((e,i)=>e.textContent=['h','x','L'][i]);
+ if(nodeId==='pyth-converse')intro.querySelector('svg g').insertAdjacentHTML('beforeend','<text x="19" y="145">C</text>');
+ document.getElementById('vp').append(intro);
+ intro.onclick=e=>{e.stopPropagation();play.click()};
+ audio.addEventListener('play',()=>{intro.remove();dispatchEvent(new Event('resize'))},{once:true});
+ let completed=false;
+ audio.addEventListener('play',()=>completed=false);
+ function finish(){
+  if(completed)return;
+  completed=true;
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  dispatchEvent(new Event('lesson-finished'));
+ }
+ audio.addEventListener('ended',finish);
+ audio.addEventListener('pause',()=>{if(audio.currentTime>=LESSON.duration-.04)finish()});
+})();
+</script>

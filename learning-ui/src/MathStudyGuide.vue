@@ -2,7 +2,7 @@
 import {computed} from 'vue';
 import {mathProofStories} from './math-proof-model.js';
 import {courseMathHtml} from './course-math.js';
-const props=defineProps({node:Object,guide:Object});
+const props=defineProps({node:Object,guide:Object,chapterLesson:Object});
 const lesson=computed(()=>mathProofStories[props.node.id]?.lesson);
 const html=text=>courseMathHtml(text,window.GrowingMathFormat);
 </script>
@@ -13,6 +13,7 @@ const html=text=>courseMathHtml(text,window.GrowingMathFormat);
    <dl><template v-for="[term,text] in lesson.definitions" :key="term"><dt>{{term}}</dt><dd v-html="html(text)"/></template></dl>
    <p class="study-formula" v-html="html(lesson.formula)"/><p v-html="html(lesson.symbols)"/><p><strong>适用条件：</strong><span v-html="html(lesson.condition)"/></p>
   </template>
+  <template v-else-if="chapterLesson"><p>{{chapterLesson.definition}}</p><p class="study-formula">{{chapterLesson.formula}}</p></template>
   <p v-else class="study-definition" v-html="html(node.review)"/>
   <dl v-if="guide.terms"><template v-for="[term,text] in guide.terms" :key="term"><dt>{{term}}</dt><dd v-html="html(text)"/></template></dl>
   <div class="study-focus-grid">

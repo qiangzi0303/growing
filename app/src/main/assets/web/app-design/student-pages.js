@@ -42,7 +42,7 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   if(page==='english-course'&&(name.includes('trial-english-bank.js')||name.startsWith('vendor/learning-ui/')))name+=(name.includes('?')?'&':'?')+'inlineBlanks=20261201-1';
   if(page==='english-course'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'compactPomo=20261202-1';
   if(['handwriting-core.js','handwriting-ai.js','math-source-practice.js','student-handwriting.js','student-english-course.js'].includes(name.split('?')[0])||['english-course','handwriting'].includes(page)&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'typedAnswer=20261202-1';
-  if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261130-popup-1&studyMethods=20261219-1&sprint=20261223-5';
+  if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261130-popup-1&studyMethods=20261219-1&sprint=20261224-4';
   if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'dailyPractice=20261208-1';
   if(file==='physics-course.html'&&physicsRevision&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'physicsVideos='+encodeURIComponent(physicsRevision);
   if(file==='english-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-english-course.js'))name+=(name.includes('?')?'&':'?')+'englishDaily=20261208-2&englishVideos=20261213-4&wordFocus=20261216-1&linking=20261215-1';

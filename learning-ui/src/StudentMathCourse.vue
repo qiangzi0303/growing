@@ -33,6 +33,8 @@ import MathProofStory from './MathProofStory.vue';
 import MathStudyGuide from './MathStudyGuide.vue';
 import MathInlineExperiment from './MathInlineExperiment.vue';
 import MathLessonVideo from './MathLessonVideo.vue';
+import PythagorasModels from './PythagorasModels.vue';
+import {chapterLessons} from './pythagoras-chapter.js';
 import ChapterVideos from './EnglishLessonVideos.vue';
 import mathLessonVideos from './math-lesson-video-catalog.json';
 import {mathStudyGuides,questionFocus} from './math-study-guides.js';
@@ -64,6 +66,8 @@ const localLesson=computed(()=>m.value.chapter?.id.startsWith('physics-8b-')&&wi
 const conceptVideo=computed(()=>m.value.subject==='physics'&&m.value.chapter?.conceptVideo);
 const physicsVideoAvailable=computed(()=>m.value.subject==='physics'&&hasPhysicsLesson(m.value.chapter?.id,m.value.selected));
 const mathVideoPlayer=ref();
+const chapterModels=ref();
+const chapterLesson=computed(()=>m.value.chapter?.id==='math-8a-03'?chapterLessons[m.value.selected]:null);
 const mathVideo=computed(()=>m.value.subject==='math'?mathLessonVideos.find(v=>v.unitId===m.value.chapter?.id&&v.id===m.value.selected):null);
 async function openInteractive(){
  if(mathVideo.value){a.open('home');a.tab('learn');await nextTick();mathVideoPlayer.value?.focus();return;}
@@ -74,6 +78,12 @@ const unsubscribeSource=props.controller.sourcePractice?.subscribe(value=>source
 const showingSourceBank=computed(()=>m.value.sourceEnabled&&m.value.tab==='practice'&&['bank','wrong'].includes(sourceView.value));
 onBeforeUnmount(()=>unsubscribeSource?.());
 onMounted(async()=>{await nextTick();const id=location.hash.slice(1);if(m.value.questions?.some(q=>'question-'+q.id===id)){const card=document.getElementById(id);card?.scrollIntoView({block:'start'});card?.focus({preventScroll:true});}});
+const graphHeading=ref();
+onMounted(async()=>{
+ await nextTick();
+ graphHeading.value?.focus({preventScroll:true});
+ graphHeading.value?.scrollIntoView({block:'start'});
+});
 onBeforeUnmount(()=>{unsubscribe();props.controller.destroy();});
 const picker=ref(false),expanded=ref([]),reset=ref(false),confirmed=ref(false),uploadMessage=ref('');
 const showAllPractice=ref(false);
@@ -153,8 +163,9 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
     <Button v-if="showingSourceBank&&m.sourceResource" @click="a.open('training')">返回专题训练</Button>
     <section v-if="classroomTask" class="classroom-task" aria-label="当前课堂任务"><div><strong>{{classroomTask.title}}</strong><span>{{classroomTask.priorMastery?'已有掌握，略过讲解':classroomTask.done?'已完成':'待完成'}}</span></div><p>{{classroomTask.goal}}</p><template v-if="classroomTask.kind==='review'&&classroomTask.tab==='learn'&&!taskQuestions.length"><Button data-action="review-check" :disabled="!canCheckReview||classroomTask.done" @click="a.pomodoroReviewDone">{{classroomTask.done?'已完成回忆自查':'我已回忆并对照检查'}}</Button><p v-if="!canCheckReview&&!classroomTask.done" class="task-start-hint">开始本轮计时后记录复习自查。</p></template></section>
     <section v-if="m.tab==='learn'" class="course-panel"><template v-if="mathVideo">
-     <MathStudyGuide v-if="studyGuide" :node="m.node" :guide="studyGuide"/>
-     <MathLessonVideo ref="mathVideoPlayer" :key="mathVideo.unitId+':'+mathVideo.id+':'+mathVideo.version" :lesson="mathVideo"/>
+     <MathStudyGuide v-if="studyGuide" :node="m.node" :guide="studyGuide" :chapter-lesson="chapterLesson"/>
+     <PythagorasModels v-if="chapterLesson" ref="chapterModels" :key="m.selected" :lesson="chapterLesson" @open="mathVideoPlayer?.pause()"/>
+     <MathLessonVideo ref="mathVideoPlayer" :key="mathVideo.unitId+':'+mathVideo.id+':'+mathVideo.version" :lesson="mathVideo" :opening="chapterLesson" @playing="chapterModels?.close()"/>
      <div class="course-actions"><Button type="primary" @click="a.markRead('video')">开始复述</Button></div>
     </template>
     <template v-else-if="physicsVideoAvailable || conceptVideo">
@@ -165,9 +176,14 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
     </template>
     <template v-else><MathStudyGuide v-if="studyGuide" :node="m.node" :guide="studyGuide"/><MathInlineExperiment v-if="studyGuide?.lab" :key="m.selected" :node-id="m.selected" :guide="studyGuide"/><MathProofStory v-if="m.subject==='math' && proofNodeIds.includes(m.selected)" :key="m.selected" :node-id="m.selected" :show-concepts="false"/><PhysicsTextbookReading v-if="m.node.textbook" :reading="m.node.textbook"/><PhysicsThermalStory v-if="m.subject==='physics' && thermalNodeIds.includes(m.selected)" :key="m.selected" :node-id="m.selected"/><PhysicsChapterStory v-else-if="m.subject==='physics' && chapterNodeIds.includes(m.selected)" :key="m.selected" :node-id="m.selected"/><div v-else-if="m.chapter.requiresSourceBank" class="course-figure" v-html="m.figure"/><PhysicsInteractiveLesson v-else-if="m.subject==='physics'" :key="m.selected" :node-id="m.selected"/><PhysicsTextbookReading v-if="m.node.textbook" :reading="m.node.textbook" part="details"/><p v-else-if="!studyGuide" class="lesson-copy" v-html="mathHtml(m.node.review)"/><div v-if="m.subject!=='physics' && !proofNodeIds.includes(m.selected) && !studyGuide?.lab" class="course-figure" v-html="m.figure"/><template v-if="!m.node.textbook"><h3 class="minor-title">一步一步理解</h3><ol class="steps"><li v-for="(step,i) in m.node.steps" :key="i" v-html="mathHtml(step)"/></ol></template><h3 class="minor-title">跟着例子走一遍</h3><p v-if="m.chapter.requiresSourceBank" class="worked">{{m.node.example}}</p><p v-else class="worked" v-html="mathHtml(m.node.example)"/><p v-if="m.node.pitfall && !m.node.textbook?.mistakes?.length" class="pitfall">易错提醒：<span v-html="mathHtml(m.node.pitfall)"/></p><div class="course-actions"><Button @click="a.teach" :loading="m.teachingState==='connecting'" loading-type="circular" loading-text="正在连接…" :aria-busy="m.teachingState==='connecting'" :aria-pressed="m.teachingState==='playing'">{{m.teachingState==='playing'?'暂停讲课':m.teachingState==='paused'?'继续讲课':'小鸭讲课'}}</Button><Button type="primary" @click="a.markRead">开始复述</Button></div></template></section>
     <RecallChat v-else-if="m.tab==='recall'" :key="m.selected" :topic="m.node.title" spoken-math
-      :prompt="m.node.recall || '先说清条件和方法，再举一个自己的例子。'"
+      :title="m.node.recallTitle" :prompt="m.node.recall || '先说清条件和方法，再举一个自己的例子。'"
       :draft="m.record.draft" :attempts="m.record.attempts" :busy="m.busy" :message="m.message"
       :minimum="12" :limit="6000" @edit="a.draft" @grade="a.grade()" @cancel="a.cancelGrade()">
+     <template v-if="m.node.recallTitle" #header>
+      <div><h2 ref="graphHeading" tabindex="-1">{{m.node.recallTitle}}</h2>
+       <p v-if="m.record.attempts.length">{{m.node.recall}}</p>
+      </div>
+     </template>
      <template v-if="m.feedback" #feedback><div v-html="feedbackMarkup"/></template>
     </RecallChat>
     <UnitChat v-else-if="m.tab==='doubts'" :key="m.chapter.id" :unit="m.chapter.id" :title="m.chapter.title" :subject="m.subjectName" :context="[m.node.title,m.node.review,...(m.node.steps||[]),m.node.example].filter(Boolean).join('\n')" :options="controller.unitChat" @close="a.tab(beforeDoubts)"/>

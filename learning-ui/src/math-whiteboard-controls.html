@@ -224,6 +224,7 @@ body.pv.wide :is(h1.ctrl,#readalong) {display:none!important}
  };
  document.addEventListener('fullscreenchange',display);
  function restore(){enlarged=fallback=false;display()}
+ addEventListener('lesson-finished',restore);
  addEventListener('message',e=>{
   if(e.source===parent&&e.data?.type==='math-lesson-control'&&e.data.event==='exit-fullscreen')restore();
  });

@@ -1,5 +1,6 @@
 <script setup>
 import SearchablePicker from './SearchablePicker.vue';
+import contactQr from './contact-wechat.png';
 import {usePopupFocus} from './popup-focus.js';
 const popupFocus=usePopupFocus();
 import { computed, onBeforeUnmount, ref } from 'vue';
@@ -14,13 +15,13 @@ import 'vant/es/picker/style';
 import 'vant/es/calendar/style';
 import 'vant/es/loading/style';
 
-const {adapter,calendarOnly}=defineProps({adapter:{type:Object,required:true},calendarOnly:{type:Boolean,default:false}});
+const {adapter,sheetOnly}=defineProps({adapter:{type:Object,required:true},sheetOnly:Boolean});
 const menu=ref(false),page=ref(''),message=ref(''),error=ref(''),busy=ref(false),picker=ref('');
 const trigger=ref(),unit=ref(''),units=ref([]),records=ref({days:{},baseline:0,datedMastery:false});
 let handingOff=false;
 const menuFocus=popupFocus('menu',close),sheetFocus=popupFocus('sheet',close);
 function menuClosed(){if(!page.value&&!handingOff)menuFocus.onClosed();}
-function sheetClosed(){if(calendarOnly)sheetFocus.onClosed();else trigger.value?.$el?.focus({preventScroll:true});}
+function sheetClosed(){if(trigger.value)trigger.value.$el.focus({preventScroll:true});else sheetFocus.onClosed();}
 const selected=ref(new Date()),calendar=ref();
 const duckKey='growing-duck-visible-v1';
 function duckOwner(){try{return window.GrowingCloudHost?.window||window;}catch{return window;}}
@@ -35,8 +36,8 @@ window.addEventListener('storage',refreshDuck);
 window.addEventListener('duck:visibility-preference',refreshDuck);
 onBeforeUnmount(()=>{window.removeEventListener('storage',refreshDuck);window.removeEventListener('duck:visibility-preference',refreshDuck);});
 let version=0,controller,alive=true;
-const actions=[['rankings','我的排行榜'],['learningSettings','学习设置'],['account','账号设置'],['device','设备设置'],['logout','退出账号']];
-const title=computed(()=>page.value==='calendar'?'学习日历':'设置');
+const actions=[['rankings','我的排行榜'],['learningSettings','学习设置'],['account','账号设置'],['device','设备设置']];
+const title=computed(()=>page.value==='contact'?'联系我们':page.value==='calendar'?'学习日历':'设置');
 const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const row=computed(()=>records.value.days?.[day(selected.value)]||{});
 const unitLabel=computed(()=>units.value.find(v=>v.id===unit.value)?.label||'选择课程单元');
@@ -47,6 +48,7 @@ const curve=computed(()=>{let sum=Number(records.value.baseline||0);const y=n=>1
 const duration=ms=>`${Math.floor(Number(ms||0)/60000)} 分 ${Math.floor(Number(ms||0)%60000/1000)} 秒`;
 function cancel(){version++;controller?.abort();controller=null;busy.value=false;}
 function close(){cancel();menu.value=false;page.value='';picker.value='';message.value='';error.value='';}
+function openContact(){close();page.value='contact';}
 function failure(e){error.value=e?.message||'操作失败，请重试。';}
 async function perform(name){handingOff=true;menu.value=false;error.value='';trigger.value?.$el?.focus({preventScroll:true});try{await adapter.actions[name]();}catch(e){failure(e);handingOff=false;menu.value=true;}}
 async function readUnit(){cancel();const request=version;busy.value=true;error.value='';records.value={days:{},baseline:0,datedMastery:false};try{const data=await adapter.calendar.read(unit.value);if(request===version&&alive)records.value=data;}catch(e){if(request===version)failure(e);}finally{if(request===version)busy.value=false;}}
@@ -55,21 +57,27 @@ function picked({selectedValues}){unit.value=selectedValues[0];readUnit();picker
 function today(){selected.value=new Date();calendar.value?.reset(new Date());calendar.value?.scrollToDate(new Date());}
 function formatDate(d){const r=records.value.days?.[day(d.date)];if(r)d.bottomInfo=r.newCount?`+${r.newCount}`:'·';return d;}
 onBeforeUnmount(()=>{alive=false;cancel();});
-defineExpose({close,openCalendar,isOpen:()=>!!(page.value||menu.value||picker.value)});
+defineExpose({close,openCalendar,openContact,isOpen:()=>!!(page.value||menu.value||picker.value)});
 </script>
 
 <template>
  <div class="growing-vant-home">
-  <Button v-if="!calendarOnly" id="vant-menu-trigger" ref="trigger" class="growing-vant-trigger" aria-label="设置菜单" aria-haspopup="dialog" :aria-expanded="menu" @click="handingOff=false;menu=true;error=''"><Icon name="wap-nav" size="24" /></Button>
+  <Button v-if="!sheetOnly" id="vant-menu-trigger" ref="trigger" class="growing-vant-trigger" aria-label="设置菜单" aria-haspopup="dialog" :aria-expanded="menu" @click="handingOff=false;menu=true;error=''"><Icon name="wap-nav" size="24" /></Button>
   <Popup v-bind="{...menuFocus,onClosed:menuClosed}" v-model:show="menu" aria-label="账户与设置" teleport="body" class="growing-vant-popup growing-vant-menu" position="left" round close-on-popstate @open="refreshDuck" @click-overlay="close">
    <div><header class="growing-vant-header"><h2>账户与设置</h2><Button icon="cross" aria-label="关闭菜单" @click="close" /></header><p class="growing-vant-identity">{{ adapter.identity || '学习空间' }}</p>
-    <CellGroup inset><Cell v-if="adapter.calendar" title="学习日历" icon="calendar-o" is-link data-vant-action="calendar" @click="openCalendar"/><template v-for="[action,label] in actions" :key="action"><Cell v-if="adapter.actions?.[action]" :title="label" is-link :data-vant-action="action" @click="perform(action)" /></template></CellGroup><p v-if="error" role="alert" class="growing-vant-error">{{ error }}</p>
+    <CellGroup inset>
+     <Cell v-if="adapter.calendar" title="学习日历" icon="calendar-o" is-link data-vant-action="calendar" @click="openCalendar"/>
+     <template v-for="[action,label] in actions" :key="action"><Cell v-if="adapter.actions?.[action]" :title="label" is-link :data-vant-action="action" @click="perform(action)" /></template>
+     <Cell tag="button" type="button" title="联系我们" is-link data-vant-action="contact" aria-haspopup="dialog" @click="openContact"/>
+     <Cell v-if="adapter.actions?.logout" title="退出账号" is-link data-vant-action="logout" @click="perform('logout')"/>
+    </CellGroup><p v-if="error" role="alert" class="growing-vant-error">{{ error }}</p>
     <CellGroup inset class="growing-vant-preferences"><Cell title="小鸭形象" label="在学习页面显示陪伴形象" center><template #right-icon><Switch :model-value="duckVisible" size="24px" aria-label="小鸭形象" @update:model-value="setDuck" /></template></Cell></CellGroup>
    </div>
   </Popup>
-  <Popup v-bind="{...sheetFocus,onClosed:sheetClosed}" :show="!!page" :aria-label="title" teleport="body" class="growing-vant-popup growing-vant-sheet" :class="{'growing-vant-calendar-sheet':page==='calendar'}" position="center" round close-on-popstate @update:show="show => !show && close()" @click-overlay="close">
+  <Popup v-bind="{...sheetFocus,onClosed:sheetClosed}" :show="!!page" :aria-label="title" teleport="body" class="growing-vant-popup growing-vant-sheet" :class="{'growing-vant-calendar-sheet':page==='calendar','growing-vant-contact':page==='contact'}" position="center" round close-on-popstate @update:show="show => !show && close()" @click-overlay="close">
    <section :aria-label="title"><header class="growing-vant-header"><h2>{{ title }}</h2><Button icon="cross" :aria-label="'关闭'+title" @click="close" /></header>
-    <template v-if="page==='calendar'">
+    <img v-if="page==='contact'" class="contact-qr" :src="contactQr" width="665" height="665" alt="逆流微信好友二维码">
+    <template v-else-if="page==='calendar'">
      <p class="growing-vant-note">只读展示已保存的学习记录；无日期的旧记录不补算日期。</p>
      <Cell :title="unitLabel" is-link data-vant-unit @click="picker='unit'"/>
      <template v-if="unit && !busy"><div class="growing-vant-month"><Button @click="today">回到今天</Button></div>
@@ -107,6 +115,7 @@ defineExpose({close,openCalendar,isOpen:()=>!!(page.value||menu.value||picker.va
 .growing-vant-menu :deep(.van-cell:after){left:8px;right:8px;border-color:var(--ui-line,#d9dde3)}
 .growing-vant-menu :deep(.van-cell__left-icon){display:none}
 .growing-vant-menu :deep(.van-cell__right-icon){color:var(--ui-muted,#63666d)}
+.growing-vant-menu :deep([data-vant-action=contact]){text-align:left;box-shadow:none;cursor:pointer}
 .growing-vant-menu :deep(.van-cell__label){font-size:.8125rem;line-height:1.5;color:var(--ui-muted,#63666d)}
 .growing-vant-menu :deep([data-vant-action=logout]){margin-top:8px;color:var(--ui-danger,#b42318)}
 .growing-vant-menu :deep(.growing-vant-preferences){margin-top:16px;padding-top:8px;border-top:1px solid var(--ui-line,#d9dde3)}
@@ -115,6 +124,11 @@ defineExpose({close,openCalendar,isOpen:()=>!!(page.value||menu.value||picker.va
 .growing-vant-menu :deep(.van-switch:before){content:'';position:absolute;inset:-10px -4px}
 .growing-vant-sheet.van-popup{top:50%;left:50%;bottom:auto;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:24px;padding-bottom:max(24px,env(safe-area-inset-bottom));border:1px solid var(--ui-line,#d9dde3);border-radius:var(--ui-radius-panel,24px)}
 .growing-vant-note{padding:0;margin:16px 0;color:var(--ui-muted,#63666d);font-size:.875rem;line-height:1.65;overflow-wrap:anywhere}
+.growing-vant-contact.van-popup{right:auto;margin:0;width:min(380px,calc(100vw - 32px))}
+.contact-qr{display:block;width:min(100%,288px);height:auto;margin:8px auto 0;background:#fff;border-radius:12px}
+@media(max-height:500px) and (min-width:540px){
+ .growing-vant-contact.van-popup{width:min(332px,calc(100dvh - 72px));padding:12px 20px}
+}
 .growing-vant-sheet :deep(.van-cell){min-height:48px;padding:12px;border:1px solid var(--ui-line,#d9dde3);border-radius:var(--ui-radius-control,12px);background:var(--ui-surface,#fff);color:var(--ui-ink,#1d1d1f);font:inherit}
 .growing-vant-sheet :deep(.van-cell__title){overflow-wrap:anywhere}
 .growing-vant-sheet :deep(.van-cell:after){display:none}

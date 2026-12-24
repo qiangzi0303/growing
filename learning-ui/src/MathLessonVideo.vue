@@ -4,7 +4,9 @@ import {Button} from 'vant';
 import {isolatedMediaHtml} from './question-media-client.js';
 import whiteboardControls from './math-whiteboard-controls.html?raw';
 import {withWhiteboardControls} from './math-whiteboard.js';
-const props=defineProps({lesson:{type:Object,required:true}});
+import intro from './math-lesson-intro.html?raw';
+const props=defineProps({lesson:{type:Object,required:true},opening:Object});
+const emit=defineEmits(['playing']);
 const panel=ref(),frame=ref(),html=ref(''),error=ref(''),height=ref(0),expanded=ref(false);
 let request=null,alive=true,previousOverflow='',whiteboard=false;
 function fullscreen(value){
@@ -41,6 +43,11 @@ async function load(){
   if(!text.includes('math-lesson-embed'))throw Error('视频文件不完整，请重试。');
   whiteboard=text.includes('SV.preview(LESSON)')&&text.includes('window.lessonVideo');
   if(whiteboard)text=withWhiteboardControls(text,whiteboardControls);
+  if(whiteboard&&props.opening){
+   const {section,question,formula,lead}=props.opening;
+   const data=JSON.stringify({section,question,formula,lead}).replaceAll('<','\\u003c');
+   text=text.replace('</body>',()=>intro.replace('__INTRO_DATA__',()=>data)+'</body>');
+  }
   html.value=isolatedMediaHtml(text);
  }catch(e){if(alive&&request===current)error.value=e.name==='AbortError'?'视频加载超时。':'视频暂时无法播放。';}
  finally{clearTimeout(timeout);if(request===current)request=null;}
@@ -49,7 +56,7 @@ function message(e){
  if(e.source!==frame.value?.contentWindow||e.origin!=='null'||e.data?.type!=='math-lesson-embed'||e.data.nodeId!==props.lesson.id||e.data.version!==props.lesson.version)return;
  // The original embed adds 24px of space below its chapter buttons.
  if(e.data.event==='resize'&&Number.isFinite(e.data.height))height.value=Math.max(whiteboard?160:260,Math.min(10000,e.data.height-(whiteboard?24:0)));
- if(e.data.event==='playing')window.dispatchEvent(new CustomEvent('duck:course-audio-start'));
+ if(e.data.event==='playing'){emit('playing');window.dispatchEvent(new CustomEvent('duck:course-audio-start'));}
  if(e.data.event==='fullscreen'&&typeof e.data.active==='boolean')fullscreen(e.data.active);
 }
 onMounted(()=>{
@@ -64,7 +71,7 @@ onBeforeUnmount(()=>{
  window.removeEventListener('duck:stop-course-audio',pause);document.removeEventListener('visibilitychange',hidden);
  window.removeEventListener('pagehide',stop);window.removeEventListener('pageshow',resume);
 });
-defineExpose({focus});
+defineExpose({focus,pause});
 </script>
 <template>
  <section ref="panel" class="math-lesson-video" tabindex="-1" aria-label="知识点视频讲解">

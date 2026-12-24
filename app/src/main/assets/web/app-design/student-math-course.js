@@ -183,7 +183,13 @@
   const validGrade=g=>physics?P.validPhysicsGrade(g):F.validGrade(g);
   const record=(id=selected)=>records[id]||{draft:'',seen:false,self:[],...(sourceBank?.variableCount?{sourceRevision:sourceBank.revision}:{bestQuiz:0}),attempts:[]};
   const concept=r=>r.attempts.some(g=>validGrade(g)&&g.score>=8&&!g.criticalErrors.length);
-  const node=()=>chapter?.nodes.find(n=>n.id===selected);
+  const graphSteps=physics&&chapter?.id==='physics-8a-05'&&params.get('node')==='phy-uniform'&&params.get('recall')==='1'&&params.get('focus')==='graph-steps';
+  const node=()=>{
+   const n=chapter?.nodes.find(n=>n.id===selected);
+   if(!graphSteps||selected!=='phy-uniform'||tab!=='recall'||view!=='home')return n;
+   const recall='一辆车做匀速直线运动，4 秒行驶了 12 米。请按读题、画轴、标单位、计算的顺序，口述怎样画出路程与时间的关系图，并求出车速。';
+   return {...n,recallTitle:'口述读图四步法',recall,steps:[recall,'说清已知量和所求量，横轴为时间（秒），纵轴为路程（米），连接原点和点（4，12）得到直线，车速为 12 ÷ 4 = 3 米/秒。']};
+  };
   const section=n=>n.section.replace(/\s*p\s*\d+\s*起/gi,'').trim();
   function listen(target,event,fn,options){target.addEventListener(event,fn,options);cleanups.push(()=>target.removeEventListener(event,fn,options));}
   function notify(){if(!valid())return;W.GrowingLearning?.context(chapter&&node()?{subject,unitId:chapter.id,contentId:selected,title:node().title,source:'course'}:null);const state=snapshot();for(const listener of listeners)listener(state);}
@@ -310,6 +316,7 @@
     if(sourceLocation.resource)search.set('sourceResource',sourceLocation.resource);
    }
   }if(tab==='recall')search.set('recall','1');
+  if(node()?.recallTitle)search.set('focus','graph-steps');
   if(tab==='doubts')search.set('doubts','1');
   if(tab==='duck')search.set('teach','1');
   if(tab==='daily'&&dailyPractices[selected])search.set('daily','1');if(routedViews.includes(view))search.set('view',view);try{history.replaceState(null,'',(physics?'physics-course.html':'math-course.html')+'?'+search+((location.hash.startsWith('#question-'+selected+'-application-')||sourceBank?.questions?.some(q=>location.hash==='#question-'+q.id))?location.hash:''));}catch{}document.title=node().title+' · '+chapter.title+' · 逆流';context();}

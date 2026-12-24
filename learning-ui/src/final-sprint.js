@@ -16,7 +16,7 @@ const shift=math(4,'translation'),mirror=math(4,'reflection'),proof=math(1,'cong
 const course=(title,href)=>({title,href});
 const paper=(title,match,number)=>({title,match,number});
 const physicsPaper=(href,title,match,number)=>({...paper(title,match,number),href});
-// 第 102–103 页原卷题号，与课堂应用练习的顺序无关。图表题用文字列出图中读数。
+// 第 102–103 页原卷题号。每条直线用起止时刻对应的纵坐标表示。
 const motionQuestions={
  3:{
   stem:'一个做匀速直线运动的物体在 2 min 内通过了 300 m 的路程，这个物体在前 10 s 的速度是（　）',
@@ -29,16 +29,25 @@ const motionQuestions={
   reason:'用 t = s ÷ v。甲、乙速度之比为 1∶2，所以时间之比为 (2 ÷ 1)∶(3 ÷ 2) = 4∶3。'
  },
  6:{
+  graphs:[{axis:'s',end:5,ticks:[5,10],lines:[{name:'甲',from:10,to:10},{name:'乙',from:0,to:10}]}],
   stem:'甲、乙两小车的 s–t 图中，甲的图线是 s = 10 m 的水平线，乙的图线是从原点经过 (5 s, 10 m) 的直线。由图像可知（　）',
   options:['甲、乙两车都做匀速直线运动','甲车的速度为 10 m/s，乙车的速度为 2 m/s','甲车做匀速直线运动，乙车做变速直线运动','甲车静止，乙车做匀速直线运动'],answer:'D',
   reason:'甲的位置保持不变。乙每秒前进 2 m，速度不变。'
  },
  8:{
+  graphs:[
+   {axis:'s',end:4,ticks:[2,4],lines:[{name:'甲',from:0,to:4}]},
+   {axis:'v',end:4,ticks:[2,4],lines:[{name:'乙',from:4,to:4}]}
+  ],
   stem:'甲、乙两辆小车同时、同地向同一方向运动。甲的 s–t 图是过原点和 (4 s, 4 m) 的直线，乙的 v–t 图是 v = 4 m/s 的水平线。',
   items:[['甲的速度是多少 m/s？','1'],['经过 4 s，它们相距多少米？','12']],
   reason:'4 s 内甲走了 4 m，乙走了 16 m，两车相距 12 m。'
  },
  9:{
+  graphs:[
+   {axis:'v',end:2,ticks:[5,10],lines:[{name:'甲',from:10,to:10}]},
+   {axis:'s',end:2,ticks:[10,20,30],lines:[{name:'乙',from:20,to:30}]}
+  ],
   stem:'甲、乙两车同时同向运动，甲车从 A 地出发，乙车从 A 地前方 20 m 处出发。甲的 v–t 图是 v = 10 m/s 的水平线，乙的 s–t 图是经过 (0 s, 20 m)、(2 s, 30 m) 的直线。由图像可知（　）',
   options:['乙车做加速运动','乙车的速度为 15 m/s','甲车不可能追上乙车','甲车在 4 s 后追上乙车'],answer:'D',
   reason:'乙车每秒走 5 m，甲每秒追近 5 m，追上需 20 ÷ 5 = 4 s。'
@@ -81,7 +90,7 @@ export function matchesPattern(value,expected){
 const mock=()=>({title:'限时模拟 · 完成一套试卷',exam:true});
 const review=title=>({title});
 const daily=(title,url)=>course(title,url+'&daily=1');
-const recap=course('口述读图四步法 · 读题、画轴、标单位、计算',uniform+'&recall=1');
+const recap=course('口述读图四步法 · 读题、画轴、标单位、计算',uniform+'&recall=1&focus=graph-steps');
 const words=(title,items)=>({title,items});
 const a=[['狼','wolf'],['全天候的','round-the-clock'],['接受','accept'],['风险','risk'],['灾难','disaster']];
 const b=[['自然保护区','nature reserve'],['确定的','certain'],['保护（名词）','protection'],['划分','divide'],['糟糕的','awful']];
@@ -117,10 +126,13 @@ const plans=[
  [[drill('两垂一圆 · 变式 2 题',[
   ['∠APB 和 ∠AQB 都是直角，AB 为 12 cm。过四点的圆半径是多少厘米？','6'],
   ['∠APB 和 ∠AQB 都是直角，AP=6，BP=8。Q 到 AB 中点的距离是多少？','5']
- ],model(38))],[drill('匀速直线运动图像 · 变式 2 题',[
+ ],model(38))],[{...drill('匀速直线运动图像 · 变式 2 题',[
   ['路程时间图像为过原点的直线，4 s 时路程为 12 m。速度是多少 m/s？','3'],
   ['路程时间图像从第 2 秒到第 6 秒是一段水平线。这段时间走了多少米？','0']
- ],uniform)],[words('Unit 6 · 易错词默写',c)]],
+ ],uniform),itemGraphs:[
+  {axis:'s',end:4,ticks:[4,8,12],lines:[{from:0,to:12}]},
+  {axis:'s',start:2,end:6,ticks:[],lines:[{}]}
+ ]}],[words('Unit 6 · 易错词默写',c)]],
  [[drill('对称与平移 · 变式 3 题',[
   ['点 (−3, 5) 关于 y 轴的对称点的横坐标是多少？','3'],
   ['点 (2, 6) 向下平移 9 格，纵坐标是多少？','-3'],
@@ -150,9 +162,33 @@ const plans=[
  reflect('轻松回顾重点错题，早点休息'),
  [[],[],[]]
 ];
-export const tasks=plans.flatMap((groups,day)=>groups.flatMap((items,subject)=>items.map((task,j)=>({
+// 旧版用首次排课的位置作为存储键。调课只改 day，不能重新编号。
+const originalTasks=plans.flatMap((groups,day)=>groups.flatMap((items,subject)=>items.map((task,j)=>({
  ...task,subject,day,id:[day,subject,j].join('-')
 }))));
+const byId=new Map(originalTasks.map(t=>[t.id,t]));
+const topicDays=[
+ ['0-0-0','0-0-1','7-0-0', // 12/24 角平分线、匀速直线运动
+  '0-1-0','0-1-1','1-1-0','1-1-1','2-1-0','2-1-1','2-1-2','0-1-2','2-1-3','5-1-0','11-1-0','12-1-0'],
+ ['1-0-0','1-0-1','9-0-0', // 12/25 矩形翻折、五种基本句型
+  '0-2-0','0-2-1','1-2-0','12-2-0','9-2-0','1-2-1'],
+ ['2-0-0','2-0-1','2-0-2','11-0-0','2-2-0','4-2-0'], // 圆与短文填空
+ ['3-1-0','7-1-0'], // 测量与误差
+ ['4-0-0','4-0-1','4-0-2','4-0-3','4-0-4','4-0-5','2-0-3','4-0-6','4-0-7','12-0-0'], // 坐标
+ ['5-0-0','5-0-1','5-0-2','6-0-0','6-0-1','13-0-0'], // 三角形全等
+ ['6-0-2','6-1-0'],
+ ['5-2-0','7-2-0'], // Unit 5
+ [],
+ ['4-1-0','4-1-1','9-1-0'], // 速度与单位换算
+ [],
+ ['11-2-0'], // Unit 6
+ ['6-2-0'], // 两个单元学完后再独立小测
+ ['13-1-0','13-2-0']
+];
+export const tasks=[
+ ...topicDays.flatMap((ids,day)=>ids.map(id=>({...byId.get(id),day}))),
+ ...originalTasks.filter(t=>t.day>=topicDays.length)
+];
 const key='growing-math-lessons-v1';
 function envelope(storage){
  const raw=storage.getItem(key);
@@ -161,15 +197,26 @@ function envelope(storage){
  return data;
 }
 export function readSprint(storage){
- return envelope(storage).finalSprint202612||{};
+ return sprintRecords(envelope(storage));
+}
+function sprintRecords(data){
+ const records={...data.finalSprint202612};
+ // 两天的读图口述是同一任务。仅在旧入口有记录时也能回看。
+ if(!records['0-1-2']&&records['1-1-2'])records['0-1-2']=records['1-1-2'];
+ return records;
 }
 export function writeSprint(storage,id,record){
  const data=envelope(storage);
- const records={...data.finalSprint202612};
+ const records=sprintRecords(data);
+ if(id==='0-1-2')delete records['1-1-2'];
  if(record)records[id]=record;
  else delete records[id];
  storage.setItem(key,JSON.stringify({...data,finalSprint202612:records}));
  return records;
+}
+// 页内练习允许提前作答，复测和其他任务仍按计划日期开放。
+export function canWorkOnTask(task,today){
+ return task.day<=today||(!task.retry&&Array.isArray(task.items)&&task.items.length>0);
 }
 export function nextDay(day){
  let i=day+1;
@@ -183,7 +230,9 @@ export function agenda(records,today){
   const regular={...t,day,done:!!r?.done};
   if(!r?.weak||r.pass||r.due==null)return [regular];
   const explain=t.subject===1&&r.errors>=2;
-  const due=Math.max(r.due,Math.min(29,today));
+  // 调课后旧复测可能与原题落在同一天，同一题需分开作答。
+  const due=Math.max(r.due,Math.min(29,today),day+1);
+  if(due>=dates.length-1)return [regular];
   return [regular,{...t,day:rest.includes(due)?nextDay(due):due,retry:true,
    title:(explain?'先口述完整步骤，再独立重做 · ':'独立复测 · ')+t.title}];
  });

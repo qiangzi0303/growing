@@ -681,7 +681,7 @@
       "subject": "math",
       "href": "app-design/math-course.html?chapter=math-8a-03&node=pythagoras",
       "criterion": "先确认直角和斜边；列平方关系后求边长。",
-      "review": "直角三角形两条直角边a、b和斜边c满足a²+b²=c²，斜边是直角所对的边。"
+      "review": "直角三角形的两条直角边的平方和等于斜边的平方。四个全等直角三角形在同一正方形中换位置，剩余面积不变，一种摆法留下斜边上的正方形，另一种留下两直角边上的正方形。"
     },
     {
       "id": "pyth-converse",
@@ -690,7 +690,7 @@
       "subject": "math",
       "href": "app-design/math-course.html?chapter=math-8a-03&node=pyth-converse",
       "criterion": "先找最长边；比较两短边平方和与最长边平方。",
-      "review": "若三角形两条较短边的平方和等于最长边的平方，则它是直角三角形，最长边所对角为直角。"
+      "review": "三角形中，若两条较短边的平方和等于最长边的平方，那么最长边所对的角是直角。用较短两边作直角边另画直角三角形，由勾股定理求出斜边，再用三边对应相等证明两三角形全等。"
     },
     {
       "id": "pyth-apply",
@@ -699,7 +699,7 @@
       "subject": "math",
       "href": "app-design/math-course.html?chapter=math-8a-03&node=pyth-apply",
       "criterion": "画出直角关系并标已知边；计算后检查结果及实际单位。",
-      "review": "把实际问题转化为直角三角形，明确长度、单位和所求边，再使用勾股定理。"
+      "review": "把墙高、水平距离和梯长画成直角三角形。梯长固定，是两次计算共用的斜边。分别求出两次高度，再求差。"
     },
     {
       "id": "coordinates",

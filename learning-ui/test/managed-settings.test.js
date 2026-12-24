@@ -18,6 +18,13 @@ test('student menu removes personal credential forms while keeping calendar and 
   assert.equal(w.document.querySelector('[data-vant-action="deepseek"]'),null);
   assert.equal(w.document.querySelector('[data-vant-action="voice"]'),null);
   assert.equal(w.document.querySelector('input[type=password]'),null);
+  w.document.querySelector('[data-vant-action="contact"]').click();await tick();
+  const dialog=w.document.querySelector('.growing-vant-contact[aria-label="联系我们"]');
+  assert.ok(dialog.querySelector('img[alt*="微信"]')?.src.startsWith('data:image/png'));
+  assert.equal(reads,0);assert.equal(device,0);
+  dialog.querySelector('button[aria-label="关闭联系我们"]').click();await tick();
+  assert.equal(app.isOpen(),false);
+  w.document.querySelector('#vant-menu-trigger').click();await tick();
   w.document.querySelector('[data-vant-action="device"]').click();await tick();assert.equal(device,1);
   w.document.querySelector('#vant-menu-trigger').click();await tick();w.document.querySelector('[data-vant-action="calendar"]').click();await tick();
   assert.equal(reads,1);assert.match(w.document.body.textContent,/2 项历史/);

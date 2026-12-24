@@ -1,8 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dates,active,agenda,writeSprint,readSprint,nextDay,tasks,matchesPattern} from '../src/final-sprint.js';
+import {dates,active,agenda,writeSprint,readSprint,nextDay,tasks,matchesPattern,canWorkOnTask} from '../src/final-sprint.js';
 import {createRequire} from 'node:module';
 const sync=createRequire(import.meta.url)('../../platform-web/sync-core.js');
+test('preview permits inline answers in every subject but keeps retests scheduled',()=>{
+ const preview=dates.indexOf('2026-12-23');
+ const exercises=tasks.filter(t=>t.items);
+ assert.deepEqual(new Set(exercises.map(t=>t.subject)),new Set([0,1,2]));
+ for(const task of exercises){
+  assert.ok(canWorkOnTask(task,preview),task.title);
+  assert.ok(!canWorkOnTask({...task,retry:true},preview));
+  assert.ok(canWorkOnTask({...task,retry:true},task.day));
+ }
+ assert.ok(!canWorkOnTask(tasks.find(t=>t.exam),preview));
+});
 test('Unit 7 page 112 opens the correct three sentence patterns per day',()=>{
  const groups=tasks.filter(t=>t.patternGroup);
  assert.deepEqual(groups.map(t=>t.id),['0-2-1','1-2-0']);
@@ -35,13 +46,33 @@ test('physics titles address a lesson independently of the original paper',()=>{
   assert.equal(url.searchParams.get('chapter'),'physics-8a-05');
   assert.equal(url.searchParams.get('node'),{'匀速直线运动':'phy-uniform','测量':'phy-error','速度':'phy-speed'}[t.match]);
  }
- assert.equal(tasks.find(t=>t.id==='0-1-2').href,papers[0].href+'&recall=1');
+ assert.deepEqual(tasks.filter(t=>t.title.startsWith('口述读图')).map(t=>t.href),[papers[0].href+'&recall=1&focus=graph-steps']);
+});
+test('topic days combine lessons, original questions and variants without changing record keys',()=>{
+ assert.equal(tasks.length,98);
+ assert.ok(tasks.every(t=>t.id&&t.title));
+ const onDay=(day,ids)=>assert.deepEqual(ids.map(id=>tasks.find(t=>t.id===id)?.day),ids.map(()=>day));
+ onDay(0,['0-1-0','0-1-1','1-1-0','1-1-1','2-1-0','2-1-1','2-1-2','5-1-0','11-1-0','12-1-0']);
+ onDay(1,['0-2-0','0-2-1','1-2-0','1-2-1','9-2-0','12-2-0']);
+ onDay(2,['2-2-0','4-2-0']);
+ onDay(4,['2-0-3','4-0-0','12-0-0']);
+ onDay(5,['5-0-0','6-0-1','13-0-0']);
+ const rows=agenda({'1-1-0':{done:true},'1-1-1':{defer:4},'0-2-1':{done:true,weak:true,due:1}},1);
+ assert.ok(rows.some(t=>t.day===0&&t.number===6&&t.done));
+ assert.equal(rows.find(t=>t.id==='1-1-1').day,4);
+ assert.equal(rows.find(t=>t.retry).day,2);
+});
+test('the old second recall entry remains readable and can be undone',()=>{
+ const store={value:JSON.stringify({version:1,topics:{},finalSprint202612:{'1-1-2':{done:true}}}),getItem(){return this.value},setItem(k,v){this.value=v}};
+ assert.equal(readSprint(store)['0-1-2'].done,true);
+ writeSprint(store,'0-1-2',null);
+ assert.equal(readSprint(store)['0-1-2'],undefined);
 });
 test('calendar boundaries and three separate final papers',()=>{
  assert.equal(dates.length,31);
  assert.equal(dates.at(-1),'2027-01-23');
  assert.ok(active('2026-12-23')&&!active('2027-01-24'));
- assert.equal(tasks.filter(t=>t.day===0).length,7);
+ assert.equal(tasks.filter(t=>t.day===0).length,15);
  assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);
  assert.deepEqual(tasks.filter(t=>t.day>=21&&t.exam).map(t=>dates[t.day]),['2027-01-16','2027-01-18','2027-01-19']);
  assert.equal(nextDay(2),4);
