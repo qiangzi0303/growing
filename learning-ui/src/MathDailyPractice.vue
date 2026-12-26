@@ -12,6 +12,7 @@ import {mathDailyQuestions,selectMathDailyQuestions} from './math-daily-all.js';
 import {physicsDailyQuestions,selectPhysicsDailyQuestions} from './physics-daily-all.js';
 const props=defineProps({context:Object,visible:Boolean,target:Object});
 const title=props.context.title||'本知识点';
+const physics=props.context.subject==='physics';
 const emit=defineEmits(['marker']);
 const writing=ref(null),editor=ref(),printing=ref(false),selectionOpen=ref(false),dailySection=ref(),printSheet=ref();
 const dialogId=`daily-${props.context.unitId}-${props.context.nodeId}`;
@@ -22,7 +23,6 @@ let model,unsubscribe,timer;
 const state=ref({questions:[],attempt:null,history:[],elapsed:0,error:'',busy:false});
 try{
  const figure=q=>window.GrowingMathSourceFigures?.render(q);
- const physics=props.context.subject==='physics';
  let questions=[],configurationError='';
  try{questions=physics?physicsDailyQuestions(props.context.bank,props.context):mathDailyQuestions(props.context.bank,figure,props.context);}catch(e){configurationError=e.message;}
  model=createDailyPractice({...props.context,questions,configurationError,grade:browserGrade(window,props.context),regenerateQuestions:(attempts,options)=>physics?selectPhysicsDailyQuestions(props.context.bank,attempts,{...options,context:props.context}):selectMathDailyQuestions(props.context.bank,attempts,{...options,figure,context:props.context}),yieldProgress:()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))),beforeSubmit:()=>editor.value?.finish()});
@@ -34,6 +34,11 @@ const running=computed(()=>state.value.attempt?.status==='running');
 const locked=computed(()=>!running.value||state.value.blocked);
 const submitted=computed(()=>['submitted','graded'].includes(state.value.attempt?.status));
 const result=q=>state.value.attempt?.results[q.id];
+function verdict({correct,score,feedback}){
+ if(correct)return '✓ 答对';
+ if(physics||score>0)return '✕ 未全对';
+ return feedback==='未作答'?'✕ 未作答':'✕ 答错';
+}
 const fmt=ms=>`${String(Math.floor(ms/60000)).padStart(2,'0')}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}`;
 const clock=computed(()=>fmt(Math.max(0,(state.value.elapsed<LIMIT?LIMIT:LIMIT+GRACE)-state.value.elapsed)));
 const answers=computed(()=>state.value.attempt?.answers||{});
@@ -80,7 +85,16 @@ nextTick(()=>{model?.tick();emit('marker',state.value.marker||null);});
    <div v-if="q.diagram" class="daily-figure" :role="q.questionImages?.length?'button':undefined" :tabindex="q.questionImages?.length?0:undefined" :aria-label="q.questionImages?.length?'放大第'+(index+1)+'题题图':undefined" @click="previewFigure(q)" @keydown.enter.prevent="previewFigure(q)" @keydown.space.prevent="previewFigure(q)" v-html="q.diagram"/>
    <RadioGroup v-if="q.type==='choice'" class="daily-options" :model-value="answers[q.id]?.value" :disabled="locked" :aria-label="'第'+(index+1)+'题答案'" @update:model-value="value=>model.answer(q.id,answers[q.id]?.value===value?null:value)"><Radio v-for="(option,j) in q.options" :key="j" :name="j"><span class="choice-answer"><b>{{'ABCD'[j]}}.</b> <span v-html="mathHtml(option)"/></span></Radio></RadioGroup>
    <div v-else-if="q.type==='solution'" class="daily-write-action"><Button :disabled="locked&&!answers[q.id]?.doc" @click="openWriting(q)">{{submitted?'查看原稿':'手写答案'}}</Button><span v-if="state.dirty&&answers[q.id]?.doc" role="status">原稿待保存</span></div>
-   <div v-if="result(q)" class="daily-feedback"><strong>{{result(q).pending?'待复核 / 重试':`${result(q).correct?'✓ 答对':'✕ 未全对'} · ${result(q).score} / ${q.points}分`}}</strong><p v-html="mathHtml(result(q).feedback)"/><details v-if="!result(q).pending"><summary>参考答案与解析</summary><p v-html="mathHtml(q.type==='choice'?'ABCD'[q.answer]:q.answer)"/><p v-html="mathHtml(q.explanation)"/></details></div>
+   <div v-if="result(q)" class="daily-feedback" :class="{'math-result':!physics}">
+    <strong v-if="result(q).pending">待复核 / 重试</strong>
+    <strong v-else>{{verdict(result(q))}} · {{result(q).score}} / {{q.points}}分</strong>
+    <p v-if="physics||result(q).pending" v-html="mathHtml(result(q).feedback)"/>
+    <details v-if="!result(q).pending" :key="state.attempt.id" :open="!physics&&!result(q).correct">
+     <summary>参考答案与解析</summary>
+     <p v-html="mathHtml(q.type==='choice'?'ABCD'[q.answer]:q.answer)"/>
+     <p v-html="mathHtml(q.explanation||(!physics&&!result(q).correct?result(q).feedback:''))"/>
+    </details>
+   </div>
   </article>
   <div v-if="running" class="daily-submit"><span>作答用时 {{fmt(state.elapsed)}}</span><Button type="primary" :disabled="state.blocked" @click="submit">提交并统一批改</Button></div>
   <div v-if="state.attempt&&(state.viewingHistory||state.attempt.day!==dayKey(Date.now()))&&!running&&state.attempt.status!=='submitted'"><Button @click="model.today">返回今日练习</Button></div>
@@ -109,6 +123,14 @@ nextTick(()=>{model?.tick();emit('marker',state.value.marker||null);});
 .daily-figure[role=button]{cursor:zoom-in}.daily-options :deep(.van-radio__label--disabled){color:var(--ui-ink,#243c38)}
 .daily-outcome{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:18px;background:#eff4ef;border-radius:8px;margin-top:16px}.daily-outcome>strong{font-size:22px}
 .daily-feedback{padding:14px;border-radius:8px;background:#f4f6f2;margin-top:15px;font-size:14px}.daily-feedback p{white-space:pre-line}.daily-question[data-verdict=incorrect] .daily-feedback{background:#fff3ef}.daily-question[data-verdict=pending] .daily-feedback{background:#fff9e9}
+.daily-question[data-verdict=correct] .math-result{background:#edf8f1;color:#14643b}
+.daily-question[data-verdict=incorrect] .math-result{background:#fff1f0;color:#ab2525}
+.math-result>strong{font-size:15px}
+.math-result details{color:var(--ui-ink,#243c38);overflow-wrap:anywhere;line-height:1.7}
+.math-result summary{cursor:pointer;min-height:44px;line-height:44px}
+.math-result:has(details:not([open])){padding-bottom:4px}
+.math-result details p{margin:0 0 6px}
+.math-result details p:last-child{margin-bottom:0}
 .daily-submit{margin:24px 0}.daily-history{margin-top:20px}.daily-history .van-button{display:block;margin-top:8px}
 .daily-time-warning{width:min(88vw,360px);padding:24px;box-sizing:border-box;color:#243c38}.daily-time-warning h2{font-size:22px;margin:0 0 14px}.daily-time-warning p{font-size:15px;line-height:1.7}.daily-time-warning .van-button{margin-top:12px}
 @media(max-width:600px){.daily-controls{width:100%}.daily-submit .van-button{width:100%}.daily-prompt{font-size:16px}}

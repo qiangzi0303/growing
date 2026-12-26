@@ -1,4 +1,5 @@
 import {localDay} from './math-monthly-plan.js';
+import {coralStart,coralEnd} from './sprint-unit7.js';
 
 export const subjects=['数学','物理','英语'];
 export const stages=['模型精讲与方法纠偏','变式训练与错题复测','限时模拟与复盘','查漏补缺','考前回顾'];
@@ -69,7 +70,6 @@ function motion(n){
 }
 const tri=n=>paper('三角形同步练习 · 第'+n+'题','三角形同步',n);
 const coord=n=>paper('坐标卷 · 第'+n+'题','平面直角坐标系',parseInt(n));
-const grammar=(part,n)=>paper('Unit 7 · '+part,'Unit7',n);
 // Unit 7 第 4 课时，第 112 页第二大题。保留原题序号，避免与同页其他大题混淆。
 const patterns=[
  ['1. She handed me a pair of scissors.','SVOO','me 是接收者，a pair of scissors 是递出的物品。'],
@@ -103,9 +103,9 @@ const drill=(title,items,href)=>({title,items,help:href});
 const plans=[
  [[course('10 号 · 角平分线上的点到两边等距',model(10)),course('第十三周周练 · 第 32 题',week(32))],[motion(3),motion(4),recap],[course('辨认双宾语与宾语补足语',en+'&lesson=complement'),patternGroup(1)]],
  [[course('20 号 · 矩形翻折',model(20)),course('第十三周周练 · 第 34 题（1）',week(34))],[motion(6),motion(8),recap],[patternGroup(4),review('整理句型判断口诀卡')]],
- [[course('37 号 · 两圆一中垂',model(37)),course('38 号 · 两垂一圆',model(38)),course('第十三周周练 · 第 7 题',week(7)),coord('19（2）')],[motion(9),motion(11),motion(12),course('用同一时间轴比较运动过程',uniform)],[grammar('短文填空 1–5，逐空找依据')]],
+ [[course('37 号 · 两圆一中垂',model(37)),course('38 号 · 两垂一圆',model(38)),course('第十三周周练 · 第 7 题',week(7)),coord('19（2）')],[motion(9),motion(11),motion(12),course('用同一时间轴比较运动过程',uniform)],[coralStart]],
  [[],[physicsPaper(measurement,'轻复习 · 测量 6、7、11、12 题的平均值与精度','测量',6)],[]],
- [[course('对称与坐标变化',mirror),course('平移规则',shift),...[9,14,17,18,20,21].map(coord)],[course('m/s 与 km/h 换算',speed),physicsPaper(speed,'速度 · 第 5、6 题','速度',5)],[grammar('短文填空 6–9 和 3 道简答')]],
+ [[course('对称与坐标变化',mirror),course('平移规则',shift),...[9,14,17,18,20,21].map(coord)],[course('m/s 与 km/h 换算',speed),physicsPaper(speed,'速度 · 第 5、6 题','速度',5)],[coralEnd]],
  [[course('全等证明 · 找中间量、设角消元',proof),tri(18),tri(19)],[course('匀速运动实验 · 换 3 组数据',uniform)],[words('Unit 5 · 第一组默写',a)]],
  [[tri(20),tri(22),review('说出五类模型各自的识别条件')],[review('列出重练仍错的题，复查解题方法')],[words('Unit 5、6 · 独立小测',[...a,...c])]],
  [[drill('角平分线等距 · 变式 2 题',[
@@ -213,6 +213,20 @@ export function writeSprint(storage,id,record){
  else delete records[id];
  storage.setItem(key,JSON.stringify({...data,finalSprint202612:records}));
  return records;
+}
+// 首答和复测共用任务 ID。核对时保留原始输入，记下结果时补齐自评。
+export function sprintAttempt(task,answers,date){
+ const rows=(task.items||[]).map(([prompt,expected,reason],i)=>{
+  const answer=answers[i]||'';
+  const correct=i>=task.selfCheckFrom?null:matchesAnswer(answer,expected);
+  return {prompt,answer,expected,correct,reason:reason||task.question?.reason};
+ });
+ return {date,retry:!!task.retry,rows};
+}
+export function matchesAnswer(value,expected){
+ if(/^SV(?:O[OC]?|P)?$/.test(expected))return matchesPattern(value,expected);
+ const answer=value.trim().toLowerCase().replace('−','-');
+ return answer===expected.toLowerCase()||!!answer&&Number(answer)===Number(expected);
 }
 // 页内练习允许提前作答，复测和其他任务仍按计划日期开放。
 export function canWorkOnTask(task,today){

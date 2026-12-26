@@ -20,7 +20,7 @@ import org.json.JSONObject;
 /** Validated immutable resource inventory. Signatures cover original UTF-8 bytes. */
 final class ResourceManifest {
     static final int MAX_MANIFEST_BYTES=4*1024*1024, MAX_SIGNATURE_BYTES=1024, MAX_FILES=10000;
-    static final long MAX_FILE_BYTES=25L*1024*1024, MAX_TOTAL_BYTES=512L*1024*1024, MAX_SAFE_INTEGER=9007199254740991L;
+    static final long MAX_FILE_BYTES=25L*1024*1024, MAX_TOTAL_BYTES=576L*1024*1024, MAX_SAFE_INTEGER=9007199254740991L;
     static final class Entry {
         final String path, sha256;
         final long sizeBytes;

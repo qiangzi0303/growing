@@ -3,6 +3,7 @@ import {ref,onMounted,onBeforeUnmount} from 'vue';
 import {Button} from 'vant';
 import {lookupPhysics,loadPhysics} from './physics-media-client.js';
 import {isolatedMediaHtml} from './question-media-client.js';
+import {lessonSpace,withLessonKeys} from './lesson-video-keys.js';
 
 const props=defineProps({unitId:String,nodeId:String,title:String,localSrc:String});
 const panel=ref(),frame=ref(),html=ref(''),height=ref(0),failed=ref(false);
@@ -38,7 +39,7 @@ async function load(){
   let draft=null;
   try{draft=sessionStorage.getItem(storageKey);}catch{}
   const init='<script>window.__lessonDraft='+JSON.stringify(draft).replaceAll('<','\\u003c')+';<\/script>';
-  html.value=isolatedMediaHtml(source.replace('</head>',()=>init+'</head>'));
+  html.value=isolatedMediaHtml(withLessonKeys(source.replace('</head>',()=>init+'</head>')));
  }catch{if(request===current)fail();}
 }
 function message(e){
@@ -79,6 +80,7 @@ onBeforeUnmount(()=>{
 <template>
  <section ref="panel" class="physics-concept" tabindex="-1" aria-label="知识点视频">
   <iframe v-if="localSrc" ref="frame" :title="title+' · 视频讲解'" :src="localSrc"
+    @load="$event.target.contentDocument?.addEventListener('keydown',lessonSpace,true)"
     allow="microphone; fullscreen" allowfullscreen referrerpolicy="no-referrer"/>
   <iframe v-else-if="html" ref="frame" :title="title+' · 视频讲解'" :srcdoc="html"
     sandbox="allow-scripts" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"

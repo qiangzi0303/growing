@@ -33,8 +33,9 @@ import MathProofStory from './MathProofStory.vue';
 import MathStudyGuide from './MathStudyGuide.vue';
 import MathInlineExperiment from './MathInlineExperiment.vue';
 import MathLessonVideo from './MathLessonVideo.vue';
-import PythagorasModels from './PythagorasModels.vue';
-import {chapterLessons} from './pythagoras-chapter.js';
+import DerivationFilms from './PythagorasModels.vue';
+import {chapterLessons,proofFilms} from './pythagoras-chapter.js';
+import {linearLessons,linearFilms} from './linear-chapter.js';
 import ChapterVideos from './EnglishLessonVideos.vue';
 import mathLessonVideos from './math-lesson-video-catalog.json';
 import {mathStudyGuides,questionFocus} from './math-study-guides.js';
@@ -67,7 +68,12 @@ const conceptVideo=computed(()=>m.value.subject==='physics'&&m.value.chapter?.co
 const physicsVideoAvailable=computed(()=>m.value.subject==='physics'&&hasPhysicsLesson(m.value.chapter?.id,m.value.selected));
 const mathVideoPlayer=ref();
 const chapterModels=ref();
-const chapterLesson=computed(()=>m.value.chapter?.id==='math-8a-03'?chapterLessons[m.value.selected]:null);
+const videoChapters={
+ 'math-8a-03':{lessons:chapterLessons,films:proofFilms},
+ 'math-8a-05':{lessons:linearLessons,films:linearFilms}
+};
+const videoChapter=computed(()=>videoChapters[m.value.chapter?.id]);
+const chapterLesson=computed(()=>videoChapter.value?.lessons[m.value.selected]);
 const mathVideo=computed(()=>m.value.subject==='math'?mathLessonVideos.find(v=>v.unitId===m.value.chapter?.id&&v.id===m.value.selected):null);
 async function openInteractive(){
  if(mathVideo.value){a.open('home');a.tab('learn');await nextTick();mathVideoPlayer.value?.focus();return;}
@@ -164,7 +170,7 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
     <section v-if="classroomTask" class="classroom-task" aria-label="当前课堂任务"><div><strong>{{classroomTask.title}}</strong><span>{{classroomTask.priorMastery?'已有掌握，略过讲解':classroomTask.done?'已完成':'待完成'}}</span></div><p>{{classroomTask.goal}}</p><template v-if="classroomTask.kind==='review'&&classroomTask.tab==='learn'&&!taskQuestions.length"><Button data-action="review-check" :disabled="!canCheckReview||classroomTask.done" @click="a.pomodoroReviewDone">{{classroomTask.done?'已完成回忆自查':'我已回忆并对照检查'}}</Button><p v-if="!canCheckReview&&!classroomTask.done" class="task-start-hint">开始本轮计时后记录复习自查。</p></template></section>
     <section v-if="m.tab==='learn'" class="course-panel"><template v-if="mathVideo">
      <MathStudyGuide v-if="studyGuide" :node="m.node" :guide="studyGuide" :chapter-lesson="chapterLesson"/>
-     <PythagorasModels v-if="chapterLesson" ref="chapterModels" :key="m.selected" :lesson="chapterLesson" @open="mathVideoPlayer?.pause()"/>
+     <DerivationFilms v-if="chapterLesson" ref="chapterModels" :key="mathVideo.unitId+':'+m.selected" :unit-id="mathVideo.unitId" :films="videoChapter.films" :lesson="chapterLesson" @open="mathVideoPlayer?.pause()"/>
      <MathLessonVideo ref="mathVideoPlayer" :key="mathVideo.unitId+':'+mathVideo.id+':'+mathVideo.version" :lesson="mathVideo" :opening="chapterLesson" @playing="chapterModels?.close()"/>
      <div class="course-actions"><Button type="primary" @click="a.markRead('video')">开始复述</Button></div>
     </template>

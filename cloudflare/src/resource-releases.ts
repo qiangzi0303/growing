@@ -89,7 +89,7 @@ export function validateResourceManifest(raw: string): ResourceManifest {
         file.sizeBytes < 0 || file.sizeBytes > maxFile) fail(400, '资源路径、哈希或大小无效。');
     if (hashes.has(file.sha256) && hashes.get(file.sha256) !== file.sizeBytes) fail(400, '相同资源哈希的大小不一致。');
     paths.add(file.path); hashes.set(file.sha256, file.sizeBytes); total += file.sizeBytes;
-    if (total > 512 * 1024 * 1024) fail(400, '资源集合超过大小限制。');
+    if (total > 576 * 1024 * 1024) fail(400, '资源集合超过大小限制。');
   }
   for (const entry of ['web/app-design/index.html', 'web/cloud/index.html']) {
     if (!m.files.some((file: ResourceFile) => file.path === entry && file.sizeBytes > 0)) fail(400, '资源清单缺少有效入口。');

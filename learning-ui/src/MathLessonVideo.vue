@@ -2,6 +2,7 @@
 import {ref,onBeforeUnmount,onMounted} from 'vue';
 import {Button} from 'vant';
 import {isolatedMediaHtml} from './question-media-client.js';
+import {withLessonKeys} from './lesson-video-keys.js';
 import whiteboardControls from './math-whiteboard-controls.html?raw';
 import {withWhiteboardControls} from './math-whiteboard.js';
 import intro from './math-lesson-intro.html?raw';
@@ -44,11 +45,11 @@ async function load(){
   whiteboard=text.includes('SV.preview(LESSON)')&&text.includes('window.lessonVideo');
   if(whiteboard)text=withWhiteboardControls(text,whiteboardControls);
   if(whiteboard&&props.opening){
-   const {section,question,formula,lead}=props.opening;
-   const data=JSON.stringify({section,question,formula,lead}).replaceAll('<','\\u003c');
+   const {section,question,formula,lead,graph}=props.opening;
+   const data=JSON.stringify({section,question,formula,lead,graph}).replaceAll('<','\\u003c');
    text=text.replace('</body>',()=>intro.replace('__INTRO_DATA__',()=>data)+'</body>');
   }
-  html.value=isolatedMediaHtml(text);
+  html.value=isolatedMediaHtml(withLessonKeys(text));
  }catch(e){if(alive&&request===current)error.value=e.name==='AbortError'?'视频加载超时。':'视频暂时无法播放。';}
  finally{clearTimeout(timeout);if(request===current)request=null;}
 }

@@ -35,6 +35,33 @@ body.pv:has(#lesson-intro) :is(h1.ctrl,#readalong){display:none!important}
  intro.querySelector('#lesson-goal').textContent=data.question;
  intro.querySelector('b').textContent=data.formula;
  intro.querySelector('small').textContent=data.lead;
+ if(data.graph){
+  const svg=intro.querySelector('svg');
+  const {bounds=[-4,4,-2,6],lines=[],points}=data.graph;
+  const [left,right,bottom,top]=bounds;
+  const X=x=>16+168*(x-left)/(right-left),Y=y=>136-118*(y-bottom)/(top-bottom);
+  const axis=Y(Math.max(0,bottom));
+  svg.replaceChildren();
+  function draw(tag,attrs,text=''){
+   const item=document.createElementNS(svg.namespaceURI,tag);
+   for(const [key,value] of Object.entries(attrs))item.setAttribute(key,value);
+   item.textContent=text;svg.append(item);
+  }
+  for(let i=0;i<=4;i++){
+   const x=16+42*i,y=18+29.5*i;
+   draw('path',{d:'M'+x+' 18V136 M16 '+y+'H184',stroke:'#305561'});
+  }
+  draw('path',{d:'M16 '+axis+'H185 M'+X(0)+' 16V136',stroke:'#bfd5da','stroke-width':1.7});
+  draw('text',{x:187,y:axis+4,fill:'white'},'x');
+  draw('text',{x:X(0)-5,y:13,fill:'white'},'y');
+  lines.forEach(([k,b,start=left,end=right],i)=>{
+   const a=(bottom-b)/k,z=(top-b)/k;
+   const x1=Math.max(start,Math.min(a,z)),x2=Math.min(end,Math.max(a,z));
+   draw('line',{x1:X(x1),y1:Y(k*x1+b),x2:X(x2),y2:Y(k*x2+b),stroke:i?'#ffda8b':'#91f1d5','stroke-width':3.4,'stroke-dasharray':i?'8 4':'none'});
+  });
+  for(const [x,y] of points)draw('circle',{cx:X(x),cy:Y(y),r:4.6,fill:'#ffda8b',stroke:'#102e38'});
+  if(bottom>0)draw('text',{x:2,y:156,fill:'#bfd5da','font-size':14},'水面高度从 9 cm 起绘');
+ }
  if(nodeId==='pyth-apply')intro.querySelectorAll('text').forEach((e,i)=>e.textContent=['h','x','L'][i]);
  if(nodeId==='pyth-converse')intro.querySelector('svg g').insertAdjacentHTML('beforeend','<text x="19" y="145">C</text>');
  document.getElementById('vp').append(intro);

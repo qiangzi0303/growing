@@ -15,7 +15,7 @@ import zipfile
 from urllib.parse import urlsplit
 
 MAX_FILE = 25 * 1024 * 1024
-MAX_TOTAL = 512 * 1024 * 1024
+MAX_TOTAL = 576 * 1024 * 1024
 MAX_MANIFEST = 4 * 1024 * 1024
 MAX_FILES = 10000
 MAX_NUMBER = 9007199254740991

@@ -1,7 +1,8 @@
 <script setup>
 import {computed,ref,onMounted,onUnmounted} from 'vue';
 import SprintMotionGraph from './SprintMotionGraph.vue';
-import {dates,label,subjects,stages,tasks,agenda,readSprint,writeSprint,nextDay,rest,matchesPattern,canWorkOnTask} from './final-sprint.js';
+import SprintHistory from './SprintHistory.vue';
+import {dates,label,subjects,stages,tasks,agenda,readSprint,writeSprint,nextDay,rest,matchesAnswer,sprintAttempt,canWorkOnTask} from './final-sprint.js';
 const props=defineProps({date:String,storage:Object,papers:Function});
 const today=dates.indexOf(props.date);
 const selected=ref(Math.max(0,today));
@@ -50,24 +51,27 @@ function save(t,value){
  try{records.value=writeSprint(props.storage,t.id,value);current.value=null;error.value=''}
  catch{error.value='进度未能记下，请保留本页并再次操作。'}
 }
-function finish(t,weak=false){
+function finish(t,weak=false,selfCheck){
  const r=records.value[t.id]||{};
- const repeat=weak||!!t.items&&!t.help&&!t.retry;
- save(t,{...r,notes:t.exam?r.draft:undefined,end:undefined,draft:undefined,done:true,weak:repeat,pass:t.retry&&!weak,errors:(r.errors||0)+Number(weak),
+ const repeat=weak||!!t.items&&!t.help&&!t.reading&&!t.retry;
+ const attempt=r.checked||sprintAttempt(t,answers.value,props.date);
+ const history=[...(r.history||[]),{...attempt,weak,selfCheck,notes:t.exam?r.draft:undefined}];
+ save(t,{...r,history,checked:undefined,notes:t.exam?r.draft:undefined,end:undefined,draft:undefined,done:true,weak:repeat,pass:t.retry&&!weak,errors:(r.errors||0)+Number(weak),
   due:repeat?nextDay(Math.max(today,t.day)):null,at:props.date});
 }
 function detail(t){
  current.value=current.value===t.id?null:t.id;
- answers.value=[...(records.value[t.id]?.draft||[])];marked.value=false;
+ const record=records.value[t.id];
+ answers.value=t.done?[]:[...(record?.draft||[])];
+ marked.value=!t.done&&!!record?.checked;
 }
 function draft(t){
- try{records.value=writeSprint(props.storage,t.id,{...records.value[t.id],draft:[...answers.value]});error.value=''}
+ const checked=marked.value?sprintAttempt(t,answers.value,props.date):undefined;
+ try{records.value=writeSprint(props.storage,t.id,{...records.value[t.id],checked,draft:[...answers.value]});error.value=''}
  catch{error.value='答案未能保留，请先不要离开。'}
 }
 function correct(item,i){
- if(/^SV(?:O[OC]?|P)?$/.test(item[1]))return matchesPattern(answers.value[i]||'',item[1]);
- const answer=answers.value[i]?.trim().toLowerCase().replace('−','-');
- return answer===item[1].toLowerCase()||!!answer&&Number(answer)===Number(item[1]);
+ return matchesAnswer(answers.value[i]||'',item[1]);
 }
 async function open(t){
  try{await props.papers(names[t.subject],{match:t.match,number:t.number})}
@@ -170,16 +174,30 @@ function focus(t){
       <ol v-if="t.question.parts"><li v-for="part in t.question.parts" :key="part">{{part}}</li></ol>
       <div v-if="t.question.options" role="group" :aria-label="t.title">
        <button v-for="(option,i) in t.question.options" :key="i" class="choice"
-        :aria-pressed="answers[0]==='ABCD'[i]" :disabled="marked||t.done||!canWork(t)"
+        :aria-pressed="(t.done?records[t.id].history?.at(-1)?.rows[0]?.answer:answers[0])==='ABCD'[i]" :disabled="marked||t.done||!canWork(t)"
         @click="answers[0]='ABCD'[i];draft(t)">{{'ABCD'[i]}}. {{option}}</button>
        <strong v-if="marked">{{correct(t.items[0],0)?'回答正确':'请订正 · 正确选项 '+t.question.answer}}</strong>
       </div>
       <p v-if="marked">{{t.question.reason}}</p>
      </template>
      <p v-if="t.patternGroup" class="stem">第 112 页 · 第二大题<br>写出各句的基本句型，可选 SV、SVO、SVP、SVOO、SVOC。</p>
+     <template v-if="t.reading">
+      <template v-for="(item,i) in t.items" :key="i">
+       <section v-if="t.reading[i]">
+        <strong>{{t.reading[i].heading}}</strong>
+        <p v-for="line in t.reading[i].paragraphs" :key="line" class="stem" lang="en">{{line}}</p>
+       </section>
+       <label v-if="!t.done">{{item[0]}}
+        <textarea v-if="i>=t.selfCheckFrom" v-model="answers[i]" rows="2" @input="draft(t)" :readonly="marked||!canWork(t)" spellcheck="false"></textarea>
+        <input v-else v-model="answers[i]" @input="draft(t)" :readonly="marked||!canWork(t)" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <strong v-if="marked">{{i>=t.selfCheckFrom?'参考答案 · '+item[1]:correct(item,i)?'✓ 正确':'请订正 · '+item[1]}}</strong>
+        <small v-if="marked">{{item[2]}}</small>
+       </label>
+      </template>
+     </template>
      <template v-if="t.done">
-      <template v-if="t.patternGroup"><p v-for="item in t.items" :key="item[0]" class="stem">{{item[0]}}</p></template>
-      <button @click="save(t,records[t.id].defer!=null?{defer:t.day}:null)">撤销完成记录</button>
+      <SprintHistory :task="t" :record="records[t.id]"/>
+      <button class="undo" @click="save(t,{defer:records[t.id].defer,history:records[t.id].history})">撤销完成记录</button>
      </template>
      <template v-else>
       <template v-if="t.exam">
@@ -195,17 +213,21 @@ function focus(t){
       <p v-else-if="t.target">{{focus(t)}}</p>
       <p v-else-if="!t.items">{{t.retry?'不看提示，独立完成后记录结果。':'完成后，按实际情况记录。'}}</p>
       <template v-if="t.items">
-       <label v-for="(item,i) in t.question?.options?[]:t.items" :key="i">{{item[0]}}
+       <label v-for="(item,i) in t.question?.options||t.reading?[]:t.items" :key="i">{{item[0]}}
         <SprintMotionGraph v-if="t.itemGraphs" :graph="t.itemGraphs[i]"/>
         <input v-model="answers[i]" @input="draft(t)" :readonly="marked||!canWork(t)" autocomplete="off" autocapitalize="off" spellcheck="false">
         <strong v-if="marked">{{correct(item,i)?'✓ 正确':'请订正 · '+item[1]}}</strong>
         <small v-if="marked&&t.patternGroup"> {{item[2]}}</small>
        </label>
-       <button v-if="!marked" :disabled="!canWork(t)||!t.items.every((_,i)=>answers[i]?.trim())" @click="marked=true">核对答案</button>
+       <button v-if="!marked" :disabled="!canWork(t)||!t.items.every((_,i)=>answers[i]?.trim())" @click="marked=true;draft(t)">核对答案</button>
        <a v-if="t.help&&!t.question" :href="t.help">回顾知识点</a>
       </template>
       <div v-if="canWork(t)" class="actions">
-       <button v-if="!t.items||marked" @click="finish(t,!!t.items&&!t.items.every(correct))">{{t.items?'记下结果':t.retry?'独立答对':'已完成'}}</button>
+       <template v-if="marked&&t.selfCheckFrom">
+        <button @click="finish(t,!t.items.slice(0,t.selfCheckFrom).every(correct),true)">简答均正确</button>
+        <button @click="finish(t,true,false)">简答需复测</button>
+       </template>
+       <button v-else-if="!t.items||marked" @click="finish(t,!!t.items&&!t.items.every(correct))">{{t.items?'记下结果':t.retry?'独立答对':'已完成'}}</button>
        <button v-if="!t.items&&!t.exam" @click="finish(t,true)">{{t.retry?'仍需练习':'已订正，需复测'}}</button>
        <button v-if="selected<=today&&!t.retry&&!records[t.id]?.end&&nextDay(today)!=null&&today<27" @click="save(t,{...records[t.id],defer:nextDay(today)})">移至{{label(nextDay(today))}}</button>
       </div>
@@ -285,9 +307,9 @@ progress::-webkit-progress-value{background:#4469cf;border-radius:6px}
 .calendar button:first-of-type{grid-column:4}
 .sprint .calendar small{color:inherit;font-size:.8rem}
 .sprint .complete{background:#e5f5ee;color:var(--green)}
-.sprint .actions button:first-child,.sprint .calendar [aria-pressed=true],.sprint .result>button:enabled{background:var(--blue);color:white}
-label,input{display:block;margin:.5rem 0}
-input{font:inherit;min-height:44px;border:1px solid #8a99b0;border-radius:10px;padding:8px 12px;width:100%}
+.sprint .actions button:first-child,.sprint .calendar [aria-pressed=true],.sprint .result>button:enabled:not(.undo){background:var(--blue);color:white}
+label,input,textarea{display:block;margin:.5rem 0}
+input,textarea{font:inherit;min-height:44px;border:1px solid #8a99b0;border-radius:10px;padding:8px 12px;width:100%}
 .sprint [role=alert]{color:#a12a1f}
 @media(hover:hover){.sprint .row a:hover,.sprint .line>button:first-child:hover,.motion-title button:hover{text-decoration:underline;text-underline-offset:4px}}
 @media(max-width:650px){

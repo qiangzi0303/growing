@@ -39,14 +39,17 @@ test('compiled daily UI isolates mounted nodes, forwards selection context and p
   w.GrowingHandwriting=require(folder+'handwriting-core.js');
   w.HTMLCanvasElement.prototype.setPointerCapture=()=>{};
   w.HTMLCanvasElement.prototype.getContext=()=>({clearRect(){},save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},arc(){},fill(){},getImageData:()=>({data:[0,0,0,255]})});
-  w.GrowingHandwritingAI={textPages:t=>[t],answerPages:async()=>['fixture-page'],request:async()=>({score:100})};
+  w.GrowingHandwritingAI={textPages:t=>[t],answerPages:async()=>['fixture-page'],request:async({pages})=>
+   pages[0].startsWith('选择 ')?{score:0,feedback:'选项错误'}:{score:100,feedback:'作答正确，符合题目要求'}};
   w.selectDailyFixture=(receivedBank,figure,context)=>{selected.push(context.nodeId);assert.equal(receivedBank,bank);assert.equal(typeof figure,'function');if(context.nodeId==='symmetry')throw Error('尚缺已核准的基础填空题');return questions;};
   let retryContext;
   w.retryDailyFixture=async(receivedBank,attempts,options)=>{assert.equal(receivedBank,bank);assert.equal(attempts.length,1);retryContext=options.context;throw Error('测试题池已用完');};
   w.eval(code);app=w.DailyUITest.app(controller);app.config.errorHandler=e=>errors.push(e.message);app.mount(w.document.querySelector('#root'));await settle();
   assert.deepEqual(selected,['coordinates']);assert.equal(visible().getAttribute('aria-label'),'有序数对与坐标每日一练');
   assert.equal(w.localStorage.length,0);button(visible(),'开始作答').click();await settle();
+  assert.equal(visible().querySelector('.daily-feedback'),null);
   visible().querySelectorAll('[role=radio]')[1].click();await settle();visible().querySelectorAll('[role=radio]')[1].click();await settle();assert.equal(record('coordinates').answers[questions[0].id].value,null);
+  visible().querySelectorAll('[role=radio]')[(questions[0].answer+1)%questions[0].options.length].click();await settle();
   const input=visible().querySelector('input');input.value='20';input.dispatchEvent(new w.Event('input',{bubbles:true}));await settle();
   button(visible(),'手写答案').click();await settle();
   const canvas=w.document.querySelector('.daily-writing canvas');canvas.getBoundingClientRect=()=>({left:0,top:0,width:100,height:100});
@@ -63,6 +66,18 @@ test('compiled daily UI isolates mounted nodes, forwards selection context and p
   assert.equal(record('coordinates').status,'graded');assert.equal(record('coordinates').automatic,true);assert.equal(record('translation').status,'running');
   assert.equal(w.document.querySelector('[data-step=daily] .daily-tomato'),null);
   await choose('coordinates');assert.equal(visible().querySelector('input').value,'20');assert.match(w.document.querySelector('[data-step=daily] .daily-tomato').getAttribute('aria-label'),/坏番茄/);
+  const [wrong,right,,miss]=visible().querySelectorAll('.daily-feedback');
+  assert.match(wrong.querySelector('strong').textContent,/答错.*0 \/ 2分/);
+  assert.equal(wrong.querySelector('details').open,true);
+  assert.equal(wrong.querySelector('details p').textContent,'ABCD'[questions[0].answer]);
+  assert.ok(wrong.querySelector('details p:last-child').textContent.trim());
+  assert.doesNotMatch(wrong.textContent,/选项错误/);
+  assert.equal(miss.querySelector('details').open,true);
+  assert.ok(miss.querySelector('details p:last-child').textContent.trim());
+  assert.equal(right.querySelector('details').open,false);
+  assert.match(right.querySelector('strong').textContent,/答对.*2 \/ 2分/);
+  assert.doesNotMatch(right.textContent,/作答正确/);
+  assert.match(record('coordinates').results[questions[1].id].feedback,/作答正确/);
   button(visible(),'重新生成').click();await settle();assert.equal(retryContext.nodeId,'coordinates');assert.equal(retryContext.unitId,'math-8a-04');
   await choose('symmetry');assert.match(visible().querySelector('[role=alert]').textContent,/尚缺已核准/);assert.equal(button(visible(),'开始作答').disabled,true);assert.equal(visible().querySelectorAll('.daily-question').length,0);
   assert.equal(w.document.querySelector('[data-step=daily] .daily-tomato'),null);assert.equal(w.localStorage.getItem(dailyPractices.symmetry.key),null);

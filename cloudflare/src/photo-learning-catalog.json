@@ -743,8 +743,8 @@
       "unitId": "math-8a-05",
       "subject": "math",
       "href": "app-design/math-course.html?chapter=math-8a-05&node=function-variable",
-      "criterion": "辨明变化过程中的变量和常量；检查一个x是否对应唯一的y。",
-      "review": "在一个变化过程中，自变量每取一个允许值，因变量都有唯一确定的值对应，就构成函数关系。"
+      "criterion": "先说清哪些量在变、哪些量固定，确定 x 的取值范围；固定一个允许的 x，检查 y 是否存在且唯一。",
+      "review": "往直筒里放同样大小的玻璃球，颗数和水面高度在变，量筒的底面积不变。在一个变化过程中，对自变量 x 的每个允许值，另一个变量 y 都有唯一确定的值与它对应，就称 y 是 x 的函数。"
     },
     {
       "id": "linear-function",
@@ -752,8 +752,8 @@
       "unitId": "math-8a-05",
       "subject": "math",
       "href": "app-design/math-course.html?chapter=math-8a-05&node=linear-function",
-      "criterion": "将表达式整理为kx+b；核对x次数为1且k非零。",
-      "review": "形如y=kx+b（k≠0）的函数为一次函数；b=0时为正比例函数。"
+      "criterion": "先化简，检查 x 的次数和一次项系数；在 k ≠ 0 的前提下判断常数项是否为零。",
+      "review": "把式子化简成 y = kx + b，若 k、b 都是常数，且 k ≠ 0，就称 y 是 x 的一次函数。其中 b = 0 时，y = kx，叫作正比例函数。"
     },
     {
       "id": "line-graph",
@@ -761,8 +761,8 @@
       "unitId": "math-8a-05",
       "subject": "math",
       "href": "app-design/math-course.html?chapter=math-8a-05&node=line-graph",
-      "criterion": "取两个不同x求对应y；描点连线并标明坐标轴。",
-      "review": "一次函数图象是一条直线。找两个不同的点，描点后连成直线，不能只画线段。"
+      "criterion": "取两个不同的 x，算出对应的 y，描点后作直线；令 x=0 找纵轴交点，令 y=0 找横轴交点，另取一点检验。",
+      "review": "把每组对应的数 x、y 看成点的横、纵坐标，这些点组成函数的图象。一次函数在全体实数上是一条直线，两个不同的点就能确定它。"
     },
     {
       "id": "line-monotone",
@@ -770,8 +770,8 @@
       "unitId": "math-8a-05",
       "subject": "math",
       "href": "app-design/math-course.html?chapter=math-8a-05&node=line-monotone",
-      "criterion": "看k的正负判断增减；看b确定纵截距。",
-      "review": "y=kx+b中，k>0时y随x增大而增大，k<0时y随x增大而减小；b决定与y轴的交点。"
+      "criterion": "取 x₂>x₁，比较 y₂ 和 y₁；两式相减，常数项抵消，y₂−y₁ 与 k 同号。",
+      "review": "从左向右看，x 在增大。对一次函数 y = kx + b，若 k > 0，y 随 x 增大而增大。若 k < 0，y 随 x 增大而减小。"
     },
     {
       "id": "line-coefficients",
@@ -779,8 +779,8 @@
       "unitId": "math-8a-05",
       "subject": "math",
       "href": "app-design/math-course.html?chapter=math-8a-05&node=line-coefficients",
-      "criterion": "将两点分别代入并列方程；解得k、b后用两个已知点代入检验。",
-      "review": "已知一次函数图象上的两个不同点，可把坐标分别代入y=kx+b，解出k、b。"
+      "criterion": "把两点分别代入，相减消去 b，先求 k；回代求 b，检查 k≠0，再用两个已知点的坐标分别检验。",
+      "review": "知道直线的形式，却不知道 k、b，可以把已知点的坐标代入 y = kx + b，再解方程确定它们。两点的横坐标不同，才能用横坐标之差作除数。"
     },
     {
       "id": "line-model",
@@ -788,8 +788,8 @@
       "unitId": "math-8a-05",
       "subject": "math",
       "href": "app-design/math-course.html?chapter=math-8a-05&node=line-model",
-      "criterion": "找初始量和每单位的变化量；写出范围、单位并检查结论。",
-      "review": "把固定费用作为常数项，把单位变化量作为一次项系数，列出关系式并结合范围比较方案。"
+      "criterion": "统一时间和费用单位，读清收费方式和允许范围；先求费用相等的时刻，再比较交点两侧同一时长的费用。",
+      "review": "把不随用量变化的费用记作 b，把每增加一个单位用量所增加的费用记作 k。只要单位收费固定，总费用就可以写成 y = kx + b，还要注明实际用量范围。"
     },
     {
       "id": "line-system",
@@ -797,8 +797,8 @@
       "unitId": "math-8a-05",
       "subject": "math",
       "href": "app-design/math-course.html?chapter=math-8a-05&node=line-system",
-      "criterion": "当y的系数非零时，可整理为y=kx+b；x=常数表示竖直直线；求交点后代入两式检验。",
-      "review": "二元一次方程的解可表示为直线上的点；两条直线交点的坐标同时满足两个方程。"
+      "criterion": "把两个方程写成便于比较的形式，令同一横坐标处的纵坐标相等；求出 x 和 y，代回两式检验，并根据公共点个数判断解的组数。",
+      "review": "方程的每一组解都给出直线上的一个点。两条直线的公共点同时满足两个方程，所以交点的横、纵坐标就是方程组的一组解。"
     },
     {
       "id": "survey",

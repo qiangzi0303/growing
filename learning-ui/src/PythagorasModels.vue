@@ -1,10 +1,9 @@
 <script setup>
 import {computed,onBeforeUnmount,ref,watch} from 'vue';
-import {proofFilms} from './pythagoras-chapter.js';
-const props=defineProps({lesson:Object});
+const props=defineProps({lesson:Object,unitId:String,films:Object});
 const emit=defineEmits(['open']);
 const box=ref(),player=ref(),opened=ref(false),selected=ref(props.lesson.models[0]);
-const source=computed(()=>'math-lesson-videos/math-8a-03/'+selected.value);
+const source=computed(()=>'math-lesson-videos/'+props.unitId+'/'+selected.value);
 const clip=ref();
 // A local asset server may ignore Range. Buffer only the selected short clip
 // so native seeking works across the entire timeline even on that server.
@@ -54,10 +53,10 @@ defineExpose({close});
   <summary>动手推导</summary>
   <template v-if="opened">
    <nav aria-label="选择推导视频">
-    <button v-for="id in lesson.models" :key="id" type="button" :aria-pressed="selected===id" @click="choose(id)">{{proofFilms[id]}}</button>
+    <button v-for="id in lesson.models" :key="id" type="button" :aria-pressed="selected===id" @click="choose(id)">{{films[id]}}</button>
    </nav>
    <video ref="player" :key="selected" :src="clip" :poster="source+'.webp'"
-     :aria-label="proofFilms[selected]+'推导视频'" controls playsinline preload="metadata" @play="emit('open')"/>
+     :aria-label="films[selected]+'推导视频'" controls playsinline preload="metadata" @play="emit('open')"/>
   </template>
  </details>
 </template>

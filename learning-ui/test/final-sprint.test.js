@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dates,active,agenda,writeSprint,readSprint,nextDay,tasks,matchesPattern,canWorkOnTask} from '../src/final-sprint.js';
+import {dates,active,agenda,writeSprint,readSprint,nextDay,tasks,matchesPattern,canWorkOnTask,sprintAttempt} from '../src/final-sprint.js';
 import {createRequire} from 'node:module';
 const sync=createRequire(import.meta.url)('../../platform-web/sync-core.js');
 test('preview permits inline answers in every subject but keeps retests scheduled',()=>{
@@ -13,6 +13,17 @@ test('preview permits inline answers in every subject but keeps retests schedule
   assert.ok(canWorkOnTask({...task,retry:true},task.day));
  }
  assert.ok(!canWorkOnTask(tasks.find(t=>t.exam),preview));
+});
+test('Unit 7 page 113 opens the two reading sections directly, including on retry',()=>{
+ const groups=tasks.filter(t=>t.day===2&&t.subject===2);
+ assert.deepEqual(groups.map(t=>t.id),['2-2-0','4-2-0']);
+ assert.ok(groups.every(t=>t.reading&&!('match' in t)&&!t.href));
+ const [first,second]=groups;
+ assert.deepEqual(first.items.map(item=>item[0][0]),[...'12345']);
+ assert.deepEqual(second.items.map(item=>item[0][0]),[...'6789234']);
+ assert.match(second.reading[second.selfCheckFrom].paragraphs[1],/consumer/);
+ const retry=agenda({[second.id]:{done:true,weak:true,due:4}},4).find(t=>t.retry);
+ assert.equal(retry.reading,second.reading);
 });
 test('Unit 7 page 112 opens the correct three sentence patterns per day',()=>{
  const groups=tasks.filter(t=>t.patternGroup);
@@ -86,6 +97,22 @@ test('retry skips rest days, preserves original and stops after passing',()=>{
  assert.match(rows[1].title,/口述/);
  r['0-1-0'].pass=true;
  assert.equal(agenda(r,4).filter(t=>t.retry).length,0);
+});
+test('history retains exact input and grading across retries and transport',()=>{
+ const task=tasks.find(t=>t.id==='0-2-1');
+ const first=sprintAttempt(task,['S+V+O+O','SVO','svo'],dates[1]);
+ const retry=sprintAttempt({...task,retry:true},['SVOO','SV','SVO'],dates[4]);
+ const store={value:null,getItem(){return this.value},setItem(k,v){this.value=v}};
+ writeSprint(store,task.id,{done:true,history:[first,retry]});
+ const key='growing-math-lessons-v1';
+ store.value=sync.restore(key,sync.clean(key,store.value),store.value);
+ const history=readSprint(store)[task.id].history;
+ assert.deepEqual(history[0].rows.map(r=>r.correct),[true,false,true]);
+ assert.equal(history[0].rows[0].answer,'S+V+O+O');
+ assert.equal(history[0].rows[1].expected,'SV');
+ assert.ok(history[1].retry&&history[1].rows.every(r=>r.correct));
+ const reading=tasks.find(t=>t.id==='4-2-0');
+ assert.equal(sprintAttempt(reading,[],dates[2]).rows[4].correct,null);
 });
 test('course storage preserves other fields, accounts, drafts and transport round trip',()=>{
  const old={version:1,topics:{example:{score:9}},monthlyPlan202612:{records:{}}};
