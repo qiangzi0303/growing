@@ -1,6 +1,7 @@
 /* Saved handwriting and teacher marks are separate, immutable layers. */
 (()=>{
   'use strict';
+  const verdictInk=v=>v==='correct'?'#166534':v==='incorrect'?'#b42318':'#635942';
   const verdicts={correct:'正确',partial:'部分正确',incorrect:'需要订正',unanswered:'未作答',review:'待人工核对'};
   window.GrowingGradedAnswer={mount(root,grade,question,paper,esc,render,{gradingOnly=false}={}){
     const result=grade.result,annotations=result.answerAnnotations||[];
@@ -12,11 +13,11 @@
     root.className='photo-graded-answer';root.dataset.gradeId=grade.id;
     const score=verdicts[result.verdict];
     const at=grade.at&&Number.isFinite(Date.parse(grade.at))?new Date(grade.at).toLocaleString('zh-CN',{hour12:false}):'';
-    const notes=`<div class="photo-grading-notes"><strong>批改记录 · ${esc(score)}</strong><div class="bank-text math-prose">${render(result.feedback)}</div>${annotations.map((a,i)=>`<div class="photo-grading-mark"><strong>第 ${a.page} 页 · 标记 ${i+1} · ${esc(verdicts[a.kind])}</strong><div class="bank-text math-prose">${render(a.comment)}</div></div>`).join('')}${result.corrections.map(c=>`<article class="photo-grading-mark"><strong>${esc(c.location)}</strong>${c.original?`<div class="bank-text math-prose">原卷：${render(c.original)}</div>`:''}<div class="bank-text math-prose">${render(c.issue)}</div><strong>怎样改</strong><div class="bank-text math-prose">${render(c.correction)}</div></article>`).join('')}</div>`;
+    const notes=`<div class="photo-grading-notes" style="color:${verdictInk(result.verdict)}"><strong>批改记录 · ${esc(score)}</strong><div class="bank-text math-prose">${render(result.feedback)}</div>${annotations.map((a,i)=>`<div class="photo-grading-mark" style="color:${verdictInk(a.kind)}"><strong>第 ${a.page} 页 · 标记 ${i+1} · ${esc(verdicts[a.kind])}</strong><div class="bank-text math-prose">${render(a.comment)}</div></div>`).join('')}${result.corrections.map(c=>`<article class="photo-grading-mark" style="color:#b42318"><strong>${esc(c.location)}</strong>${c.original?`<div class="bank-text math-prose">原卷：${render(c.original)}</div>`:''}<div class="bank-text math-prose">${render(c.issue)}</div><strong>怎样改</strong><div class="bank-text math-prose">${render(c.correction)}</div></article>`).join('')}</div>`;
     root.innerHTML=`${gradingOnly?'':`<header><strong>${esc(grade.kind==='initial'?'首次作答与批改':'本次作答与批改')}</strong>${at?`<time datetime="${esc(grade.at)}">${esc(at)}</time>`:''}</header>`}<div data-graded-pages></div>${sources.length?(gradingOnly?'':`<details class="photo-answer-transcription"><summary>识别文字</summary><div class="bank-text math-prose">${render(result.studentAnswer||'未识别到作答')}</div></details>`):`${gradingOnly?'':`<div class="bank-text math-prose">${render(result.studentAnswer||'本条记录未保存可显示的手写原稿。')}</div>`}${notes}`}`;
     sources.forEach(source=>{
       const figure=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
-      canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`第${source.page}页作答与红色批改：${score}`);
+      canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`第${source.page}页作答与批改：${score}`);
       const sheet=document.createElement('div');sheet.className='photo-graded-sheet';sheet.append(canvas);
       caption.textContent=`第 ${source.page} 页`;caption.hidden=gradingOnly;figure.append(sheet,caption);
       if(source===sources[0])sheet.insertAdjacentHTML('beforeend',notes);
@@ -40,14 +41,14 @@
         // Preserve proportions while bounding decoded canvas memory for old source crops.
         const scale=Math.min(1,3000/height);canvas.width=Math.round(800*scale);canvas.height=Math.round(height*scale)+64;
         const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
-        ctx.fillStyle='#b42318';ctx.font='bold 32px "Microsoft YaHei",sans-serif';ctx.fillText(`第 ${source.page} 页 · ${score}`,16,42);
+        ctx.fillStyle=verdictInk(result.verdict);ctx.font='bold 32px "Microsoft YaHei",sans-serif';ctx.fillText(`第 ${source.page} 页 · ${score}`,16,42);
         ctx.drawImage(image,image.naturalWidth*r.x,image.naturalHeight*r.y,w,h,0,64,canvas.width,canvas.height-64);
         // The overall mark is not a fabricated location of a specific step.
-        ctx.fillStyle='#b42318';ctx.font='bold 64px sans-serif';ctx.fillText(result.verdict==='correct'?'✓':result.verdict==='incorrect'?'×':'?',canvas.width-76,132);
+        ctx.fillStyle=verdictInk(result.verdict);ctx.font='bold 64px sans-serif';ctx.fillText(result.verdict==='correct'?'✓':result.verdict==='incorrect'?'×':'?',canvas.width-76,132);
         if(!source.region)annotations.forEach((a,i)=>{
           if(a.page!==source.page)return;
           const x=a.x*canvas.width,y=64+a.y/r.height*(canvas.height-64),width=a.width*canvas.width,height=a.height/r.height*(canvas.height-64);
-          ctx.strokeStyle=ctx.fillStyle='#b42318';ctx.lineWidth=3;ctx.strokeRect(x,y,width,height);
+          ctx.strokeStyle=ctx.fillStyle=verdictInk(a.kind);ctx.lineWidth=3;ctx.strokeRect(x,y,width,height);
           const cx=Math.max(14,Math.min(canvas.width-14,x)),cy=Math.max(80,y);
           ctx.beginPath();ctx.arc(cx,cy,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.textAlign='center';ctx.fillText(String(i+1),cx,cy+6);ctx.textAlign='left';
         });

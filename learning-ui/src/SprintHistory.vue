@@ -15,14 +15,15 @@ defineProps({task:Object,record:Object});
    <p v-if="!attempt.rows.length">{{attempt.notes?.[0]|| (attempt.weak?'已订正，需复测':'已完成')}}</p>
    <div v-for="(row,i) in attempt.rows" :key="i" class="entry">
     <div>{{row.prompt}}</div>
+    <div v-for="(option,j) in row.options" :key="j">{{'ABCD'[j]}}. {{option}}</div>
     <SprintMotionGraph v-if="task.itemGraphs" :graph="task.itemGraphs[i]"/>
     <div class="response">你的答案　<b>{{row.answer}}</b>
-     <strong v-if="row.correct!=null" :class="{wrong:!row.correct}">{{row.correct?'正确':'错误'}}</strong>
+     <strong v-if="row.correct!=null" :data-judgment="row.correct?'correct':'incorrect'">{{row.correct?'正确':'错误'}}</strong>
     </div>
     <div v-if="!row.correct">{{row.correct===null?'参考答案':'正确答案'}}　{{row.expected}}</div>
     <div v-if="row.reason" class="reason">{{row.reason}}</div>
    </div>
-   <p v-if="attempt.selfCheck!=null">简答自评 · {{attempt.selfCheck?'均正确':'需复测'}}</p>
+   <p v-if="attempt.selfCheck!=null" :data-judgment="attempt.selfCheck?'correct':'incorrect'">{{task.reading?'简答自评':'解答自评'}} · {{attempt.selfCheck?'均正确':'需复测'}}</p>
   </details>
  </section>
 </template>
@@ -34,6 +35,6 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--blue);font-siz
 .entry{border-top:1px solid var(--rule);padding:10px 0;overflow-wrap:anywhere}
 .response{margin:4px 0;white-space:pre-wrap}
 strong{margin-left:10px;color:var(--green);font-size:.9rem}
-.wrong{color:#a12a1f}
+
 .reason{color:var(--muted);font-size:.925rem;margin-top:4px}
 </style>

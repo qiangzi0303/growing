@@ -62,6 +62,17 @@ test('individual word and grammar errors earn partial section points',async()=>{
  const f=fixture();f.model.start();answerAll(f.model,(v,q,n)=>n===0&&['words','grammar'].includes(q.kind)?'wrong':v);await f.model.submit();
  const s=f.model.snapshot();assert.equal(s.attempt.score,9.3);assert.equal(s.attempt.results[s.questions[0].id].score,1.8);assert.equal(s.marker,'bad');
 });
+test('expression and reading requests overlap without mixing their item results',async()=>{
+ const finish=[];
+ const f=fixture({request:({task})=>new Promise(resolve=>{
+  const {items}=JSON.parse(task.split('\n').at(-1));
+  finish.push(()=>resolve({items:items.map(i=>({id:i.id,score:1,needsReview:false,feedback:'正确'}))}));
+ })});
+ f.model.start();answerAll(f.model,(v,q,n)=>q.items[n].kind==='text'?'Another wording':v);
+ const job=f.model.submit();assert.equal(finish.length,2);
+ finish[1]();finish[0]();await job;
+ assert.equal(f.model.snapshot().attempt.score,10);
+});
 test('AI failure remains pending and retries only incomplete answers',async()=>{
  let calls=0,available=false;
  const f=fixture({request:async({task,format})=>{assert.equal(format,'json_object');calls++;if(!available)throw Error('offline');const input=JSON.parse(task.slice(task.indexOf('\n')+1));return JSON.stringify({items:input.items.map(i=>({id:i.id,score:.5,needsReview:false,feedback:'信息部分正确'}))});}});

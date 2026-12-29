@@ -64,7 +64,7 @@ watch([()=>m.value.view,()=>m.value.word.id,()=>session.value?.index,()=>!!sessi
     <div v-for="w in filtered" :key="w.id" class="word-entry">
     <button type="button" class="study-word-row" :class="m.wordPassed[w.id]?'study-word-mastered':'study-word-pending'" :data-study-word="w.id" @click="a.word(w.id)">
      <img v-if="m.studyCards?.[w.id]?.art" :src="m.studyCards[w.id].art" alt="" loading="lazy" width="68" height="68">
-     <span class="study-word-copy"><strong lang="en">{{ w.word }}<EnglishPomodoroMarker :target="wordTarget(w.id)" :paused="pomodoroPaused"/></strong><span>{{ w.meaning }}</span><small :class="{'study-due':due.has(w.id)}">{{ m.wordPassed[w.id]?'✓ 已掌握':'待掌握' }}<template v-if="m.reviewStatus?.[w.id]?.due"> · {{ m.reviewStatus[w.id].label }}</template></small></span>
+     <span class="study-word-copy"><strong lang="en">{{ w.word }}<EnglishPomodoroMarker :target="wordTarget(w.id)" :paused="pomodoroPaused"/></strong><span>{{ w.meaning }}</span><small :class="{'study-due':due.has(w.id)}"><span :data-judgment="m.wordPassed[w.id]?'correct':undefined">{{ m.wordPassed[w.id]?'✓ 已掌握':'待掌握' }}</span><template v-if="m.reviewStatus?.[w.id]?.due"> · {{ m.reviewStatus[w.id].label }}</template></small></span>
     </button>
     <button v-if="a.markWord" type="button" class="word-star" :aria-label="'重点单词 '+w.word" :aria-pressed="starred.has(w.id)" :title="starred.has(w.id)?'取消重点':'标为重点'" @click="a.markWord(w.id,!starred.has(w.id))">
      <span aria-hidden="true">{{starred.has(w.id)?'★':'☆'}}</span>
@@ -118,7 +118,7 @@ watch([()=>m.value.view,()=>m.value.word.id,()=>session.value?.index,()=>!!sessi
      <div v-if="!session.feedback" class="study-actions"><button type="submit" class="study-primary" :disabled="!session.draft.trim()||blocked">提交默写</button></div>
     </form>
     <div v-if="session.feedback" class="study-feedback" :class="{'study-feedback-wrong':!session.feedback.correct}" role="status">
-     <h4>{{ session.feedback.correct?(session.feedback.hinted?'借助提示完成了':'答对了'):'再看清这个词' }}</h4>
+     <h4 :data-judgment="session.feedback.correct?'correct':'incorrect'">{{ session.feedback.correct?(session.feedback.hinted?'借助提示完成了':'答对了'):'再看清这个词' }}</h4>
      <p class="study-feedback-word" lang="en">{{ m.word.word }}</p>
      <p v-if="m.reviewStatus?.[m.word.id]?.due" class="study-muted">下次复习：{{ date(m.reviewStatus[m.word.id].due) }}{{ session.feedback.retry?' · 本次为订正':'' }}</p>
      <div class="study-feedback-card"><StudentWordArtwork :card="card"/><div><p v-if="card?.example" lang="en">{{ card.example }}</p><p class="study-muted">{{ card?.translation }}</p><button type="button" @click="a.speak(false)">再听一次</button></div></div>

@@ -344,7 +344,7 @@ window.addEventListener('touchcancel',endDrag);
 
 /* ====== Toast ====== */
 let toastT;
-function toast(msg){const t=document.getElementById('toast');t.innerHTML=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
+function toast(msg,judgment=''){const t=document.getElementById('toast');t.dataset.judgment=judgment;t.innerHTML=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
 
 /* ====== 顶部按钮 ====== */
 document.getElementById('resetBtn').onclick=()=>{stopDemo();P={A:{...DEFAULT.A},B:{...DEFAULT.B},C:{...DEFAULT.C}};document.getElementById('shape').value='acute';render();toast('已重置到初始三角形 ▲');};
@@ -413,8 +413,8 @@ QUIZ.forEach((item,qi)=>{
   item.opts.forEach((o,oi)=>{
     const b=document.createElement('button');b.className='btn-ghost rounded-lg px-2 py-1.5 text-xs text-left';b.textContent=o;
     b.onclick=()=>{
-      if(oi===item.a){b.style.background='rgba(34,197,94,.35)';toast('✅ 答对了！'+item.tip);}
-      else{b.style.background='rgba(239,68,68,.35)';toast('❌ 再想想～ '+item.tip);}
+      if(oi===item.a){b.style.background='rgba(34,197,94,.35)';toast('✓ 答对了！'+item.tip,'correct');}
+      else{b.style.background='rgba(239,68,68,.35)';toast('✗ 再想想～ '+item.tip,'incorrect');}
       [...opts.children].forEach(x=>x.disabled=true);
       opts.children[item.a].style.background='rgba(34,197,94,.35)';
     };

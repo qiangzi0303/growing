@@ -1,4 +1,5 @@
-/* Shared learning workspace. Diagram, canvas and assessment colours stay local. */
+/* Shared learning workspace. */
+@import "./judgment.css";
 :root {
   color-scheme: light;
   --ui-ground: #f5f7f5;

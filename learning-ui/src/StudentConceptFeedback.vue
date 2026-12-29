@@ -26,6 +26,6 @@ const gaps=computed(()=>props.legacy?props.result.gap||[]:props.result.gaps||[])
 .concept-feedback ol{list-style:decimal outside!important;padding:0 0 0 1.8em!important;margin:0!important}
 .concept-feedback li{display:list-item!important;padding:0 0 0 4px;margin:0 0 14px}
 .concept-feedback li::marker{font-weight:700;color:inherit}
-.concept-good{color:#15803d}.concept-gap{color:#9a3412}.concept-error{color:#b91c1c}
+.concept-good{color:var(--judgment-correct)}.concept-gap{color:#9a3412}.concept-error{color:var(--judgment-incorrect)}
 @media(max-width:650px){.concept-feedback{font-size:16px}.concept-feedback .concept-score{font-size:20px}}
 </style>

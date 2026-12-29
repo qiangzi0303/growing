@@ -5,7 +5,7 @@ import {hasPhysicsLesson,lookupPhysics,refreshPhysicsState,submitPhysics,loadPhy
 import {isolatedMediaHtml} from './question-media-client.js';
 const props=defineProps({unitId:String,nodeId:String,question:Object,solutionOnly:Boolean});
 const emit=defineEmits(['ready','recall']);
-const record=shallowRef(null),error=ref(''),loading=ref(false),busy=ref(false),html=ref(''),mode=ref('concept'),answer=ref(null),feedback=ref(''),frame=ref(),panel=ref(),height=ref(480);
+const record=shallowRef(null),error=ref(''),loading=ref(false),busy=ref(false),html=ref(''),mode=ref('concept'),answer=ref(null),feedback=ref(''),judgment=ref(),frame=ref(),panel=ref(),height=ref(480);
 const discovering=ref(false);
 const lessonAvailable=computed(()=>!props.question&&hasPhysicsLesson(props.unitId,props.nodeId));
 let sequence=0,controller=null,alive=true,timer,pending=null,focusPending=false,discovery=null,openSequence=0;
@@ -17,7 +17,7 @@ function discover(){
  return request;
 }
 async function discoverRecord(){
- const token=++sequence;destroyPlayer();record.value=null;feedback.value='';answer.value=null;error.value='';emit('ready',false);
+ const token=++sequence;destroyPlayer();record.value=null;judgment.value=undefined;feedback.value='';answer.value=null;error.value='';emit('ready',false);
  discovering.value=true;let timeout;
  try{
   const r=await Promise.race([lookupPhysics(props),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('视频服务连接超时，请重试。')),20000);})]);
@@ -48,10 +48,10 @@ async function play(next){
 }
 async function submit(){
  if(busy.value||!record.value)return;
- if(answer.value===null||String(answer.value).trim()===''){feedback.value='请先作答，再提交。';return;}
+ if(answer.value===null||String(answer.value).trim()===''){judgment.value=undefined;feedback.value='请先作答，再提交。';return;}
  const r=record.value,token=sequence;busy.value=true;error.value='';destroyPlayer();
  if(!pending||pending.answer!==answer.value)pending={id:crypto.randomUUID(),answer:answer.value};
- try{const updated=await submitPhysics(r,pending.answer,pending.id);if(!valid(r)||token!==sequence)return;record.value=updated;pending=null;feedback.value=!updated.submitted?'这份答案已提交，未重复计次。':updated.verdict==='correct'?'答对了，精讲已解锁。':updated.state.unlocked?'本次答错，精讲已解锁。':'本次答错，请再检查变化前后的状态和题目条件。';}
+ try{const updated=await submitPhysics(r,pending.answer,pending.id);if(!valid(r)||token!==sequence)return;record.value=updated;pending=null;judgment.value=updated.submitted?updated.verdict:undefined;feedback.value=!updated.submitted?'这份答案已提交，未重复计次。':updated.verdict==='correct'?'答对了，精讲已解锁。':updated.state.unlocked?'本次答错，精讲已解锁。':'本次答错，请再检查变化前后的状态和题目条件。';}
  catch(e){if(valid(r)&&token===sequence)error.value=e.message;}
  finally{if(token===sequence)busy.value=false;}
 }
@@ -90,7 +90,7 @@ onBeforeUnmount(()=>{alive=false;sequence++;clearInterval(timer);stop();window.r
    <p class="question">{{record.question.prompt}}</p><div v-if="record.question.diagram" class="figure" v-html="record.question.diagram"/>
    <fieldset v-if="record.question.type==='choice'"><legend>选择答案</legend><label v-for="(option,i) in record.question.options" :key="i"><input v-model="answer" type="radio" :name="record.id" :value="i" :disabled="busy">{{'ABCDEFGH'[i]}}. {{option}}</label></fieldset>
    <label v-else class="fill">按顺序填写，各空用分号分隔<input v-model="answer" :disabled="busy" maxlength="2000" autocomplete="off"></label>
-   <Button native-type="submit" type="primary" :loading="busy">提交答案</Button><p role="status">{{feedback}}</p>
+   <Button native-type="submit" type="primary" :loading="busy">提交答案</Button><p role="status" :data-judgment="judgment">{{feedback}}</p>
    <p>有效错误 {{record.state.wrongCount}} 次。答对或第二次有效错误后，可观看精讲。</p>
    <p v-if="record.state.unlocked">答案：{{record.question.type==='choice'?'ABCDEFGH'[record.answer]:record.answer}}</p>
   </form>

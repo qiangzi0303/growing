@@ -1,0 +1,25 @@
+/* Only evaluated answers receive a judgment. Keep the text or symbol as a second cue. */
+:root {
+  --judgment-correct: #166534;
+  --judgment-incorrect: #b42318;
+}
+.judgment-passed, [data-judgment="correct"],
+.word-result-mark.is-correct, .quiz .quiz-answer-correct, .concept-good,
+.pilot-options .pilot-correct, .opt.correct, .fb.ok, #quiz-answers .correct,
+.typing-mirror .word-input.correct, .exercise-body .rating {
+  color: var(--judgment-correct) !important;
+}
+.judgment-failed, [data-judgment="incorrect"],
+.word-result-mark.is-incorrect, .quiz .quiz-answer-wrong, .concept-error,
+.pilot-options .pilot-incorrect, .opt.incorrect, .opt.wrong, .fb.no, #quiz-answers .wrong,
+.typing-mirror .word-input.wrong, .practice-feedback.wrong {
+  color: var(--judgment-incorrect) !important;
+}
+/* Original experiment players use dark panels regardless of system theme. */
+#quiz-choices, #choices, #quiz-choices + #quiz-feedback, #choices + #feedback, #toast.glass {
+  --judgment-correct: #86efac;
+  --judgment-incorrect: #fda4a4;
+}
+#quiz-choices .correct, #choices .correct { color: var(--judgment-correct) !important }
+#quiz-choices .wrong, #choices .wrong { color: var(--judgment-incorrect) !important }
+.practice-feedback-mark > span, .result-verdict > .result-mark { color: inherit }

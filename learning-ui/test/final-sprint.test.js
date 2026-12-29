@@ -60,7 +60,7 @@ test('physics titles address a lesson independently of the original paper',()=>{
  assert.deepEqual(tasks.filter(t=>t.title.startsWith('口述读图')).map(t=>t.href),[papers[0].href+'&recall=1&focus=graph-steps']);
 });
 test('topic days combine lessons, original questions and variants without changing record keys',()=>{
- assert.equal(tasks.length,98);
+ assert.equal(tasks.filter(t=>!t.practiceSet).length,129);
  assert.ok(tasks.every(t=>t.id&&t.title));
  const onDay=(day,ids)=>assert.deepEqual(ids.map(id=>tasks.find(t=>t.id===id)?.day),ids.map(()=>day));
  onDay(0,['0-1-0','0-1-1','1-1-0','1-1-1','2-1-0','2-1-1','2-1-2','5-1-0','11-1-0','12-1-0']);
@@ -80,20 +80,67 @@ test('the old second recall entry remains readable and can be undone',()=>{
  assert.equal(readSprint(store)['0-1-2'],undefined);
 });
 test('calendar boundaries and three separate final papers',()=>{
- assert.equal(dates.length,31);
- assert.equal(dates.at(-1),'2027-01-23');
- assert.ok(active('2026-12-23')&&!active('2027-01-24'));
- assert.equal(tasks.filter(t=>t.day===0).length,15);
+ assert.equal(dates.length,27);
+ assert.equal(dates.at(-1),'2027-01-19');
+ assert.ok(active('2026-12-23')&&active('2027-01-19')&&!active('2027-01-20'));
+ assert.equal(tasks.filter(t=>t.day===0&&!t.practiceSet).length,16);
  assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);
  assert.deepEqual(tasks.filter(t=>t.day>=21&&t.exam).map(t=>dates[t.day]),['2027-01-16','2027-01-18','2027-01-19']);
- assert.equal(nextDay(2),4);
+ for(const [i,date] of dates.entries()){
+  assert.deepEqual([...new Set(tasks.filter(t=>t.day===i).map(t=>t.subject))],[0,1,2],date);
+  assert.equal(nextDay(i),i===26?null:i+1);
+ }
+ assert.ok(tasks.every(t=>dates[t.day]));
+ assert.deepEqual(tasks.filter(t=>t.day===4&&t.match).map(t=>t.number),[9,14,17,18,19,20,21]);
+ assert.ok(tasks.filter(t=>t.match).every(t=>t.items?.length||t.question?.stem));
+ const legacy=agenda({'0-0-0':{defer:29},'0-0-1':{done:true,weak:true,due:28}},26);
+ assert.equal(legacy.find(t=>t.id==='0-0-0').day,26);
+ assert.equal(legacy.find(t=>t.retry).day,26);
  assert.equal(nextDay(29),null);
 });
-test('retry skips rest days, preserves original and stops after passing',()=>{
+test('all 27 dates have ten or more answerable items per subject without counting links or retries',()=>{
+ for(const [day,date] of dates.entries()){
+  for(const subject of [0,1,2]){
+   const items=tasks.filter(t=>t.day===day&&t.subject===subject).flatMap(t=>t.items||[]);
+   assert.ok(items.length>=10,date+' subject '+subject);
+   if(date==='2027-01-01')assert.equal(items.length,10);
+  }
+ }
+});
+test('supplemental sets have unique prompts and grade every choice and fill',()=>{
+ const prompts=new Set();
+ for(const t of tasks.filter(t=>t.practiceSet)){
+  const attempt=sprintAttempt(t,t.items.map(item=>item[1]),dates[t.day]);
+  for(const row of attempt.rows){
+   assert.ok(row.prompt&&row.reason&&row.expected&&row.correct,t.id);
+   assert.ok(!prompts.has(row.prompt),row.prompt);
+   prompts.add(row.prompt);
+   if(row.options){
+    assert.equal(new Set(row.options).size,4);
+    assert.match(row.expected,/^[A-D]$/);
+   }
+  }
+  assert.ok(sprintAttempt(t,[],dates[t.day]).rows.every(row=>!row.correct));
+ }
+});
+test('old single answers remain separate from the new sets and their retries',()=>{
+ const old={'warmup-8-0':{done:true,history:[{rows:[{answer:'4'}]}]}};
+ const added=agenda(old,8).filter(t=>t.day===8&&t.subject===0&&t.practiceSet);
+ assert.equal(added.length,2);
+ assert.ok(added.every(t=>!t.done));
+ const t=added[0],attempt=sprintAttempt(t,['A'],dates[8]);
+ const store={value:JSON.stringify({version:1,topics:{},finalSprint202612:old}),getItem(){return this.value},setItem(k,v){this.value=v}};
+ writeSprint(store,t.id,{done:true,weak:true,due:9,history:[attempt]});
+ const records=readSprint(store);
+ assert.deepEqual(records['warmup-8-0'],old['warmup-8-0']);
+ assert.deepEqual(records[t.id].history[0].rows[0].options,t.items[0][3]);
+ assert.deepEqual(agenda(records,9).filter(r=>r.retry).map(r=>r.id),[t.id]);
+});
+test('retry runs on consecutive days, preserves original and stops after passing',()=>{
  const r={'0-1-0':{done:true,due:1,weak:true,errors:2}};
  const rows=agenda(r,3).filter(t=>t.id==='0-1-0');
  assert.equal(rows.length,2);
- assert.equal(rows[1].day,4);
+ assert.equal(rows[1].day,3);
  assert.match(rows[1].title,/口述/);
  r['0-1-0'].pass=true;
  assert.equal(agenda(r,4).filter(t=>t.retry).length,0);

@@ -27,7 +27,7 @@ def ready():
             info = json.load(response)
             if info.get('service') != 'growing-local-course':
                 return False
-            if info.get('version', 0) < 4:
+            if info.get('version', 0) < 5:
                 raise SystemExit(f'{options.port} 仍在运行旧版课堂，请关闭旧课堂进程后重启。')
             return True
     except (OSError, ValueError):

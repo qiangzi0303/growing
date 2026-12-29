@@ -22,7 +22,7 @@
     if(!queue.length){queue=shuffled(entries);if(queue.at(-1)===word)queue.unshift(queue.pop());}
     word=queue.pop();options=shuffled([word,...shuffled(entries.filter(w=>w!==word)).slice(0,2)]);answered=false;progress=0;
     $('quiz-answers').innerHTML=options.map((w,i)=>`<button type="button" data-answer="${i}" lang="en">${M.esc(w.word)}</button>`).join('');
-    $('quiz-feedback').textContent='请选择一个表达。';
+    delete $('quiz-feedback').dataset.judgment;$('quiz-feedback').textContent='请选择一个表达。';
     for(const b of document.querySelectorAll('[data-group]'))b.setAttribute('aria-pressed',String(b.dataset.group===group));
     paint();resume();
   }
@@ -30,7 +30,7 @@
     const b=event.target.closest('[data-answer]');if(!b||answered)return;answered=true;
     const chosen=options[Number(b.dataset.answer)];
     for(const button of $('quiz-answers').children){button.className=options[Number(button.dataset.answer)]===word?'correct':button===b?'wrong':'';button.disabled=true;}
-    $('quiz-feedback').textContent=(chosen===word?'答对了！':'再观察一下。正确表达是 ')+word.word+'：'+word.zh+'。'+word.hint;
+    $('quiz-feedback').dataset.judgment=chosen===word?'correct':'incorrect';$('quiz-feedback').textContent=(chosen===word?'答对了！':'再观察一下。正确表达是 ')+word.word+'：'+word.zh+'。'+word.hint;
   });
   $('quiz-next').addEventListener('click',question);
   for(const b of document.querySelectorAll('[data-group]'))b.addEventListener('click',()=>{group=b.dataset.group;queue=[];question();});

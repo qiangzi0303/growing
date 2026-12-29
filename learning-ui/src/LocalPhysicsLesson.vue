@@ -47,5 +47,5 @@ function toggle(value){playing.value=playing.value===value?'':value;}
 .paired :deep(.van-radio){min-height:44px;padding:4px 0}
 .paired :deep(.van-radio__label){line-height:1.6}
 .pair-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
-.right{color:#196446}.wrong{color:#a43124}
+.right{color:var(--judgment-correct)}.wrong{color:var(--judgment-incorrect)}
 </style>

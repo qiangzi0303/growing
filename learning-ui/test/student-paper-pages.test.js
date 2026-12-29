@@ -9,6 +9,15 @@ test('sprint opens a unique matching paper and locates the requested question',a
  try{assert.equal(c.model.paper?.id,'p1');assert.equal(c.model.questionId,'q3')}finally{c.destroy()}
 });
 
+test('sprint distinguishes coordinate questions from other papers and handles formatted numbers',async()=>{
+ const {controller:c}=await setup(async path=>{
+  if(path.startsWith('/question-bank/papers?'))return [{subject:'math',id:'p1',title:'平面直角坐标系单元测试卷 · 错题'},{subject:'math',id:'p2',title:'平面直角坐标系练习'}];
+  if(path.includes('/papers/p1'))return {subject:'math',id:'p1',questions:[{id:'q19',number:'第19题'}],pages:[]};
+  return [];
+ },undefined,{subject:'math',sprint:{match:'平面直角坐标系单元测试卷',number:19}});
+ try{assert.equal(c.model.paper?.id,'p1');assert.equal(c.model.questionId,'q19')}finally{c.destroy()}
+});
+
 test('list read failures expose retryable errors and successful empty retry clears them',async()=>{
  let fail=false,finish;
  const {controller:c}=await setup(async path=>{if(path.startsWith('/question-bank/papers?')&&fail){await new Promise(resolve=>finish=resolve);throw Error('读取网络中断');}return [];});

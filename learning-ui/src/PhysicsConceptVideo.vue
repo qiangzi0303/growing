@@ -4,15 +4,34 @@ import {Button} from 'vant';
 import {lookupPhysics,loadPhysics} from './physics-media-client.js';
 import {isolatedMediaHtml} from './question-media-client.js';
 import {lessonSpace,withLessonKeys} from './lesson-video-keys.js';
+import {beginExamVoice,examVoiceScript,loadLocalExam} from './physics-exam-voice.js';
 
 const props=defineProps({unitId:String,nodeId:String,title:String,localSrc:String});
 const panel=ref(),frame=ref(),html=ref(''),height=ref(0),failed=ref(false);
 let request,record,timer,deadline,storageKey;
 const active=()=>record&&record.context.active?.()!==false;
+const recorder=ref();
+let endVoice;
+function localReady(event){
+ const doc=event.target.contentDocument;
+ doc?.addEventListener('keydown',lessonSpace,true);
+ loadLocalExam(doc,(port,remaining)=>startVoice(port,remaining,()=>doc===frame.value?.contentDocument));
+}
+function requestVoice(event){
+ if(props.localSrc||event.data?.type!=='physics-exam-voice'||event.source!==frame.value?.contentWindow||
+    event.origin!=='null'||!event.ports[0])return;
+ const lesson=record,source=event.source;
+ startVoice(event.ports[0],event.data.remaining,()=>source===frame.value?.contentWindow&&lesson===record&&active());
+}
+function startVoice(port,remaining,current){
+ endVoice?.();
+ endVoice=beginExamVoice(recorder.value,port,remaining,current);
+}
 function pause(){
  frame.value?.contentWindow?.postMessage({type:props.localSrc?'physics-video-control':'physics-lesson-control',action:'pause'},'*');
 }
 function dispose(){
+ endVoice?.();
  clearTimeout(deadline);
  request?.abort();
  pause();
@@ -39,7 +58,7 @@ async function load(){
   let draft=null;
   try{draft=sessionStorage.getItem(storageKey);}catch{}
   const init='<script>window.__lessonDraft='+JSON.stringify(draft).replaceAll('<','\\u003c')+';<\/script>';
-  html.value=isolatedMediaHtml(withLessonKeys(source.replace('</head>',()=>init+'</head>')));
+  html.value=isolatedMediaHtml(withLessonKeys(source.replace('</head>',()=>init+examVoiceScript()+'</head>')));
  }catch{if(request===current)fail();}
 }
 function message(e){
@@ -61,6 +80,7 @@ function open(){
 }
 defineExpose({open});
 onMounted(()=>{
+ window.addEventListener('message',requestVoice);
  window.addEventListener('duck:stop-course-audio',pause);
  window.addEventListener('pagehide',pause);
  if(props.localSrc)return;
@@ -69,6 +89,7 @@ onMounted(()=>{
  load();
 });
 onBeforeUnmount(()=>{
+ window.removeEventListener('message',requestVoice);
  dispose();
  clearInterval(timer);
  window.removeEventListener('message',message);
@@ -79,8 +100,9 @@ onBeforeUnmount(()=>{
 
 <template>
  <section ref="panel" class="physics-concept" tabindex="-1" aria-label="知识点视频">
+  <span hidden><textarea/><component is="recall-voice" ref="recorder"/></span>
   <iframe v-if="localSrc" ref="frame" :title="title+' · 视频讲解'" :src="localSrc"
-    @load="$event.target.contentDocument?.addEventListener('keydown',lessonSpace,true)"
+    @load="localReady"
     allow="microphone; fullscreen" allowfullscreen referrerpolicy="no-referrer"/>
   <iframe v-else-if="html" ref="frame" :title="title+' · 视频讲解'" :srcdoc="html"
     sandbox="allow-scripts" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"

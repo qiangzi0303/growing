@@ -42,6 +42,7 @@ export interface Env extends ReleaseEnv, ResourceReleaseEnv, MediaReleaseEnv, Vi
 const nativeOrigin = "https://appassets.androidplatform.net";
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 export const allowedKey = (key: string) => ["growing-math-lessons-v1", "growing-physics-lessons-v1", "growing-english-source-lessons-v1", "fraction-minute-v1", "wordops_8A_unit3"].includes(key) ||
+  /^growing-oral-v1:(?:math-8[ab]-\d{2}|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4])|english-8a-0[1-8]):[a-zA-Z0-9_-]{1,96}(?::[a-zA-Z0-9_-]{1,96})?$/.test(key) ||
   /^growing-english-(?:doubts|sentences)-v1:english-8a-0[1-8]$/.test(key) ||
   /^growing-diagnosis-(?:year8|physics)-v1:(?:math-8a-0[1-5]|math-8b-(?:0[6-9]|1[01])|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]))$/.test(key) ||
   /^growing-diagnosis-v1:(math-8a-0[1-5]|math-8b-(?:0[6-9]|1[01])|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]))$/.test(key) ||

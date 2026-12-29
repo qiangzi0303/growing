@@ -31,7 +31,7 @@
     $('animate-key').innerHTML=experiment.controls.map(c=>`<option value="${c.key}">${esc(c.label)}</option>`).join('');
     $('question').textContent=experiment.question;
     $('choices').innerHTML=experiment.choices.map((c,i)=>`<button type="button" data-answer="${i}">${'ABC'[i]} · ${esc(c)}</button>`).join('');
-    $('feedback').textContent='先猜一猜，再用参数验证。';
+    delete $('feedback').dataset.judgment;$('feedback').textContent='先猜一猜，再用参数验证。';
     $('quiz').hidden=quizHidden;$('quiz-open').hidden=!quizHidden;
     try{history.replaceState(null,'','math-explore-lab.html?'+new URLSearchParams({chapter:chapter.id,experiment:experiment.id}));}catch(error){}
     update();
@@ -52,7 +52,7 @@
   $('step').addEventListener('click',()=>{stop();const c=experiment.controls.find(c=>c.key===$('animate-key').value);adjust(c.key,state[c.key]>=c.max?c.min:state[c.key]+c.step);update();});
   $('reset').addEventListener('click',()=>{stop();state=M.defaults(experiment);update();announce('已恢复本实验的初始条件。');});
   $('random').addEventListener('click',()=>{stop();for(const c of experiment.controls)adjust(c.key,c.min+Math.random()*(c.max-c.min));update();announce('换一组条件，先预测结果再观察。');});
-  $('choices').addEventListener('click',event=>{const button=event.target.closest('[data-answer]');if(!button)return;const correct=Number(button.dataset.answer)===experiment.answer;for(const b of $('choices').children)b.className=Number(b.dataset.answer)===experiment.answer?'correct':b===button?'wrong':'';$('feedback').textContent=(correct?'预测正确。':'再观察一下。')+experiment.explain;});
+  $('choices').addEventListener('click',event=>{const button=event.target.closest('[data-answer]');if(!button)return;const correct=Number(button.dataset.answer)===experiment.answer;for(const b of $('choices').children)b.className=Number(b.dataset.answer)===experiment.answer?'correct':b===button?'wrong':'';$('feedback').dataset.judgment=correct?'correct':'incorrect';$('feedback').textContent=(correct?'预测正确。':'再观察一下。')+experiment.explain;});
   $('quiz-hide').addEventListener('click',()=>{quizHidden=true;$('quiz').hidden=true;$('quiz-open').hidden=false;$('quiz-open').focus();});
   $('quiz-open').addEventListener('click',()=>{quizHidden=false;$('quiz').hidden=false;$('quiz-open').hidden=true;$('quiz-hide').focus();});
   $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(error){announce('当前环境不支持全屏，可使用浏览器全屏功能。');}});

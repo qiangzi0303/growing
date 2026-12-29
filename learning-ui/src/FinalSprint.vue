@@ -2,10 +2,12 @@
 import {computed,ref,onMounted,onUnmounted} from 'vue';
 import SprintMotionGraph from './SprintMotionGraph.vue';
 import SprintHistory from './SprintHistory.vue';
-import {dates,label,subjects,stages,tasks,agenda,readSprint,writeSprint,nextDay,rest,matchesAnswer,sprintAttempt,canWorkOnTask} from './final-sprint.js';
+import {dates,label,subjects,stages,tasks,agenda,readSprint,writeSprint,nextDay,matchesAnswer,sprintAttempt,canWorkOnTask} from './final-sprint.js';
 const props=defineProps({date:String,storage:Object,papers:Function});
+const figures=import.meta.glob('./sprint-figures/*.svg',{eager:true,query:'?inline',import:'default'});
 const today=dates.indexOf(props.date);
-const selected=ref(Math.max(0,today));
+const requested=dates.indexOf(new URLSearchParams(location.search).get('sprintDate'));
+const selected=ref(requested<0?Math.max(0,today):requested);
 const calendar=ref(false),records=ref({}),error=ref(''),current=ref(null),answers=ref([]),marked=ref(false);
 const minutes=ref(90),now=ref(Date.now());
 let timer;
@@ -32,13 +34,14 @@ const total=computed(()=>tasks.filter(t=>records.value[t.id]?.done).length);
 const days=computed(()=>dates.map((_,i)=>{
  const items=rows.value.filter(t=>t.day===i);
  const count=items.filter(t=>t.done).length;
- return {items,count,state:!items.length?'休整':count===items.length?'已完成':count?'进行中':'待完成'};
+ return {items,count,state:!items.length?'已顺延':count===items.length?'已完成':count?'进行中':'待完成'};
 }));
 const day=computed(()=>days.value[selected.value]);
 const groups=computed(()=>subjects.map((name,s)=>{
  const items=day.value.items.filter(t=>t.subject===s);
  const count=items.filter(t=>t.done).length;
- return {name,s,items,count,finished:count===items.length};
+ const questions=items.reduce((n,t)=>n+(t.items?.length||0),0);
+ return {name,s,items,count,questions,finished:count===items.length};
 }).filter(g=>g.items.length).sort((a,b)=>Number(a.finished)-Number(b.finished)));
 const opened=ref({});
 const expanded=g=>opened.value[g.s]??!g.finished;
@@ -46,14 +49,21 @@ const pending=computed(()=>rows.value.filter(t=>t.retry));
 const past=computed(()=>rows.value.find(t=>t.day<today&&!t.done));
 const names=['math','physics','english'];
 const canWork=t=>canWorkOnTask(t,today);
-function choose(i){selected.value=i;calendar.value=false;current.value=null;opened.value={}}
+function choose(i){
+ if(!dates[i])return;
+ selected.value=i;calendar.value=false;current.value=null;opened.value={};
+ // 平台返回时按离开前的网址重建页面。切换日期不增加返回层级。
+ const url=new URL(location.href);
+ url.searchParams.set('sprintDate',dates[i]);
+ history.replaceState(history.state,'',url);
+}
 function save(t,value){
  try{records.value=writeSprint(props.storage,t.id,value);current.value=null;error.value=''}
  catch{error.value='进度未能记下，请保留本页并再次操作。'}
 }
 function finish(t,weak=false,selfCheck){
  const r=records.value[t.id]||{};
- const repeat=weak||!!t.items&&!t.help&&!t.reading&&!t.retry;
+ const repeat=weak||!!t.items&&!t.help&&!t.reading&&!t.retry&&!t.warmup&&!t.match&&!t.practiceSet;
  const attempt=r.checked||sprintAttempt(t,answers.value,props.date);
  const history=[...(r.history||[]),{...attempt,weak,selfCheck,notes:t.exam?r.draft:undefined}];
  save(t,{...r,history,checked:undefined,notes:t.exam?r.draft:undefined,end:undefined,draft:undefined,done:true,weak:repeat,pass:t.retry&&!weak,errors:(r.errors||0)+Number(weak),
@@ -73,8 +83,12 @@ function draft(t){
 function correct(item,i){
  return matchesAnswer(answers.value[i]||'',item[1]);
 }
-async function open(t){
- try{await props.papers(names[t.subject],{match:t.match,number:t.number})}
+function judgment(task,i){
+ if(task.selfCheckFrom!=null&&i>=task.selfCheckFrom)return;
+ return correct(task.items[i],i)?'correct':'incorrect';
+}
+async function open(t,number=t.number){
+ try{await props.papers(names[t.subject],{match:t.match,number})}
  catch{error.value='试卷暂时无法打开，可以先按题号用纸质卷练习。'}
 }
 const weakTopics=s=>tasks.filter(t=>t.subject===s&&records.value[t.id]?.errors)
@@ -108,18 +122,18 @@ function focus(t){
    <path fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 6" d="M52 160q42-47 111-41t61-31"/>
   </svg>
   <div class="overview-copy">
-   <div class="stage">第 {{selected+1}} 天 <span>/ 31</span></div>
-   <h2>{{stages[Math.floor(selected/7)]}}</h2>
+   <div class="stage">第 {{selected+1}} 天 <span>/ {{dates.length}}</span></div>
+   <h2>{{stages[selected>=24?4:Math.floor(selected/7)]}}</h2>
    <div class="overall">总进度 <b>{{total}} / {{tasks.length}}</b></div>
    <progress aria-label="冲刺计划完成进度" :value="total" :max="tasks.length"/>
   </div>
  </div>
- <section v-if="calendar" class="calendar" aria-label="31 天冲刺日历">
-  <strong>12 月 24 日 — 1 月 23 日</strong>
+ <section v-if="calendar" class="calendar" :aria-label="dates.length+' 天冲刺日历'">
+  <strong>{{label(0)}} — {{label(dates.length-1)}}</strong>
   <span v-for="d in '一二三四五六日'" :key="d">{{d}}</span>
   <button v-for="(d,i) in days" :key="i" :aria-label="label(i)+d.state" :aria-pressed="selected===i"
     :class="{complete:d.state==='已完成'}" @click="choose(i)">
-   {{i===8?'1/1':+dates[i].slice(-2)}}<small>{{d.state==='已完成'?'✓':d.state==='进行中'?'部分':d.state==='休整'?'休':i===today?'今天':'·'}}</small>
+   {{i===8?'1/1':+dates[i].slice(-2)}}<small>{{d.state==='已完成'?'✓':d.state==='进行中'?'部分':i===today?'今天':'·'}}</small>
   </button>
  </section>
  <div class="line date">
@@ -129,14 +143,14 @@ function focus(t){
   <div class="pager">
    <button v-if="today>=0&&selected!==today" @click="choose(today)">今天</button>
    <button aria-label="前一天" :disabled="!selected" @click="choose(selected-1)">‹</button>
-   <button aria-label="后一天" :disabled="selected===30" @click="choose(selected+1)">›</button>
+   <button aria-label="后一天" :disabled="selected===dates.length-1" @click="choose(selected+1)">›</button>
   </div>
  </div>
  <p v-if="today<0">明天开始，今天可以提前做本页的练习。</p>
  <button v-if="past&&selected===today" @click="choose(past.day)">{{label(past.day)}} 还有任务未完成 →</button>
  <p v-if="error" role="alert">{{error}}</p>
- <p v-if="rest.includes(selected)">{{day.items.length?'今天轻松回顾，留出时间休息。':'今天休整，放松一下，早点睡。'}}</p>
- <p v-else-if="!day.items.length">当天任务已顺延。</p>
+
+ <p v-if="!day.items.length">当天任务已顺延。</p>
  <template v-for="g in groups" :key="g.s">
   <article :class="[names[g.s],{finished:g.finished}]">
    <h3><button :aria-expanded="expanded(g)" @click="opened[g.s]=!expanded(g)">
@@ -145,29 +159,33 @@ function focus(t){
      <svg v-else-if="g.s===1" viewBox="0 0 24 24"><ellipse v-for="angle in [0,60,120]" :key="angle" cx="12" cy="12" rx="11" ry="4.4" :transform="'rotate('+angle+' 12 12)'"/></svg>
      <template v-else>Aa</template>
     </span>
-    {{g.name}} <span class="count">{{g.finished?'✓ 已完成 ':''}}{{g.count}} / {{g.items.length}}</span>
+    {{g.name}} <span class="count">{{g.questions?g.questions+' 题 · ':''}}{{g.finished?'✓ 已完成':g.count+' / '+g.items.length+' 项'}}</span>
     <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
    </button></h3>
    <div v-show="expanded(g)" v-for="t in g.items" :key="t.id" class="row" :class="{done:t.done}">
     <div class="line">
-     <div v-if="t.question" class="motion-title">
+     <div v-if="t.question&&t.href" class="motion-title">
       <a :href="t.href">{{t.title.split(' · 第')[0]}}</a>
       <span aria-hidden="true"> · </span>
       <button :aria-expanded="current===t.id" :aria-label="'展开题目 · '+t.title" @click="detail(t)">第{{t.number}}题</button>
      </div>
+     <button v-else-if="t.items" :aria-expanded="current===t.id" @click="detail(t)">{{t.title}}</button>
      <a v-else-if="t.href" :href="t.href">{{t.title}}</a>
-     <button v-else-if="'match' in t" @click="open(t)">{{t.title}}</button>
      <button v-else :aria-expanded="current===t.id" @click="detail(t)">{{t.title}}</button>
-     <button v-if="t.href&&t.match" class="paper" :aria-label="'查看原卷 · '+t.title" @click="open(t)">原卷</button>
+     <button v-if="t.match&&t.question" class="paper" :aria-label="'查看原卷 · '+t.title" @click="open(t)">原卷</button>
      <button class="record" :aria-label="t.title+'，'+(t.done?'已完成':t.items?'作答':'记录结果')" :aria-expanded="current===t.id" :disabled="!canWork(t)" @click="detail(t)">{{current===t.id?'收起':t.done?'✓ 已完成':!canWork(t)?'待学习':t.items?'作答':'记录'}}</button>
     </div>
     <strong v-if="records[t.id]?.end">{{timeLeft(t)}}</strong>
     <p v-if="records[t.id]?.notes?.[0]">待加强 · {{records[t.id].notes[0]}}</p>
-    <small v-if="t.done&&records[t.id]?.weak">{{records[t.id].due==null?'考前回顾':label(records[t.id].due)+' 独立复测'}}</small>
+    <small v-if="t.done&&records[t.id]?.weak">{{pending.some(x=>x.id===t.id)?label(pending.find(x=>x.id===t.id).day)+' 独立复测':'考前回顾'}}</small>
     <small v-if="t.done&&records[t.id]?.pass">已独立通过复测</small>
     <div v-if="current===t.id" class="result">
+     <div v-if="t.originalNumbers">按原卷错题改编
+      <button v-for="number in t.originalNumbers" :key="number" class="paper" @click="open(t,number)">原卷第{{number}}题</button>
+     </div>
      <template v-if="t.question">
       <p class="stem">{{t.question.stem}}</p>
+      <img v-if="t.question.figure" class="paper-figure" :src="figures['./sprint-figures/'+t.question.figure+'.svg']" :alt="t.title+'示意图'">
       <div v-if="t.question.graphs" class="motion-graphs">
        <SprintMotionGraph v-for="graph in t.question.graphs" :key="graph.axis" :graph="graph"/>
       </div>
@@ -176,7 +194,7 @@ function focus(t){
        <button v-for="(option,i) in t.question.options" :key="i" class="choice"
         :aria-pressed="(t.done?records[t.id].history?.at(-1)?.rows[0]?.answer:answers[0])==='ABCD'[i]" :disabled="marked||t.done||!canWork(t)"
         @click="answers[0]='ABCD'[i];draft(t)">{{'ABCD'[i]}}. {{option}}</button>
-       <strong v-if="marked">{{correct(t.items[0],0)?'回答正确':'请订正 · 正确选项 '+t.question.answer}}</strong>
+       <strong v-if="marked" :data-judgment="judgment(t,0)">{{correct(t.items[0],0)?'回答正确':'请订正 · 正确选项 '+t.question.answer}}</strong>
       </div>
       <p v-if="marked">{{t.question.reason}}</p>
      </template>
@@ -190,7 +208,7 @@ function focus(t){
        <label v-if="!t.done">{{item[0]}}
         <textarea v-if="i>=t.selfCheckFrom" v-model="answers[i]" rows="2" @input="draft(t)" :readonly="marked||!canWork(t)" spellcheck="false"></textarea>
         <input v-else v-model="answers[i]" @input="draft(t)" :readonly="marked||!canWork(t)" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <strong v-if="marked">{{i>=t.selfCheckFrom?'参考答案 · '+item[1]:correct(item,i)?'✓ 正确':'请订正 · '+item[1]}}</strong>
+        <strong v-if="marked" :data-judgment="judgment(t,i)">{{i>=t.selfCheckFrom?'参考答案 · '+item[1]:correct(item,i)?'✓ 正确':'请订正 · '+item[1]}}</strong>
         <small v-if="marked">{{item[2]}}</small>
        </label>
       </template>
@@ -213,23 +231,36 @@ function focus(t){
       <p v-else-if="t.target">{{focus(t)}}</p>
       <p v-else-if="!t.items">{{t.retry?'不看提示，独立完成后记录结果。':'完成后，按实际情况记录。'}}</p>
       <template v-if="t.items">
-       <label v-for="(item,i) in t.question?.options||t.reading?[]:t.items" :key="i">{{item[0]}}
+       <template v-for="(item,i) in t.question?.options||t.reading?[]:t.items" :key="i">
+        <fieldset v-if="item[3]">
+         <legend>{{i+1}}. {{item[0]}}</legend>
+         <button v-for="(option,j) in item[3]" :key="j" class="choice"
+          :aria-pressed="answers[i]==='ABCD'[j]" :disabled="marked||!canWork(t)"
+          @click="answers[i]='ABCD'[j];draft(t)">{{'ABCD'[j]}}. {{option}}</button>
+         <template v-if="marked">
+          <strong :data-judgment="judgment(t,i)">{{correct(item,i)?'✓ 正确':'请订正 · 正确选项 '+item[1]}}</strong>
+          <p>{{item[2]}}</p>
+         </template>
+        </fieldset>
+        <label v-else>{{t.practiceSet?(i+1)+'. ':''}}{{item[0]}}
         <SprintMotionGraph v-if="t.itemGraphs" :graph="t.itemGraphs[i]"/>
-        <input v-model="answers[i]" @input="draft(t)" :readonly="marked||!canWork(t)" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <strong v-if="marked">{{correct(item,i)?'✓ 正确':'请订正 · '+item[1]}}</strong>
-        <small v-if="marked&&t.patternGroup"> {{item[2]}}</small>
-       </label>
+        <textarea v-if="t.selfCheckFrom===0" v-model="answers[i]" rows="2" @input="draft(t)" :readonly="marked||!canWork(t)"></textarea>
+        <input v-else v-model="answers[i]" @input="draft(t)" :readonly="marked||!canWork(t)" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <strong v-if="marked" :data-judgment="judgment(t,i)">{{t.selfCheckFrom===0?'参考答案 · '+item[1]:correct(item,i)?'✓ 正确':'请订正 · '+item[1]}}</strong>
+        <small v-if="marked&&item[2]"> {{item[2]}}</small>
+        </label>
+       </template>
        <button v-if="!marked" :disabled="!canWork(t)||!t.items.every((_,i)=>answers[i]?.trim())" @click="marked=true;draft(t)">核对答案</button>
        <a v-if="t.help&&!t.question" :href="t.help">回顾知识点</a>
       </template>
       <div v-if="canWork(t)" class="actions">
-       <template v-if="marked&&t.selfCheckFrom">
-        <button @click="finish(t,!t.items.slice(0,t.selfCheckFrom).every(correct),true)">简答均正确</button>
-        <button @click="finish(t,true,false)">简答需复测</button>
+       <template v-if="marked&&t.selfCheckFrom!=null">
+        <button @click="finish(t,!t.items.slice(0,t.selfCheckFrom).every(correct),true)">{{t.reading?'简答均正确':'核对正确'}}</button>
+        <button @click="finish(t,true,false)">{{t.reading?'简答需复测':'需要复测'}}</button>
        </template>
        <button v-else-if="!t.items||marked" @click="finish(t,!!t.items&&!t.items.every(correct))">{{t.items?'记下结果':t.retry?'独立答对':'已完成'}}</button>
        <button v-if="!t.items&&!t.exam" @click="finish(t,true)">{{t.retry?'仍需练习':'已订正，需复测'}}</button>
-       <button v-if="selected<=today&&!t.retry&&!records[t.id]?.end&&nextDay(today)!=null&&today<27" @click="save(t,{...records[t.id],defer:nextDay(today)})">移至{{label(nextDay(today))}}</button>
+       <button v-if="selected<=today&&!t.retry&&!records[t.id]?.end&&nextDay(today)!=null&&g.items.some(other=>!other.retry&&other.id!==t.id)" @click="save(t,{...records[t.id],defer:nextDay(today)})">移至{{label(nextDay(today))}}</button>
       </div>
      </template>
     </div>
@@ -291,11 +322,15 @@ progress::-webkit-progress-value{background:#4469cf;border-radius:6px}
 .motion-title{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px}
 .sprint .motion-title button{font-weight:650;justify-content:center}
 .result{padding:6px 0 12px}
+.paper-figure{display:block;margin:10px auto;width:min(100%,340px);max-height:300px;object-fit:contain}
 .motion-graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
 .sprint p{margin:10px 0}
 .sprint .stem{font-size:1rem;color:inherit}
 .result button+a{margin-inline-start:18px}
 .result label strong+small{display:block;margin-top:4px}
+.result fieldset{min-width:0;margin:0 0 16px;padding:0;border:0}
+.result legend{padding:0;max-width:100%;overflow-wrap:anywhere}
+.sprint .result fieldset .choice{overflow-wrap:anywhere}
 .sprint .choice{display:flex;width:100%;margin:7px 0;padding:9px 14px;border:1px solid #ced7e6;border-radius:12px;color:inherit}
 .sprint .choice:disabled{opacity:1;color:var(--ink)}
 .sprint .choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue);border-color:var(--blue);background:#edf3ff;color:#203d98;font-weight:600}

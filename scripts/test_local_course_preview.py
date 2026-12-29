@@ -53,6 +53,38 @@ class LocalPreviewTests(unittest.TestCase):
             self.assertNotIn('fixture-secret', body)
         self.assertEqual(self.loads, 0)
 
+    def test_voice_signalling_is_private_and_independent_of_chat(self):
+        route = preview.VOICE_ROUTE
+        self.server.voice_config = lambda: {'key': 'voice-fixture', 'voice': 'Tina', 'endpoint': 'private'}
+        calls = []
+        def exchange(config, offer):
+            calls.append(offer)
+            return 'v=0\r\nm=audio 1'
+        self.server.voice_exchange = exchange
+        headers = {'X-Growing-Local': '1', 'Origin': self.origin, 'Content-Type': 'application/json'}
+        self.assertEqual(self.get(route+'/config')[0], 403)
+        status, _, body = self.get(route+'/config', headers)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body), {'configured': True, 'model': 'qwen3.8-omni-flash-realtime', 'voice': 'Tina'})
+        offer = {'sdp': 'v=0\r\nm=audio 0'}
+        def post(payload, h=headers):
+            return urlopen(Request(self.origin+route+'/connect', data=json.dumps(payload).encode(), headers=h), timeout=3)
+        for payload, h, status in [(offer, {**headers, 'Origin': 'https://other.test'}, 403),
+                                   (offer, {**headers, 'X-Growing-Local': ''}, 403),
+                                   ({**offer, 'endpoint': 'other'}, headers, 400), ({'sdp': 'invalid'}, headers, 400)]:
+            with self.assertRaises(HTTPError) as caught:
+                post(payload, h)
+            self.assertEqual(caught.exception.code, status)
+        with post(offer) as response:
+            self.assertEqual(json.load(response), {'sdp': 'v=0\r\nm=audio 1'})
+        self.assertEqual(calls, [offer['sdp'].encode()])
+        self.assertEqual(self.loads, 0)
+        self.server.voice_config = lambda: {}
+        self.assertFalse(json.loads(self.get(route+'/config', headers)[2])['configured'])
+        with self.assertRaises(HTTPError) as caught:
+            post(offer)
+        self.assertEqual(caught.exception.code, 503)
+
     def test_classroom_is_served_but_project_sources_and_credentials_are_not(self):
         self.assertEqual(self.get('/app-design/english-course.html')[0], 200)
         for path in ['/.nmai/duck-realtime.json', '/growing/cloudflare/.dev.vars', '/%2e%2e/%2e%2e/.dev.vars', '/app-design/tests/course-ai.test.cjs']:

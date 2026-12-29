@@ -93,13 +93,11 @@ function onKey(e){
 <template>
  <section class="unit-chat unit-chat-wide recall-chat lesson-chat" :aria-label="title">
   <div class="uc-main">
-   <header class="uc-header"><slot name="header"><h2>{{title}}</h2></slot></header>
+   <header v-if="$slots.header" class="uc-header"><slot name="header"/></header>
    <div class="uc-conversation" ref="thread" :aria-label="$slots.conversation?title+'对话':'历史复述记录'">
     <div class="uc-thread">
      <slot name="conversation" :display="display">
      <div v-if="!attempts.length&&!busy" class="uc-empty">
-      <span class="uc-brand">逆流 AI</span>
-      <h2>用自己的话讲清楚</h2>
       <p>{{prompt}}</p>
      </div>
      <article v-for="(turn,i) in history" :key="turn.at||i" class="uc-turn">
@@ -148,8 +146,7 @@ function onKey(e){
 <style>
 .recall-chat .uc-header{min-height:56px;justify-content:center}
 .recall-chat .uc-header h2{margin:0;font-size:1.0625rem}
-.recall-chat .uc-empty{padding:clamp(10px,6vh,80px) 0 12px}
-.recall-chat .uc-empty h2{font-size:1.25rem;margin:10px 0}
+.recall-chat .uc-empty{padding:0 0 12px}
 .recall-chat .uc-empty p{margin:0 auto;max-width:38em;color:var(--uc-secondary);line-height:1.65}
 .recall-chat .uc-assistant{overflow-wrap:anywhere;padding:0}
 .recall-chat .uc-bubble{color:var(--uc-ink);max-width:100%}

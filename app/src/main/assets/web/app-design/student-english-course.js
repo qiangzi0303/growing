@@ -52,6 +52,10 @@
    const url=new URL(window.location.href),p=url.searchParams,s=sourcePractice?.snapshot();
    if(m.view==='daily'&&dailyPractice)p.set('daily','1');else p.delete('daily');
    if(m.view==='videos')p.set('videos','1');else p.delete('videos');
+   if(m.view==='oral'){
+    p.set('oral','1');p.set('lesson',lesson.id);
+    if(m.oralPoint?.lessonId===lesson.id)p.set('oralPoint',m.oralPoint.pointId);else p.delete('oralPoint');
+   }else{p.delete('oral');p.delete('oralPoint');}
    for(const name of ['sourceView','sourceResource','sourceNode','sourceTopic','sourceLevel'])p.delete(name);
    if(sourceBank?.questions.some(q=>q.id===p.get('practice')))p.delete('practice');
    if(m.view==='source-topics')p.set('sourceView','topics');
@@ -291,7 +295,7 @@
   }
   const parse=content=>JSON.parse(content.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
   function update(){m.state=state;m.word=word;m.description=R.describe(word);m.lesson=lesson;m.run=run;m.stage=run?R.stage(word,run):'';m.oralSaved=oralSaved;m.completed=completed;m.passed=words.filter(w=>E.wordPassed(w,state.words[w.id])).length;m.lessonPassed=Object.fromEntries(lessons.map(l=>[l.id,E.lessonPassed(l,state.lessons[l.id])]));m.feynmanPassed=Object.fromEntries(lessons.map(l=>[l.id,(state.feynman[l.id]?.attempts||[]).some(a=>validExplanation(a)&&a.score>=8&&!a.criticalErrors.length)]));m.wordPassed=Object.fromEntries(words.map(w=>[w.id,E.wordPassed(w,state.words[w.id])]));m.wordFullyPassed=R.passed(word,state.words[word.id]);m.hideWordMeaning=R.seven(word,state.words[word.id]?.practice);m.validExplanation=validExplanation(state.feynman[lesson.id]?.attempts?.at(-1));
-   pomodoroModel();reviewModel();const exam=['quiz','recall','feynman','pilot','review'].includes(m.view),wordMode=['words','word'].includes(m.view);window.GrowingDuckContext={id:id+':'+(wordMode?word.id:lesson.id),title:'Unit '+unit.number+' · '+(wordMode?word.word:lesson.title),subject:'english',mode:exam?'exam':'learn',segments:exam?[]:wordMode?[word.word+'，'+word.meaning]:[...lesson.points,'例句：'+lesson.example]};window.dispatchEvent(new CustomEvent('duck:course-context',{detail:window.GrowingDuckContext}));emit();}
+   pomodoroModel();reviewModel();const exam=['quiz','recall','feynman','oral','pilot','review'].includes(m.view),wordMode=['words','word'].includes(m.view);window.GrowingDuckContext={id:id+':'+(wordMode?word.id:lesson.id),title:'Unit '+unit.number+' · '+(wordMode?word.word:lesson.title),subject:'english',mode:exam?'exam':'learn',segments:exam?[]:wordMode?[word.word+'，'+word.meaning]:[...lesson.points,'例句：'+lesson.example]};window.dispatchEvent(new CustomEvent('duck:course-context',{detail:window.GrowingDuckContext}));emit();}
   function save(kind,item,record,cursor){check();try{const next=read();if(study&&kind==='words'&&reviewStamp(next)!==reviewBase){m.reviewUnsaved=true;m.reviewError='学习记录已在另一页面更新，请重新读取';throw Error(m.reviewError);}savedCompletion(next,kind,item,record);if(kind==='feynman')record={...record,bestFeynman:window.GrowingEnglishUnitScore.keepBest(next.feynman[item.id],record.attempts?.at(-1))};if(kind==='lessons'){const best=window.GrowingEnglishUnitScore.bestQuiz(item,next.lessons[item.id],record);record={...(!item.bankRevision?next.lessons[item.id]:{}),...record,bestQuiz:{protocol:best.protocol,answers:best.answers,at:best.at,...(item.bankRevision?{bankRevision:item.bankRevision,questionIds:item.questions.map(q=>q.id)}:{})}};}next[kind][item.id]=record;if(cursor)next.wordCursor=cursor;if(kind==='words')ensurePlan(next);storage.setItem(key,JSON.stringify(next));state=next;reviewBase=reviewStamp(state);window.UnitRewards?.update(id);return true;}catch(error){active();notice('本次记录未保存：'+error.message+'。请恢复本地存储后重试。');return false;}}
   function cancel(){revision++;job?.abort();clearTimeout(jobTimer);job=null;jobKind='';m.busy=false;}
   const speaker=window.GrowingCourseSpeech.create({assets:window.GrowingEnglishAudio,onStatus:notice,label:'英语朗读'});
@@ -459,6 +463,11 @@
    word(value){check();if(m.reviewUnsaved||m.pointUnsaved)return false;const target=words.find(w=>w.id===value);if(target){if(!reviewChange(next=>{next.wordCursor=target.id;}))return false;word=target;navigate('word');return m.view==='word';}return false;},
    lesson(value){if(m.pointUnsaved){notice('要点练习尚未保存，请先重试保存。');return;}const target=lessons.find(l=>l.id===value);if(target){lesson=target;navigate('lesson');}},
    feynmanLesson(value){if(m.pointUnsaved)return;const target=lessons.find(l=>l.id===value);if(target){lesson=target;navigate('feynman');}},
+   oralReady(){return !!state.feynman[lesson.id]?.attempts?.some(validExplanation);},
+   oralPoint(pointId){
+    check();if(!pointPractice()?.point(lesson.id,pointId))return;
+    m.oralPoint={lessonId:lesson.id,pointId};sourceRoute();emit();
+   },
    speak(example=false){check();speaker.play({id:example?lesson.example.split('（')[0]:word.word},{rate:.9});},
    recall(){if(m.reviewUnsaved)return;navigate('recall');pendingOral=null;restoreRecall();oralSaved=!!run.oral;completed=false;recallFirst=true;if(study)saveRecall();update();},
    recallInput(text){check();if(!study||!run||m.reviewUnsaved||m.recallFeedback)return;m.recallDraft=String(text);saveRecall();},
@@ -504,7 +513,7 @@
   }
   const linkedLesson=lessons.find(l=>l.id===(params.get('lesson')||params.get('node')?.replace(/^lesson:/,''))),linkedWord=words.find(w=>w.id===(params.get('word')||params.get('node')?.replace(/^word:/,'')));
   if(linkedLesson){lesson=linkedLesson;m.view='lesson';}else if(linkedWord){word=linkedWord;if(study)navigate('word');else m.view='word';}
-  if(study&&!linkedLesson&&!linkedWord){const s=state.wordReviewSession,formal=words.find(w=>w.id===state.activeWordRecall&&state.words[w.id]?.practice?.formalActive);if(formal){word=formal;m.view='recall';restoreRecall();oralSaved=!!run.oral;}else if(s&&!s.finished){m.view='review';m.reviewSession=s;word=words.find(w=>w.id===s.ids[s.index]);}}else if(!study&&unit.number===1&&params.get('practice')==='word-pilot')navigate('pilot');
+  if(study&&!linkedLesson&&!linkedWord&&!(params.get('sprint')==='1'&&params.get('sentences')==='1')){const s=state.wordReviewSession,formal=words.find(w=>w.id===state.activeWordRecall&&state.words[w.id]?.practice?.formalActive);if(formal){word=formal;m.view='recall';restoreRecall();oralSaved=!!run.oral;}else if(s&&!s.finished){m.view='review';m.reviewSession=s;word=words.find(w=>w.id===s.ids[s.index]);}}else if(!study&&unit.number===1&&params.get('practice')==='word-pilot')navigate('pilot');
   if(sourceBank?.questions.length){
    try{
     const session=window.GrowingMathSourceSession.create({storage,unit:id,bank:sourceBank,active:check,now});
@@ -519,6 +528,9 @@
   }
   if(params.get('daily')==='1'&&dailyPractice){m.view='daily';m.practiceGroup=null;}
   else if(params.get('videos')==='1'&&m.videos.length){m.view='videos';m.practiceGroup=null;}
+  else if(params.get('oral')==='1'&&linkedLesson&&m.view==='lesson'){
+   m.view='oral';actions.oralPoint(params.get('oralPoint'));
+  }
   else if(params.get('sentences')==='1'&&!linkedLesson&&!linkedWord&&m.view==='words')navigate('sentences');
   sourceRouteReady=true;
   const progress=()=>{check();const sentences=window.SentenceDemo?.units[id]?.topics.flatMap(t=>t.sentences)||[];return E.progress(words,lessons,state,sentences,JSON.parse(storage.getItem(sentenceKey)||'null'));};

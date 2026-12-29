@@ -9,6 +9,33 @@ const require=createRequire(import.meta.url);
 const bank=require('../../app/src/main/assets/web/app-design/trial-source-bank.js').bank('physics-8a-05');
 const C=require('../../app/src/main/assets/web/app-design/handwriting-core.js');
 const questions=physicsDailyQuestions(bank);
+test('physics solution transcripts survive writing, reload, submission and grading',async()=>{
+ const map=new Map(),storage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)};
+ const requests=[];
+ const W={GrowingHandwriting:C,GrowingHandwritingAI:{textPages:t=>['text:'+t],answerPages:async()=>['ink'],
+   request:async data=>{requests.push(data);return {score:100};}},
+   document:{createElement:()=>({getContext:()=>({clearRect(){},save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},arc(){},fill(){},getImageData:()=>({data:[0,0,0,255]})})})}};
+ const context={subject:'physics',unitId:'physics-8a-05',nodeId:'phy-length'};
+ const config={...context,storage,questions,grade:browserGrade(W,context)};
+ const [, ,third,fourth]=questions;
+ let m=createDailyPractice(config);m.start();
+ assert.equal(m.answer(third.id,'文字答案'),true);
+ m.answer(fourth.id,'口述');
+ const doc=C.create('physics',context.unitId,fourth.prompt);
+ doc.pages[0].push({tool:'pen',width:3,points:[[10,10,.5],[20,20,.5]]});
+ m.document(fourth.id,doc);
+ assert.equal(m.snapshot().attempt.answers[fourth.id].value,'口述');
+ m.answer(fourth.id,'编辑后的口述');
+ m.destroy();
+ m=createDailyPractice(config);
+ assert.deepEqual(m.snapshot().attempt.answers[fourth.id],{doc,value:'编辑后的口述'});
+ await m.submit();
+ assert.equal(m.snapshot().attempt.score,6);
+ assert.equal(m.answer(third.id,'覆盖'),false);
+ assert.deepEqual(requests.find(r=>r.studentText==='文字答案').pages,['text:文字答案']);
+ assert.deepEqual(requests.find(r=>r.studentText==='编辑后的口述').pages,['ink']);
+ m.destroy();
+});
 test('reviewed physical measurement excerpts preserve source identity and isolate removed subquestions',async()=>{
  const before=JSON.stringify(bank),retry=await selectPhysicsDailyQuestions(bank,[{questions}]);
  assert.equal(JSON.stringify(bank),before);
@@ -61,6 +88,8 @@ test('browser grading sends physics context and current cropped figure; foreign 
  const W={GrowingHandwriting:C,document:{createElement:()=>({getContext:()=>({clearRect(){},save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},arc(){},fill(){},getImageData:()=>({data:[0,0,0,255]})})})},
  GrowingHandwritingAI:{answerPages:async d=>{assert.equal(d.subject,'physics');return ['current-original'];},textPages:t=>[t],request:async payload=>{requests.push(payload);return {score:50};}},GrowingMathSourceFigures:{questionImage:async q=>q.questionImages[0]}};
  const grade=browserGrade(W,{subject:'physics',unitId:'physics-8a-05',nodeId:'phy-length'}),signal=new AbortController().signal;
+ assert.equal((await grade(questions[1],{value:'10^-7;70'},signal)).score,100);
+ assert.equal(requests.length,0);
  await grade(questions[1],{value:'0.0000001；70'},signal);
  const doc=C.create('physics','physics-8a-05',questions[3].prompt);doc.pages[0].push({tool:'pen',width:3,points:[[10,10,.5],[20,20,.5]]});
  await grade(questions[3],{doc},signal);

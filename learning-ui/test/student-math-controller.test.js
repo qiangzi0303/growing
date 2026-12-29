@@ -27,16 +27,19 @@ test('questions stay in the current math or physics lesson and preserve the reca
  }
 });
 
-test('teaching the duck is a separate step exclusive to linear functions',async()=>{
- for(const [subject,chapterId,enabled] of [['math','math-8a-05',true],['math','math-8a-04',false],['physics','physics-8a-01',false]]){
-  const {controller:c,w}=await fixture({subject,chapterId});
+test('oral assessment replaces the linear function pilot and works in other math and physics chapters',async()=>{
+ for(const [subject,chapterId,legacy] of [['math','math-8a-05',true],['math','math-8a-04',false],['physics','physics-8a-01',false]]){
+  const {controller:c,w}=await fixture({subject,chapterId,legacy});
   try{
+   assert.equal(c.snapshot().tab,legacy?'oral':'learn');
+   c.actions.tab('oral');
    c.actions.tab('duck');
-   assert.equal(c.snapshot().tab,enabled?'duck':'learn');
-   assert.equal(new URL(w.location.href).searchParams.has('teach'),enabled);
+   assert.equal(c.snapshot().tab,'oral');
+   assert.equal(new URL(w.location.href).searchParams.get('oral'),'1');
+   assert.equal(new URL(w.location.href).searchParams.has('teach'),false);
    c.actions.tab('recall');
    assert.equal(c.snapshot().tab,'recall');
-   assert.equal(new URL(w.location.href).searchParams.has('teach'),false);
+   assert.equal(new URL(w.location.href).searchParams.has('oral'),false);
   }finally{c.destroy();w.close();}
  }
 });
@@ -151,7 +154,7 @@ test('application hints unlock after two math or physics mistakes and survive re
   }finally{f.controller.destroy();f.w.close();}
  }
 });
-async function fixture({subject='math',data={},active=()=>true,request=async()=>'',photoApi,chapterId,nodeId,daily=false,liveSources=false,sourceBankOverride}={}){
+async function fixture({subject='math',data={},active=()=>true,request=async()=>'',photoApi,chapterId,nodeId,daily=false,legacy=false,liveSources=false,sourceBankOverride}={}){
  const dom=new JSDOM('<main></main>',{url:'https://learn.test/math-course.html?chapter=math-8a-01',runScripts:'outside-only'}),w=dom.window;
  for(const [name,file] of Object.entries({GrowingMath:'math-data.js',GrowingPhysics:'physics-data.js',GrowingPracticeProgress:'practice-progress.js',GrowingPracticeMathUpper:'practice-math-upper.js',GrowingPracticeMathLower:'practice-math-lower.js',GrowingPracticePhysics:'practice-physics.js',GrowingWeek13:'math-week13.js',GrowingHandwriting:'handwriting-core.js',GrowingCourseTools:'course-tools.js',GrowingMathFeedback:'math-feedback.js'}))w[name]=require(folder+file);
  w.GrowingMathFigure=w.GrowingPhysicsFigure=()=>'<svg></svg>';w.GrowingCourseSpeech={create:()=>({stop(){},play(){}})};w.UnitRewards={register(){},update(){}};w.GrowingCourseAI={request};w.GrowingHandwritingAI={request};
@@ -166,7 +169,7 @@ async function fixture({subject='math',data={},active=()=>true,request=async()=>
  if(photoApi)w.GrowingQuestionAttempts={context:async()=>({studentId:'student',api:photoApi})};
  for(const [key,value] of Object.entries(data))w.localStorage.setItem(key,JSON.stringify(value));
  w.eval(await readFile(new URL(folder+'student-math-course.js',import.meta.url),'utf8'));
- const chapter=chapterId||(subject==='physics'?'physics-8a-01':'math-8a-01');const controller=w.GrowingStudentMathCourse.create({subject,params:new URLSearchParams({chapter,...(nodeId?{node:nodeId}:{}),...(daily?{daily:'1'}:{})}),storage:w.localStorage,active});
+ const chapter=chapterId||(subject==='physics'?'physics-8a-01':'math-8a-01');const controller=w.GrowingStudentMathCourse.create({subject,params:new URLSearchParams({chapter,...(nodeId?{node:nodeId}:{}),...(daily?{daily:'1'}:{}),...(legacy?{teach:'1'}:{})}),storage:w.localStorage,active});
  return {dom,w,controller};
 }
 test('source entry counters track current verdicts, deduplicate mistakes and retain removed wrong questions in total',async()=>{

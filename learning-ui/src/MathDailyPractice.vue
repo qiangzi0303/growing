@@ -6,6 +6,7 @@ import InlineBlankPrompt from './InlineBlankPrompt.vue';
 import {blankLayout} from './inline-blanks.js';
 import './math-choice-layout.css';
 import DailyHandwriting from './DailyHandwriting.vue';
+import PhysicsAnswer from './PhysicsAnswer.vue';
 import DailyTomato from './DailyTomato.vue';
 import {createDailyPractice,dailyPrompt,browserGrade,dayKey,LIMIT,GRACE} from './math-daily-practice.js';
 import {mathDailyQuestions,selectMathDailyQuestions} from './math-daily-all.js';
@@ -32,6 +33,12 @@ try{
 const viewing=ref(false);
 const running=computed(()=>state.value.attempt?.status==='running');
 const locked=computed(()=>!running.value||state.value.blocked);
+const dictating=ref(null);
+function voiceState(id,active){
+ if(active)dictating.value=id;
+ else if(dictating.value===id)dictating.value=null;
+}
+watch(locked,value=>{if(value)dictating.value=null;});
 const submitted=computed(()=>['submitted','graded'].includes(state.value.attempt?.status));
 const result=q=>state.value.attempt?.results[q.id];
 function verdict({correct,score,feedback}){
@@ -79,12 +86,20 @@ nextTick(()=>{model?.tick();emit('marker',state.value.marker||null);});
  <Teleport :to="target||'body'"><section ref="dailySection" v-show="visible" class="math-daily source-practice math-choice-layout" :aria-label="title+'每日一练'">
   <header class="daily-heading"><strong>每日一练</strong><div class="daily-controls"><strong v-if="running" class="daily-clock" :class="{overtime:state.elapsed>=LIMIT}" role="timer">{{state.elapsed>=LIMIT?'自动交卷倒计时':'剩余'}} {{clock}}</strong><Button v-if="!state.attempt||state.attempt.status==='ready'" type="primary" :disabled="!state.canStart" @click="model.start">开始作答</Button><span class="daily-paper-actions"><Button :disabled="!state.canRegenerate" :title="state.canRegenerate?'从真题题库和专题训练重新选出4题，保留本轮记录':'最新一轮完成批改且低于6分时可重新生成'" @click="regenerate">重新生成</Button><Button :loading="printing" :disabled="!state.questions.length" @click="print">打印 · A4一页</Button></span></div></header>
   <p v-if="state.error" role="alert">{{state.error}} <Button v-if="state.dirty&&!state.blocked" @click="model.save">重试保存</Button></p>
-  <div v-if="submitted" class="daily-outcome" role="status"><template v-if="state.attempt.status==='graded'"><DailyTomato :kind="state.attempt.marker"/><strong>{{state.attempt.score}} / 10分</strong><span>{{state.attempt.marker==='good'?'4题全对':'还有题目需要订正'}}</span></template><template v-else><strong>{{state.busy?'AI正在统一批改…':'已交卷 · 待完成批改'}}</strong><Button v-if="!state.busy" @click="model.retry">继续批改</Button></template><span>作答用时 {{fmt(state.elapsed)}}{{state.attempt.overtime?' · 超时':''}}</span></div>
+  <div v-if="submitted" class="daily-outcome" role="status"><template v-if="state.attempt.status==='graded'"><DailyTomato :kind="state.attempt.marker"/><strong>{{state.attempt.score}} / 10分</strong><span :data-judgment="state.attempt.marker==='good'?'correct':'incorrect'">{{state.attempt.marker==='good'?'4题全对':'还有题目需要订正'}}</span></template><template v-else><strong>{{state.busy?'AI正在统一批改…':'已交卷 · 待完成批改'}}</strong><Button v-if="!state.busy" @click="model.retry">继续批改</Button></template><span>作答用时 {{fmt(state.elapsed)}}{{state.attempt.overtime?' · 超时':''}}</span></div>
   <article v-for="(q,index) in state.questions" :key="q.id" class="daily-question source-question" :data-question-id="q.id" :data-verdict="result(q)?.pending?'pending':result(q)?result(q).correct?'correct':'incorrect':undefined">
    <h3 class="daily-prompt"><span>{{index+1}}. </span><InlineBlankPrompt v-if="q.type==='fill'" :prompt="displayPrompt(q)" :model-value="answers[q.id]?.value||''" :disabled="locked" :maxlength="500" :label="'第'+(index+1)+'题答案'" @update:model-value="value=>model.answer(q.id,value)"/><span v-else v-html="mathHtml(displayPrompt(q))"/></h3>
    <div v-if="q.diagram" class="daily-figure" :role="q.questionImages?.length?'button':undefined" :tabindex="q.questionImages?.length?0:undefined" :aria-label="q.questionImages?.length?'放大第'+(index+1)+'题题图':undefined" @click="previewFigure(q)" @keydown.enter.prevent="previewFigure(q)" @keydown.space.prevent="previewFigure(q)" v-html="q.diagram"/>
    <RadioGroup v-if="q.type==='choice'" class="daily-options" :model-value="answers[q.id]?.value" :disabled="locked" :aria-label="'第'+(index+1)+'题答案'" @update:model-value="value=>model.answer(q.id,answers[q.id]?.value===value?null:value)"><Radio v-for="(option,j) in q.options" :key="j" :name="j"><span class="choice-answer"><b>{{'ABCD'[j]}}.</b> <span v-html="mathHtml(option)"/></span></Radio></RadioGroup>
-   <div v-else-if="q.type==='solution'" class="daily-write-action"><Button :disabled="locked&&!answers[q.id]?.doc" @click="openWriting(q)">{{submitted?'查看原稿':'手写答案'}}</Button><span v-if="state.dirty&&answers[q.id]?.doc" role="status">原稿待保存</span></div>
+   <template v-else-if="q.type==='solution'">
+    <PhysicsAnswer v-if="physics&&!submitted" :key="state.attempt?.id" :label="'第'+(index+1)+'题解答过程'"
+     :value="answers[q.id]?.value||''" :disabled="locked||!visible||!!writing||!!state.warning||!!dictating&&dictating!==q.id"
+     @edit="model.answer(q.id,$event)" @dictating="voiceState(q.id,$event)"/>
+    <p v-else-if="physics&&answers[q.id]?.value" class="daily-text-answer">{{answers[q.id].value}}</p>
+    <div v-if="!physics||!submitted||answers[q.id]?.doc" class="daily-write-action">
+     <Button :disabled="!!dictating||locked&&!answers[q.id]?.doc" @click="openWriting(q)">{{submitted?'查看原稿':'手写答案'}}</Button>
+    </div>
+   </template>
    <div v-if="result(q)" class="daily-feedback" :class="{'math-result':!physics}">
     <strong v-if="result(q).pending">待复核 / 重试</strong>
     <strong v-else>{{verdict(result(q))}} · {{result(q).score}} / {{q.points}}分</strong>
@@ -96,7 +111,7 @@ nextTick(()=>{model?.tick();emit('marker',state.value.marker||null);});
     </details>
    </div>
   </article>
-  <div v-if="running" class="daily-submit"><span>作答用时 {{fmt(state.elapsed)}}</span><Button type="primary" :disabled="state.blocked" @click="submit">提交并统一批改</Button></div>
+  <div v-if="running" class="daily-submit"><span>作答用时 {{fmt(state.elapsed)}}</span><Button type="primary" :disabled="state.blocked||!!dictating" @click="submit">提交并统一批改</Button></div>
   <div v-if="state.attempt&&(state.viewingHistory||state.attempt.day!==dayKey(Date.now()))&&!running&&state.attempt.status!=='submitted'"><Button @click="model.today">返回今日练习</Button></div>
   <details v-if="state.history.length" class="daily-history"><summary>历史记录</summary><Button v-for="h in state.history" :key="h.id" :disabled="running||state.attempt?.status==='submitted'" @click="model.history(h.id)">{{h.day}} · 第{{h.round}}轮 · {{h.status==='graded'?h.score+' / 10分':h.status==='ready'?'待开始':'待批改'}} · {{fmt(h.elapsed)}}</Button></details>
  </section></Teleport>
@@ -120,11 +135,12 @@ nextTick(()=>{model?.tick();emit('marker',state.value.marker||null);});
 .daily-question{display:flow-root}.daily-prompt{font-size:17px;font-weight:500;white-space:pre-wrap;margin:0 0 16px;line-height:1.85;overflow-wrap:anywhere}
 .daily-figure{margin:16px 0;max-width:100%;color:#253b33}.daily-figure :deep(figure){margin:0}.daily-figure :deep(svg){display:block;max-width:440px;width:100%;height:auto}.daily-figure :deep(img){display:block;max-width:100%;max-height:310px;width:auto;height:auto;margin:8px 0}
 .daily-options{margin:16px 0 0}.daily-write-action{display:flex;align-items:center;gap:10px;margin-top:16px}
+.daily-text-answer{white-space:pre-wrap;overflow-wrap:anywhere}
 .daily-figure[role=button]{cursor:zoom-in}.daily-options :deep(.van-radio__label--disabled){color:var(--ui-ink,#243c38)}
 .daily-outcome{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:18px;background:#eff4ef;border-radius:8px;margin-top:16px}.daily-outcome>strong{font-size:22px}
 .daily-feedback{padding:14px;border-radius:8px;background:#f4f6f2;margin-top:15px;font-size:14px}.daily-feedback p{white-space:pre-line}.daily-question[data-verdict=incorrect] .daily-feedback{background:#fff3ef}.daily-question[data-verdict=pending] .daily-feedback{background:#fff9e9}
-.daily-question[data-verdict=correct] .math-result{background:#edf8f1;color:#14643b}
-.daily-question[data-verdict=incorrect] .math-result{background:#fff1f0;color:#ab2525}
+.daily-question[data-verdict=correct] .math-result{background:#edf8f1;color:var(--judgment-correct)}
+.daily-question[data-verdict=incorrect] .math-result{background:#fff1f0;color:var(--judgment-incorrect)}
 .math-result>strong{font-size:15px}
 .math-result details{color:var(--ui-ink,#243c38);overflow-wrap:anywhere;line-height:1.7}
 .math-result summary{cursor:pointer;min-height:44px;line-height:44px}

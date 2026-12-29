@@ -70,7 +70,6 @@
       <div class="course-layout"><div class="mobile-lesson-select" data-mastery-level="${studyInfo(selected).level}"><label for="lesson-select">切换本章知识点</label><select id="lesson-select">${chapter.nodes.map(x=>`<option value="${x.id}" ${x.id===selected?'selected':''}>${esc(lessonOption(x))}</option>`).join('')}</select>${studyMarkup(selected)}</div><nav class="lesson-list" aria-label="本章微课"><h2>按知识点学习</h2>${chapter.nodes.map(x=>`<button data-lesson="${x.id}" data-mastery-level="${studyInfo(x.id).level}" ${x.id===selected?'aria-current="page"':''}><span class="lesson-name"><span class="section-label">${esc(sectionLabel(x))}</span>${esc(x.title)}</span>${studyMarkup(x.id)}</button>`).join('')}</nav>
       <section class="lesson-panel" aria-labelledby="lesson-title"><p class="eyebrow">${esc(sectionLabel(n))}</p><h2 id="lesson-title" tabindex="-1">${esc(n.title)}</h2><nav class="lesson-tabs" aria-label="学习步骤">${[['learn','图文讲解'],['recall','闭卷复述'],['practice','应用练习']].map(([id,label])=>`<button data-tab="${id}" ${tab===id?'aria-current="page"':''}>${label}</button>`).join('')}</nav>
         ${tab==='learn'?learn(n,r):tab==='recall'?recall(n,r):practice(n,r)}
-        <div class="study-next"><button id="prev" ${chapter.nodes[0].id===selected?'disabled':''}>← 上一知识点</button><button id="next" ${chapter.nodes.at(-1).id===selected?'disabled':''}>下一知识点 →</button></div>
       </section></div></main>`;
     if(view!=='home'){root.querySelector('.course-layout').remove();root.querySelector('main').insertAdjacentHTML('beforeend',toolMarkup());}
     const duckExam=view==='home'&&tab!=='learn';
@@ -192,7 +191,6 @@
     if(b.id==='mark-read'){store({seen:true},selected,{kind:'read'});tab='recall';message='';stop();render();}
     else if(b.id==='ai-grade')grade();
     else if(b.id==='retry-practice'){submitted=null;render();}
-    else if(b.id==='prev'||b.id==='next'){const i=chapter.nodes.findIndex(n=>n.id===selected);const n=chapter.nodes[i+(b.id==='next'?1:-1)];if(n)choose(n.id);}
   });
   root.addEventListener('input',event=>{
     if(event.target.id==='recall-text'){const draft=event.target.value;if(!store({draft}))records[selected]={...record(),draft};updateStudyMetrics();}

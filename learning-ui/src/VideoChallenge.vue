@@ -145,13 +145,13 @@ function restart(){
         </template>
         <div role="status" aria-live="polite" class="response">
           <template v-if="feedback.done">
-            <b :class="{miss:!feedback.correct}">{{feedback.correct?'答对了，得到 '+feedback.points+' 分':'三次都没答对，正确答案是 '+[solution(q),...(q.also || [])].join(' 或 ')}}</b>
+            <b :data-judgment="feedback.correct?'correct':'incorrect'">{{feedback.correct?'答对了，得到 '+feedback.points+' 分':'三次都没答对，正确答案是 '+[solution(q),...(q.also || [])].join(' 或 ')}}</b>
             <p>{{q.topic}} · {{q.why}}</p>
           </template>
           <p v-else-if="warning" class="miss">{{warning}}</p>
           <template v-else-if="feedback.error">
-            <b class="miss">再想想 · 还有 {{3-attempts.length}} 次机会</b>
-            <p>{{feedback.error}} {{attempts.length===2?q.hint:''}}</p>
+            <b data-judgment="incorrect">再想想 · 还有 {{3-attempts.length}} 次机会</b>
+            <p data-judgment="incorrect">{{feedback.error}} {{attempts.length===2?q.hint:''}}</p>
           </template>
           <p v-else class="rule">答对可得 10、7 或 4 分。三次答错后看解析。</p>
         </div>
@@ -215,6 +215,7 @@ function restart(){
 .challenge input{flex:1;width:0;min-width:0;cursor:text;padding:10px}
 .response{margin-top:18px}
 .response .miss{color:#9d3816}
+
 .play .rule{font-size:14px;color:#55665f}
 .actions{margin-top:18px;flex-wrap:wrap}
 .summary .actions{margin-bottom:22px}

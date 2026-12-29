@@ -139,7 +139,9 @@
       delete context.sprint;
       if(sprint?.match){
         const normalize=s=>String(s).replace(/\s/g,'').toLowerCase();
-        const matches=rows.filter(p=>p.subject===subject&&normalize(p.title).includes(normalize(sprint.match)));
+        const candidates=rows.filter(p=>p.subject===subject&&normalize(p.title).includes(normalize(sprint.match)));
+        const precise=candidates.filter(p=>normalize(p.title)===normalize(sprint.match));
+        const matches=precise.length?precise:candidates;
         if(matches.length===1){
           context.paperId=matches[0].id;
           context.sprintNumber=sprint.number;
@@ -196,7 +198,7 @@
       paperReview=GrowingPaperAI.mount($('[data-sheet]'),api,esc,valid,studentId,paper,q=>$('[data-q="'+q.id+'"]'));
       applyWrongFilter();
       if(context.paperId===paper.id&&context.sprintNumber){
-        context.questionId=paper.questions.find(q=>Number(q.number)===context.sprintNumber)?.id;
+        context.questionId=paper.questions.find(q=>Number(String(q.number).trim().match(/^第?\s*(\d+)\s*题?(?:[（(]\d+[）)])?$/)?.[1])===context.sprintNumber)?.id;
         delete context.sprintNumber;
       }
       if(context.paperId===paper.id&&context.questionId){
@@ -276,8 +278,13 @@
   }};
   let vueLoader;
   window.GrowingPapers.mount=async function(root,api,esc,alive,user,context={}){
-    if(new URLSearchParams(location.search).get('ui')==='legacy')return this.mountLegacy(root,api,esc,alive,user,context);
-    if(!window.GrowingStudentPaperPages){if(!vueLoader)vueLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='student-paper-pages.js?studentUi=20261112-vant-style-4';script.onload=resolve;script.onerror=()=>{vueLoader=null;script.remove();reject(Error('新版试卷列表暂不可用。'));};document.head.append(script);});await vueLoader;}
+    const params=new URLSearchParams(location.search);
+    const number=Number(params.get('sprintNumber'));
+    if(!context.sprint&&!context.paperId&&params.get('sprintPaper')&&Number.isSafeInteger(number)&&number>0&&['math','physics','english'].includes(params.get('subject'))){
+      context={...context,subject:params.get('subject'),sprint:{match:params.get('sprintPaper'),number}};
+    }
+    if(params.get('ui')==='legacy')return this.mountLegacy(root,api,esc,alive,user,context);
+    if(!window.GrowingStudentPaperPages){if(!vueLoader)vueLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='student-paper-pages.js?studentUi=20261228-1';script.onload=resolve;script.onerror=()=>{vueLoader=null;script.remove();reject(Error('新版试卷列表暂不可用。'));};document.head.append(script);});await vueLoader;}
     return window.GrowingStudentPaperPages.mount(root,api,esc,alive,user,context,'papers');
   };
   window.GrowingPapers.createVue=window.GrowingPapers.mount;

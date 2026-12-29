@@ -5,7 +5,7 @@
    steps:[
     {label:'1. 主动',title:'先说“谁让别人做”',at:.23,sentence:'<span class="focus">The boss</span> made me <mark>work</mark> overtime.',translation:'老板让我加班。',explain:'主动结构：<strong>make sb do sth</strong>。make 后的宾语是 me，后面的 work 用原形，不带 to。'},
     {label:'2. 被动',title:'换成“谁被要求做”',at:.57,sentence:'<span class="focus">I</span> <mark>was made to work</mark> overtime.',translation:'我被要求加班。',explain:'me 变为主语 I；made 前加 was；work 前补回 <strong class="good">to</strong>。事情没变，表达重点从老板转向了我。'},
-    {label:'3. 易错对比',title:'被动句里的 to，不能漏',at:.73,sentence:'I was made <mark>to work</mark> overtime.',translation:'✓ be made to do：这里必须有 to。',explain:'<span class="bad">✗ I was made work overtime.</span><br>主动 make sb do 不带 to；被动 be made <strong class="good">to do</strong> 要还原 to。'}
+    {label:'3. 易错对比',title:'被动句里的 to，不能漏',at:.73,sentence:'I was made <mark>to work</mark> overtime.',correct:true,translation:'✓ be made to do：这里必须有 to。',explain:'<span class="bad">✗ I was made work overtime.</span><br>主动 make sb do 不带 to；被动 be made <strong class="good">to do</strong> 要还原 to。'}
    ],pitfall:'<strong class="bad">不要把主动句“不带 to”的规则直接搬到被动句。</strong><br>这个例子说明 make 的结构变化，不能机械套用到所有动词。',
    question:'The children were made ___ the room.',options:['clean','to clean','cleaning'],answer:'to clean',explanation:'were made 是被动语态，要用 to clean。主动句才是 made the children clean。'},
   see:{title:'see：看见全过程，还是正在发生？',intro:'蓝色线段表示“我看见的范围”；浅色人物表示没有看见的部分。',scene:'grammar-see-whole',
@@ -33,7 +33,7 @@
   const l=lessons[lessonId],s=l.steps[index];step=index;
   showScene(s.scene||l.scene);
   $('steps').querySelectorAll('button').forEach((b,i)=>{if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
-  $('step-title').textContent=s.title;$('sentence').innerHTML=s.sentence;$('translation').textContent=s.translation;$('explain').innerHTML=s.explain;
+  $('step-title').textContent=s.title;$('sentence').innerHTML=s.sentence;$('translation').classList.toggle('good',!!s.correct);$('translation').textContent=s.translation;$('explain').innerHTML=s.explain;
   if(seek){stop();elapsed=s.at*8;freeze(elapsed);$('play-status').textContent='点击步骤可停在关键画面';}
  }
  function showLesson(id){

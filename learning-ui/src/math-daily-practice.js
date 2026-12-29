@@ -115,33 +115,41 @@ export function createDailyPractice({storage,questions=[],configurationError='',
   function answer(id,value){
     if(!editable())return false;
     const q=attempt.questions.find(q=>q.id===id);
-    if(!q||q.type==='solution'||q.type==='choice'&&value!==null&&(!Number.isInteger(value)||value<0||value>=q.options.length)||q.type==='fill'&&(typeof value!=='string'||value.length>answerLimit))return false;
-    attempt.answers[id]={value};dirty=true;persist();emit();return true;
+    if(!q)return false;
+    if(q.type==='solution'){
+      if(subject!=='physics'||typeof value!=='string'||value.length>6000)return false;
+    }else if(q.type==='choice'&&value!==null&&(!Number.isInteger(value)||value<0||value>=q.options.length)||q.type==='fill'&&(typeof value!=='string'||value.length>answerLimit))return false;
+    attempt.answers[id]={...attempt.answers[id],value};dirty=true;persist();emit();return true;
   }
   function document(id,doc,save=true){
     if(!editable()||attempt.questions.find(q=>q.id===id)?.type!=='solution')return false;
-    attempt.answers[id]={doc:copy(doc)};dirty=true;if(save)persist();emit();return !error;
+    attempt.answers[id]={...attempt.answers[id],doc:copy(doc)};dirty=true;if(save)persist();emit();return !error;
   }
   async function assess(){
     if(!valid()||blocked||!attempt||attempt.status!=='submitted')return;
     if(busy)return job;
     if(!persist()){emit();return;}
-    busy=true;error='';const target=attempt;abort=new AbortController();emit();
+    const target=attempt,controller=new AbortController();
+    const stopped=()=>controller.signal.aborted||blocked||!valid();
+    busy=true;error='';abort=controller;emit();
     job=(async()=>{
       try{
-        for(const q of target.questions){
-          if(target.results[q.id]&&!target.results[q.id].pending)continue;
+        // Four independent questions. Persist each result as it arrives, keyed by question ID.
+        await Promise.all(target.questions.map(async q=>{
+          if(stopped()||target.results[q.id]&&!target.results[q.id].pending)return;
           const a=target.answers[q.id];let result;
-          if(!a||(q.type==='solution'?!a.doc?.pages.some(p=>p.some(s=>s.tool==='pen'&&s.points.length)):a.value==null||a.value===''))result={score:0,correct:false,feedback:'未作答'};
+          const written=q.type==='solution'&&subject==='physics'&&typeof a?.value==='string'&&a.value.trim();
+          if(!a||(q.type==='solution'?!written&&!a.doc?.pages.some(p=>p.some(s=>s.tool==='pen'&&s.points.length)):a.value==null||a.value===''))result={score:0,correct:false,feedback:'未作答'};
           else{
-            try{result=evaluateResult(q,await grade(q,copy(a),abort.signal,copy(target.results[q.id]||null)));}
-            catch(e){if(!valid())return;result={pending:true,feedback:'批改未完成：'+e.message};}
+            try{result=evaluateResult(q,await grade(q,copy(a),controller.signal,copy(target.results[q.id]||null)));}
+            catch(e){result={pending:true,feedback:'批改未完成：'+e.message};}
           }
-          if(!valid())return;
+          if(stopped())return;
           target.results[q.id]=result;dirty=true;
-          if(!persist())return;emit();
-        }
-        if(!valid())return;
+          if(!persist()){controller.abort();return;}
+          emit();
+        }));
+        if(stopped()||dirty)return;
         if(target.questions.every(q=>target.results[q.id]&&!target.results[q.id].pending)){
           target.score=target.questions.reduce((sum,q)=>sum+target.results[q.id].score,0);
           target.marker=target.questions.every(q=>target.results[q.id].correct)?'good':'bad';target.status='graded';
@@ -157,8 +165,7 @@ export function createDailyPractice({storage,questions=[],configurationError='',
     flushing=true;try{beforeSubmit();}finally{flushing=false;}
     attempt.submittedAt=Math.min(now(),attempt.startedAt+LIMIT+GRACE);
     attempt.overtime=attempt.submittedAt-attempt.startedAt>LIMIT;attempt.automatic=automatic;attempt.status='submitted';dirty=true;
-    if(!persist()){emit();return Promise.resolve();}
-    emit();return assess();
+    return assess();
   }
   function tick(){
     if(!valid()){abort?.abort();generationAbort?.abort();return;}
@@ -175,27 +182,40 @@ export function createDailyPractice({storage,questions=[],configurationError='',
   };
 }
 
+// Keep case, units, exponents and measured precision intact. Leave equivalence to the grader.
+const fillText=value=>String(value).trim().replace(/；/g,';').replace(/−/g,'-');
 export function browserGrade(W,{subject='math',unitId='math-8a-04',nodeId='coordinates'}={}){
   return async(q,answer,signal)=>{
+    if(signal.aborted)throw Error('批改已取消');
+    if(q.type==='choice'){
+      if(![q.answer,answer.value].every(i=>Number.isInteger(i)&&i>=0&&i<q.options.length))throw Error('选项无效，请核对题目。');
+      const correct=answer.value===q.answer;
+      return {score:correct?100:0,needsReview:false,feedback:correct?'作答正确':'请核对选项。'};
+    }
+    if(q.type==='fill'&&['string','number'].includes(typeof q.answer)&&fillText(q.answer)&&fillText(answer.value)===fillText(q.answer)){
+      return {score:100,needsReview:false,feedback:'作答正确'};
+    }
     const C=W.GrowingHandwriting,A=W.GrowingHandwritingAI;
     if(!C||!A)throw Error('手写批改服务尚未加载');
     let pages;
-    if(q.type==='solution'){
+    const studentText=subject==='physics'&&q.type==='solution'?answer.value?.trim():'';
+    if(q.type==='solution'&&(answer.doc||!studentText)){
       if(!C.validate(answer.doc))throw Error('原稿格式无效，作答已保留');
       if(answer.doc.subject!==subject||answer.doc.unitId!==unitId)throw Error('原稿所属学科或单元不一致，请核对原稿。');
       if(dailyPrompt(answer.doc)!==dailyPrompt(q))throw Error('原稿与当前题目不一致，请核对原稿。');
       const canvas=W.document.createElement('canvas');canvas.width=C.WIDTH;canvas.height=C.HEIGHT;
       const hasInk=answer.doc.pages.some(strokes=>{C.draw(canvas,strokes);return canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((n,i)=>i%4===3&&n>20);});
-      if(!hasInk)return {score:0,needsReview:false,feedback:'未留下可见的手写答案。'};
-      pages=await A.answerPages(answer.doc);
-    }else pages=A.textPages(q.type==='choice'?'选择 '+ 'ABCD'[answer.value]+'：'+q.options[answer.value]:answer.value);
+      if(!hasInk&&!studentText)return {score:0,needsReview:false,feedback:'未留下可见的手写答案。'};
+      pages=hasInk?await A.answerPages(answer.doc):A.textPages(studentText);
+    }else pages=A.textPages(answer.value);
     const controller=new AbortController(),cancel=()=>controller.abort();signal.addEventListener('abort',cancel,{once:true});
     const timer=setTimeout(cancel,100000);
     try{
       if(signal.aborted)throw Error('批改已取消');
       const questionImage=await W.GrowingMathSourceFigures?.questionImage(q);
-      return await A.request({subject,unitId,nodeIds:[nodeId],prompt:q.prompt+(q.type==='choice'?'\n'+q.options.map((v,i)=>'ABCD'[i]+'. '+v).join('\n'):''),pages,questionImage,
-        reference:`参考答案：${q.type==='choice'?'ABCD'[q.answer]:q.answer}\n${q.explanation}\n本题满分${q.points}分。评分细则：${q.rubric}\n请先按细则计算实际得分，再换算为百分制返回（实际得分÷本题满分×100），四项分数之和必须等于百分制总分。仅批改本题，摘选小问以当前题干为准。`},controller.signal);
+      if(controller.signal.aborted)throw Error('批改等待超时或已取消');
+      return await A.request({subject,unitId,nodeIds:[nodeId],prompt:q.prompt,pages,questionImage,...(studentText?{studentText}:{}),
+        reference:`参考答案：${q.answer}\n${q.explanation}\n本题满分${q.points}分。评分细则：${q.rubric}\n请先按细则计算实际得分，再换算为百分制返回（实际得分÷本题满分×100），四项分数之和必须等于百分制总分。仅批改本题，摘选小问以当前题干为准。`},controller.signal);
     }finally{clearTimeout(timer);signal.removeEventListener('abort',cancel);}
   };
 }

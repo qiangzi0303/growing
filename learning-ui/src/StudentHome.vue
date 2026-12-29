@@ -8,7 +8,7 @@ import MathMonthlyPlan from './MathMonthlyPlan.vue';
 import {subjectTask} from './today-tasks.js';
 import {computed,ref,onMounted,onUnmounted} from 'vue';
 import FinalSprint from './FinalSprint.vue';
-import {active} from './final-sprint.js';
+import {active,dates} from './final-sprint.js';
 import {localDay} from './math-monthly-plan.js';
 const props=defineProps({model:{type:Object,required:true}});
 const date=ref(localDay());
@@ -54,7 +54,7 @@ const daily=computed(()=>['english','physics'].map(id=>({
       <rect x="6" y="8" width="36" height="34" rx="7"/><path d="M15 5v7m18-7v7M6 18h36M16 29l5 5 11-11"/>
      </svg>
     </span>
-    <div class="subject-copy"><h3 id="tasks-title">{{sprint?'期末冲刺':'今日任务'}}</h3><p id="tasks-topic">{{sprint?'31 天 · 三科冲刺计划':'三科学习安排'}}</p></div>
+    <div class="subject-copy"><h3 id="tasks-title">{{sprint?'期末冲刺':'今日任务'}}</h3><p id="tasks-topic">{{sprint?dates.length+' 天 · 三科冲刺计划':'三科学习安排'}}</p></div>
    </Cell>
    <Cell tag="a" href="index.html?view=study-methods" class="subject-card student-subject study-methods" aria-labelledby="methods-title methods-topic">
     <span class="subject-icon" aria-hidden="true">

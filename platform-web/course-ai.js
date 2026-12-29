@@ -8,6 +8,15 @@ function standaloneLocal(){return !native&&!cloudHost()?.aiContext&&window.locat
 function localAccount(){
  const origin=window.location.origin,current=()=>standaloneLocal()&&window.location.origin===origin;
  return {key:'local:'+origin,local:true,current,async api(path,options={}){
+  if(path==='/realtime/config'||path==='/realtime/connect'){
+   if(!current())throw Error('学习会话已变化，请重试。');
+   const response=await fetch(origin+'/api/local-course-ai'+path,{...options,credentials:'omit',cache:'no-store',
+    redirect:'error',headers:{...options.headers,'X-Growing-Local':'1'}});
+   if(!current())throw Error('学习会话已变化，请重试。');
+   if(response.status===404)throw Error('请重启本地课堂后再开启语音。');
+   if(!response.ok)throw Error('语音连接失败，请稍后重试。');
+   return response.json();
+  }
   if(path!=='/ai/config')throw Error('本机课堂不支持此接口。');
   // Retry only the local configuration read, never a grading POST.
   for(let attempt=0;attempt<2;attempt++){
@@ -33,10 +42,15 @@ function account(){
  return {key,current,async api(path,options={}){if(!current())throw Error('账号已切换，请重试。');const response=await fetch(String(native.cloudApiUrl?.()||'').replace(/\/$/,'')+'/api'+path,{...options,credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','X-Growing-Client':'1',...options.headers,Authorization:'Bearer '+token}});if(!current())throw Error('账号已切换，请重试。');if(!response.ok)throw Error('AI配置服务暂不可用，请联系管理员。');return response.json();}};
 }
 function state(a){if(!cache||cache.key!==a.key)cache={key:a.key,models:null,pending:null};return cache;}
-async function prepare(purpose='chat'){
+async function prepare(purpose='chat',signal){
  // Reuse the shell's memory cache across same-origin classroom frames.
- try{const owner=window.GrowingCloudHost?.window||window.top,shared=owner?.GrowingCourseAI;if(owner!==window&&shared&&shared.prepare!==prepare)return shared.prepare(purpose);}catch{}
+ try{const owner=window.GrowingCloudHost?.window||window.top,shared=owner?.GrowingCourseAI;if(owner!==window&&shared&&shared.prepare!==prepare)return shared.prepare(purpose,signal);}catch{}
  const a=account(),s=state(a);
+ if(a.local&&purpose==='realtime'){
+  const config=await a.api('/realtime/config',{signal});
+  if(!config.configured)throw Error('本机尚未配置实时语音。');
+  return {config,account:a,current:a.current};
+ }
  if(!s.pending&&!s.models)s.pending=a.api('/ai/config',{cache:'no-store'}).then(data=>{if(!a.current())throw Error('账号已切换，请重试。');s.models=Array.isArray(data.models)?data.models:[];}).finally(()=>s.pending=null);
  if(s.pending)await s.pending;
  if(!a.current())throw Error('账号已切换，请重试。');
@@ -83,5 +97,5 @@ async function request({task,format='text',signal}){
 }
 const settingsMarkup=()=>'<section class="course-ai-settings"><h3>AI 服务</h3><p>模型与连接由管理员统一配置。如无法使用，请联系管理员。</p></section>';
 window.GrowingCourseAI={prepare,begin,info,request,settingsMarkup,save(){throw Error('请联系管理员配置 AI。');},clear(){cache=null;},cancelTest(){}};
-window.GrowingRealtime={info:()=>info('realtime'),settingsInfo:async()=>{try{const h=await prepare('realtime');return {configured:true,model:h.config.model,voice:h.config.voice||'Tina',managed:true};}catch{return {...info('realtime'),configured:false};}},async connectionInfo(){const handle=await prepare('realtime');return {configured:true,model:handle.config.model,voice:handle.config.voice||'Tina',handle};},async connect(sdp,{signal,handle}={}){handle=handle||await prepare('realtime');if(!handle.current())throw Error('账号已切换，请重试。');const result=await handle.account.api('/realtime/connect',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({sdp,configRevision:handle.config.revision})});if(!handle.current())throw Error('账号已切换，请重试。');return result;},settingsMarkup:()=>'',hydrate(){},save(){throw Error('请联系管理员配置实时语音。');},clear(){cache=null;}};
+window.GrowingRealtime={info:()=>info('realtime'),settingsInfo:async()=>{try{const h=await prepare('realtime');return {configured:true,model:h.config.model,voice:h.config.voice||'Tina',managed:true};}catch{return {...info('realtime'),configured:false};}},async connectionInfo({signal}={}){const handle=await prepare('realtime',signal);return {configured:true,model:handle.config.model,voice:handle.config.voice||'Tina',handle};},async connect(sdp,{signal,handle}={}){handle=handle||await prepare('realtime',signal);if(!handle.current())throw Error('账号已切换，请重试。');const result=await handle.account.api('/realtime/connect',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({sdp,configRevision:handle.config.revision})});if(!handle.current())throw Error('账号已切换，请重试。');return result;},settingsMarkup:()=>'',hydrate(){},save(){throw Error('请联系管理员配置实时语音。');},clear(){cache=null;}};
 })();

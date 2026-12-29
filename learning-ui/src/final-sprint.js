@@ -1,22 +1,38 @@
 import {localDay} from './math-monthly-plan.js';
 import {coralStart,coralEnd} from './sprint-unit7.js';
+import {mathPaper} from './sprint-papers.js';
+import {completeDays} from './sprint-review.js';
 
 export const subjects=['数学','物理','英语'];
 export const stages=['模型精讲与方法纠偏','变式训练与错题复测','限时模拟与复盘','查漏补缺','考前回顾'];
-export const dates=Array.from({length:31},(_,i)=>localDay(new Date(2026,11,24+i)));
+export const dates=Array.from({length:27},(_,i)=>localDay(new Date(2026,11,24+i)));
 export const active=day=>day>='2026-12-23'&&day<=dates.at(-1);
 export const label=i=>Number(dates[i].slice(5,7))+'月'+Number(dates[i].slice(8))+'日';
-export const rest=[3,8,10,17,24,30];
-const model=n=>'geometry-models.html#model-'+n;
+
+const model=n=>'geometry-models.html?sprint=1#model-'+n;
 const week=n=>'math-week13.html#q'+n;
-const phy=node=>'physics-course.html?chapter=physics-8a-05&node=phy-'+node;
-const math=(unit,node)=>'math-course.html?chapter=math-8a-0'+unit+'&node='+node;
-const en='english-course.html?unit=english-8a-07';
+const phy=node=>'physics-course.html?sprint=1&chapter=physics-8a-05&node=phy-'+node;
+const math=(unit,node)=>'math-course.html?sprint=1&chapter=math-8a-0'+unit+'&node='+node;
+const en='english-course.html?sprint=1&unit=english-8a-07';
 const uniform=phy('uniform'),speed=phy('speed'),measurement=phy('error');
 const shift=math(4,'translation'),mirror=math(4,'reflection'),proof=math(1,'congruence');
 const course=(title,href)=>({title,href});
 const paper=(title,match,number)=>({title,match,number});
-const physicsPaper=(href,title,match,number)=>({...paper(title,match,number),href});
+const physicsPaper=(href,title,match,number)=>{
+ const base={...paper(title,match,number),href,help:href};
+ if(href===measurement)return {...base,originalNumbers:[6,7,11,12],items:[
+  ['第 6 题 · 200 张纸厚 2 cm，一张纸厚多少微米？','100','2 cm = 20000 μm，除以 200。'],
+  ['第 7 题 · 剔除异常值后，2.51、2.52、2.53 cm 的平均值是多少厘米？','2.52','将三个有效读数相加再除以 3。'],
+  ['第 11 题 · 平均值为 17.305 cm，保留到 0.01 cm 是多少厘米？','17.31','看千分位，按四舍五入取值。'],
+  ['第 12 题 · 测量内页纸厚时，封面是否计入？填是或否。','否','只测内页，页数除以 2 才是张数。']
+ ]};
+ if(href===speed)return {...base,originalNumbers:[5,6],items:[
+  ['第 5 题 · 雨燕 50 m/s、猎豹 30 m/s、旗鱼 100 km/h，谁最快？','雨燕','100 km/h 约为 27.8 m/s。'],
+  ['第 6 题 · 路牌“泰州 120 km”指距泰州多少千米？','120','km 是距离单位。'],
+  ['第 6 题 · 40 m/s 等于多少 km/h？','144','40 × 3.6 = 144。']
+ ]};
+ return base;
+};
 // 第 102–103 页原卷题号。每条直线用起止时刻对应的纵坐标表示。
 const motionQuestions={
  3:{
@@ -55,6 +71,7 @@ const motionQuestions={
  },
  11:{
   stem:'研究气泡的运动速度。用长约 120 cm 的玻璃管做实验。气泡从 O 点开始，0、4、8、12、16 s 时的路程分别为 0、20、40、60、80 cm。',
+  items:[['写下实验操作、速度和判断依据。','近满，留一个小气泡。待运动稳定后开始计时，每次以气泡上表面到达刻线为准。运动慢些便于计时。图线过原点，每 4 s 路程增加 20 cm，速度为 0.05 m/s，做匀速直线运动。']],
   parts:['注水量选满、近满、大半管还是半管？','为什么不从管顶开始计时？应以气泡的上表面还是下表面对时？','为便于测量，气泡运动应快些还是慢些？','在纸上描出 s–t 图，求气泡到达 30 cm 处的速度（m/s），判断运动类型并说明依据。']
  },
  12:{
@@ -66,10 +83,10 @@ const motionQuestions={
 function motion(n){
  const question=motionQuestions[n];
  return {...physicsPaper(uniform,'匀速直线运动 · 第'+n+'题','匀速直线运动',n),
-  question,items:question.options?[['选择答案',question.answer]]:question.items,help:uniform};
+  question,selfCheckFrom:n===11?0:undefined,items:question.options?[['选择答案',question.answer]]:question.items,help:uniform};
 }
-const tri=n=>paper('三角形同步练习 · 第'+n+'题','三角形同步',n);
-const coord=n=>paper('坐标卷 · 第'+n+'题','平面直角坐标系',parseInt(n));
+const tri=n=>mathPaper('tri',n);
+const coord=n=>mathPaper('coord',n);
 // Unit 7 第 4 课时，第 112 页第二大题。保留原题序号，避免与同页其他大题混淆。
 const patterns=[
  ['1. She handed me a pair of scissors.','SVOO','me 是接收者，a pair of scissors 是递出的物品。'],
@@ -106,7 +123,11 @@ const plans=[
  [[course('37 号 · 两圆一中垂',model(37)),course('38 号 · 两垂一圆',model(38)),course('第十三周周练 · 第 7 题',week(7)),coord('19（2）')],[motion(9),motion(11),motion(12),course('用同一时间轴比较运动过程',uniform)],[coralStart]],
  [[],[physicsPaper(measurement,'轻复习 · 测量 6、7、11、12 题的平均值与精度','测量',6)],[]],
  [[course('对称与坐标变化',mirror),course('平移规则',shift),...[9,14,17,18,20,21].map(coord)],[course('m/s 与 km/h 换算',speed),physicsPaper(speed,'速度 · 第 5、6 题','速度',5)],[coralEnd]],
- [[course('全等证明 · 找中间量、设角消元',proof),tri(18),tri(19)],[course('匀速运动实验 · 换 3 组数据',uniform)],[words('Unit 5 · 第一组默写',a)]],
+ [[course('全等证明 · 找中间量、设角消元',proof),tri(18),tri(19)],[drill('匀速运动实验 · 换 3 组数据',[
+  ['气泡匀速移动，4 s 走了 24 cm，速度是多少 cm/s？','6'],
+  ['气泡匀速移动，6 s 走了 30 cm，走 50 cm 要多少秒？','10'],
+  ['气泡匀速移动，8 s 走了 32 cm，12 s 走多少厘米？','48']
+ ],uniform)],[words('Unit 5 · 第一组默写',a)]],
  [[tri(20),tri(22),review('说出五类模型各自的识别条件')],[review('列出重练仍错的题，复查解题方法')],[words('Unit 5、6 · 独立小测',[...a,...c])]],
  [[drill('角平分线等距 · 变式 2 题',[
   ['P 在角平分线上，到一边的距离为 5 cm。到另一边的距离是多少厘米？','5'],
@@ -159,7 +180,7 @@ const plans=[
  [[review('检查剩余错题')],[clean()],[mock()]],
  reflect('订正剩余错题，回顾本月薄弱点'),
  reflect('口述最容易出错的 3 个知识点 · 15–20 分钟'),
- reflect('轻松回顾重点错题，早点休息'),
+ reflect('重做重点错题，核对解题步骤'),
  [[],[],[]]
 ];
 // 旧版用首次排课的位置作为存储键。调课只改 day，不能重新编号。
@@ -185,10 +206,11 @@ const topicDays=[
  ['6-2-0'], // 两个单元学完后再独立小测
  ['13-1-0','13-2-0']
 ];
-export const tasks=[
+export const tasks=completeDays([
  ...topicDays.flatMap((ids,day)=>ids.map(id=>({...byId.get(id),day}))),
- ...originalTasks.filter(t=>t.day>=topicDays.length)
-];
+ // 最后三天每天完成一组考前回顾，保留原来的任务键。
+ ...originalTasks.filter(t=>t.day>=topicDays.length).map(t=>t.day>=27?{...t,day:dates.length-3+(t.day-27)}:t)
+]);
 const key='growing-math-lessons-v1';
 function envelope(storage){
  const raw=storage.getItem(key);
@@ -216,16 +238,17 @@ export function writeSprint(storage,id,record){
 }
 // 首答和复测共用任务 ID。核对时保留原始输入，记下结果时补齐自评。
 export function sprintAttempt(task,answers,date){
- const rows=(task.items||[]).map(([prompt,expected,reason],i)=>{
+ const rows=(task.items||[]).map(([prompt,expected,reason,options],i)=>{
   const answer=answers[i]||'';
   const correct=i>=task.selfCheckFrom?null:matchesAnswer(answer,expected);
-  return {prompt,answer,expected,correct,reason:reason||task.question?.reason};
+  const choice=options?{options}:null;
+  return {prompt,answer,expected,correct,reason:reason||task.question?.reason,...choice};
  });
  return {date,retry:!!task.retry,rows};
 }
 export function matchesAnswer(value,expected){
  if(/^SV(?:O[OC]?|P)?$/.test(expected))return matchesPattern(value,expected);
- const answer=value.trim().toLowerCase().replace('−','-');
+ const answer=value.normalize('NFKC').trim().toLowerCase().replace('−','-').replace(/\s+/g,' ');
  return answer===expected.toLowerCase()||!!answer&&Number(answer)===Number(expected);
 }
 // 页内练习允许提前作答，复测和其他任务仍按计划日期开放。
@@ -233,21 +256,19 @@ export function canWorkOnTask(task,today){
  return task.day<=today||(!task.retry&&Array.isArray(task.items)&&task.items.length>0);
 }
 export function nextDay(day){
- let i=day+1;
- while(rest.includes(i))i++;
- return i<30?i:null;
+ return day+1<dates.length?day+1:null;
 }
 export function agenda(records,today){
  return tasks.flatMap(t=>{
   const r=records[t.id];
-  const day=r?.defer??t.day;
+  const day=Math.min(r?.defer??t.day,dates.length-1);
   const regular={...t,day,done:!!r?.done};
   if(!r?.weak||r.pass||r.due==null)return [regular];
   const explain=t.subject===1&&r.errors>=2;
   // 调课后旧复测可能与原题落在同一天，同一题需分开作答。
-  const due=Math.max(r.due,Math.min(29,today),day+1);
-  if(due>=dates.length-1)return [regular];
-  return [regular,{...t,day:rest.includes(due)?nextDay(due):due,retry:true,
+  const due=Math.max(Math.min(Math.max(r.due,today),dates.length-1),day+1);
+  if(due>=dates.length)return [regular];
+  return [regular,{...t,day:due,retry:true,
    title:(explain?'先口述完整步骤，再独立重做 · ':'独立复测 · ')+t.title}];
  });
 }

@@ -19,9 +19,11 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
  const actions=new Proxy({tab:value=>{tab=value;state.tab=value;listener({...state});},draft:value=>{state.record.draft=draft=value;listener({...state});},uploadPhoto:(id,file)=>upload={id,file},practiceChoice:(id,value)=>{choice={id,value};state.practice.choices[id]=value;listener({...state});},submitPractice:()=>submissions++}, {get:(target,key)=>target[key]||(()=>{})});
  const controller={snapshot:()=>state,actions,subscribe:fn=>(listener=fn,()=>{}),destroy:()=>destroyed=true};
  const app=w.MathClassTest.mount(null,controller);app.config.errorHandler=error=>componentErrors.push(error.message);app.mount(w.document.querySelector('#root'));await new Promise(r=>setTimeout(r,30));
- assert.equal(w.document.querySelectorAll('.lesson-tabs .van-button').length,4);assert.equal(w.document.querySelectorAll('select').length,0);
+ assert.equal(w.document.querySelectorAll('.lesson-tabs .van-button').length,5);assert.equal(w.document.querySelectorAll('select').length,0);
+ const assertNoLessonPager=()=>assert.doesNotMatch(w.document.querySelector('.student-math-course').textContent,/[上下]一个?知识点/);
+ assertNoLessonPager();
  const lessonButtons=[...w.document.querySelectorAll('.lesson-tabs button')];
- assert.deepEqual(lessonButtons.slice(-2).map(el=>el.textContent),['应用练习','我有疑问']);
+ assert.deepEqual(lessonButtons.map(el=>el.textContent),['知识点讲解','闭卷复述','AI 口试','应用练习','我有疑问']);
  state.chapter.id='math-8a-01';
  w.HTMLElement.prototype.scrollTo=()=>{};
  const ask=lessonButtons.at(-1);
@@ -55,6 +57,8 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
  state.teachingState='paused';listener({...state});await new Promise(r=>setTimeout(r,30));assert.equal(controls()[0].textContent,'继续讲课');
  const recall=[...w.document.querySelectorAll('.lesson-tabs button')].find(el=>el.textContent.includes('闭卷复述'));recall.click();await new Promise(r=>setTimeout(r,30));assert.equal(tab,'recall');
  const chat=w.document.querySelector('.recall-chat'),textarea=chat.querySelector('textarea'),mic=chat.querySelector('recall-voice');
+ assert.equal(chat.querySelector('.uc-header'),null);
+ assert.equal(chat.querySelector('.uc-empty').textContent.trim(),'先说清条件和方法，再举一个自己的例子。');
  assert.ok(mic);assert.equal(chat.querySelector('button,input[type=file]'),null);
  let grades=0;actions.grade=()=>{grades++;state.busy=true;listener({...state});};
  const tick=()=>new Promise(r=>setTimeout(r,30));
@@ -95,6 +99,7 @@ test('compiled mathematics and physics classrooms preserve shared practice feedb
  state.subject='physics';state.subjectName='物理';state.view='home';state.tab='practice';state.lessonTask={id:'task1',kind:'practice',nodeId:'phy-source',tab:'practice',title:'指定应用',goal:'完成证明',questionIds:['q1'],done:false};
  const plan={id:'plan1',title:'声现象',goal:'判断声音的来源',done:0,total:2,tasks:[state.lessonTask]};state.pomodoro={rounds:[],plans:[plan],selectedPlanId:'plan1',selectedPlan:plan};listener({...state});await new Promise(r=>setTimeout(r,30));
  assert.equal(w.document.querySelectorAll('[data-plan]').length,1);assert.match(w.document.querySelector('.classroom-task').textContent,/完成证明/);
+ assertNoLessonPager();
  assert.equal(w.document.querySelector('[data-question-id=q0]').style.display,'none');assert.notEqual(w.document.querySelector('[data-question-id=q1]').style.display,'none');assert.match(w.document.querySelector('[data-question-id=q1] h3').textContent,/2\./);
  w.document.querySelector('[data-action=practice-scope]').click();await new Promise(r=>setTimeout(r,30));assert.notEqual(w.document.querySelector('[data-question-id=q0]').style.display,'none');assert.equal(w.document.querySelectorAll('[role=radio]')[2].getAttribute('aria-checked'),'true');
  // Every physics chapter uses the same submitted-answer contract, not just the sound pilot.

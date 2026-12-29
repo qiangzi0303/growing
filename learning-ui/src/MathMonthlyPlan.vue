@@ -128,8 +128,8 @@ const source=row=>row.source||'第 '+(row.no===25?'25（2）':row.no===23?'23（
    <div v-for="point in task.points" :key="point.id" class="goal">
     <strong>{{point.title}}</strong>
     <div class="steps">
-     <a :href="course(point.id)+'&recall=1'">费曼复述{{point.recall?' · 已达标':' →'}}</a>
-     <a v-if="subject==='math'&&(state.evidence[point.id]?.unit||task.unit)==='math-8a-05'" :href="course(point.id)+'&teach=1'">教会小鸭 →</a>
+     <a :href="course(point.id)+'&recall=1'">闭卷复述{{point.recall?' · 已达标':' →'}}</a>
+     <a v-if="!english" :href="course(point.id)+'&oral=1'">AI 口试</a>
      <a :href="course(point.id)+'&daily=1'">每日一练{{point.daily?' · 已达标':' →'}}</a>
     </div>
    </div>
@@ -151,9 +151,9 @@ const source=row=>row.source||'第 '+(row.no===25?'25（2）':row.no===23?'23（
    <button type="submit" class="main">提交独立检验</button>
   </form>
   <template v-else>
-   <p class="outcome" role="status">{{task.record.right.filter(Boolean).length}} / 2 题正确 · {{task.done?'隔日复测通过':task.waiting?'今天独立答对，明天换题复测':'还要巩固，下次换题再试'}}</p>
+   <p class="outcome" role="status" :data-judgment="task.record.right.every(Boolean)?'correct':'incorrect'">{{task.record.right.filter(Boolean).length}} / 2 题正确 · {{task.done?'隔日复测通过':task.waiting?'今天独立答对，明天换题复测':'还要巩固，下次换题再试'}}</p>
    <div v-for="(q,i) in questions" :key="i" class="review" :class="{miss:!task.record.right[i]}">
-    <strong>{{i+1}}. {{task.record.right[i]?'答对':'再想想'}} · 你的答案为 {{task.record.answers[i]}}</strong>
+    <strong :data-judgment="task.record.right[i]?'correct':'incorrect'">{{i+1}}. {{task.record.right[i]?'答对':'再想想'}} · 你的答案为 {{task.record.answers[i]}}</strong>
     <p>{{q.prompt}}</p><p>{{q.why}}</p>
    </div>
    <button class="main" @click="show('today')">{{agenda.lead||agenda.followup?'查看下一步':'完成今天的学习'}}</button>

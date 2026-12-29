@@ -12,14 +12,14 @@
 .photo-source{align-self:start;position:sticky;top:12px}.photo-review-result h4{margin-top:26px}.photo-review-result h5{font-size:1em}
 .photo-knowledge{margin-top:24px}.photo-knowledge>button{min-height:44px}
 .photo-review-result textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:100px;font:inherit;padding:12px;border:1px solid #b9c6a9;border-radius:10px;margin:8px 0 12px}
-.photo-review-result select{max-width:100%}.photo-review-result .math-prose{overflow-x:auto}.photo-verdict{font-size:1.25em;font-weight:700;color:#98481b}.photo-verdict[data-verdict=correct]{color:#345e3a}.photo-verdict[data-verdict=review]{color:#6b5c2e}
+.photo-review-result select{max-width:100%}.photo-review-result .math-prose{overflow-x:auto}.photo-verdict{font-size:1.25em;font-weight:700;color:#98481b}:is(.photo-verdict,.photo-grade-saved,[data-review-status],.photo-question-tabs span,.photo-grade-history [data-verdict])[data-verdict=correct]{color:#166534}:is(.photo-verdict,.photo-grade-saved,[data-review-status],.photo-question-tabs span,.photo-grade-history [data-verdict])[data-verdict=incorrect]{color:#b42318}.photo-question-tabs span:is([data-verdict=correct],[data-verdict=incorrect]){background:white;border-radius:4px;padding:2px 4px}.photo-verdict[data-verdict=review]{color:#6b5c2e}
 .photo-correction{border-left:3px solid #c66b3c;background:#fcf7ef;padding:14px 18px;margin:12px 0}.photo-followups{border-top:1px solid #d9dfd0;margin-top:28px;padding-top:8px}
 .photo-followups article{padding:12px 0;border-bottom:1px solid #e2e5dd}.photo-correct-form{margin-top:24px}.photo-correct-form summary{cursor:pointer;padding:12px 0}
 .photo-followups [data-followup-history] article>.bank-text{color:#b42318;font-weight:700}
 .photo-followups [data-followup-history] article>.bank-text .katex{font-weight:700}
 .photo-grade-history{margin-top:28px}.photo-grade-history label{display:block}.photo-grade-history select{display:block;box-sizing:border-box;width:100%;margin-top:6px}
 .photo-grade-history+.photo-correct-form{margin-top:4px}
-.photo-verdict{scroll-margin-top:24px}.photo-verdict:focus{outline:none}.photo-grade-saved{color:#345e3a;margin-top:-8px}
+.photo-verdict{scroll-margin-top:24px}.photo-verdict:focus{outline:none}.photo-grade-saved{margin-top:-8px}
 .photo-graded-answer{margin:20px 0;border:1px solid #d7e0d4;border-radius:10px;background:#fff;overflow:hidden;min-width:0}
 .photo-graded-answer>header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 16px;border-bottom:1px solid #e2e5dd}.photo-graded-answer time{font-size:.9em}
 .photo-graded-answer figure{margin:0}.photo-graded-answer canvas{display:block;width:100%;max-width:800px;height:auto;margin:0 auto}.photo-graded-answer figcaption{padding:0 16px 8px}

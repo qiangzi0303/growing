@@ -1,0 +1,484 @@
+[
+[
+{"topic":"angle-bisector","title":"角平分线的等距性质","questions":[
+{"prompt":"点到直线的距离要量哪条线段？","options":["垂线段","斜线段","任意线段","沿直线的线段"],"answer":0,"explanation":"距离定义为垂线段的长度。","source":"angle-bisector-application-2"},
+{"prompt":"角内部一点到两边垂距相等，它在？","options":["某边上","该角的角平分线上","一定是顶点","该角外部"],"answer":1,"explanation":"角内部等距点属于角平分线。","source":"angle-bisector-application-3"},
+{"prompt":"P在∠AOB平分线上，到OA垂距为6，到OB垂距为多少？","options":["3","6","12","无法确定"],"answer":1,"explanation":"角平分线上的点到两边垂距相等。","source":"angle-bisector-application-4"},
+{"prompt":"P在角平分线上，PE⊥OA、PF⊥OB，PE=2x+1、PF=9，则x为？","options":["2","3","4","5"],"answer":2,"explanation":"2x+1=9，得x=4。","source":"angle-bisector-application-6"},
+{"prompt":"直角∠AOB内P在平分线上，到OA距离5，则到O的距离为？","options":["5","10","5√2","25"],"answer":2,"explanation":"两垂距均为5，O与P构成直角边5、5的直角三角形，OP=5√2。","source":"angle-bisector-application-7"},
+{"prompt":"P在∠AOB平分线上，PE⊥OA、PF⊥OB，OP=10、PE=6，则OE为？","options":["4","6","8","16"],"answer":2,"explanation":"Rt△OEP中OE²=100−36=64。","source":"angle-bisector-application-8"}
+]},
+{"topic":"perp-bisector","title":"线段垂直平分线","questions":[
+{"prompt":"P在线段AB的垂直平分线上，PA=7，则PB为？","options":["14","3.5","7","不能确定"],"answer":2,"explanation":"垂直平分线上的点到两端点距离相等。","source":"perp-bisector-application-1"},
+{"prompt":"垂直平分线同时满足什么？","options":["经过端点且平行","经过中点且垂直","经过中点即可","垂直即可"],"answer":1,"explanation":"既要过中点，又要与该线段垂直。","source":"perp-bisector-application-2"},
+{"prompt":"若PA=PB，P位于哪里？","options":["AB的垂直平分线上","一定是A点","一定在AB上","一定是B点"],"answer":0,"explanation":"这是垂直平分线性质的逆向判断。","source":"perp-bisector-application-3"},
+{"prompt":"AB=18，M是中点，过M作AB垂线，PM=12，PA=15，则PB为多少？","options":["9","12","15","18"],"answer":2,"explanation":"PM为AB垂直平分线，PA=PB=15。","source":"perp-bisector-application-6"},
+{"prompt":"P在AB垂直平分线上，PA=3x−1、PB=x+7，则PA为多少？","options":["4","7","11","15"],"answer":2,"explanation":"3x−1=x+7，x=4，PA=11。","source":"perp-bisector-application-7"},
+{"prompt":"三角形ABC中，BC=10，BC的垂直平分线与边AB交于P，若AP=3、AB=9，则△PBC周长为？","options":["16","20","22","28"],"answer":2,"explanation":"P在边AB上，PB=AB−AP=6；P在BC的垂直平分线上，PC=PB=6，所以周长6+6+10=22。","source":"perp-bisector-application-8"}
+]},
+{"topic":"cong-hl","title":"直角三角形 HL","questions":[
+{"prompt":"HL判定适用于？","options":["所有四边形","任意三角形","只有等边三角形","直角三角形"],"answer":3,"explanation":"HL有直角三角形的前提。","source":"cong-hl-application-1"},
+{"prompt":"两直角三角形斜边相等，还补什么可用HL？","options":["锐角和相等","一条对应直角边相等","面积不等","周长相同"],"answer":1,"explanation":"斜边及一条直角边分别相等。","source":"cong-hl-application-3"},
+{"prompt":"两直角三角形斜边均为17，一条对应直角边均为8，可用何判全等？","options":["HL","AAA","SSA（任意三角形）","仅面积"],"answer":0,"explanation":"先有直角条件，再有斜边和一直角边相等。","source":"cong-hl-application-4"},
+{"prompt":"两直角三角形只有斜边相等，能用HL吗？","options":["能","不能，还缺一直角边相等","能，直角已够","必须再给面积"],"answer":1,"explanation":"HL需要斜边和一条对应直角边。","source":"cong-hl-application-6"},
+{"prompt":"△ABC、△DEF在C、F处直角，AB=DE=13，AC=DF=5，则BC为多少？","options":["8","10","12","18"],"answer":2,"explanation":"BC²=13²−5²=144，BC=12，也对应EF。","source":"cong-hl-application-7"},
+{"prompt":"AB=AC，BD、CE分别垂直AC、AB，D、E为垂足。若想用HL比较△ABD与△ACE，斜边相等条件是哪一个？","options":["AB=AC","AD=AE","BD=CE","BC=BC"],"answer":0,"explanation":"两个小直角三角形的斜边分别是AB、AC；这一条仅是HL的斜边条件，仍需直角边相等。","source":"cong-hl-application-8"}
+]},
+{"topic":"tri-lines","title":"中线、高与角平分线","questions":[
+{"prompt":"三角形的高与对边所在直线有什么关系？","options":["平行","重合","垂直","一定相等"],"answer":2,"explanation":"高所在直线垂直对边所在直线。","source":"tri-lines-application-2"},
+{"prompt":"AD平分∠A=64°，则∠BAD为？","options":["64°","16°","128°","32°"],"answer":3,"explanation":"角平分线把64°分成两个32°的角。","source":"tri-lines-application-3"},
+{"prompt":"三角形ABC中，AD为中线，BD=6厘米，则BC为多少？","options":["6厘米","12厘米","3厘米","18厘米"],"answer":1,"explanation":"中线平分对边，BC=2BD=12厘米。","source":"tri-lines-application-4"},
+{"prompt":"三角形ABC中，AE为BC边上的高，则∠AEB为多少？","options":["30°","60°","90°","180°"],"answer":2,"explanation":"高所在直线与对边所在直线垂直。","source":"tri-lines-application-5"},
+{"prompt":"AD平分∠BAC，∠BAD=23°，则∠BAC为多少？","options":["23°","46°","67°","92°"],"answer":1,"explanation":"角平分线分出的两个角相等，23°×2=46°。","source":"tri-lines-application-6"},
+{"prompt":"三角形ABC中，AD为中线，AB=10、AC=12，三角形ABD周长为24，则三角形ACD周长为多少？","options":["22","24","26","28"],"answer":2,"explanation":"BD=DC，两小三角形共有AD，周长差为AC−AB=12−10=2，所以三角形ACD周长为26。","source":"tri-lines-application-7"},
+{"prompt":"三角形ABC面积为36平方厘米，AD为BC边上的中线，则三角形ABD面积为多少？","options":["9","12","18","36"],"answer":2,"explanation":"两小三角形等底同高，面积各为原三角形一半。","source":"tri-lines-application-8"}
+]},
+null,
+{"topic":"congruence","title":"全等与对应关系","questions":[
+{"prompt":"△ABC≌△EFD，AB=2x+1，EF=11，则x为？","options":["3","4","5","6"],"answer":2,"explanation":"AB对应EF，2x+1=11，得x=5。","source":"congruence-application-7"},
+{"prompt":"△ABC≌△DCB，∠ABC=35°、∠ACB=65°，则∠D为？","options":["35°","65°","80°","100°"],"answer":2,"explanation":"A对应D，A=180−35−65=80°。","source":"congruence-application-8"}
+]},
+{"topic":"cong-sas","title":"边角边判定 SAS","questions":[
+{"prompt":"AB=DE、AC=DF，用SAS还需哪个角相等？","options":["∠ABC=∠DEF","∠BCA=∠EFD","∠BAC=∠EDF","任意角都可以"],"answer":2,"explanation":"AB与AC的夹角是∠BAC，对应∠EDF。","source":"cong-sas-application-1"},
+{"prompt":"SAS中的角必须是？","options":["最大角","已知两边的夹角","任意一个角","直角"],"answer":1,"explanation":"夹角条件是SAS有效的关键。","source":"cong-sas-application-2"},
+{"prompt":"两边和其中一边的对角分别相等，一定能判全等吗？","options":["一定","只要画得相像就行","面积相同就行","一般不能"],"answer":3,"explanation":"SSA存在多种可能，不是一般三角形的全等判定。","source":"cong-sas-application-3"},
+{"prompt":"AB=DE、BC=EF，用SAS判△ABC≌△DEF需要哪个角相等？","options":["∠A=∠D","∠B=∠E","∠C=∠F","∠A=∠F"],"answer":1,"explanation":"两已知边的夹角分别在B与E。","source":"cong-sas-application-4"},
+{"prompt":"两三角形两边分别为4、7，夹角都为60°，能否判全等？","options":["能，用SAS","不能，缺第三边","只能判相似","能，用SSS"],"answer":0,"explanation":"两边及其夹角分别相等，正好满足SAS。","source":"cong-sas-application-5"},
+{"prompt":"已知AB=AC、AD平分∠BAC，比较△ABD和△ACD时公共边是？","options":["BC","BD","CD","AD"],"answer":3,"explanation":"两边为AB与AC、AD与AD，夹角BAD与CAD相等。","source":"cong-sas-application-6"},
+{"prompt":"AB=DE、AC=DF、∠BAC=40°。若用SAS，还需∠EDF为？","options":["20°","40°","80°","140°"],"answer":1,"explanation":"相等的是两边夹角BAC与EDF。","source":"cong-sas-application-7"},
+{"prompt":"AB=AD，BC=DC，∠ABC=∠ADC=90°。直接用SAS比较△ABC与△ADC，依据中的角是？","options":["∠BAC与∠DAC","∠BCA与∠DCA","∠ABC与∠ADC","∠BAD与∠BCD"],"answer":2,"explanation":"AB、BC之间和AD、DC之间的夹角都是已给直角。","source":"cong-sas-application-8"}
+]},
+{"topic":"tri-angles","title":"三角形内角与外角","questions":[
+{"prompt":"三角形内角和为？","options":["90°","360°","270°","180°"],"answer":3,"explanation":"任何平面三角形的内角和都是180°。","source":"tri-angles-application-2"},
+{"prompt":"三角形一个外角为120°，一个不相邻内角为45°，另一个是？","options":["165°","75°","60°","45°"],"answer":1,"explanation":"外角等于两个不相邻内角之和，120°−45°=75°。","source":"tri-angles-application-3"},
+{"prompt":"三角形两内角为35°与80°，第三角为多少？","options":["55°","65°","75°","115°"],"answer":1,"explanation":"180−35−80=65。","source":"tri-angles-application-4"},
+{"prompt":"三角形一个内角为72°，与它相邻的外角为多少？","options":["72°","108°","118°","144°"],"answer":1,"explanation":"内角与相邻外角互补，180−72=108。","source":"tri-angles-application-5"},
+{"prompt":"三角形一个外角为135°，与它不相邻的一个内角为58°，另一个为多少？","options":["45°","58°","77°","103°"],"answer":2,"explanation":"外角等于两个不相邻内角之和，135−58=77。","source":"tri-angles-application-6"},
+{"prompt":"三角形三个内角之比为2∶3∶4，最大角为多少？","options":["40°","60°","80°","100°"],"answer":2,"explanation":"总份数9，每份20°，最大角80°。","source":"tri-angles-application-7"},
+{"prompt":"三角形ABC中，∠A=40°，B、C的内角平分线交于I，则∠BIC为多少？","options":["70°","100°","110°","140°"],"answer":2,"explanation":"在BIC中，两底角之和为(180−40)÷2=70°，故顶角110°。","source":"tri-angles-application-8"}
+]},
+{"topic":"reflection","title":"轴对称与坐标变化","questions":[
+{"prompt":"(3,4)关于x轴对称后为？","options":["(−3,4)","(3,−4)","(−3,−4)","(4,3)"],"answer":1,"explanation":"x不变，y变号。","source":"reflection-application-2"},
+{"prompt":"(−1,−6)关于原点对称后为？","options":["(1,6)","(−1,6)","(1,−6)","(6,1)"],"answer":0,"explanation":"横纵坐标同时变号。","source":"reflection-application-3"},
+{"prompt":"点(5,−3)关于x轴对称的点为？","options":["(−5,−3)","(5,3)","(−5,3)","(3,5)"],"answer":1,"explanation":"关于x轴对称，横坐标不变，纵坐标变号。","source":"reflection-application-4"},
+{"prompt":"点(−2,7)关于y轴对称的点为？","options":["(2,7)","(−2,−7)","(2,−7)","(7,−2)"],"answer":0,"explanation":"横坐标变号，纵坐标不变。","source":"reflection-application-5"},
+{"prompt":"点(4,−6)关于原点对称的点为？","options":["(4,6)","(−4,−6)","(−4,6)","(6,−4)"],"answer":2,"explanation":"关于原点对称，两个坐标都变号。","source":"reflection-application-6"},
+{"prompt":"A(a,3)、B(−5,b)关于y轴对称，则a+b为？","options":["−2","2","8","−8"],"answer":2,"explanation":"a=5，b=3，和8。","source":"reflection-application-7"},
+{"prompt":"A(2,3)关于直线x=5对称后的点为？","options":["(−2,3)","(8,3)","(2,7)","(5,3)"],"answer":1,"explanation":"对称点横坐标与2的中点为5，所以x′=10−2=8。","source":"reflection-application-8"}
+]},
+{"topic":"isosceles","title":"等腰三角形","questions":[
+{"prompt":"等腰三角形的两个底角？","options":["相等","一定是直角","互余","一定是60°"],"answer":0,"explanation":"等边对等角。","source":"isosceles-application-2"},
+{"prompt":"△ABC中∠B=∠C，则哪两边相等？","options":["AB=BC","AC=BC","AB=AC","三边必相等"],"answer":2,"explanation":"等角对等边，∠B对AC，∠C对AB。","source":"isosceles-application-3"},
+{"prompt":"等腰三角形一个底角为58°，顶角为多少？","options":["58°","64°","116°","122°"],"answer":1,"explanation":"顶角180−2×58=64°。","source":"isosceles-application-4"},
+{"prompt":"AB=AC=10，BC=12，△ABC周长为？","options":["22","30","32","40"],"answer":2,"explanation":"10+10+12=32。","source":"isosceles-application-5"},
+{"prompt":"等腰三角形顶角为100°，底角为多少？","options":["40°","50°","80°","100°"],"answer":0,"explanation":"(180−100)÷2=40°。","source":"isosceles-application-6"},
+{"prompt":"等腰三角形一个内角为40°，顶角可能为多少？","options":["只有40°","只有100°","40°或100°","70°或100°"],"answer":2,"explanation":"40°可能为顶角，也可能为底角；后一情形顶角100°。","source":"isosceles-application-7"},
+{"prompt":"AB=AC=13，BC=10，A到底边的高为多少？","options":["5","10","12","13"],"answer":2,"explanation":"三线合一，高平分BC成5，√(169−25)=12。","source":"isosceles-application-8"}
+]},
+{"topic":"function-variable","title":"变量、常量与函数","questions":[
+{"prompt":"y=5x中不变的数5是？","options":["自变量","因变量","常量","坐标轴"],"answer":2,"explanation":"在此关系中5保持不变。","source":"function-variable-application-2"},
+{"prompt":"总价y=4x，x为购买本数，自变量合理范围为？","options":["任意负数","只能是小数","所有实数","非负整数"],"answer":3,"explanation":"本数不能为负，也不能买分数本。","source":"function-variable-application-3"},
+{"prompt":"正方形周长C=4a中，自变量通常取？","options":["C","a","4","C和4"],"answer":1,"explanation":"边长a变化决定周长C，4为常量。","source":"function-variable-application-4"},
+{"prompt":"匀速走路s=5t中，常量是？","options":["s","t","5","s+t"],"answer":2,"explanation":"速度5不随时间变化。","source":"function-variable-application-5"},
+{"prompt":"下列哪个关系能使y成为x的函数？","options":["同一x对应两个不同y","y=2x+1","x=1且y任意","x=y²（y取所有实数）"],"answer":1,"explanation":"每个x通过2x+1得到唯一y。","source":"function-variable-application-6"},
+{"prompt":"矩形面积固定24，宽y与长x关系为y=24/x，实际自变量范围为？","options":["x为任意实数","x≥0","x>0","x<0"],"answer":2,"explanation":"长必须为正，且不能为0。","source":"function-variable-application-7"},
+{"prompt":"计费y=8+2t，0≤t≤3，y取值范围为？","options":["0≤y≤6","8≤y≤14","2≤y≤8","8≤y≤11"],"answer":1,"explanation":"t增大y增大，端点代入得8和14。","source":"function-variable-application-8"}
+]},
+{"topic":"pythagoras","title":"勾股定理","questions":[
+{"prompt":"直角三角形斜边c满足？","options":["c=a+b","c²=a²+b²","c²=a²−b²","c=a−b"],"answer":1,"explanation":"这是勾股定理。","source":"pythagoras-application-2"},
+{"prompt":"斜边10，一条直角边6，另一条直角边为？","options":["4","16","√136","8"],"answer":3,"explanation":"b²=100−36=64，b=8。","source":"pythagoras-application-3"},
+{"prompt":"直角边为8、15，斜边为？","options":["17","23","7","√161"],"answer":0,"explanation":"8²+15²=289=17²。","source":"pythagoras-application-4"},
+{"prompt":"正方形边长为 5，连接一条对角线，其长度为？","options":["5","10","5√2","25"],"answer":2,"explanation":"对角线的平方为 5²+5²=50。","source":"sprint-0-11-3"},
+{"prompt":"直角三角形两直角边都是3，斜边为？","options":["6","3√2","9","√6"],"answer":1,"explanation":"c²=9+9=18，c=3√2。","source":"pythagoras-application-6"},
+{"prompt":"直角三角形斜边10，面积24，两直角边和为？","options":["10","12","14","16"],"answer":2,"explanation":"ab=48，(a+b)²=a²+b²+2ab=100+96=196。","source":"pythagoras-application-7"},
+{"prompt":"直角三角形斜边13，一直角边12，其面积为？","options":["30","60","78","156"],"answer":0,"explanation":"另一边√(169−144)=5，面积12×5÷2=30。","source":"pythagoras-application-8"}
+]},
+{"topic":"line-coefficients","title":"待定系数求解析式","questions":[
+{"prompt":"已知直线y=kx+b过(0,4)，立即可得？","options":["k=4","b=4","k=0","b=0"],"answer":1,"explanation":"x=0时y=b=4。","source":"line-coefficients-application-2"},
+{"prompt":"直线y=kx+1过(2,7)，k等于？","options":["3","4","2","6"],"answer":0,"explanation":"7=2k+1，2k=6，k=3。","source":"line-coefficients-application-3"},
+{"prompt":"y=kx+2经过(1,5)，k为？","options":["2","3","5","7"],"answer":1,"explanation":"5=k+2，k=3。","source":"line-coefficients-application-4"},
+{"prompt":"y=−2x+b经过(3,1)，b为？","options":["−5","5","7","−7"],"answer":2,"explanation":"1=−6+b，b=7。","source":"line-coefficients-application-5"},
+{"prompt":"直线经过(0,−3)、(2,1)，解析式为？","options":["y=2x−3","y=−2x−3","y=2x+3","y=x−3"],"answer":0,"explanation":"b=−3，1=2k−3，k=2。","source":"line-coefficients-application-6"},
+{"prompt":"直线经过(1,4)、(3,10)，斜率为？","options":["2","3","4","6"],"answer":1,"explanation":"k=(10−4)/(3−1)=3。","source":"line-coefficients-application-7"},
+{"prompt":"直线与y=−x+2平行且经过(2,5)，解析式为？","options":["y=x+3","y=−x+7","y=−2x+9","y=−x+3"],"answer":1,"explanation":"平行需k=−1，5=−2+b，b=7。","source":"line-coefficients-application-8"}
+]},
+{"topic":"square-root","title":"平方根与算术平方根","questions":[
+{"prompt":"√25等于？","options":["±5","−5","5","12.5"],"answer":2,"explanation":"根号表示非负的算术平方根，所以是5。","source":"square-root-application-2"},
+{"prompt":"下列哪个数在实数范围内没有平方根？","options":["0","1","4","−4"],"answer":3,"explanation":"实数的平方不小于0，负数没有实数平方根。","source":"square-root-application-3"},
+{"prompt":"49的平方根为？","options":["7","−7","±7","24.5"],"answer":2,"explanation":"7²和(−7)²都等于49。","source":"square-root-application-4"},
+{"prompt":"√0.81等于？","options":["0.9","±0.9","0.09","8.1"],"answer":0,"explanation":"算术平方根取非负值，0.9²=0.81。","source":"square-root-application-5"},
+{"prompt":"若x²=36，则x为？","options":["6","−6","±6","18"],"answer":2,"explanation":"方程有正负两个根。","source":"square-root-application-6"},
+{"prompt":"√((−8)²)等于？","options":["−8","8","±8","64"],"answer":1,"explanation":"先平方得64，算术平方根为8，即√a²=|a|。","source":"square-root-application-7"},
+{"prompt":"√(x−2)=3，则x为？","options":["5","7","9","11"],"answer":3,"explanation":"x−2=9，x=11，满足x≥2。","source":"square-root-application-8"}
+]},
+{"topic":"root-estimate","title":"估计平方根","questions":[
+{"prompt":"√30在哪两个相邻整数之间？","options":["3与4","4与5","5与6","6与7"],"answer":2,"explanation":"25<30<36，所以5<√30<6。","source":"root-estimate-application-1"},
+{"prompt":"因为9<13<16，所以？","options":["3<√13<4","9<√13<16","√13=13/2","√13<0"],"answer":0,"explanation":"对正数开平方保持大小关系。","source":"root-estimate-application-2"},
+{"prompt":"√50的整数部分为？","options":["5","6","8","7"],"answer":3,"explanation":"49<50<64，所以7<√50<8。","source":"root-estimate-application-3"},
+{"prompt":"√70介于哪两个相邻整数之间？","options":["6与7","7与8","8与9","9与10"],"answer":2,"explanation":"64<70<81，故8<√70<9。","source":"root-estimate-application-4"},
+{"prompt":"√110的整数部分为？","options":["9","10","11","12"],"answer":1,"explanation":"100<110<121，故整数部分10。","source":"root-estimate-application-5"},
+{"prompt":"下列哪个数最大？","options":["√35","6","√37","5.9"],"answer":2,"explanation":"√35<6<√37，且5.9<6。","source":"root-estimate-application-6"},
+{"prompt":"√10保留一位小数为？","options":["3.0","3.1","3.2","3.3"],"answer":2,"explanation":"3.15²=9.9225<10<10.5625=3.25²，故四舍五入为3.2。","source":"root-estimate-application-7"},
+{"prompt":"满足√20<n<√70的整数n有几个？","options":["2","3","4","5"],"answer":2,"explanation":"4<√20<5，8<√70<9，所以n为5、6、7、8，共4个。","source":"root-estimate-application-8"}
+]},
+{"topic":"pyth-converse","title":"勾股定理的逆定理","questions":[
+{"prompt":"哪组边长能构成直角三角形？","options":["4,5,6","6,8,10","5,5,6","3,4,6"],"answer":1,"explanation":"6²+8²=10²。","source":"pyth-converse-application-1"},
+{"prompt":"使用勾股逆定理前，先找什么？","options":["最短边","中线","最长边","角平分线"],"answer":2,"explanation":"把最长边作为待检验的斜边。","source":"pyth-converse-application-2"},
+{"prompt":"边长9、12、15的三角形中，直角所对的边为？","options":["15","12","9","不存在直角"],"answer":0,"explanation":"81+144=225=15²，15对应直角。","source":"pyth-converse-application-3"},
+{"prompt":"哪组边长构成直角三角形？","options":["8、15、17","5、6、7","4、5、8","6、7、9"],"answer":0,"explanation":"64+225=289。","source":"pyth-converse-application-4"},
+{"prompt":"三边12、16、20中，直角所对边为？","options":["12","16","20","不存在直角"],"answer":2,"explanation":"12²+16²=20²，最长边20对直角。","source":"pyth-converse-application-5"},
+{"prompt":"三边2、3、4的三角形是否直角？","options":["是","不是","无法判断","三边不能成三角形"],"answer":1,"explanation":"2+3>4可成三角形，但4+9≠16，不是直角。","source":"pyth-converse-application-6"},
+{"prompt":"三边为√5、2、3的三角形是哪种？","options":["直角三角形","等边三角形","不存在","无法确定"],"answer":0,"explanation":"(√5)²+2²=5+4=9=3²。","source":"pyth-converse-application-7"},
+{"prompt":"三角形边长成3∶4∶5，周长为60，则斜边为？","options":["15","20","25","30"],"answer":2,"explanation":"设边3k、4k、5k，k=5；平方关系成立，斜边25。","source":"pyth-converse-application-8"}
+]},
+{"topic":"tri-inequality","title":"三角形三边关系","questions":[
+{"prompt":"哪组线段能组成三角形？","options":["2,3,5","1,2,4","3,4,5","2,2,5"],"answer":2,"explanation":"3+4>5；其余有两边之和不大于第三边。","source":"tri-inequality-application-1"},
+{"prompt":"三角形两边为4、6，第三边x满足？","options":["x=10","2<x<10","0<x<2","x≥10"],"answer":1,"explanation":"差的绝对值为2，和为10，因此2<x<10。","source":"tri-inequality-application-2"},
+{"prompt":"两边为2、5，第三边为整数时最小能取？","options":["2","3","4","7"],"answer":2,"explanation":"3<x<7，最小整数是4。","source":"tri-inequality-application-3"},
+{"prompt":"以下哪组长度可组成三角形？","options":["2、4、6","3、5、7","1、3、5","4、4、8"],"answer":1,"explanation":"3+5>7；其余均不满足两短边之和大于最长边。","source":"tri-inequality-application-4"},
+{"prompt":"两边长6和9，第三边x的范围为？","options":["3<x<15","3≤x≤15","0<x<15","6<x<9"],"answer":0,"explanation":"两边之差小于第三边，第三边小于两边之和。","source":"tri-inequality-application-5"},
+{"prompt":"两边长7和10，第三边为整数，最小可为多少？","options":["2","3","4","5"],"answer":2,"explanation":"3<x<17，最小整数是4。","source":"tri-inequality-application-6"},
+{"prompt":"两边长5和8，第三边为整数且周长为偶数，第三边有几种可能？","options":["3","4","5","6"],"answer":1,"explanation":"3<x<13，13+x为偶数，故x为5、7、9、11，共4种。","source":"tri-inequality-application-7"},
+{"prompt":"等腰三角形两条已知边长为4和9，其周长为多少？","options":["17","22","17或22","无法形成三角形"],"answer":1,"explanation":"若腰为4则4+4<9无效；腰为9时周长22。","source":"tri-inequality-application-8"}
+]},
+{"topic":"cong-asa","title":"角边角与角角边","questions":[
+{"prompt":"只有三个对应角相等，两个三角形一定全等吗？","options":["不一定","一定","都是等边三角形","面积一定相等"],"answer":0,"explanation":"大小可以不同，AAA不能判全等。","source":"cong-asa-application-2"},
+{"prompt":"两角和其中一角的对边分别相等，可用？","options":["AAA","AAS","只有SSS","SSA"],"answer":1,"explanation":"这是角角边AAS。","source":"cong-asa-application-3"},
+{"prompt":"∠A=∠D、∠C=∠F、AC=DF，可用何判定？","options":["ASA","SSS","HL","SSA"],"answer":0,"explanation":"AC、DF是所给两角的夹边，使用ASA。","source":"cong-asa-application-4"},
+{"prompt":"∠A=∠D、∠B=∠E、BC=EF，可用何判定？","options":["SSS","SAS","AAS","AAA"],"answer":2,"explanation":"所给边并非两已知角的夹边，符合AAS。","source":"cong-asa-application-5"},
+{"prompt":"两三角形对应角都为40°、60°、80°，仅凭这些能判全等吗？","options":["能，ASA","不能，大小未确定","能，AAS","能，HL"],"answer":1,"explanation":"AAA未提供边长，不能确定大小。","source":"cong-asa-application-6"},
+{"prompt":"△ABC与△DEF中∠A=∠D=35°、∠B=∠E=65°、AC=DF，第三角为多少且可用何判定？","options":["80°，AAS","90°，SAS","100°，ASA","80°，SSS"],"answer":0,"explanation":"C=F=180−35−65=80，已给两角与非夹边可用AAS。","source":"cong-asa-application-7"},
+{"prompt":"已知AB∥CD、AC∥BD，比较△ABC和△DCB，可利用公共边BC及两组内错角，用何判定？","options":["SSS","ASA","HL","仅AAA"],"answer":1,"explanation":"AB∥CD给出ABC=DCB，AC∥BD给出ACB=DBC，公共边BC为两角夹边，故ASA。","source":"cong-asa-application-8"}
+]},
+{"topic":"line-graph","title":"一次函数的图象","questions":[
+{"prompt":"直线y=−2x+3与y轴的交点为？","options":["(3,0)","(0,−2)","(0,3)","(−2,3)"],"answer":2,"explanation":"y轴上的点x=0，代入得y=3。","source":"line-graph-application-1"},
+{"prompt":"确定一条直线至少需要几个不同点？","options":["1","2","3","4"],"answer":1,"explanation":"两点确定一条直线。","source":"line-graph-application-2"},
+{"prompt":"点(2,5)是否在y=2x+1上？","options":["在，因为2×2+1=5","不在，因为2+1≠5","只有x=0时在","不能判断"],"answer":0,"explanation":"将点的横坐标代入，得到的y与纵坐标相等。","source":"line-graph-application-3"},
+{"prompt":"直线y=2x−6与y轴交点为？","options":["(0,−6)","(−6,0)","(3,0)","(0,3)"],"answer":0,"explanation":"令x=0，y=−6。","source":"line-graph-application-4"},
+{"prompt":"直线y=−x+4与x轴交点为？","options":["(0,4)","(4,0)","(−4,0)","(0,−4)"],"answer":1,"explanation":"令y=0，解得x=4。","source":"line-graph-application-5"},
+{"prompt":"哪一点在直线y=3x+1上？","options":["(1,3)","(2,7)","(0,3)","(−1,2)"],"answer":1,"explanation":"x=2时y=7，其余代入不符。","source":"line-graph-application-6"},
+{"prompt":"直线y=−2x+4与两坐标轴围成三角形面积为？","options":["2","4","6","8"],"answer":1,"explanation":"截距为x=2和y=4，面积2×4÷2=4。","source":"line-graph-application-7"},
+{"prompt":"直线y=2x与y=2x+3的位置关系为？","options":["相交于原点","平行","重合","垂直"],"answer":1,"explanation":"斜率相同、截距不同，为两条不同平行直线。","source":"line-graph-application-8"}
+]},
+{"topic":"line-monotone","title":"一次函数的增减性","questions":[
+{"prompt":"哪个函数的y随x增大而减小？","options":["y=2x−4","y=3x","y=x+8","y=−x+5"],"answer":3,"explanation":"只有y=−x+5的k为负。","source":"line-monotone-application-1"},
+{"prompt":"y=4x−7的图象从左向右怎样变化？","options":["上升","下降","水平","先升后降"],"answer":0,"explanation":"k=4>0，y随x增大而增大。","source":"line-monotone-application-2"},
+{"prompt":"y=−2x+1中x从1增到3，y怎样变？","options":["增大4","减小4","增大2","不变"],"answer":1,"explanation":"Δy=kΔx=−2×2=−4。","source":"line-monotone-application-3"},
+{"prompt":"函数y=−4x+2随x增大如何变化？","options":["增大","减小","不变","先增后减"],"answer":1,"explanation":"一次项系数−4<0。","source":"line-monotone-application-4"},
+{"prompt":"函数y=5x−8中，x1<x2，则y1与y2关系为？","options":["y1<y2","y1>y2","y1=y2","无法比较"],"answer":0,"explanation":"斜率5>0，函数递增。","source":"line-monotone-application-5"},
+{"prompt":"y=(m−1)x+3随x增大而减小，m需满足？","options":["m>1","m<1","m=1","m≥1"],"answer":1,"explanation":"需m−1<0。","source":"line-monotone-application-6"},
+{"prompt":"y=−2x+1在−1≤x≤3上的最大值为？","options":["−5","1","3","7"],"answer":2,"explanation":"函数递减，最大值在x=−1，为3。","source":"line-monotone-application-7"},
+{"prompt":"点A(a,2)、B(b,5)均在y=−3x+4上，则a、b大小为？","options":["a<b","a>b","a=b","无法判断"],"answer":1,"explanation":"递减函数中较小函数值对应较大自变量，2<5故a>b。","source":"line-monotone-application-8"}
+]},
+{"topic":"coordinates","title":"有序数对与坐标","questions":[
+{"prompt":"A(−3,2)到x轴的距离为？","options":["−3","3","2","−2"],"answer":2,"explanation":"到x轴距离等于纵坐标的绝对值|2|=2。","source":"coordinates-application-1"},
+{"prompt":"点(4,−1)的横坐标为？","options":["4","−1","1","−4"],"answer":0,"explanation":"有序数对中第一个数是横坐标。","source":"coordinates-application-2"},
+{"prompt":"从原点向左2、向上5得到点？","options":["(2,5)","(−2,5)","(5,−2)","(−2,−5)"],"answer":1,"explanation":"左为负横坐标，上为正纵坐标。","source":"coordinates-application-3"},
+{"prompt":"点(−7,4)到y轴距离为？","options":["−7","7","4","11"],"answer":1,"explanation":"到y轴距离为横坐标绝对值7。","source":"coordinates-application-4"},
+{"prompt":"某点横坐标为5，纵坐标为−3，其坐标为？","options":["(−3,5)","(5,−3)","(3,−5)","(−5,3)"],"answer":1,"explanation":"有序数对先横后纵。","source":"coordinates-application-5"},
+{"prompt":"点(0,−6)到原点距离为？","options":["0","−6","6","36"],"answer":2,"explanation":"点在y轴上，距离为|−6|。","source":"coordinates-application-6"},
+{"prompt":"A(−3,2)、B(5,2)，AB长为？","options":["2","5","8","10"],"answer":2,"explanation":"纵坐标相同，长度为横坐标差5−(−3)=8。","source":"coordinates-application-7"},
+{"prompt":"A(2,−1)、B(2,7)，AB中点坐标为？","options":["(2,3)","(0,4)","(2,4)","(4,6)"],"answer":0,"explanation":"横坐标仍为2，纵坐标为(−1+7)/2=3。","source":"coordinates-application-8"}
+]},
+{"topic":"quadrants","title":"象限与坐标轴","questions":[
+{"prompt":"点(−4,3)在？","options":["第一象限","第二象限","第三象限","第四象限"],"answer":1,"explanation":"横负纵正，在第二象限。","source":"quadrants-application-1"},
+{"prompt":"点(0,5)位于？","options":["第一象限","第二象限","y轴上","x轴上"],"answer":2,"explanation":"横坐标为0，所以在y轴上。","source":"quadrants-application-2"},
+{"prompt":"第四象限内点的坐标符号为？","options":["(+,+)","(−,+)","(−,−)","(+,−)"],"answer":3,"explanation":"从第一象限逆时针数，第四象限为右下方。","source":"quadrants-application-3"},
+{"prompt":"点(3,−8)位于？","options":["第一象限","第二象限","第三象限","第四象限"],"answer":3,"explanation":"横正纵负，第四象限。","source":"quadrants-application-4"},
+{"prompt":"点(−6,−2)位于？","options":["第一象限","第二象限","第三象限","第四象限"],"answer":2,"explanation":"两坐标均负，第三象限。","source":"quadrants-application-5"},
+{"prompt":"点(4,0)位于？","options":["第一象限","第四象限","x轴","y轴"],"answer":2,"explanation":"纵坐标0，在x轴，不属于象限。","source":"quadrants-application-6"},
+{"prompt":"P(a−2,3)在第二象限，a满足？","options":["a>2","a<2","a=2","a≥2"],"answer":1,"explanation":"第二象限横负纵正，因此a−2<0。","source":"quadrants-application-7"},
+{"prompt":"P(m,−m)且m≠0，P可能在？","options":["第一或第二象限","第二或第四象限","第一或第三象限","只能第三象限"],"answer":1,"explanation":"坐标异号；m正时第四，m负时第二。","source":"quadrants-application-8"}
+]},
+{"topic":"translation","title":"平移与坐标变化","questions":[
+{"prompt":"(2,−1)向左3、向上4后为？","options":["(5,3)","(−1,−5)","(−1,3)","(3,−1)"],"answer":2,"explanation":"x=2−3=−1，y=−1+4=3。","source":"translation-application-1"},
+{"prompt":"向右平移2个单位，哪个坐标变化？","options":["横坐标加2","纵坐标加2","横坐标减2","纵坐标减2"],"answer":0,"explanation":"左右移动改变横坐标。","source":"translation-application-2"},
+{"prompt":"A(1,2)变为A′(4,0)，平移规则为？","options":["左3上2","右3下2","右2下3","左2上3"],"answer":1,"explanation":"横坐标增加3，纵坐标减少2。","source":"translation-application-3"},
+{"prompt":"点(−2,5)向右平移4个单位后为？","options":["(2,5)","(−6,5)","(−2,9)","(−2,1)"],"answer":0,"explanation":"右移使横坐标加4，纵坐标不变。","source":"translation-application-4"},
+{"prompt":"点(3,−1)向下平移6个单位后为？","options":["(3,5)","(3,−7)","(−3,−1)","(9,−1)"],"answer":1,"explanation":"下移使纵坐标减6。","source":"translation-application-5"},
+{"prompt":"点(1,2)先左移3再上移4，所得点为？","options":["(4,6)","(−2,−2)","(−2,6)","(−4,6)"],"answer":2,"explanation":"横坐标1−3=−2，纵坐标2+4=6。","source":"translation-application-6"},
+{"prompt":"A(−3,4)平移到A′(2,1)，同次平移B(5,−2)到？","options":["(10,−5)","(0,1)","(7,−1)","(10,1)"],"answer":0,"explanation":"平移向量为(5,−3)，加在B坐标上得(10,−5)。","source":"translation-application-7"},
+{"prompt":"线段端点A(1,2)、B(4,6)，整体右移7，线段长变成？","options":["5","7","12","35"],"answer":0,"explanation":"平移保持长度；原长√(3²+4²)=5。","source":"translation-application-8"}
+]},
+{"topic":"line-system","title":"一次函数与二元一次方程","questions":[
+{"prompt":"y=x+2与y=−x+6的交点为？","options":["(4,2)","(2,4)","(2,2)","(0,6)"],"answer":1,"explanation":"x+2=−x+6，x=2，y=4。","source":"line-system-application-1"},
+{"prompt":"两条直线的公共交点满足？","options":["只满足第一式","只满足第二式","同时满足两式","不满足任何一式"],"answer":2,"explanation":"交点属于两条直线，坐标同时满足两个方程。","source":"line-system-application-2"},
+{"prompt":"y=2x+1与y=2x−3有多少个交点？","options":["0个","1个","2个","无数个"],"answer":0,"explanation":"斜率相同、截距不同，两直线平行且不重合。","source":"line-system-application-3"},
+{"prompt":"直线y=x+1与y=−x+5交点横坐标为？","options":["1","2","3","4"],"answer":1,"explanation":"x+1=−x+5，得x=2，y=3。","source":"line-system-application-4"},
+{"prompt":"方程组y=2x、y=x+3的解为？","options":["(3,6)","(6,3)","(−3,−6)","(0,3)"],"answer":0,"explanation":"2x=x+3得x=3，y=6。","source":"line-system-application-5"},
+{"prompt":"两直线平行且不重合，对应二元一次方程组有几个解？","options":["0个","1个","2个","无数个"],"answer":0,"explanation":"没有交点，因此无公共解。","source":"line-system-application-6"},
+{"prompt":"y=3x−1与y=−x+7交于P，则P到x轴距离为？","options":["2","3","5","7"],"answer":2,"explanation":"3x−1=−x+7得x=2，y=5；到x轴距离5。","source":"line-system-application-7"},
+{"prompt":"y=2x+1与y=x+4，在何范围第一条直线位于第二条上方？","options":["x<3","x=3","x>3","所有x"],"answer":2,"explanation":"2x+1>x+4，解得x>3。","source":"line-system-application-8"}
+]},
+{"topic":"line-model","title":"一次函数解决实际问题","questions":[
+{"prompt":"固定收费10元，每件加工费3元，加工x件总费用为？","options":["y=10x+3","y=3x+10","y=13x","y=30x"],"answer":1,"explanation":"固定费是b=10，每件单价是k=3。","source":"line-model-application-1"},
+{"prompt":"y=2x+6中，x=4时y为？","options":["8","10","14","24"],"answer":2,"explanation":"代入得2×4+6=14。","source":"line-model-application-2"},
+{"prompt":"A方案y=5x+10，B方案y=3x+30，两者相同时x为？","options":["5","20","15","10"],"answer":3,"explanation":"5x+10=3x+30，2x=20，x=10。","source":"line-model-application-3"},
+{"prompt":"出租车起步价10元，超过起步里程后每千米2元，超出x千米费用为？","options":["y=10x","y=2x+10","y=12x","y=10x+2"],"answer":1,"explanation":"费用为固定起步价加超程费。","source":"line-model-application-4"},
+{"prompt":"水箱原有60升，每分钟流入4升，5分钟后水量为？","options":["64升","65升","80升","300升"],"answer":2,"explanation":"60+4×5=80。","source":"line-model-application-5"},
+{"prompt":"每本练习本3元，另付配送费5元，买x本总费为？","options":["3x+5","5x+3","8x","15x"],"answer":0,"explanation":"每本价格乘数量，再加一次配送费。","source":"line-model-application-6"},
+{"prompt":"甲方案月费20元每次2元，乙无月费每次4元，使用几次费用相等？","options":["5","10","15","20"],"answer":1,"explanation":"20+2x=4x，得x=10。","source":"line-model-application-7"},
+{"prompt":"运输固定费用80元、每千克6元，预算不超过200元，最多运多少千克？","options":["15","20","25","30"],"answer":1,"explanation":"80+6x≤200，得x≤20。","source":"line-model-application-8"}
+]},
+{"topic":"pyth-apply","title":"勾股定理的应用","questions":[
+{"prompt":"长方形操场长 40 m，宽 30 m。沿对角线走两趟共走多少米？","options":["50 m","70 m","100 m","140 m"],"answer":2,"explanation":"每趟路程为 √(40²+30²)=50 m。","source":"sprint-0-25-0"},
+{"prompt":"长方形长3、宽4，对角线长为？","options":["7","5","12","1"],"answer":1,"explanation":"对角线分出直角三角形，√(9+16)=5。","source":"pyth-apply-application-2"},
+{"prompt":"向东走6m再向北走8m，起终点直线距离为？","options":["14m","2m","48m","10m"],"answer":3,"explanation":"东西与南北方向垂直，√(36+64)=10m。","source":"pyth-apply-application-3"},
+{"prompt":"矩形花坛长9米宽12米，对角线长为？","options":["15米","21米","3米","108米"],"answer":0,"explanation":"长宽垂直，√(81+144)=15。","source":"pyth-apply-application-4"},
+{"prompt":"10米梯子靠竖直墙，梯脚距墙6米，梯顶高为？","options":["4米","6米","8米","16米"],"answer":2,"explanation":"墙地垂直，√(100−36)=8。","source":"pyth-apply-application-5"},
+{"prompt":"从起点向北走5米再向东12米，距起点直线距离为？","options":["7米","13米","17米","60米"],"answer":1,"explanation":"两方向垂直，√(25+144)=13。","source":"pyth-apply-application-6"},
+{"prompt":"长17米的拉线从地面固定点连到竖直杆顶，固定点距杆底8米，杆高为？","options":["9米","12米","15米","25米"],"answer":2,"explanation":"杆高√(17²−8²)=15米。","source":"pyth-apply-application-7"},
+{"prompt":"矩形屏幕对角线25厘米，高15厘米，宽为？","options":["10厘米","20厘米","30厘米","40厘米"],"answer":1,"explanation":"宽²=625−225=400，宽20厘米。","source":"pyth-apply-application-8"}
+]},
+{"topic":"equilateral","title":"等边三角形","questions":[
+{"prompt":"等边三角形周长为24，边长为？","options":["6","12","24","8"],"answer":3,"explanation":"三边相等，24÷3=8。","source":"equilateral-application-1"},
+{"prompt":"等边三角形每个内角为？","options":["60°","90°","30°","120°"],"answer":0,"explanation":"180°÷3=60°。","source":"equilateral-application-2"},
+{"prompt":"等腰三角形有一个内角为60°，它一定是？","options":["直角三角形","等边三角形","不等边三角形","钝角三角形"],"answer":1,"explanation":"无论60°是顶角还是底角，都可推出三角均为60°。","source":"equilateral-application-3"},
+{"prompt":"等边三角形边长11，其周长为？","options":["22","33","44","121"],"answer":1,"explanation":"周长是边长3倍，等于33。","source":"equilateral-application-4"},
+{"prompt":"等边三角形的外角为多少？","options":["60°","90°","120°","180°"],"answer":2,"explanation":"外角=180−60=120°。","source":"equilateral-application-5"},
+{"prompt":"等腰三角形的顶角为60°，每个底角为？","options":["30°","60°","90°","120°"],"answer":1,"explanation":"(180−60)÷2=60°，它也是等边三角形。","source":"equilateral-application-6"},
+{"prompt":"等边三角形边长8，高为多少？","options":["4","4√3","8√3","16"],"answer":1,"explanation":"高平分底边为4，√(8²−4²)=4√3。","source":"equilateral-application-7"},
+{"prompt":"等边三角形边长6，面积为多少？","options":["9","9√3","18√3","36"],"answer":1,"explanation":"高3√3，面积6×3√3÷2=9√3。","source":"equilateral-application-8"}
+]}
+],
+[
+null,
+{"topic":"phy-time","title":"计时与累积测量","questions":[
+{"prompt":"摆20个完整来回用32.0 s，平均一次来回为？","options":["16.0 s","1.60 s","0.625 s","640 s"],"answer":1,"explanation":"平均周期=32.0÷20=1.60 s。","source":"phy-time-application-1"},
+{"prompt":"0.5 h等于？","options":["1800 s","30 s","50 s","300 s"],"answer":0,"explanation":"0.5×3600=1800 s。","source":"phy-time-application-2"},
+{"prompt":"短周期测量采用多次来回总时长再平均，主要为了？","options":["消除所有误差","把秒变为米","让物体一定匀速","减小反应时间对单次结果的相对影响"],"answer":3,"explanation":"把近似相同的计时反应误差分摊到较多周期，降低相对影响。","source":"phy-time-application-3"},
+{"prompt":"2 min 30 s等于？","options":["230 s","150 s","120 s","90 s"],"answer":1,"explanation":"2×60+30=150 s。","source":"phy-time-application-4"},
+{"prompt":"摆完成20次完整往返用40 s，一次往返时间约？","options":["800 s","20 s","2 s","0.5 s"],"answer":2,"explanation":"T=40÷20=2 s。","source":"phy-time-application-5"},
+{"prompt":"从摆经过中心向右运动开始，何时算一次完整往返？","options":["第一次到右端","第一次到左端","再次经过中心且向右","再次经过中心且向左"],"answer":2,"explanation":"一次周期应回到同一位置且运动方向相同。","source":"phy-time-application-7"},
+{"prompt":"30次完整往返用45 s，误写成60次，算出的周期会？","options":["正确","偏大","偏小","无法写任何单位"],"answer":2,"explanation":"错误结果45/60=0.75 s，正确1.5 s，故偏小。","source":"phy-time-application-8"}
+]},
+{"topic":"phy-length","title":"刻度尺读数与单位","questions":[
+{"prompt":"1 mm等于多少米？","options":["0.1 m","1000 m","0.001 m","0.01 m"],"answer":2,"explanation":"毫米是米的千分之一。","source":"phy-length-application-2"},
+{"prompt":"分度值为1 mm，以cm记录，通常应估读到？","options":["0.1 m","0.01 cm","1 cm","10 cm"],"answer":1,"explanation":"1 mm=0.1 cm，下一位为0.01 cm。","source":"phy-length-application-3"},
+{"prompt":"2.35 m等于？","options":["23.5 cm","235 cm","2350 cm","0.235 cm"],"answer":1,"explanation":"1 m=100 cm，因此2.35 m=235 cm。","source":"phy-length-application-4"},
+{"prompt":"刻度尺分度值是指？","options":["整把尺长度","相邻最小刻线间代表的长度","物体长度","零点到末端的颜色"],"answer":1,"explanation":"分度值是最小刻度所代表的量值。","source":"phy-length-application-5"},
+{"prompt":"读刻度尺时视线应？","options":["垂直尺面对应刻线","沿尺面斜看","越远越好","只看尺背"],"answer":0,"explanation":"垂直读数可减少视差。","source":"phy-length-application-6"},
+{"prompt":"物体两端在1.20 cm、4.65 cm刻度，长度为？","options":["5.85 cm","4.65 cm","3.45 cm","1.20 cm"],"answer":2,"explanation":"长度=末端读数−起点读数=3.45 cm。","source":"phy-length-application-7"},
+{"prompt":"毫米分度尺量小物体，以下记录最合理的是？","options":["3.2","3.24 cm","3.24000 cm","约3"],"answer":1,"explanation":"毫米分度值为0.1 cm，通常估读至0.01 cm并注明单位。","source":"phy-length-application-8"}
+]},
+{"topic":"phy-error","title":"误差不是错误","questions":[
+{"prompt":"三次长度为2.31、2.33、2.32 cm，平均值为？","options":["2.32 cm","6.96 cm","2.32000 cm","2.31 cm"],"answer":0,"explanation":"平均=(2.31+2.33+2.32)/3=2.32 cm，保留合理精度。","source":"phy-error-application-7"},
+{"prompt":"刻度尺全段比例不准时，仅靠多次取平均？","options":["可保证完全修正","不能保证消除该偏差","会使物体变长","等同更换标准尺"],"answer":1,"explanation":"系统性标尺偏差不会因重复平均必然消失。","source":"phy-error-application-8"}
+]},
+{"topic":"phy-average","title":"平均速度与列车过桥","questions":[
+{"prompt":"人先用10 s走20 m，再用30 s走60 m，全程平均速度？","options":["80 m/s","0.5 m/s","2 m/s","4 m/s"],"answer":2,"explanation":"总路程80 m，总时间40 s，平均速度2 m/s。","source":"phy-average-application-1"},
+{"prompt":"长100 m列车完全通过300 m桥，车头共行驶？","options":["100 m","400 m","300 m","200 m"],"answer":1,"explanation":"从车头上桥到车尾离桥，车头走桥长加车长。","source":"phy-average-application-2"},
+{"prompt":"等路程往返，两段速度分别2 m/s和6 m/s，全程平均速度？","options":["3 m/s","4 m/s","8 m/s","2 m/s"],"answer":0,"explanation":"取每段6 m，总路程12 m，总时间3+1=4 s，平均3 m/s。","source":"phy-average-application-3"},
+{"prompt":"平均速度的正确公式是？","options":["各段速度总和直接除2","总路程除以总时间","总时间除总路程","最大速度减最小速度"],"answer":1,"explanation":"平均速度必须针对明确的一段全过程。","source":"phy-average-application-4"},
+{"prompt":"走60 m用30 s，休息10 s，全过程平均速度？","options":["2 m/s","1.5 m/s","6 m/s","0 m/s"],"answer":1,"explanation":"全过程时间40 s，平均速度60/40=1.5 m/s。","source":"phy-average-application-5"},
+{"prompt":"等时间分别以4 m/s与6 m/s行驶，全程平均速度？","options":["4.8 m/s","5 m/s","10 m/s","2 m/s"],"answer":1,"explanation":"等时间时总路程=(4+6)t，总时间2t，平均5 m/s。","source":"phy-average-application-7"},
+{"prompt":"等路程分别以3 m/s与6 m/s前进，全程平均速度？","options":["4.5 m/s","9 m/s","4 m/s","3 m/s"],"answer":2,"explanation":"设各段6 m，总时间2+1=3 s，总路程12 m，平均4 m/s。","source":"phy-average-application-8"}
+]},
+{"topic":"phy-straight","title":"光的直线传播与小孔成像","questions":[
+{"prompt":"小孔成像通常是？","options":["正立虚像","总是等大虚像","由孔形状决定的图案","倒立实像"],"answer":3,"explanation":"实际光线经小孔在光屏会聚成像，上下颠倒。","source":"phy-straight-application-2"},
+{"prompt":"真空中的光速约为？","options":["1500 m/s","3×10⁸ km/s","3×10⁸ m/s","340 m/s"],"answer":2,"explanation":"真空中光速约3×10⁸ m/s，注意单位不是km/s。","source":"phy-straight-application-3"},
+{"prompt":"阳光下树的影子主要由什么形成？","options":["光的折射","光的直线传播","声音反射","温度变化"],"answer":1,"explanation":"光沿直线传播，被不透明树木挡住形成影区。","source":"phy-straight-application-4"},
+{"prompt":"日食发生时，位于太阳与地球之间的天体是？","options":["火星","月球","金星","木星"],"answer":1,"explanation":"月球遮挡沿直线传播的太阳光，在地球上形成影区。","source":"sprint-1-5-3"},
+{"prompt":"小孔和蜡烛固定，光屏稍远离小孔，屏上的像会怎样？","options":["变大","变小","大小不变","变为正立"],"answer":0,"explanation":"光线穿过小孔后继续传播，屏越远，倒立的像越大。","source":"sprint-1-5-4"},
+{"prompt":"小孔为三角形，足够小，烛焰在屏上的像形状主要由谁决定？","options":["孔形状","屏边框","烛焰形状","桌子颜色"],"answer":2,"explanation":"小孔像是物体的像，不是孔形状投影。","source":"phy-straight-application-7"},
+{"prompt":"真空中光传播600000 km约需？","options":["0.002 s","2 s","2000 s","20 s"],"answer":1,"explanation":"600000 km=6×10⁸ m，t=s/v=2 s。","source":"phy-straight-application-8"}
+]},
+{"topic":"phy-source","title":"声音来自振动","questions":[
+{"prompt":"敲响音叉后小球被弹开，主要说明什么？","options":["小球制造了全部声音","空气不能传声","音叉没有能量","发声音叉在振动"],"answer":3,"explanation":"小球把不易看清的音叉振动转换为明显运动。","source":"phy-source-application-1"},
+{"prompt":"下列哪个是正在发声的声源？","options":["桌上的空乐谱","耳朵旁静止的书","正在振动的琴弦","未弹奏的吉他外壳"],"answer":2,"explanation":"判断声源要抓住正在振动并发声。","source":"phy-source-application-2"},
+{"prompt":"手按住正在发声的鼓面后声音停止，直接原因是？","options":["耳朵停止振动","鼓面的振动停止","空气全部消失","声速降为零"],"answer":1,"explanation":"手抑制了鼓面振动，鼓面停止发声。","source":"phy-source-application-3"},
+{"prompt":"拨动琴弦后听到声音，主要的声源是？","options":["琴弦","手指","乐谱","耳朵"],"answer":0,"explanation":"琴弦正在振动发声。","source":"phy-source-application-4"},
+{"prompt":"敲击音叉后轻触水面，水花飞溅，说明？","options":["水不会振动","音叉在振动","真空能传声","音叉停止发声"],"answer":1,"explanation":"水花把音叉的微小振动显示出来。","source":"phy-source-application-5"},
+{"prompt":"说话时用手轻摸喉部能感到振动，主要振动部位是？","options":["牙齿","头发","声带","手掌"],"answer":2,"explanation":"说话的声音主要由声带振动产生。","source":"phy-source-application-6"},
+{"prompt":"研究鼓发声原因，在鼓面撒纸屑，主要利用了？","options":["改变声速","转换法显示振动","制造真空","控制光线"],"answer":1,"explanation":"纸屑跳动把鼓面不易观察的振动转换成可见运动。","source":"phy-source-application-7"},
+{"prompt":"击鼓停止后远处的人才听到鼓声，合理解释是？","options":["鼓必须仍在振动","声音不需要传播时间","鼓声在空气中传播需要时间","远处的耳朵是原声源"],"answer":2,"explanation":"声源可先停止振动，已发出的声波仍会继续传播。","source":"phy-source-application-8"}
+]},
+{"topic":"phy-medium","title":"声音传播需要介质","questions":[
+{"prompt":"航天员在真空中面对面喊话不能直接听到，是因为？","options":["真空没有光","声音只能在液体中传播","真空缺少传声介质","声源一定不能振动"],"answer":2,"explanation":"声音传播需要介质，真空不能传声。","source":"phy-medium-application-1"},
+{"prompt":"抽气时铃声逐渐减弱，合理的实验要求是？","options":["保持电铃正常工作并逐步减少罩内空气","同时逐步调小电铃音量","只看灯亮不关注电铃","把耳朵堵住后比较"],"answer":0,"explanation":"要研究介质影响，尽量控制声源和接收条件，减少空气。","source":"phy-medium-application-3"},
+{"prompt":"将耳朵贴在长铁管一端，另一端轻敲，声音可主要经过什么传来？","options":["真空","铁管","光线","乐谱"],"answer":1,"explanation":"固体铁管能够传声。","source":"phy-medium-application-4"},
+{"prompt":"正在水下潜泳的人听见岸边传来的说话声，声音先后主要通过哪些介质？","options":["水、空气","仅通过水","空气、水","真空、水"],"answer":2,"explanation":"说话声先在空气中传播，再进入水中。","source":"sprint-1-7-3"},
+{"prompt":"听到游泳池水下扬声器的声音，说明？","options":["水能够传声","水不能振动","声只能在气体传播","水中声速为零"],"answer":0,"explanation":"液体也能成为传声介质。","source":"phy-medium-application-6"},
+{"prompt":"抽气罩中的电铃仍振动但铃声减弱，最合理结论是？","options":["空气减少影响声音传播","电铃频率必变为零","真空传声更好","听者耳朵停止工作"],"answer":0,"explanation":"控制声源正常工作，空气减少使传声条件变差。","source":"phy-medium-application-7"},
+{"prompt":"抽气实验中仍有微弱铃声，不应直接否定真空不能传声，因为？","options":["声音是光","可有残留空气和固体传声","抽气使声速无限大","铃声没有声源"],"answer":1,"explanation":"实际装置可能经底座等固体传声，且难以获得绝对真空。","source":"phy-medium-application-8"}
+]},
+{"topic":"phy-melting","title":"熔化、凝固与平台图像","questions":[
+{"prompt":"正在熔化的冰水混合物继续吸热，通常？","options":["温度立刻超过100 ℃","冰不断增加","完全不吸热","温度不变，冰逐渐减少"],"answer":3,"explanation":"在标准大气压的熔化平台，冰吸热变水，温度约0 ℃不变。","source":"phy-melting-application-1"},
+{"prompt":"下列物质中，通常属于非晶体的是？","options":["冰","玻璃","食盐晶体","纯铁"],"answer":1,"explanation":"普通玻璃没有固定的熔点，受热逐渐软化。","source":"sprint-1-8-1"},
+{"prompt":"关于晶体与非晶体，正确的是？","options":["石蜡熔化一定有水平平台","晶体有固定熔点，非晶体没有固定熔点","二者必都有0 ℃熔点","二者熔化都不吸热"],"answer":1,"explanation":"晶体与非晶体的区别之一是有无固定熔点，两者熔化都吸热。","source":"phy-melting-application-3"},
+{"prompt":"冰变为水的过程叫？","options":["凝固","熔化","液化","凝华"],"answer":1,"explanation":"固态变液态为熔化，吸热。","source":"phy-melting-application-4"},
+{"prompt":"晶体正在熔化且继续吸热时，温度通常？","options":["不变","一直升高","一定降到负值","瞬时变零"],"answer":0,"explanation":"晶体有一定熔点，熔化过程中温度保持不变。","source":"phy-melting-application-6"},
+{"prompt":"某晶体加热温度图在80 ℃出现固液共存平台，可判断其熔点约？","options":["0 ℃","40 ℃","80 ℃","160 ℃"],"answer":2,"explanation":"加热熔化平台对应晶体熔点。","source":"phy-melting-application-7"},
+{"prompt":"冰水混合物处于0 ℃，放在0 ℃房间内且无其他能量输入，冰会持续熔化吗？","options":["会，达到熔点就够了","不会，仅达熔点但无持续吸热条件","会，液化放热","一定沸腾"],"answer":1,"explanation":"熔化除达熔点外还需持续吸热。","source":"phy-melting-application-8"}
+]},
+{"topic":"phy-speed","title":"速度计算与单位换算","questions":[
+{"prompt":"汽车以20 m/s匀速行驶3 min，通过路程？","options":["60 m","360 m","3600 m","6000 m"],"answer":2,"explanation":"3 min=180 s，s=20×180=3600 m。","source":"phy-speed-application-7"},
+{"prompt":"甲走300 m用50 s，乙走480 m用80 s，谁平均速度大？","options":["甲","乙","相同","仅看路程不能用时间算"],"answer":2,"explanation":"甲300/50=6 m/s，乙480/80=6 m/s。","source":"phy-speed-application-8"}
+]},
+{"topic":"phy-cooling","title":"读懂温度—时间图像","questions":[
+{"prompt":"温度—时间图像通常横轴表示？","options":["水的质量","速度","时间","温度"],"answer":2,"explanation":"本图像横轴为时间，纵轴为温度，需同时关注单位。","source":"phy-cooling-application-2"},
+{"prompt":"同样2 min内先降10 ℃、后降7 ℃，说明？","options":["温度计必定损坏","后一时段降温趋缓","后一时段升温","每分钟始终下降5 ℃"],"answer":1,"explanation":"相同时间温降变小，说明下降速度趋缓。","source":"phy-cooling-application-3"},
+{"prompt":"同一张温度—时间图中，两条曲线相交，说明交点对应的时刻两物体？","options":["质量相同","温度相同","都在熔化","都在吸热"],"answer":1,"explanation":"相同时刻两条曲线的纵坐标相同，只能直接判断温度相同。","source":"sprint-1-10-2"},
+{"prompt":"热水冷却记录80、70、63 ℃，每隔2 min一次，说明温度？","options":["逐渐升高","逐渐降低","始终不变","必降到0 ℃"],"answer":1,"explanation":"数值依次变小，表示降温。","source":"phy-cooling-application-5"},
+{"prompt":"温度图某段水平，说明这段时间？","options":["没有吸放热","温度不变","时间停止","一定是水结冰"],"answer":1,"explanation":"水平段只直接表明温度不变，原因需结合状态和条件。","source":"phy-cooling-application-6"},
+{"prompt":"热水第一个2 min降10 ℃，第二个2 min降6 ℃，说明？","options":["第二段降温较慢","第二段降温较快","第二段必停止放热","水量必减半"],"answer":0,"explanation":"相同时间内温差较小，平均降温速率更小。","source":"phy-cooling-application-7"},
+{"prompt":"室温20 ℃且稳定，无其他加热冷却装置，热水长时间放置通常趋近？","options":["0 ℃","20 ℃","−20 ℃","100 ℃"],"answer":1,"explanation":"最终趋向与环境热平衡，而不是无限降温。","source":"phy-cooling-application-8"}
+]},
+{"topic":"phy-reflection","title":"反射定律与角度","questions":[
+{"prompt":"反射角是反射光线与什么的夹角？","options":["法线","镜面","入射光线","任意水平线"],"answer":0,"explanation":"入射角和反射角都从法线量起。","source":"phy-reflection-application-2"},
+{"prompt":"保持镜面不变，让光沿原反射光线反向射入，反射后会？","options":["停在镜面","一定沿法线射出","变成声波","沿原入射光线反向射出"],"answer":3,"explanation":"这是反射光路可逆的体现。","source":"phy-reflection-application-3"},
+{"prompt":"光在镜面发生反射，入射角与反射角之和为 80°，反射角是？","options":["20°","30°","40°","80°"],"answer":2,"explanation":"反射角等于入射角，故反射角为 80°÷2。","source":"sprint-1-11-2"},
+{"prompt":"入射光线与镜面成20°，入射角是？","options":["20°","40°","70°","90°"],"answer":2,"explanation":"入射角=90°−20°=70°。","source":"phy-reflection-application-5"},
+{"prompt":"光沿法线射向镜面，会？","options":["沿原路返回","沿镜面前进","没有反射","折射90°"],"answer":0,"explanation":"入射角0°，反射角也为0°。","source":"phy-reflection-application-6"},
+{"prompt":"入射角从20°增至35°，入射与反射光线夹角增加？","options":["15°","30°","55°","70°"],"answer":1,"explanation":"夹角为2i，从40°增至70°，增加30°。","source":"phy-reflection-application-7"},
+{"prompt":"探究三线共面，把承接反射光的纸板向后折就看不到纸板上的光路，说明？","options":["反射光消失","反射光与入射光、法线在同一平面","反射角变零","镜子不反光"],"answer":1,"explanation":"折板离开原光路平面，光仍传播但不沿折板。","source":"phy-reflection-application-8"}
+]},
+{"topic":"phy-mirror","title":"平面镜成像的对称性","questions":[
+{"prompt":"物体远离平面镜，其像的实际大小？","options":["变小","先变小后消失","不变","变大"],"answer":2,"explanation":"理想平面镜所成像始终与物等大。","source":"phy-mirror-application-2"},
+{"prompt":"要作某点的平面镜像点，应？","options":["沿任意斜线取等距点","沿镜面垂线在镜后取等距点","沿镜面随意取一点","把点画在镜面上"],"answer":1,"explanation":"对称点连线垂直镜面，且两点到镜面距离相等。","source":"phy-mirror-application-3"},
+{"prompt":"人站在平面镜前0.8 m，像到镜面距离是？","options":["1.6 m","0.4 m","0.8 m","0 m"],"answer":2,"explanation":"像距等于物距。","source":"phy-mirror-application-4"},
+{"prompt":"平面镜所成像是？","options":["倒立缩小实像","正立等大虚像","正立放大实像","倒立等大虚像"],"answer":1,"explanation":"平面镜成正立等大虚像。","source":"phy-mirror-application-5"},
+{"prompt":"一支铅笔平行于平面镜，长 18 cm。它在镜中的像长多少？","options":["9 cm","18 cm","36 cm","取决于物距"],"answer":1,"explanation":"平面镜所成的像与物等大。","source":"sprint-1-12-4"},
+{"prompt":"物体原距镜1 m，向镜移动0.2 m，物像间距离减少？","options":["0.1 m","0.2 m","0.4 m","0.8 m"],"answer":2,"explanation":"物距、像距各减0.2 m，间距共减0.4 m。","source":"phy-mirror-application-7"},
+{"prompt":"在镜后像的位置放光屏，不能直接承接像，是因为？","options":["没有实际光线在像处会聚","像太亮","镜后有另一物体","光屏一定透明"],"answer":0,"explanation":"平面镜像为反射光线反向延长形成的虚像。","source":"phy-mirror-application-8"}
+]},
+{"topic":"phy-reference","title":"先选参照物再说动静","questions":[
+{"prompt":"坐在行驶列车座位上的人，相对车厢通常？","options":["无法选车厢作参照物","静止","一定加速","一定后退"],"answer":1,"explanation":"乘客相对车厢的位置不变，因此相对车厢静止。","source":"phy-reference-application-1"},
+{"prompt":"判断机械运动前，应先明确？","options":["参照物","温度计分度值","物体颜色","物体能否发光"],"answer":0,"explanation":"运动与静止是相对参照物而言的。","source":"phy-reference-application-2"},
+{"prompt":"飞机空中加油时两机相对静止，意味着？","options":["两机相对地面都不动","两机没有速度","不存在任何参照物","两机间相对位置保持不变"],"answer":3,"explanation":"相对静止指两机间位置关系不变，不表示相对地面静止。","source":"phy-reference-application-3"},
+{"prompt":"船在河中逆流而上，船头的旗杆相对哪一物体一定静止？","options":["河岸","流水","岸边树木","船身"],"answer":3,"explanation":"旗杆固定在船上，和船身相对位置不变。","source":"sprint-1-13-3"},
+{"prompt":"坐在行驶汽车中的乘客以路旁树木为参照物，通常？","options":["静止","运动","没有参照物","成为光源"],"answer":1,"explanation":"乘客相对树木位置随时间改变。","source":"phy-reference-application-5"},
+{"prompt":"判断物体运动或静止必须先明确？","options":["温度","颜色","参照物","发声频率"],"answer":2,"explanation":"动静由相对所选参照物的位置变化判断。","source":"phy-reference-application-6"},
+{"prompt":"甲乙车同方向以相同速度并排匀速行驶，以甲车为参照，乙车？","options":["向前运动","向后运动","静止","不断加速"],"answer":2,"explanation":"两车相对位置不变。","source":"phy-reference-application-7"},
+{"prompt":"向东匀速行驶的列车上，乘客看路边树向后退，所选参照物是？","options":["地面","列车","路边树本身","站台"],"answer":1,"explanation":"以列车为参照，地面树木相对列车向西运动。","source":"phy-reference-application-8"}
+]},
+{"topic":"phy-uniform","title":"匀速直线运动与s—t图","questions":[
+{"prompt":"s—t图像的水平段表示该段？","options":["一直匀速向前","一定向后运动","路程不再增加，物体静止","速度无限大"],"answer":2,"explanation":"路程随时间不增加，此段速度为0。","source":"phy-uniform-application-2"},
+{"prompt":"同一s—t坐标系中，过原点直线更陡通常表示？","options":["运动方向必相反","速度更大","路面坡度更大","温度更高"],"answer":1,"explanation":"斜率Δs/Δt越大，速度越大；图像不是空间轨迹。","source":"phy-uniform-application-3"},
+{"prompt":"物体沿直线每秒通过2 m且速度始终不变，属于？","options":["匀速直线运动","静止","变速曲线运动","只需最后一秒判断"],"answer":0,"explanation":"沿直线且速度不变符合定义。","source":"phy-uniform-application-4"},
+{"prompt":"从起点计时，匀速直线运动路程—时间图为？","options":["过原点斜直线","任意曲线","水平线且路程恒正","竖直线"],"answer":0,"explanation":"s=vt，路程随时间成正比。","source":"phy-uniform-application-5"},
+{"prompt":"匀速直线运动速度3 m/s，5 s路程？","options":["1.67 m","8 m","15 m","0.6 m"],"answer":2,"explanation":"s=vt=3×5=15 m。","source":"phy-uniform-application-6"},
+{"prompt":"从同地同时出发的甲乙两车沿同一直线同向行驶，二者的路程—时间图线在第 6 秒再次相交。此时一定有？","options":["两车速度相同","两车位置相同","两车均静止","甲一定更快"],"answer":1,"explanation":"相交说明从出发到该时刻路程相同，同起点同方向则位置相同。","source":"sprint-1-14-5"},
+{"prompt":"物体每2 s都通过6 m，能否仅靠这几组数据保证每个瞬间匀速？","options":["能，区间平均相同即瞬时必同","不能，区间内可能先快后慢","能，只要路程为整数","不能因为速度没单位"],"answer":1,"explanation":"有限区间路程相同只说明这些区间平均速度相同。","source":"phy-uniform-application-8"}
+]},
+{"topic":"phy-temperature","title":"三态与温度计的使用","questions":[
+{"prompt":"用普通实验液体温度计测水温，正确的是？","options":["示数稳定后留在水中读数","玻璃泡紧压烧杯底","刚放入立刻读数","取出放桌上再读"],"answer":0,"explanation":"玻璃泡应充分浸没、不碰底壁，待稳定后在液体中读。","source":"phy-temperature-application-1"},
+{"prompt":"−5 ℃与−10 ℃相比，哪个温度高？","options":["−10 ℃","一样高","不能比较","−5 ℃"],"answer":3,"explanation":"数轴上−5在−10右侧，−5 ℃更高。","source":"phy-temperature-application-2"},
+{"prompt":"测量前观察量程和分度值，主要为了？","options":["消除所有误差","改变液体的种类","确认范围合适并知道每小格代表多少温度","让水立刻沸腾"],"answer":2,"explanation":"量程决定适用范围，分度值决定刻度读数。","source":"phy-temperature-application-3"},
+{"prompt":"温度表示物体的？","options":["质量","冷热程度","运动路程","发声音调"],"answer":1,"explanation":"温度描述冷热程度。","source":"phy-temperature-application-4"},
+{"prompt":"普通液体温度计测水温时，感温泡应？","options":["紧贴杯底","充分浸入且不碰底壁","完全在水外","先拿出再等很久读"],"answer":1,"explanation":"充分接触被测液体且避免杯壁、杯底影响。","source":"phy-temperature-application-5"},
+{"prompt":"读液体温度计时视线应？","options":["与液柱上表面相平","从上方俯视","从下方仰视","只看外壳颜色"],"answer":0,"explanation":"视线与液柱上表面相平，减小视差。","source":"phy-temperature-application-6"},
+{"prompt":"室内温度计量程−20—50 ℃，能否直接测沸水？","options":["能，所有温度计一样","不能，可能超过量程","能，只需快速读","能，用力摇一下"],"answer":1,"explanation":"测量前需确认量程，沸水通常超过50 ℃。","source":"phy-temperature-application-7"},
+{"prompt":"温度从−8 ℃升至5 ℃，升高了？","options":["−3 ℃","3 ℃","13 ℃","−13 ℃"],"answer":2,"explanation":"温差=5−(−8)=13 ℃。","source":"phy-temperature-application-8"}
+]},
+{"topic":"phy-evaporation","title":"蒸发与控制变量","questions":[
+{"prompt":"研究空气流动对蒸发的影响，合理的是？","options":["同时改变温度和面积","只比较不同液体颜色","同种液体同温同表面积，一份吹风一份不吹","一份热水吹风另一份冷水不吹"],"answer":2,"explanation":"只改变空气流动，其余条件尽量一致，才可比较。","source":"phy-evaporation-application-1"},
+{"prompt":"蒸发发生在液体的？","options":["只能在100 ℃时","表面","内部所有位置","只能在底部"],"answer":1,"explanation":"蒸发是液体表面的汽化，非只在100 ℃发生。","source":"phy-evaporation-application-2"},
+{"prompt":"汗液蒸发使人感觉凉，主要因为蒸发？","options":["吸热","放热","不涉及能量","必使环境升到沸点"],"answer":0,"explanation":"蒸发从皮肤等周围物体吸热，产生冷却作用。","source":"phy-evaporation-application-3"},
+{"prompt":"湿衣服在室温下变干，发生的是？","options":["熔化","蒸发","凝固","凝华"],"answer":1,"explanation":"液态水在表面汽化形成水蒸气。","source":"phy-evaporation-application-4"},
+{"prompt":"把湿衣服展开晾晒，主要增大？","options":["液体表面积","声速","凝固点","衣服质量"],"answer":0,"explanation":"液体表面积大通常蒸发更快。","source":"phy-evaporation-application-5"},
+{"prompt":"炎热天气，把装水的水壶包上湿布放在通风处，布上水分主要从哪里吸热？","options":["只能从太阳","湿布、水壶及周围环境","不会吸热","只能从壶内的水"],"answer":1,"explanation":"水蒸发可从附近物体及空气吸热。","source":"sprint-1-16-5"},
+{"prompt":"想让一杯热水蒸发得慢一些，最合适的是？","options":["倒入浅盘","用风扇直吹","放到阳光下","盖上杯盖"],"answer":3,"explanation":"加盖后液面上方空气不易流动，有助于减少水分散失。","source":"sprint-1-16-6"},
+{"prompt":"两份等量同温水，表面积相同，一份吹风后蒸发更快，支持？","options":["风一定提高水温","空气流动影响蒸发快慢","只有100 ℃才能蒸发","风使水变固体"],"answer":1,"explanation":"控制其他条件后可归因于表面空气流动。","source":"phy-evaporation-application-8"}
+]},
+{"topic":"phy-boiling","title":"沸腾需要持续吸热","questions":[
+{"prompt":"一定气压下水正在持续沸腾，通常？","options":["不断凝固","吸热但温度不变","不吸热也不放热","持续吸热且温度必不断升高"],"answer":1,"explanation":"沸腾时仍吸热，在一定气压下温度保持沸点。","source":"phy-boiling-application-1"},
+{"prompt":"标准大气压下水的沸点是？","options":["100 ℃","0 ℃","任何条件都为80 ℃","−100 ℃"],"answer":0,"explanation":"标准大气压是必要条件，水沸点约100 ℃。","source":"phy-boiling-application-2"},
+{"prompt":"与蒸发相比，沸腾发生在？","options":["只在液体表面","只在容器外部","只在固体内部","液体表面和内部"],"answer":3,"explanation":"沸腾是液体表面和内部同时进行的剧烈汽化。","source":"phy-boiling-application-3"},
+{"prompt":"烧水时，水沸腾后从底部上升的气泡通常怎样变化？","options":["逐渐变大","逐渐变小并消失","始终不变","只向下运动"],"answer":0,"explanation":"沸腾时气泡内水蒸气增多，气泡上升并逐渐变大。","source":"sprint-1-17-3"},
+{"prompt":"水已达到当地沸点，要维持持续沸腾还必须？","options":["继续吸热","停止一切供热","持续降温","不断凝固"],"answer":0,"explanation":"达到沸点不等于能无条件持续沸腾，沸腾过程中仍需吸热。","source":"phy-boiling-application-5"},
+{"prompt":"用装有沸水的大烧杯隔水加热试管里的纯水。气压相同，试管不接触杯底，管内水达到沸点后通常？","options":["剧烈沸腾","持续升温","不能持续沸腾","立刻凝固"],"answer":2,"explanation":"内外温度相同后，试管中的水不能从外部沸水持续吸热。","source":"sprint-1-17-5"},
+{"prompt":"水已稳定沸腾，加大火力而气压不变，主要会使？","options":["水温远超沸点","汽化通常更快","沸点立刻翻倍","水停止吸热"],"answer":1,"explanation":"输入能量更多主要用于汽化，水温维持沸点。","source":"phy-boiling-application-7"},
+{"prompt":"高山上水在低于100 ℃时沸腾，合理解释是？","options":["水不纯才可能","气压低，沸点可降低","温度计永远错误","沸腾不需要吸热"],"answer":1,"explanation":"液体沸点随外界气压改变。","source":"phy-boiling-application-8"}
+]},
+{"topic":"phy-liquid","title":"白气、露与液化","questions":[
+{"prompt":"壶嘴外看到的白气主要是？","options":["小水滴","单个可见的水蒸气分子","烟灰","小冰块"],"answer":0,"explanation":"看得见的白气主要由水蒸气遇冷液化的小水滴组成。","source":"phy-liquid-application-1"},
+{"prompt":"气态变为液态的过程叫？","options":["熔化","升华","凝固","液化"],"answer":3,"explanation":"液化是气态到液态，并放热。","source":"phy-liquid-application-2"},
+{"prompt":"冷饮杯外壁出现水珠，通常来自？","options":["杯壁直接熔化","空气凝固成玻璃","空气中水蒸气遇冷液化","杯内水必定穿透玻璃"],"answer":2,"explanation":"空气含水蒸气，冷表面使其液化形成水珠。","source":"phy-liquid-application-3"},
+{"prompt":"从冰箱里拿出一瓶冰饮，擦干瓶外水珠，片刻后外壁又湿了。如何验证水珠不是瓶内渗出的？","options":["仅打开瓶盖","换用密封的空冷瓶观察","把水倒入杯中","把瓶子摇匀"],"answer":1,"explanation":"空冷瓶外壁也能出现水珠，说明水珠可来自空气中的水蒸气。","source":"sprint-1-18-3"},
+{"prompt":"在一定温度下，用打气筒将可液化的气体压入密闭容器使其液化，主要采用了什么方法？","options":["增大体积","压缩体积","升高温度","减小压强"],"answer":1,"explanation":"在适当温度下可用压缩体积的方法使气体液化。","source":"sprint-1-18-4"},
+{"prompt":"液化过程物质通常？","options":["吸热","放热","不发生能量转移","一定降至0 ℃"],"answer":1,"explanation":"气态变液态是放热过程。","source":"phy-liquid-application-6"},
+{"prompt":"冬天对冷玻璃哈气，玻璃模糊主要发生？","options":["凝固","熔化","液化","升华"],"answer":2,"explanation":"呼出气中的水蒸气遇冷玻璃液化。","source":"phy-liquid-application-7"},
+{"prompt":"蒸汽烫伤可能严重，主要原因之一是？","options":["水蒸气液化还会放热","蒸汽没有温度","水蒸气必为固态","液化吸走皮肤热"],"answer":0,"explanation":"高温蒸汽液化放热，凝成的热水还可继续放热。","source":"phy-liquid-application-8"}
+]},
+{"topic":"phy-sublimation","title":"直接跨过液态的变化","questions":[
+{"prompt":"水蒸气直接形成霜，属于？","options":["液化，吸热","升华，放热","凝华，放热","凝固，吸热"],"answer":2,"explanation":"水蒸气为气态，霜为固态，直接气到固是凝华并放热。","source":"phy-sublimation-application-1"},
+{"prompt":"固态直接变为气态，叫？","options":["液化","升华","凝华","熔化"],"answer":1,"explanation":"升华不经过液态，并需要吸热。","source":"phy-sublimation-application-2"},
+{"prompt":"干冰周围的白雾主要是空气中的水蒸气？","options":["遇冷液化成的小水滴","变成可见二氧化碳分子","全部升华为气体","变成没有能量的光"],"answer":0,"explanation":"干冰升华吸热使周围温度下降，水蒸气液化形成白雾。","source":"phy-sublimation-application-3"},
+{"prompt":"樟脑丸逐渐变小，固体直接变成气体，属于？","options":["凝华","升华","液化","凝固"],"answer":1,"explanation":"固态直接变气态为升华，吸热。","source":"phy-sublimation-application-4"},
+{"prompt":"冬天窗户上的冰花由水蒸气直接形成，以下哪一事例与它的物态变化相同？","options":["露珠形成","樟脑丸变小","雾凇形成时水蒸气直接结冰","湿衣晾干"],"answer":2,"explanation":"水蒸气直接变为冰晶，是凝华。","source":"sprint-1-19-4"},
+{"prompt":"干冰直接变成二氧化碳气体时？","options":["放热液化","吸热升华","放热凝固","吸热熔化"],"answer":1,"explanation":"干冰为固态二氧化碳，直接变气态叫升华。","source":"phy-sublimation-application-6"},
+{"prompt":"冰冻衣服未解冻却逐渐干了，可能主要发生？","options":["冰的升华","水的沸腾","冰的液化","水蒸气的熔化"],"answer":0,"explanation":"冰可直接升华为水蒸气，故不必先熔化。","source":"phy-sublimation-application-7"},
+{"prompt":"区分露和霜的关键是？","options":["露必是固体","露主要液化成水滴，霜主要凝华成冰晶","二者都只蒸发","霜必由露先结冰"],"answer":1,"explanation":"霜可由水蒸气直接凝华，不能一概当露凝固。","source":"phy-sublimation-application-8"}
+]},
+{"topic":"phy-refraction","title":"折射方向与法线","questions":[
+{"prompt":"光从空气斜射入水，入射角40°，折射角可能是？","options":["90°","25°","40°","60°"],"answer":1,"explanation":"空气斜入水，折射角小于入射角，给出的选项中25°符合。","source":"phy-refraction-application-1"},
+{"prompt":"光垂直射入水面时，传播方向？","options":["不变","一定偏转90°","一定沿水面","一定反向"],"answer":0,"explanation":"垂直入射时入射角、折射角均为0°，方向不变。","source":"phy-refraction-application-2"},
+{"prompt":"光从水中斜射入空气且发生折射，折射光会？","options":["更靠近法线","一定沿原方向","一定与反射光重合","偏离法线"],"answer":3,"explanation":"水斜入空气，折射角大于入射角。","source":"phy-refraction-application-3"},
+{"prompt":"光从空气斜射入水，折射光通常？","options":["偏向法线","远离法线","沿界面","必沿原方向"],"answer":0,"explanation":"从空气斜入水，折射角小于入射角。","source":"phy-refraction-application-4"},
+{"prompt":"光从水斜射入空气且发生折射，折射角通常？","options":["小于入射角","等于零","大于入射角","与镜面夹角相等"],"answer":2,"explanation":"光离开水进入空气通常偏离法线。","source":"phy-refraction-application-5"},
+{"prompt":"从岸上看清澈池塘里的石头，通常看到的位置比实际位置？","options":["浅","深","一样深","无法看到"],"answer":0,"explanation":"水中光线斜射入空气发生折射，看到的虚像偏浅。","source":"sprint-1-20-5"},
+{"prompt":"空气斜入玻璃，入射角45°，以下哪一个可能是折射角？","options":["60°","90°","30°","100°"],"answer":2,"explanation":"折射角应小于45°且不为0°，选项中30°符合。","source":"phy-refraction-application-7"},
+{"prompt":"沿一条已观察到的空气到水折射光路反向照射，会？","options":["沿原路径返回","不可能折射","总沿水面","变成声波"],"answer":0,"explanation":"折射光路具有可逆性。","source":"phy-refraction-application-8"}
+]},
+{"topic":"phy-lens","title":"凸透镜与凹透镜","questions":[
+{"prompt":"中间厚、边缘薄的常用透镜是？","options":["凹透镜","平面镜","不透明屏","凸透镜"],"answer":3,"explanation":"按相对厚度分类，中央厚的是凸透镜。","source":"phy-lens-application-1"},
+{"prompt":"平行光经凹透镜后通常？","options":["不再有能量","一定原路返回","发散","会聚为实焦点"],"answer":2,"explanation":"凹透镜对光有发散作用。","source":"phy-lens-application-2"},
+{"prompt":"以下哪个说法正确？","options":["透镜可以安全直视太阳","凸透镜对光有会聚作用","凹透镜中央比边缘厚","凸透镜只成放大像"],"answer":1,"explanation":"会聚作用正确；凸透镜的像随物距变化，且不能直视太阳。","source":"phy-lens-application-3"},
+{"prompt":"一束平行于主光轴的光通过凸透镜后，相交于主光轴上的一点，这一点叫？","options":["光心","焦点","像距","物距"],"answer":1,"explanation":"平行于主光轴的光通过凸透镜后会聚于焦点。","source":"sprint-1-21-3"},
+{"prompt":"观察一片透明透镜，发现中央比边缘薄。它属于哪类常用透镜？","options":["凸透镜","凹透镜","平面镜","不透明屏"],"answer":1,"explanation":"中央薄、边缘厚是常用凹透镜的形状特征，与只看某一表面凹凸不同。","source":"phy-lens-application-5"},
+{"prompt":"把远处太阳光会聚成小光斑，适合使用？","options":["凹透镜","凸透镜","白纸代透镜","毛玻璃散射板"],"answer":1,"explanation":"凸透镜能会聚近似平行光；禁止直视太阳或聚光伤人。","source":"phy-lens-application-6"},
+{"prompt":"凸透镜的“会聚作用”正确含义是？","options":["出射光必在透镜后相交","使光相对原方向向主光轴偏折","只作用红光","所有入射光都原路返回"],"answer":1,"explanation":"会聚表示相对原传播方向的偏折趋势，不等于必交于实点。","source":"phy-lens-application-7"},
+{"prompt":"一束本来将要相交的光通过凹透镜后，仍可能相交，说明？","options":["凹透镜必然会聚","发散作用不等于出射光必分开","反射定律失效","凹透镜没有作用"],"answer":1,"explanation":"凹透镜可减弱原来的会聚程度，但出射光未必完全发散。","source":"phy-lens-application-8"}
+]},
+{"topic":"phy-imaging","title":"一倍焦距分虚实，二倍分大小","questions":[
+{"prompt":"f=10 cm，u=30 cm，像的性质为？","options":["正立等大虚像","倒立缩小实像","倒立放大实像","正立放大虚像"],"answer":1,"explanation":"30>2×10，物在二倍焦距外，成倒立缩小实像。","source":"phy-imaging-application-1"},
+{"prompt":"f=10 cm，u=6 cm，能看到哪类像？","options":["正立放大虚像","倒立缩小实像","倒立等大实像","一定完全不成像"],"answer":0,"explanation":"u<f时，成与物同侧的正立放大虚像。","source":"phy-imaging-application-2"},
+{"prompt":"f=10 cm，u=15 cm时清晰实像的像距范围为？","options":["10 cm<v<20 cm","v=10 cm","v<0 cm","v>20 cm"],"answer":3,"explanation":"f<u<2f时成倒立放大实像，像距大于2f。","source":"phy-imaging-application-3"},
+{"prompt":"焦距为 10 cm 的凸透镜，物体在距透镜 20 cm 处。清晰的像在另一侧多远？","options":["5 cm","10 cm","20 cm","30 cm"],"answer":2,"explanation":"物距等于 2f 时，像距也等于 2f。","source":"sprint-1-22-3"},
+{"prompt":"f=8 cm，物距12 cm时成？","options":["倒立放大实像","倒立缩小实像","正立缩小虚像","不成像"],"answer":0,"explanation":"f<u<2f，成倒立放大实像。","source":"phy-imaging-application-5"},
+{"prompt":"用凸透镜观察邮票，想看到正立放大的像，应将邮票置于何处？","options":["焦点以内","焦点上","一倍和二倍焦距之间","二倍焦距以外"],"answer":0,"explanation":"物距小于焦距时成正立放大的虚像。","source":"sprint-1-22-5"},
+{"prompt":"物在凸透镜2f处，则像距及像大小为？","options":["f，缩小","2f，等大","3f，放大","无限远，等大"],"answer":1,"explanation":"u=2f时v=2f，成倒立等大实像。","source":"phy-imaging-application-7"},
+{"prompt":"物距从大于2f逐渐减小至f与2f之间，清晰实像怎样变化？","options":["变小且靠近透镜","变大且远离透镜","保持不变","一直为虚像"],"answer":1,"explanation":"在实像范围物近像远像变大。","source":"phy-imaging-application-8"}
+]},
+{"topic":"phy-echo","title":"声速与回声测距","questions":[
+{"prompt":"声波遇到山体返回形成回声，属于？","options":["声音的反射","声音在真空传播","光的折射","声源消失"],"answer":0,"explanation":"回声来自声音的反射。","source":"phy-echo-application-2"},
+{"prompt":"声呐发声后0.4 s在原处收到海底回声，水中声速1500 m/s，深度为？","options":["600 m","3750 m","150 m","300 m"],"answer":3,"explanation":"按静止测距模型，深度=1500×0.4÷2=300 m。","source":"phy-echo-application-3"},
+{"prompt":"空气中声速340 m/s，声音2 s传播的路程是？","options":["170 m","340 m","680 m","1360 m"],"answer":2,"explanation":"s=vt=340×2=680 m。","source":"phy-echo-application-4"},
+{"prompt":"人在原地发声0.6 s后收到墙面回声，声速340 m/s，离墙？","options":["204 m","102 m","51 m","408 m"],"answer":1,"explanation":"路程为往返，d=340×0.6÷2=102 m。","source":"phy-echo-application-5"},
+{"prompt":"船静止，声呐0.2 s收到海底回声，水中声速1500 m/s，水深？","options":["150 m","300 m","750 m","75 m"],"answer":0,"explanation":"h=1500×0.2÷2=150 m。","source":"phy-echo-application-6"},
+{"prompt":"两次测距时均在发声处接收回声，往返时间从0.8 s变为1.2 s，声速340 m/s，距离增加多少？","options":["136 m","68 m","204 m","340 m"],"answer":1,"explanation":"距离差=340×(1.2−0.8)÷2=68 m。","source":"phy-echo-application-7"},
+{"prompt":"相距680 m的两人，忽略光传播时间，见对方敲锣后约多久听到？声速340 m/s。","options":["1 s","4 s","0.5 s","2 s"],"answer":3,"explanation":"这是单程传播，t=680÷340=2 s，不能除以2。","source":"phy-echo-application-8"}
+]},
+{"topic":"phy-eye","title":"人眼成像与视力矫正","questions":[
+{"prompt":"近视眼看远处物体时，像通常落在视网膜的？","options":["表面外任意处","正好中央且永远清楚","前方","后方"],"answer":2,"explanation":"近视眼看远处时会聚过早，像落在视网膜前。","source":"phy-eye-application-1"},
+{"prompt":"近视通常用哪种镜片矫正？","options":["平面镜","凹透镜","凸透镜","不透明片"],"answer":1,"explanation":"凹透镜发散光，使会聚位置后移到视网膜。","source":"phy-eye-application-2"},
+{"prompt":"远视眼矫正的基本原理是？","options":["用凸透镜使光先会聚一些","用凹透镜使像更后移","将视网膜拿到眼外","让光在真空传播"],"answer":0,"explanation":"远视看近物像偏后，凸透镜使会聚位置前移。","source":"phy-eye-application-3"},
+{"prompt":"人眼视网膜相当于成像实验的？","options":["光屏","光源","凹透镜","物体"],"answer":0,"explanation":"视网膜接收实际光线形成的像。","source":"phy-eye-application-4"},
+{"prompt":"眼睛由看远处转为看近处时，正常眼的晶状体通常会？","options":["变薄","变厚","完全不变","停止折光"],"answer":1,"explanation":"看近物时晶状体变厚，会聚能力增强。","source":"sprint-1-24-4"},
+{"prompt":"人的眼睛中，主要通过改变大小来调节进光量的是？","options":["视网膜","视神经","瞳孔","玻璃体"],"answer":2,"explanation":"虹膜调节瞳孔大小，控制进入眼内的光量。","source":"sprint-1-24-5"},
+{"prompt":"远视眼看近处物体时，像在视网膜后，矫正宜用？","options":["凹透镜","凸透镜","完全遮光板","毛玻璃"],"answer":1,"explanation":"凸透镜使光提前会聚，有助于像前移。","source":"phy-eye-application-7"},
+{"prompt":"正常眼睛看到景物时视网膜上的光学像一般为？","options":["正立放大虚像","倒立缩小实像","正立等大实像","倒立放大虚像"],"answer":1,"explanation":"眼的折光系统相当于凸透镜，视网膜接收倒立缩小实像。","source":"phy-eye-application-8"}
+]},
+{"topic":"phy-mirror-lab","title":"平面镜成像实验","questions":[
+{"prompt":"实验中用玻璃板代替不透明镜子，主要为了？","options":["消除一切误差","把像固定在板上","同时看到像和板后替代物","让像变成实像"],"answer":2,"explanation":"玻璃板既能反光成像，又能透光看到后面的替代物。","source":"phy-mirror-lab-application-1"},
+{"prompt":"两枚棋子选相同大小，主要用于比较？","options":["光速的变化","像与物的大小","空气中的声速","温度高低"],"answer":1,"explanation":"通过与像重合的相同棋子，比较像和物的大小。","source":"phy-mirror-lab-application-2"},
+{"prompt":"换几个不同物距重复实验，主要是为了？","options":["检验等距规律是否具有普遍性","使虚像变实像","保证每次完全无误差","使镜面不再反光"],"answer":0,"explanation":"多组物距检验规律，避免一次实验的偶然性。","source":"phy-mirror-lab-application-3"},
+{"prompt":"平面镜实验中用较薄的玻璃板，主要为了？","options":["改变像的大小","减小两个反射面成像造成的干扰","使虚像变实像","改变反射定律"],"answer":1,"explanation":"玻璃板两面都能反射光，薄板可减小两个像之间的距离。","source":"sprint-1-25-3"},
+{"prompt":"移去玻璃板后的替代棋子，在像的位置放光屏，从板后直接观察光屏，能否看到棋子的像？","options":["能，正立","能，倒立","不能，因为是虚像","能，但像缩小"],"answer":2,"explanation":"平面镜成虚像，没有实际光线在像处会聚。","source":"sprint-1-25-4"},
+{"prompt":"玻璃板应怎样放置？","options":["与桌面平行","任意倾斜","与桌面垂直","直接铺桌上"],"answer":2,"explanation":"玻璃板竖直可使桌面上物像对应，便于找到像。","source":"phy-mirror-lab-application-6"},
+{"prompt":"替代棋子无论怎样在桌面移动都不能与像完全重合，首先检查？","options":["玻璃板是否竖直","空气声速","棋子温度","房间海拔"],"answer":0,"explanation":"玻璃板倾斜时像可能不在桌面上。","source":"phy-mirror-lab-application-7"},
+{"prompt":"只测一次像距等于物距就宣布所有情况都成立，改进应是？","options":["换不同物距多次验证","只换更亮灯泡","把尺子移走","只看一侧"],"answer":0,"explanation":"改变物距重复测量可提高结论的普遍性。","source":"phy-mirror-lab-application-8"}
+]},
+{"topic":"phy-noise","title":"噪声控制的三个环节","questions":[
+{"prompt":"在公路与学校之间建隔声屏障属于？","options":["制造真空声源","传播途中控制","声源处控制","接收处控制"],"answer":1,"explanation":"屏障在声源到接收者的传播途中减弱噪声。","source":"phy-noise-application-1"},
+{"prompt":"工作人员戴耳罩属于？","options":["接收处防护","改变发动机振动","消除所有空气","声源处控制"],"answer":0,"explanation":"耳罩减弱进入耳朵的声音。","source":"phy-noise-application-2"},
+{"prompt":"哪项主要用于监测而非直接减弱噪声？","options":["消声器","隔声窗","防噪耳塞","噪声监测仪"],"answer":3,"explanation":"监测仪测量声强级，不能仅靠显示数值就降低噪声。","source":"phy-noise-application-3"},
+{"prompt":"汽车禁止鸣笛主要在什么环节控制噪声？","options":["接收处","传播途中","声源处","声音产生以后才测量"],"answer":2,"explanation":"禁止鸣笛减少声源发声。","source":"phy-noise-application-4"},
+{"prompt":"关闭临街教室的隔声窗主要属于？","options":["声源处","传播途中","接收器内部","改变光速"],"answer":1,"explanation":"窗阻碍声音向室内传播。","source":"phy-noise-application-5"},
+{"prompt":"在夜间影响邻居休息的优美音乐是？","options":["一定不是噪声","可能是噪声","一定没有振动","只要好听就无影响"],"answer":1,"explanation":"环境噪声按是否妨碍生活学习休息判断。","source":"phy-noise-application-6"},
+{"prompt":"给机器安装消声装置与工人戴耳罩分别属于？","options":["声源处、接收处","接收处、声源处","均传播途中","均只监测"],"answer":0,"explanation":"机器消声在声源，耳罩在接收端。","source":"phy-noise-application-7"},
+{"prompt":"学校旁噪声显示屏数值变大，最直接说明？","options":["显示屏正在消除噪声","噪声监测值升高","真空形成","声速变大"],"answer":1,"explanation":"监测装置主要测量显示，不等同降噪。","source":"phy-noise-application-8"}
+]}
+]
+]

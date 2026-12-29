@@ -15,17 +15,34 @@ import runpy
 import re
 import threading
 from urllib.parse import unquote, urlsplit
-from urllib.request import getproxies
+from urllib.request import Request, HTTPRedirectHandler, build_opener, getproxies
+from urllib.error import HTTPError
 
 REPO = Path(__file__).resolve().parents[1]
 PUBLIC = REPO / 'app/src/main/assets/web'
 CONFIG_ROUTE = '/api/local-course-ai/config'
+VOICE_ROUTE = '/api/local-course-ai/realtime'
+DUCK_SERVER = REPO.parent / 'app-design/companion-duck/server.py'
+realtime_config = runpy.run_path(str(DUCK_SERVER))['realtime_config'] if DUCK_SERVER.is_file() else lambda: {}
 MEDIA = runpy.run_path(str(Path(__file__).with_name('local-course-media.py')))
 physics_index = runpy.run_path(str(Path(__file__).with_name('local-course-physics.py')))['index']
 MEDIA_PREFIX = '/api/local-course-media'
 GRADE_LOCK = threading.BoundedSemaphore(2)
 CLASSROOM_PORT = 8797
 LEGACY_PORT = 8798
+
+
+class NoVoiceRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def exchange_voice(config, offer):
+    # Only the local server knows the provider URL and the credential.
+    request = Request(config['endpoint'], data=offer, headers={
+        'Content-Type': 'application/sdp', 'Authorization': 'Bearer ' + config['key']})
+    with build_opener(NoVoiceRedirect()).open(request, timeout=35) as response:
+        return response.read(150001).decode('utf-8')
 
 
 def grade_handwriting(body):
@@ -94,8 +111,14 @@ class Handler(SimpleHTTPRequestHandler):
         if path.startswith(MEDIA_PREFIX+'/'):
             return self.media_request()
         if path == '/api/local-course-ai/health':
-            return self.json_response(200, {'service': 'growing-local-course', 'version': 4, 'physicsMedia': True, 'handwriting': True,
+            return self.json_response(200, {'service': 'growing-local-course', 'version': 5, 'physicsMedia': True, 'handwriting': True,
                                             'localPhysics': len(self.server.physics[0])})
+        if path == VOICE_ROUTE + '/config':
+            if self.headers.get('X-Growing-Local') != '1':
+                return self.json_response(403, {'error': '请从本机课堂开启语音。'})
+            config = self.server.voice_config()
+            return self.json_response(200, {'configured': bool(config), 'voice': config.get('voice') or 'Tina',
+                                            'model': 'qwen3.8-omni-flash-realtime'})
         if path == CONFIG_ROUTE:
             if self.headers.get('X-Growing-Local') != '1':
                 return self.json_response(403, {'error': '请从本机课堂页面读取 AI 配置。'})
@@ -133,10 +156,42 @@ class Handler(SimpleHTTPRequestHandler):
             self.json_response(503,{'error':'本机视频服务暂不可用，请重试；原有学习记录已保留。'})
 
     def do_POST(self):
+        if self.path == VOICE_ROUTE + '/connect':
+            return self.voice_request()
         if urlsplit(self.path).path == '/api/handwriting/ai':
             return self.handwriting_request()
         if urlsplit(self.path).path.startswith(MEDIA_PREFIX+'/'):return self.media_request()
         self.json_response(404,{'error':'接口不存在。'})
+
+    def voice_request(self):
+        if (self.command != 'POST' or not self.local_request() or self.headers.get('X-Growing-Local') != '1'
+                or self.headers.get('Origin') != 'http://' + self.headers['Host']):
+            return self.json_response(403, {'error': '请从本机课堂开启语音。'})
+        try:
+            size = int(self.headers.get('Content-Length', '0'))
+            if not 1 <= size <= 130000 or self.headers.get_content_type() != 'application/json':
+                raise ValueError
+            data = json.loads(self.rfile.read(size))
+            if not isinstance(data, dict) or set(data) != {'sdp'} or not isinstance(data['sdp'], str):
+                raise ValueError
+            offer = data['sdp'].encode('utf-8')
+            if len(offer) > 120000 or not offer.startswith(b'v=0') or b'm=audio' not in offer:
+                raise ValueError
+        except (ValueError, RecursionError):
+            return self.json_response(400, {'error': '请重新开启语音。'})
+        config = self.server.voice_config()
+        if not config:
+            return self.json_response(503, {'error': '本机尚未配置实时语音。'})
+        try:
+            answer = self.server.voice_exchange(config, offer)
+            if len(answer) > 150000 or not answer.lstrip().startswith('v=0') or config['key'] in answer:
+                raise ValueError
+        except HTTPError as error:
+            error.close()
+            return self.json_response(502, {'error': '语音服务连接失败。'})
+        except (OSError, ValueError):
+            return self.json_response(504, {'error': '语音连接失败或超时。'})
+        return self.json_response(200, {'sdp': answer})
 
     def handwriting_request(self):
         try:
@@ -230,6 +285,8 @@ class OldPhysicsLinks(BaseHTTPRequestHandler):
 def create_server(port=CLASSROOM_PORT, config_loader=load_config, grade_loader=grade_handwriting):
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     server.config_loader = config_loader
+    server.voice_config = realtime_config
+    server.voice_exchange = exchange_voice
     server.grade_loader = grade_loader
     server.physics = physics_index(REPO, MEDIA['ROOT'])
     return server

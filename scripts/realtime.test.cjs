@@ -1,5 +1,25 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const source=fs.readFileSync(require.resolve('../app/src/main/assets/web/app-design/course-ai.js'),'utf8');
+test('standalone classroom obtains public voice settings and relays only SDP to the same local origin',async()=>{
+ const window={location:new URL('http://127.0.0.1:8797/app-design/physics-course.html')},calls=[];
+ window.top=window;
+ const fetch=async(url,options)=>{
+  calls.push({url,options});
+  return Response.json(url.endsWith('/config')?{configured:true,voice:'Tina',model:'voice'}:{sdp:'v=0\r\nanswer'});
+ };
+ vm.runInNewContext(source,{window,fetch,URL,AbortController,DOMException});
+ const api=window.GrowingRealtime,signal=new AbortController().signal;
+ const {handle,voice}=await api.connectionInfo({signal});
+ assert.equal(voice,'Tina');assert.equal(handle.config.apiKey,undefined);
+ assert.equal((await api.connect('offer',{handle,signal})).sdp,'v=0\r\nanswer');
+ assert.deepEqual(calls.map(c=>c.url),['config','connect'].map(n=>window.location.origin+'/api/local-course-ai/realtime/'+n));
+ assert.deepEqual(JSON.parse(calls[1].options.body),{sdp:'offer'});
+ for(const {options} of calls){
+  assert.equal(options.signal,signal);
+  assert.equal(options.headers['X-Growing-Local'],'1');
+  assert.equal(options.credentials,'omit');
+ }
+});
 function setup({native=false}={}){
  const data=new Map(),calls=[];let account='a';
  const localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};

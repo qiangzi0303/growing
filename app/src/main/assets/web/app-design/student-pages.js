@@ -42,10 +42,11 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   if(page==='english-course'&&(name.includes('trial-english-bank.js')||name.startsWith('vendor/learning-ui/')))name+=(name.includes('?')?'&':'?')+'inlineBlanks=20261201-1';
   if(page==='english-course'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'compactPomo=20261202-1';
   if(['handwriting-core.js','handwriting-ai.js','math-source-practice.js','student-handwriting.js','student-english-course.js'].includes(name.split('?')[0])||['english-course','handwriting'].includes(page)&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'typedAnswer=20261202-1';
-  if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261130-popup-1&studyMethods=20261219-1&sprint=20261226-2';
+  if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261130-popup-1&studyMethods=20261219-1&sprint=20261228-3';
   if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'dailyPractice=20261208-1';
+  if(voiceCourse&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'dailyGrade=20261228-1';
   if(file==='physics-course.html'&&physicsRevision&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'physicsVideos='+encodeURIComponent(physicsRevision);
-  if(file==='english-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-english-course.js'))name+=(name.includes('?')?'&':'?')+'englishDaily=20261208-2&englishVideos=20261213-4&wordFocus=20261216-1&linking=20261215-1';
+  if(file==='english-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-english-course.js'))name+=(name.includes('?')?'&':'?')+'englishDaily=20261208-2&englishVideos=20261213-4&wordFocus=20261216-1&linking=20261215-1&sprint=20261228-1';
   if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||['student-math-course.js','math-pomodoro.js','math-pomodoro-session.js','course-pomodoro-plan.js','math-source-practice.js','physics-wrong-bank.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'practiceDetails=20261202-two-mistakes-1';
   if(['math-course','handwriting'].includes(page)&&name.split('?')[0]==='math-source-session.js')name+=(name.includes('?')?'&':'?')+'answerHints=20261202-two-1';
   if(page==='handwriting'&&(name==='student-handwriting.js'||name.startsWith('vendor/learning-ui/')))name+=(name.includes('?')?'&':'?')+'mathWriting=20261202-4';
@@ -77,7 +78,7 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   if(['physics-course.html','handwriting.html'].includes(file)&&(name.startsWith('vendor/learning-ui/')||['student-math-course.js','math-source-session.js','math-source-practice.js','student-handwriting.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'examReview=20261217-1';
   if(['student-math-course.js','student-handwriting.js','jiangnanhui-source-manifest.js'].includes(name.split('?')[0]))name+=(name.includes('?')?'&':'?')+'mathExam=20261218-1';
   if(['home','catalog'].includes(page)&&name.startsWith('vendor/learning-ui/'))name+='&monthlyPlan=20261219-1';
-  if((page==='catalog'||file==='math-course.html')&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+='&teachDuck=20261221-1';
+  if(['catalog','math-course','english-course'].includes(page)&&(name.startsWith('vendor/learning-ui/')||['student-math-course.js','student-english-course.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'oralExam=20261228-3';
   if(name.split('?')[0]==='student-math-course.js')name+='&monthlyRecall=20261219-1';
   if(file==='math-course.html'&&name.startsWith('vendor/learning-ui/'))name+='&mathPlayer=20261220-4';
   if(loads.has(name))return loads.get(name);
@@ -234,7 +235,12 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
    async function openPapers(subject,sprint){
     sessionActive();
     if(cloud?.openPapers)await cloud.openPapers({subject,sprint});
-    else location.href=window.GrowingNative?'../cloud/index.html?subject='+subject+'&return='+encodeURIComponent(location.href)+'#my-papers':'/?subject='+subject+'#my-papers';
+    else {
+     const params=new URLSearchParams({subject});
+     if(sprint?.match){params.set('sprintPaper',sprint.match);params.set('sprintNumber',sprint.number);}
+     if(window.GrowingNative)params.set('return',location.href);
+     location.href=(window.GrowingNative?'../cloud/index.html?':'/?')+params+'#my-papers';
+    }
     sessionActive();
    }
    function navigate(href,replace=false){sessionActive();const url=new URL(href,location.href);if(cloud?.navigate)cloud.navigate(url.href,replace);else if(replace)location.replace(url.href);else location.href=url.href;}
@@ -308,6 +314,14 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
      const link=event.target.closest('a[href]');
      if(!link||link.hasAttribute('download')||link.target&&link.target!=='_self'||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
      const url=new URL(link.href,location.href);if(url.origin!==location.origin)return;
+     if(!cloud?.back&&link.hasAttribute('data-growing-back')&&document.referrer){
+      const from=new URL(document.referrer);
+      if(from.origin===location.origin&&from.pathname===new URL('index.html',location.href).pathname&&from.searchParams.get('view')==='today'){
+       event.preventDefault();
+       if(history.length>1)history.back();else location.replace(from.href);
+       return;
+      }
+     }
      if(page==='catalog'&&link.closest('.term-switch')&&url.pathname===location.pathname){
       event.preventDefault();
       if((url.searchParams.get('term')||'upper')===(new URLSearchParams(location.search).get('term')||'upper'))return;
@@ -322,6 +336,11 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
      document.querySelectorAll(selectors).forEach(hide);hide(document.querySelector('.course-return-nav'));
     }
     else{hide(document.querySelector('.catalog-shell'));hide(document.querySelector('#study'));}
+    // The course controller normalizes the address before mounting.
+    if(params.get('sprint')==='1'&&!params.has('focus')){
+     const target=root.querySelector(file==='geometry-models.html'?'.lab-layout article':'.lesson-panel');
+     if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
     if(model.title)document.title=model.title;window.dispatchEvent(new Event('growing:student-mounted'));
    }
    await refresh();

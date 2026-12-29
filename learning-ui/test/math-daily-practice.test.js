@@ -57,6 +57,15 @@ test('foreign node records and malformed envelopes are blocked without overwriti
  const foreign=createDailyPractice({...f.config,nodeId:'tri-angle',key});assert.equal(foreign.snapshot().blocked,true);assert.equal(foreign.start(),false);assert.equal(f.map.get(key),before);
  for(const value of ['null','{"version":1,"attempts":{}}']){f.map.set(key,value);const m=createDailyPractice(f.config);assert.equal(m.snapshot().blocked,true);m.tick();assert.equal(f.map.get(key),value);}
 });
+test('choices and matching fills need no network or handwriting service',async()=>{
+ const grade=browserGrade({}),signal=new AbortController().signal;
+ const [choice,blank]=questions;
+ assert.equal((await grade(choice,{value:choice.answer},signal)).score,100);
+ assert.equal((await grade(choice,{value:(choice.answer+1)%choice.options.length},signal)).score,0);
+ assert.equal((await grade(blank,{value:' 20 '},signal)).score,100);
+ await assert.rejects(grade({...blank,answer:'3.00'},{value:'3'},signal),/服务尚未加载/);
+ await assert.rejects(grade({...blank,answer:'1m'},{value:'1M'},signal),/服务尚未加载/);
+});
 test('math grading uses target node context and current revision; wrong originals never reach AI',async()=>{
  const C=require('../../app/src/main/assets/web/app-design/handwriting-core.js'),requests=[];
  const W={GrowingHandwriting:C,document:{createElement:()=>({getContext:()=>({clearRect(){},save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},arc(){},fill(){},getImageData:()=>({data:[0,0,0,255]})})})},GrowingHandwritingAI:{answerPages:async d=>['revision:'+d.revision],textPages:t=>[t],request:async p=>{requests.push(p);return {score:50};}}};
@@ -123,8 +132,27 @@ test('save failure keeps draft and prevents grading until retry succeeds',async(
  const f=fixture();f.model.start();fill(f.model);f.fail(true);await f.model.submit();assert.equal(f.calls(),0);assert.equal(f.model.snapshot().dirty,true);assert.equal(f.model.snapshot().attempt.status,'submitted');
  f.fail(false);await f.model.retry();assert.equal(f.model.snapshot().attempt.score,10);
 });
+test('parallel grades persist in arrival order and only settle after the last result',async()=>{
+ const finish=new Map(),f=fixture({grade:q=>new Promise(resolve=>finish.set(q.id,resolve))});
+ f.model.start();fill(f.model);const job=f.model.submit();
+ assert.equal(finish.size,4);
+ finish.get(questions[3].id)({score:50});await Promise.resolve();
+ const saved=JSON.parse(f.map.get(DAILY_KEY)).attempts[0];
+ assert.equal(saved.results[questions[3].id].score,2);
+ assert.equal(saved.score,null);assert.equal(saved.marker,null);assert.equal(f.model.snapshot().busy,true);
+ for(const q of questions.slice(0,3))finish.get(q.id)({score:100});
+ await job;assert.equal(f.model.snapshot().attempt.score,8);assert.equal(f.model.snapshot().marker,'bad');
+});
+test('storage failure during grading stops outstanding work and keeps the received result for retry',async()=>{
+ let calls=0;
+ const f=fixture({grade:async()=>{calls++;return {score:100};}});
+ f.model.start();fill(f.model);const job=f.model.submit();f.fail(true);await job;
+ const s=f.model.snapshot();assert.equal(s.dirty,true);assert.equal(s.marker,null);assert.equal(s.attempt.score,null);
+ assert.equal(Object.keys(s.attempt.results).length,1);
+ f.fail(false);await f.model.retry();assert.equal(calls,7);assert.equal(f.model.snapshot().attempt.score,10);
+});
 test('account change does not write late AI results',async()=>{
- let resolve;const f=fixture({grade:()=>new Promise(r=>resolve=r)});f.model.start();fill(f.model);const job=f.model.submit(),before=f.map.get(DAILY_KEY);f.logout();resolve({score:100});await job;assert.equal(f.map.get(DAILY_KEY),before);
+ let resolve;const pending=new Promise(r=>resolve=r),f=fixture({grade:()=>pending});f.model.start();fill(f.model);const job=f.model.submit(),before=f.map.get(DAILY_KEY);f.logout();resolve({score:100});await job;assert.equal(f.map.get(DAILY_KEY),before);
 });
 test('concurrent page edits are blocked instead of silently overwriting',()=>{
  const f=fixture();f.model.start();const other=createDailyPractice(f.config);f.model.answer(questions[1].id,'20');other.answer(questions[1].id,'99');assert.equal(other.snapshot().blocked,true);assert.equal(JSON.parse(f.map.get(DAILY_KEY)).attempts[0].answers[questions[1].id].value,'20');

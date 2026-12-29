@@ -224,8 +224,8 @@ onBeforeUnmount(() => {
 .answers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
 .answers button {text-align:left;overflow-wrap:anywhere}
 .answers b {margin-right:6px}
-.answers .right {background:#e0f7eb;color:#135639;border-color:#257456}
-.answers .wrong {background:#fff1ec;color:#993225;border-color:#d79283}
+.answers .right {background:#e0f7eb;color:var(--judgment-correct);border-color:#257456}
+.answers .wrong {background:#fff1ec;color:var(--judgment-incorrect);border-color:#d79283}
 .answers :disabled {cursor:default;opacity:1}
 .hint {color:#654012;background:#fff5d4;padding:12px;border-radius:8px}
 @media(hover:hover){.film button:enabled:hover{border-color:#18583f;box-shadow:inset 0 0 0 1px #18583f}}

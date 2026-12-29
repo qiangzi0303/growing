@@ -20,6 +20,7 @@ import StudentMidterm from './StudentMidterm.vue';
 import StudentDuckControl from './StudentDuckControl.vue';
 import './style.css';
 import './apple-ui.css';
+import './judgment.css';
 export {englishDailyUnits} from './english-daily-practice.js';
 export {default as englishLessonVideos} from './english-lesson-videos.json';
 export {grammarScore} from './video-challenge.js';

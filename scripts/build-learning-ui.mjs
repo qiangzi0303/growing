@@ -69,6 +69,8 @@ function reviseHtml(path,names){
   const name=value.split(/[?#]/)[0].split('/').pop();if(!names.has(name))return all;
   const hash=value.indexOf('#'),fragment=hash<0?'':value.slice(hash),url=hash<0?value:value.slice(0,hash),query=url.indexOf('?'),base=query<0?url:url.slice(0,query),params=new URLSearchParams(query<0?'':url.slice(query+1));
   params.set('jnh','20261202-v1');
+  if(name==='student-pages.js'&&/(?:math|physics|english)-course\.html$/.test(path))params.set('dailyGrade','20261228-1');
+  if(['student-paper-pages.js','my-papers.js'].includes(name)||['student-pages.js','student-english-course.js'].includes(name)&&/(?:geometry-models|math-course|physics-course|english-course)\.html$/.test(path))params.set('sprint',name==='student-pages.js'?'20261228-2':'20261228-1');
   if(name==='student-pages.js'&&['index.html','units.html','math-course.html','physics-course.html'].some(file=>path.endsWith(join('app-design',file))))params.set('monthlyPlan',path.endsWith('math-course.html')?'20261218-2':'20261219-1');
   if(/(?:math|physics|english)-course\.html$/.test(path)&&['student-pages.js','math-course.js','english-course.js'].includes(name))params.set('voice','20261218-3');
   if(/(?:units|physics-course)\.html$/.test(path)&&['student-pages.js','practice-progress.js','student-catalog-model.js'].includes(name))params.set('physicsReview','20261217-2');
@@ -76,7 +78,10 @@ function reviseHtml(path,names){
   if(/(?:math|physics)-course\.html$/.test(path)&&name==='student-pages.js')params.set('topicMarker','20261218-1');
   if(path.endsWith('units.html')&&name==='student-pages.js')params.set('mathVideos','20261218-1');
   if(path.endsWith('math-course.html')&&name==='student-pages.js')params.set('mathPlayer','20261220-4');
-  if(/(?:units|math-course)\.html$/.test(path)&&name==='student-pages.js')params.set('teachDuck','20261221-1');
+  if(/(?:units|math-course|physics-course|english-course)\.html$/.test(path)&&['student-pages.js','course-ai.js'].includes(name)){
+    params.delete('teachDuck');params.set('oralExam','20261228-3');
+  }
+  if(name==='sync-core.js')params.set('oralExam','20261228-1');
   if(path.endsWith('units.html')&&name==='student-pages.js')params.set('printPapers','20261218-1');
   if(path.endsWith('geometry-models.html')&&name==='student-pages.js')params.set('geometryVideo','20261215-2');
   if(path.endsWith('units.html')&&['student-pages.js','student-catalog-model.js','catalog.js'].includes(name))params.set('grammar','20261215-3');
@@ -101,7 +106,7 @@ function reviseHtml(path,names){
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-data.js','physics-data.js','diagnosis-engine.js'].includes(name))params.set('trial','20261130-v1');
   if(['student-pages.js','application-practice.js','practice-progress.js','handwriting-core.js','student-handwriting.js','student-math-course.js','math-chapter-score.js','course-pomodoro-plan.js'].includes(name))params.set('mathSource','20261130-native-1');
   if(['student-pages.js','student-english-course.js','student-math-course.js','math-pomodoro-session.js','app.js','pomodoro-sync.js'].includes(name))params.set('pomodoro','20261129-sync-1');
-  if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');params.set('studyMethods','20261223-1');params.set('sprint','20261226-2');return attr+'='+quote+base+'?'+params+fragment+quote;}
+  if(name==='student-pages.js'&&path.endsWith(join('app-design','index.html'))){params.set('studentUi','20261130-daily-quote-popup-1');params.set('studyMethods','20261223-1');params.set('sprint','20261228-3');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if((name==='student-pages.js'&&path.endsWith('units.html'))||name==='student-catalog-model.js'){params.set('rewards','20261129-cache-fix-2');}
   if(name==='student-pages.js'&&(path.endsWith('math-course.html')||path.endsWith('handwriting.html'))){params.set('studentUi','20261208-daily-pilot-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
   if(name==='student-pages.js'&&path.endsWith('english-course.html')){params.set('studentUi','20261130-practice-entry-1');return attr+'='+quote+base+'?'+params+fragment+quote;}
@@ -142,6 +147,7 @@ const targets=[...courses,join(repo,'cloudflare/public/learn/app-design')];
 const clouds=['app/src/main/assets/web/cloud','cloudflare/public','cloudflare/public/learn/cloud'];
 if(legacy)clouds.push('../cloud');
 migratedAssets.push('english-grammar-scenes.html','english-unit5-scenes.html','english-point-scenes.html','english-unit3-data.js');
+migratedAssets.push('learning-ui.css','grammar-scenes/demo.css','grammar-scenes/unit5-study.css','grammar-scenes/demo.js');
 migratedAssets.push('math-week13.html','math-week13.css','math-week13-graph.html','math-week13-graph.css');
 migratedAssets.push('physics-explore-lab.html','physics-sound-lab.html','triangle-centers.html','triangle-centers-legacy.js','math-exam-midterm.html','math-exam-midterm-graph.html','math-exam-midterm-answers.js','math-exam-midterm-graph.js','paper-knowledge-graph.js','math-geometry-links.js');
 migratedAssets.push('course-duck.js','companion-duck/index.html','companion-duck/bootstrap.js','companion-duck/classroom.js','companion-duck/companion.js','companion-duck/duck.js');
@@ -158,6 +164,7 @@ for(const target of targets.filter(existsSync))for(const name of readdirSync(tar
 for(const target of courses)for(const name of migratedAssets.filter(name=>name.endsWith('.html')))reviseHtml(join(target,name),revisedNames);
 reviseHtml(join(repo,'platform-web/index.html'),new Set(['sync-core.js','student-platform.js','student-photo-review.js','student-paper-pages.js','student-paper-ai.js','paper-ai.js','paper-cache.js','question-attempts.js','vant-home.js','app.js','photo-review.js','my-papers.js','grading-progress.js','question-bank.js','course-ai.js','api-settings.js']));
 for(const target of targets){
+  copyFileSync(join(ui,'src/judgment.css'),join(target,'judgment.css'));
   const vendor=join(target,'vendor/learning-ui');mkdirSync(vendor,{recursive:true});
   for(const name of ['learning-ui.js','learning-ui.css'])copyFileSync(join(ui,'dist',name),join(vendor,name));
   const licenses=['vue','vant'].map(name=>name+'\n'+readFileSync(join(ui,'node_modules',name,'LICENSE'),'utf8')).join('\n\n');
@@ -183,7 +190,7 @@ for(const target of ['platform-web',...clouds]){
 for(const target of clouds){
   for(const name of ['jiangnanhui-source-manifest.js','handwriting-core.js','sync-core.js'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
   for(const name of ['management.js','pomodoro-report.js','pomodoro-report.css'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
-  for(const name of ['student-platform.js','student-photo-review.js','student-paper-pages.js','photo-review.js','my-papers.js','grading-progress.js','question-bank.js','question-figures.js','question-drawing.js','paper-cache.js','paper-ai.js','question-attempts.js','app.js','index.html','cloud-storage.js','api-settings.js','pomodoro-sync.js','learning-events.js','trial-question-manifest.js','trial-question-reset.js','trial-question-client.js','cloud-agent.js'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
+  for(const name of ['student-platform.js','student-photo-review.js','student-paper-pages.js','photo-review.js','graded-answer.js','question-bank.css','my-papers.js','grading-progress.js','question-bank.js','question-figures.js','question-drawing.js','paper-cache.js','paper-ai.js','question-attempts.js','app.js','index.html','cloud-storage.js','api-settings.js','pomodoro-sync.js','learning-events.js','trial-question-manifest.js','trial-question-reset.js','trial-question-client.js','cloud-agent.js'])copyFileSync(join(repo,'platform-web',name),join(repo,target,name));
 }
 for(const target of targets)copyFileSync(join(repo,'platform-web/student-photo-review.js'),join(target,'student-photo-review.js'));
 for(const target of ['platform-web',...clouds]){
