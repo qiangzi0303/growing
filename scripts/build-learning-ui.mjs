@@ -164,8 +164,8 @@ for(const target of targets.filter(existsSync))for(const name of readdirSync(tar
 for(const target of courses)for(const name of migratedAssets.filter(name=>name.endsWith('.html')))reviseHtml(join(target,name),revisedNames);
 reviseHtml(join(repo,'platform-web/index.html'),new Set(['sync-core.js','student-platform.js','student-photo-review.js','student-paper-pages.js','student-paper-ai.js','paper-ai.js','paper-cache.js','question-attempts.js','vant-home.js','app.js','photo-review.js','my-papers.js','grading-progress.js','question-bank.js','course-ai.js','api-settings.js']));
 for(const target of targets){
-  copyFileSync(join(ui,'src/judgment.css'),join(target,'judgment.css'));
   const vendor=join(target,'vendor/learning-ui');mkdirSync(vendor,{recursive:true});
+  copyFileSync(join(ui,'src/judgment.css'),join(target,'judgment.css'));
   for(const name of ['learning-ui.js','learning-ui.css'])copyFileSync(join(ui,'dist',name),join(vendor,name));
   const licenses=['vue','vant'].map(name=>name+'\n'+readFileSync(join(ui,'node_modules',name,'LICENSE'),'utf8')).join('\n\n');
   writeFileSync(join(vendor,'LICENSES.txt'),licenses);
