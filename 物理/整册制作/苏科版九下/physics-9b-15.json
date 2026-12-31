@@ -1,0 +1,42 @@
+{
+  "unitId": null,
+  "title": "电功和电热",
+  "edition": "2025年12月第4版，ISBN 978-7-5713-5810-5。排除2013年第3版。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "未注册，先核查跨册 ID"
+  ],
+  "nodes": {},
+  "outline": [
+    {
+      "section": "电功",
+      "bookPage": 2,
+      "pdfPage": 9,
+      "status": "待拆点"
+    },
+    {
+      "section": "电功率",
+      "bookPage": 6,
+      "pdfPage": 13,
+      "status": "待拆点"
+    },
+    {
+      "section": "电流的热效应 焦耳定律",
+      "bookPage": 12,
+      "pdfPage": 19,
+      "status": "待拆点"
+    },
+    {
+      "section": "家庭电路与安全用电",
+      "bookPage": 17,
+      "pdfPage": 24,
+      "status": "待拆点"
+    },
+    {
+      "section": "对家庭用电的调查研究",
+      "bookPage": 24,
+      "pdfPage": 31,
+      "status": "待拆点"
+    }
+  ]
+}

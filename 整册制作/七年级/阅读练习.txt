@@ -1,0 +1,31 @@
+# 每行依次为人物、地点、时间、目的和第二种表达任务。四项依次作为阅读定位依据。
+Mia|the art room|Friday afternoon|paint a river|Her brother prefers sport, but she likes mixing colours. She will send her picture to her grandmother.|Tom often [jogs] after school.|汤姆放学后经常慢跑。
+Ben|the science club|Wednesday afternoon|fix a toy car|The wheels are fine. He wants to find out why the little motor stops after a minute.|We [visit] a museum every month.|我们每月参观一次博物馆。
+Grace|the library|Monday morning|borrow a magazine|The new building is bright and quiet. She needs a picture of the moon for her class talk.|Please show [us] your school.|请带我们参观你的学校。
+Leo|the school gate|Thursday afternoon|welcome a visitor|The guest wants to see the sports field first. The school hall is the last stop on the tour.|[They] often read in the library.|他们经常在图书馆读书。
+May|the playground|Tuesday morning|practise tennis|Her first lesson starts at nine. She has half an hour to practise before class.|We seldom play tennis [in] winter.|我们冬天很少打网球。
+Tony|the classroom|Friday afternoon|clean the desks|His friends take the rubbish outside. They take turns doing these jobs every week.|I have music lessons [on] Mondays.|我星期一上音乐课。
+Lucy|the market|Saturday morning|buy fresh carrots|There is enough beef in the fridge. She wants to make soup for her family.|There are three [apples] on the table.|桌上有三个苹果。
+Jack|the kitchen|Sunday evening|prepare breakfast for Monday|He puts some oats in a bowl and adds milk. In the morning he will add fruit.|I need two [pieces] of bread.|我需要两片面包。
+Ella|the clothes shop|Friday evening|choose a scarf|Her coat is dark blue. She holds a white scarf next to it and smiles.|[Which] coat do you like, the red one or the blue one?|你喜欢哪件外套，红的还是蓝的？
+Peter|the school hall|Tuesday afternoon|show a cotton shirt|His class is holding a fashion show. He explains why he chose a soft material.|[Why] do you like it? Because it is soft.|你为什么喜欢它？因为它很柔软。
+Nina|the bookshop|Sunday afternoon|compare prices|She has twenty yuan. She finds the same notebook in two sizes and buys the smaller one.|There [is] a coin on the desk.|桌上有一枚硬币。
+Sam|the bank|Monday afternoon|save some money|He received a red packet last week. He wants to buy a bike next year, so he saves most of the money.|There [are] some books in my bag.|我包里有几本书。
+Lisa|the town square|Wednesday evening|watch a dragon dance|The streets are full of lights. She sends a picture of the dancers to her cousin.|I [am] making dumplings now.|我现在正在包饺子。
+Tom|the community centre|Saturday afternoon|make a lantern|An old man shows him how to fold red paper. He takes the lantern home for the festival.|Look! They are [dancing] together.|看！他们正在一起跳舞。
+Amy|the balcony|Sunday morning|water the flowers|It is her favourite part of the flat. From there she can see a river and a bridge.|My room is on the [first] floor.|我的房间在一楼。
+Henry|the study|Friday evening|design a dream house|He draws three bedrooms and a small kitchen. His favourite room in the plan has a window facing the garden.|My sister lives on the [second] floor.|我姐姐住在二楼。
+Wendy|the community centre|Saturday morning|help older neighbours|She knows how to use a smartphone. Today she teaches two people to make video calls.|We will [meet] at the gate.|我们将在门口见面。
+Ted|the park|Sunday afternoon|pick up rubbish|Some neighbours bring bags. They work for an hour and leave the grass clean.|I [am] going to help my neighbours.|我打算帮助邻居。
+Anna|the station|Tuesday morning|meet a visitor|She has planned a walk through the old town. Their first stop will be the museum.|There is [a] park near my home.|我家附近有一个公园。
+Ray|the local theatre|Thursday evening|see an opera|His grandfather knows the story. On the way home they talk about the music and the costumes.|The bridge is [over] the river.|桥在河上方。
+Jane|the art room|Monday afternoon|learn paper-cutting|She folds a square piece of paper twice. When she opens it, four butterflies appear.|This is [Tom's] kite.|这是汤姆的风筝。
+Alex|the museum|Saturday afternoon|study clay figures|One figure shows a farmer carrying a basket. He sketches it in his notebook.|Those pictures are [ours].|那些画是我们的。
+Sally|the garden|Sunday morning|watch butterflies|One butterfly rests on a yellow flower. She draws its wings without touching it.|My parrot can [talk].|我的鹦鹉会说话。
+Bill|the pet centre|Tuesday evening|look after a cat|The cat hides behind a box at first. Later it comes out and sits beside him.|The little dog is [friendly].|这只小狗很友好。
+Ivy|the hilltop|Saturday morning|watch the sunrise|There is a river below. As the sun comes up, the water turns gold.|[What] a beautiful river it is!|这是一条多美的河啊！
+Mark|the forest|Friday afternoon|take photos of trees|He follows a short path. The air is cool and he can hear a waterfall in the distance.|There is [something] under the tree.|树下有某样东西。
+Linda|the lake|Sunday afternoon|practise cycling|Last week she found it hard to balance. This time she rides all the way to the old bridge.|[Were] you at home yesterday?|你昨天在家吗？
+Alan|the campsite|Saturday evening|meet his hiking team|The walk was long but enjoyable. Everyone was ready for a hot meal and a good rest.|The trip [was] exciting.|这次旅行令人兴奋。
+Rose|the library|Thursday afternoon|find a fantasy story|She chooses a book about a door in a tree. The door opens only on rainy days.|The girl [found] a key yesterday.|女孩昨天找到了一把钥匙。
+David|the school hall|Friday morning|tell a story|In his story a boy draws a bird. The bird flies out of the picture and becomes his friend.|Did the boy [open] the door?|那个男孩开门了吗？

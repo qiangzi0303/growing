@@ -50,6 +50,22 @@ export function reviewedDailyPools({bank,profiles,context,figure=()=>'',attempts
  return {pools,rejected};
 }
 
+// 仅用于同时带有课程补练的本地题库，已核对的原题排在前面。
+export function withCourseExtras(result,bank,context,attempts){
+ const extra=bank?.courseExtras?.[context.nodeId];
+ if(!extra||bank.unit!==context.unitId)return result;
+ const used=attempts.flatMap(a=>a.questions);
+ extra.forEach((row,index)=>{
+  for(const q of row){
+   if(q.dailyUnitId!==bank.unit||q.dailyNodeId!==context.nodeId||q.type!==types[index]||
+      q.subject!==bank.subject||sourceFingerprint(q)!==q.sourceContentFingerprint)continue;
+   if(!used.some(p=>p.sourceQuestionId===q.sourceQuestionId||normalize(p.prompt)===normalize(q.prompt)))
+    result.pools[index].push(JSON.parse(JSON.stringify(q)));
+  }
+ });
+ return result;
+}
+
 export function chooseReviewedDailySet({pools,rejected=[]},title='本知识点'){
  const missing=pools.map((p,i)=>p.length?null:names[i]).filter(Boolean);
  if(missing.length)throw Error(`${title}尚缺未使用且已核准的${missing.join('、')}，无法组成同难度4题。${rejected.length?'部分候选未通过题源或内容核对。':''}请补充或核准候选题；原记录已保留。`);

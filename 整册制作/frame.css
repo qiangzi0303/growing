@@ -1,0 +1,8 @@
+.answer-verdict.good,.question-feedback.good,.question-options .correct .option-text{color:#166534!important}
+.answer-verdict.bad,.question-feedback.bad,.question-options .wrong .option-text{color:#B42318!important}
+body.embedded #save-status:not(.bad){display:none}
+button:focus-visible, input:focus-visible{outline:2px solid #286247;outline-offset:2px}
+@media(max-width:600px){
+ #point-tabs{flex-wrap:wrap}
+ #point-tabs button{white-space:normal;max-width:100%;min-height:44px}
+}

@@ -1,0 +1,272 @@
+{
+  "greet": {
+    "file": "english-audio/6133760fea5bd82c69a7b10d.mp3",
+    "duration": 1.464,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "53bd3e830fbd11669cb3a2d2d1d69d24c12bbca8cda93e57e767ea77fffe922d"
+  },
+  "introduce": {
+    "file": "english-audio/8ffd6e3b6ee93d46e8efb9f9.mp3",
+    "duration": 1.824,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "fa382d6a78241b5c88d682e15d769f4e356b2832be509d9a7798e4cab42d0ec3"
+  },
+  "each other": {
+    "file": "english-audio/f4df0d0e70606e0a8c0b5797.mp3",
+    "duration": 1.56,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "a2afd48098c300170822eec06141579dd7f8dd90dd5994e5961aceb5a98f882e"
+  },
+  "go by": {
+    "file": "english-audio/3d5dc602f2787c7ba0fdf643.mp3",
+    "duration": 1.728,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "75dfa0ba25a2b456b225cf041f51d67b971cbde5c10c21367dd6fdb8224d8aa5"
+  },
+  "glad": {
+    "file": "english-audio/e13fd369daaf9e4d5b01abbd.mp3",
+    "duration": 1.536,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "d927e84105a2a38a009f805ed98f54d520b262567d32be2d6542a9fe1f573d47"
+  },
+  "same": {
+    "file": "english-audio/a26ea877059cb80885e08a8e.mp3",
+    "duration": 1.512,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "20481382f3b2c79fd10c97c1ddbfab3d45296f9cf9d7f50acf57a9c4467cacd2"
+  },
+  "hobby": {
+    "file": "english-audio/62f64ba7539d8f90d3be67b8.mp3",
+    "duration": 1.464,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "d6cdfd726d8e1a8a37e03328230d1c58c3a63a58dbbcf1692ca67ee22a26ee13"
+  },
+  "grade": {
+    "file": "english-audio/98e84ef9fd7523ae8027aea2.mp3",
+    "duration": 1.56,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "4e38ed2ea9c74563221b6645697ecb16f18c3739f67a6dfa55f5afd8dc6994bb"
+  },
+  "classmate": {
+    "file": "english-audio/7b3e3f7934617cabec33a56f.mp3",
+    "duration": 1.8,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "79b6ab9e4e0d640b789199d9ef29cd878385d2b5690af75dd952433447c176ec"
+  },
+  "friendly": {
+    "file": "english-audio/2f93d3574287bf9fc51e8223.mp3",
+    "duration": 1.632,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "652a337d7123971094e1ed61beefc33911c4ec9eb5c164bc55da2696726c5cda"
+  },
+  "full": {
+    "file": "english-audio/22736547b03c704ee421ca49.mp3",
+    "duration": 1.464,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "1db7b03d86c0d5248f3fdf8b908da4ae7cd556d3ccbc43d4640e776b604a5253"
+  },
+  "be full of": {
+    "file": "english-audio/6d72a655dd37995869811812.mp3",
+    "duration": 1.8,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "1538ce3143ebf4efe852808df00740e7f7d2a1498100aba4e9de311c6a388516"
+  },
+  "energy": {
+    "file": "english-audio/172cf8ca3b2f1cede5b56c10.mp3",
+    "duration": 1.512,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "68dcfc73b923f052382e70388f7d3b3428381fd8e6fc687d2a0629ecf1be52cb"
+  },
+  "be good at": {
+    "file": "english-audio/00685c71cc356984c8da4e12.mp3",
+    "duration": 1.704,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "07650870cfc61d3750fbd4c79aa0525d9f0d736afee3825e5e615ecae8dd2728"
+  },
+  "slim": {
+    "file": "english-audio/41ffa3c979a980058511391b.mp3",
+    "duration": 1.488,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "bf26bed27f1aba0ab7c4966b70b3f531bd866147359109b7c8d0fff8e67d3924"
+  },
+  "polite": {
+    "file": "english-audio/5aa02b1edb6c856f76298a39.mp3",
+    "duration": 1.56,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "f8f8fb665db673204615c2356e8076434b0cd2413413d1ca2580a1b9350dfcfd"
+  },
+  "smart": {
+    "file": "english-audio/dec0269609f3b26447989685.mp3",
+    "duration": 1.608,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "7badb5532c685a84e866a5d1c58bc27e4c95060199e770a4d2351ecef0bd68f1"
+  },
+  "ready": {
+    "file": "english-audio/f35ae200d21e80652a4fa3f9.mp3",
+    "duration": 1.464,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "bf8194c3d2fbb5ef80f3594a322996fcc5a3711b36ffc29be555b81fb64e8493"
+  },
+  "be ready to do sth": {
+    "file": "english-audio/be908c49fd98401fbed133be.mp3",
+    "duration": 2.352,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "bcad973086ccf468b6b3dbced8d1eb45fe827d3d6234937a48f1a280cacfc296"
+  },
+  "other": {
+    "file": "english-audio/3bc182847fdbdb5f3e13aa1c.mp3",
+    "duration": 1.368,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "e106824518e6d04f977737e549ba024087946d77c94faa4a453ea8a953251953"
+  },
+  "interested": {
+    "file": "english-audio/765c064ef297d73c4b5dd601.mp3",
+    "duration": 1.752,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "0fb0f8ebebd92772c413ab132f9699caee84d7535a38a0aa11a5b6f918724bc3"
+  },
+  "be interested in": {
+    "file": "english-audio/0242548edd5a8ae395758479.mp3",
+    "duration": 2.088,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "be58c2d72d09a6b745f1940e9a00ed6b067f6755cfba99401035ebc62d9790f3"
+  },
+  "looks": {
+    "file": "english-audio/c9f01ff0fae0d5865da115f6.mp3",
+    "duration": 1.488,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "fe8bdb5791df359dfca96affce5a3dd59bbbbbd2c03b474713fa740485a56cca"
+  },
+  "character": {
+    "file": "english-audio/8beac4cb4fbad45cc526d31d.mp3",
+    "duration": 1.632,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "6bd0e661d1b7affb02d3a02ab45bf8b899fade9424c3168480fa7de9453710ce"
+  },
+  "both": {
+    "file": "english-audio/ac540b6e41747977a1bcc2fd.mp3",
+    "duration": 1.464,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "3945b4d08f26ffdc83eee7da057462e0668227ee83938667dfc9a84f6e0f7078"
+  },
+  "enjoy": {
+    "file": "english-audio/6a3807863a1e0282485bbe4b.mp3",
+    "duration": 1.632,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "7fe7959dd1e13e1d6a57dc7521dd0a742d9748132066a5d3a1940f18222bca43"
+  },
+  "pretty": {
+    "file": "english-audio/4b7aa8b107ed724512fdbaaf.mp3",
+    "duration": 1.464,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "8937b1bc2781b8361626d02c56be6830501880e21927e49ecbf26ef4c0f4244b"
+  },
+  "shy": {
+    "file": "english-audio/f8ed4de7ed93e19010c5586e.mp3",
+    "duration": 1.584,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "6a410779b6646c87c151eb0c06584fb6e5929a5e8b2fb31369b1b3adf1b2a78e"
+  },
+  "only": {
+    "file": "english-audio/6a214b912fac9e6c665f35ad.mp3",
+    "duration": 1.44,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "3c4e90b51e09ffa1f98a968b69b5476aaccef754729760580bdf91374f3c5e7e"
+  },
+  "stay": {
+    "file": "english-audio/acbaa6d54db2a9b14ce4fddf.mp3",
+    "duration": 1.584,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "fcf7f532d5a62f6deca11272d3f1a88c220b3037673b10fddd909708abc1c1f8"
+  },
+  "match": {
+    "file": "english-audio/b75cdeee5a445da773db7541.mp3",
+    "duration": 1.488,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "1b3e4c796b809034e39e4de092c6b373c302b0865eb62cbd4c093d8754d0916f"
+  },
+  "luck": {
+    "file": "english-audio/e8a4708be2f401ea1305d21c.mp3",
+    "duration": 1.464,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "77c99a35430cb0c4a0a56ff1d9a9e98079805114e18e1be2b64b6bb0fab99540"
+  },
+  "good luck": {
+    "file": "english-audio/04fa5c92ebb753f90def7af0.mp3",
+    "duration": 1.632,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "38de97dd39d0e0b184f96fea9bdd6113a5fcf29b7b1d938ea23d45b3352356d0"
+  },
+  "chess": {
+    "file": "english-audio/312efd223333c5479f5eb065.mp3",
+    "duration": 1.512,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "35a5daa22e535730e7accd20acc27c2e4d73527300f96921dd34ae7a94bbbd34"
+  },
+  "Chinese chess": {
+    "file": "english-audio/4c4debd8fbbd5ed358a00d94.mp3",
+    "duration": 2.016,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "baea83b3b1f07bc877cc6402f83efdeda86901e201425ef306042728692b3656"
+  },
+  "problem": {
+    "file": "english-audio/dbaf37abdb9b95db31bab5c7.mp3",
+    "duration": 1.56,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "83589b5ec67abcc41916d46073256b39489d0f64a9dbe5f71fa5eff4444eba7d"
+  },
+  "weekend": {
+    "file": "english-audio/5897620362f11baafe313597.mp3",
+    "duration": 1.68,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "adc8abe89bfce94f65db2d3c55ad13237e79ded24033756f682a092c95da567e"
+  },
+  "at the weekend": {
+    "file": "english-audio/5101117d9af42bdf8a0a13ea.mp3",
+    "duration": 1.992,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "e4b2f72ee600c786896d61990cc774aa31f5c1f8b954699775853d1c518c9bfe"
+  },
+  "fun": {
+    "file": "english-audio/4af4d02b36587ac6a242c6cd.mp3",
+    "duration": 1.488,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "388e979f7215781aeed3feec55c3259fcd1ec67de29990467f37fa1fbff15cdb"
+  },
+  "make friends with": {
+    "file": "english-audio/34c062d301d88438783339b5.mp3",
+    "duration": 2.064,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "0be7fdf207f97125e8b442b80d0beb4a16d25051e4a122a6253c69f5f51eec01"
+  },
+  "Good evening, Ms Li! My name is Li Yue. You can call me May.": {
+    "file": "english-audio/37f2ea315cc0c9b00ab4e2c8.mp3",
+    "duration": 6.864,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "2daaed49ccf5a75c2d91e4207cb6f9f740692af46a9ca71a3bccc450f9a00249"
+  },
+  "Here are my new classmates. She always says “please” and “thank you”. She likes music and she can play the piano well.": {
+    "file": "english-audio/f01ac9e9c350ee2ae65a0f4f.mp3",
+    "duration": 10.056,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "b50e2343762817f8d0faef4da67ff56d5c92a3aec7c0976560362907e93a027a"
+  },
+  "I am in Class 1. The windows are open. You are ready.": {
+    "file": "english-audio/74b119be65f40b6d59c83320.mp3",
+    "duration": 6.048,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "216ad5fcc49de2275f69515b7340dca259ad00fabcc3ef4f095af1cd6d4f2214"
+  },
+  "I have a cap.": {
+    "file": "english-audio/10e50689910df1602bc1128a.mp3",
+    "duration": 1.896,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "4979b20513d07eb13e1e771fd416e60057033eb85ac3b749d058a45977990986"
+  },
+  "Simon, this is Ms Lin. I like drawing.": {
+    "file": "english-audio/50db6294ede9720eb476517b.mp3",
+    "duration": 4.632,
+    "voice": "en-GB-RyanNeural",
+    "audioSha256": "4b79245356ec33a48231d70dbfbb1452c8831a0a89899d705ffee7d8a01d3c83"
+  }
+}

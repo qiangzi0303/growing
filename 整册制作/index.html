@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逆流课堂</title>
+</head>
+<body>
+<script>
+  const base='http://127.0.0.1:8817/app-design/'
+  const [subject,index,point]=location.hash.slice(1).split('/')
+  const routes={
+    math:['math-7a-01&node=m7a-observe','math-7a-01&node=m7a-explore','math-7a-01&node=m7a-express','math-7a-02&node=m7a-signed','math-7a-02&node=m7a-axis'],
+    english:['lesson=greetings','lesson=greetings&point=name','','sentences=1','lesson=reading','sentences=1']
+  }
+  let path='units.html?subject=math&term=sevenUpper'
+  if(subject==='math' && /^\d+$/.test(index) && routes.math[index])path='math-course.html?chapter='+routes.math[index]
+  if(subject==='english'){
+    const query=new URLSearchParams(routes.english[Number(index)]||'')
+    query.set('unit','english-7a-01')
+    if(point&&query.has('lesson'))query.set('point',point)
+    path='english-course.html?'+query
+  }
+  if(subject==='physics')path='physics-course.html?chapter=physics-8a-01'
+  location.replace(base+path)
+</script>
+</body>
+</html>

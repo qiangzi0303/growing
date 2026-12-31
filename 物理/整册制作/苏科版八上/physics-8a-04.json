@@ -1,0 +1,169 @@
+{
+  "unitId": "physics-8a-04",
+  "title": "物态变化",
+  "edition": "2024年8月第4版，ISBN 978-7-5713-4500-6。旧节点注明2025年7月，保留旧来源，逐节对照本册。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-temperature": {
+      "title": "三态与温度计的使用",
+      "section": "4.1 物质的三态 温度的测量",
+      "pages": "节起始书页 92 / PDF 99",
+      "source": "苏科版八年级上册 · 2025年7月第4版 · 第92—94、98页（印刷页码）；依据本地教材整理，非逐字原文；拓展与应用解释为原创教学补充",
+      "dailyVersion": "85089a296a20ec88cbb61b1c",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhthermal-170697-5,jnhthermal-170698-common-5,jnhthermal-169813-3,jnhthermal-170697-28"
+      },
+      "gaps": []
+    },
+    "phy-cooling": {
+      "title": "读懂温度—时间图像",
+      "section": "4.1 物质的三态 温度的测量",
+      "pages": "节起始书页 92 / PDF 99",
+      "source": "苏科版八年级上册 · 2025年7月第4版 · 第94—98页（印刷页码）；依据本地教材整理，非逐字原文；拓展与应用解释为原创教学补充",
+      "dailyVersion": "889bd487a6e163077b5b5311",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhthermal-171018-focus2-variant1-2,jnhthermal-169816-8,jnhthermal-169813-12,jnhthermal-170698-common-27"
+      },
+      "gaps": []
+    },
+    "phy-evaporation": {
+      "title": "蒸发与控制变量",
+      "section": "4.2 汽化和液化",
+      "pages": "节起始书页 99 / PDF 106",
+      "source": "苏科版八年级上册 · 2025年7月第4版 · 第99—100页（印刷页码）；依据本地教材整理，非逐字原文；拓展与应用解释为原创教学补充",
+      "dailyVersion": "352dbc1027e59160ab9fc2d3",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhthermal-170698-common-13,jnhthermal-170697-21,jnhthermal-170698-common-15,jnhthermal-169816-16"
+      },
+      "gaps": []
+    },
+    "phy-boiling": {
+      "title": "沸腾需要持续吸热",
+      "section": "4.2 汽化和液化",
+      "pages": "节起始书页 99 / PDF 106",
+      "source": "苏科版八年级上册 · 2025年7月第4版 · 第100—102、104页（印刷页码）；依据本地教材整理，非逐字原文；拓展与应用解释为原创教学补充",
+      "dailyVersion": "ee485e8315d9cc4662e3591d",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhthermal-170698-common-11,jnhthermal-156940-20,jnhthermal-171018-focus3-variant4-2,jnhthermal-171018-advanced-12"
+      },
+      "gaps": []
+    },
+    "phy-liquid": {
+      "title": "白气、露与液化",
+      "section": "4.2 汽化和液化",
+      "pages": "节起始书页 99 / PDF 106",
+      "source": "苏科版八年级上册 · 2025年7月第4版 · 第102—104页（印刷页码）；依据本地教材整理，非逐字原文；拓展与应用解释为原创教学补充",
+      "dailyVersion": "f092394c450c227ce476e844",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhthermal-170698-common-16,jnhthermal-170697-22,jnhthermal-169813-19,jnhthermal-169816-17"
+      },
+      "gaps": []
+    },
+    "phy-melting": {
+      "title": "熔化、凝固与平台图像",
+      "section": "4.3 熔化和凝固",
+      "pages": "节起始书页 105 / PDF 112",
+      "source": "苏科版八年级上册 · 2025年7月第4版 · 第105—108页（印刷页码）；依据本地教材整理，非逐字原文；拓展与应用解释为原创教学补充",
+      "dailyVersion": "9fb12fd77e7f6fb2490b5c73",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhthermal-170697-10,jnhthermal-170697-23,jnhthermal-170697-6,jnhthermal-170698-common-19"
+      },
+      "gaps": []
+    },
+    "phy-sublimation": {
+      "title": "直接跨过液态的变化",
+      "section": "4.4 升华和凝华",
+      "pages": "节起始书页 109 / PDF 116",
+      "source": "苏科版八年级上册 · 2025年7月第4版 · 第109—111页（印刷页码）；依据本地教材整理，非逐字原文；拓展与应用解释为原创教学补充",
+      "dailyVersion": "7e4c881818216179afd24016",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhthermal-171018-focus4-variant1-2,jnhthermal-169813-16,jnhthermal-170698-common-32,jnhthermal-170697-27"
+      },
+      "gaps": []
+    },
+    "phy-water-cycle": {
+      "title": "水循环与状态变化链",
+      "section": "4.5 水循环",
+      "pages": "节起始书页 112 / PDF 119",
+      "source": "苏科版八年级上册 · 2025年7月第4版 · 第112—115页（印刷页码）；依据本地教材整理，非逐字原文；拓展与应用解释为原创教学补充",
+      "dailyVersion": "01ef7040d6adb0131d7fc0f4",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhthermal-170697-14,jnhthermal-169816-14,jnhthermal-171018-focus4-variant2-2,jnhthermal-170698-common-36"
+      },
+      "gaps": []
+    }
+  },
+  "outline": [
+    {
+      "section": "物质的三态 温度的测量",
+      "bookPage": 92,
+      "pdfPage": 99,
+      "status": "三态与温度计的使用（齐）、读懂温度—时间图像（齐）"
+    },
+    {
+      "section": "汽化和液化",
+      "bookPage": 99,
+      "pdfPage": 106,
+      "status": "蒸发与控制变量（齐）、沸腾需要持续吸热（齐）、白气、露与液化（齐）"
+    },
+    {
+      "section": "熔化和凝固",
+      "bookPage": 105,
+      "pdfPage": 112,
+      "status": "熔化、凝固与平台图像（齐）"
+    },
+    {
+      "section": "升华和凝华",
+      "bookPage": 109,
+      "pdfPage": 116,
+      "status": "直接跨过液态的变化（齐）"
+    },
+    {
+      "section": "水循环",
+      "bookPage": 112,
+      "pdfPage": 119,
+      "status": "水循环与状态变化链（齐）"
+    },
+    {
+      "section": "对冰箱中热现象的探究",
+      "bookPage": 117,
+      "pdfPage": 124,
+      "status": "见补充课，未注册"
+    }
+  ]
+}

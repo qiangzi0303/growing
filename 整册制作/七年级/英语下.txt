@@ -1,0 +1,48 @@
+#1 Home
+辨认房屋类型|live in 后可接房屋类型，live on 后可接楼层。|楼层用序数词，通常带 the。|We live [in] a flat.|我们住在一套公寓里。|Our flat is [on] the third floor.|我们的公寓在三楼。|on
+从博客读出家的特点|李梦恬家在北京南部，公寓虽然不大，却有能看到城市风光的阳台。|but 后的内容是作者特别喜欢的地方。|Li enjoys the view from the [balcony].|李同学喜欢阳台上看到的景色。|The flat is on the [twenty-second] floor.|公寓在二十二楼。|garage
+基数词与序数词|基数词说明有多少，序数词说明排第几。复合序数词只改变末尾部分。|two 对应 second，不能机械添加 th。|There are [twenty] flats.|有二十套公寓。|Ours is the [twentieth] flat.|我们的是第二十套。|twentieth
+按音节读单词|一个音节通常有一个元音音素作核心。bedroom 可以分成 bed 和 room 两部分。|音节数不能直接用元音字母的个数来算。|This is my [bedroom].|这是我的卧室。|I can see the [sky].|我能看见天空。|bathroom
+介绍理想的家|先说明空间布局，再用 where 说明在这个地方能做什么。|介绍理想中的家可以用 would like，避免和现状混淆。|I would like a [study].|我想要一间书房。|It is a place [where] I can read.|这是一个我可以读书的地方。|shop
+#2 Neighbourhood
+说说街坊邻里|neighbour 指住在附近的人，neighbourhood 指居住的街区。|谈人和谈区域要选对名词。|Mrs Li is my [neighbour].|李女士是我的邻居。|I love my [neighbourhood].|我爱我的街区。|neighbourhood
+从对话找出互助证据|Simon 提到志愿者周末在社区中心碰面，分享技能、解决邻居的问题。|用具体行为解释 helpful，不只重复形容词。|Volunteers share their [skills].|志愿者们分享各自的技能。|They meet at the [weekend].|他们在周末见面。|postcards
+will 与 be going to|临时决定可用 will，事先计划可用 be going to，两者后面都接动词原形。|be 随主语变化，will 不加 s。|I will [help] you now.|我现在就来帮你。|We are going to [visit] her tomorrow.|我们打算明天去探望她。|helping
+辅音和元音的连读|连续说话时前词尾辅音可以和后词开头元音自然相连。|连读不改变书面分词和拼写。|Please pick [it] up.|请把它捡起来。|Come [in], please.|请进。|them
+提出帮助与回应|用 Can I help you 主动询问，用 Could you 带出具体请求。|情态动词后用动词原形。|Could you [fix] my bike?|你能修理我的自行车吗？|I can [check] it now.|我现在可以检查一下。|fixing
+#3 My hometown
+推荐家乡景点|place of interest 表示名胜，多个景点要将 place 变复数。|interest 在这个短语中不用复数。|There are many [places] of interest.|这里有许多名胜。|This palace is worth [visiting].|这座宫殿值得参观。|place
+读导游词定位地点|北京导游词用 in the centre of 介绍故宫，用 next to 引出天安门广场。|地点相邻与包含在内部是两种关系。|The Palace Museum is in the [centre] of Beijing.|故宫在北京市中心。|Visitors watch the flag go [up] in the square.|游客在广场上观看升旗。|countryside
+冠词与方位介词|首次提到一个可数事物可用 a 或 an，再次指明用 the。位置关系可用 beside 等介词。|a 和 an 取决于后一个词开头的音。|There is [an] old gate beside the lake.|湖边有一座老门。|[The] gate is red.|那座门是红色的。|a
+找单词的重音|hotel 的重音在第二音节，palace 的重音在第一音节。|重读看音节的位置，不能把每个音节读得一样重。|This is our [hotel].|这是我们的旅馆。|We visited a [palace].|我们参观了一座宫殿。|hostel
+写家乡的共同记忆|用地点和活动支撑感情，结尾说出对自己的意义。|recommend 后可以直接接地点名词。|I recommend the local [theatre].|我推荐当地的剧院。|It reminds me [of] home.|它让我想起家。|market
+#4 Chinese folk art
+介绍传统手工艺|用材料和动作描述手工艺，make A from B 强调原料变成成品。|区分 clay 黏土和成品 teapot 茶壶。|We make a teapot from [clay].|我们用黏土做茶壶。|My uncle can [carve] wood.|我叔叔会雕木头。|tea
+找剪纸报道中的工具和作品|报道开头写赵悦正在剪竹子图案，并提到纸、剪刀或刻刀这些基本工具。|scissors 通常以复数形式出现，一把用 a pair of。|Zhao Yue is making a picture of [bamboo].|赵悦正在制作一幅竹子图案。|She can use a pair of [scissors].|她可以用一把剪刀。|mountains
+名词所有格与物主代词|表示所属可用人名加所有格。形容词性物主代词后接名词，名词性物主代词可独立使用。|my 前后不要再加冠词，mine 后不重复名词。|This is [my] paper-cut.|这是我的剪纸。|That one is [hers].|那一张是她的。|mine
+句子重音传递新信息|回答谁做的重读人名，回答做了什么重读动作或作品名称。|重读位置会随提问重点改变。|[Amy] made a kite.|是埃米做了风筝。|Amy made a [paper-cut].|埃米做的是剪纸。|Tom
+描述手工艺步骤|用 first、next、finally 串起制作过程，祈使句从动词原形开始。|步骤要按实际先后排序。|First, [fold] the paper.|首先把纸折起来。|Finally, [open] it carefully.|最后小心地展开它。|folds
+#5 Animal friends
+描述动物的本领|用 can 介绍能力，用倍数或数量补充细节。|can 后面不随主语加 s。|A butterfly can [fly].|蝴蝶会飞。|An ant can [lift] things.|蚂蚁能举起东西。|flies
+从宠物诗中找性格证据|诗中的狗会做动作、捡树枝，也不爱打架。这些动作比单独说聪明更具体。|never 是完全否定，不可误读成有时。|The dog collects [sticks].|这只狗收集树枝。|It never [bites].|它从不咬人。|coins
+形容词和情态动词|形容词可放在名词前或系动词后。用 may 征求许可，用 could 描述过去的能力。|情态动词后接原形，描述触感用形容词。|The fur feels [soft].|这毛摸起来很软。|May I [touch] the cat?|我能摸摸这只猫吗？|softly
+听诗行末的押韵|cat 和 hat 的重读元音及后续辅音相同，读起来押韵。|只看开头的字母不能判断是否押韵。|Look at my [cat].|看我的猫。|It sleeps in a [hat].|它睡在帽子里。|pet
+写动物观察记录|观察记录可以依次写外形、行为以及你如何照顾动物。|look after 表示照料，look at 表示观看。|I look [after] my rabbit.|我照顾我的兔子。|It has long [ears].|它有长耳朵。|for
+#6 Beautiful landscapes
+辨认自然地貌|用 be covered with 描述地表覆盖物，区分 forest 和 desert。|描述状态时不要漏掉 be。|The hill is covered [with] trees.|小山上长满了树。|This desert is mostly [sand].|这片沙漠大多是沙地。|to
+读懂河流的两面|河流用第一人称讲述自己既提供淡水，洪水时又会破坏家园。转折连接两种作用。|第一人称 I 在这里指河流，属于拟人写法。|The river provides [fresh water].|河流提供淡水。|Floods can [destroy] homes.|洪水可能摧毁家园。|salt water
+不定代词和感叹句|something 等不定代词后置形容词。what 常引出名词短语，how 常直接修饰形容词。|不能说 interesting something。|I saw something [unusual].|我看到了一些不寻常的东西。|[How] beautiful the lake is!|这湖多美啊！|unusually
+问句的基本语调|一般疑问句常用升调，特殊疑问句通常用降调。|语调也受说话意图影响，不能只看问号。|[Is] this a forest?|这是一片森林吗？|[Where] is the waterfall?|瀑布在哪里？|Are
+描写一次景观游览|用位置、景物和感受三个层次描写沿途所见。|在山顶用 at the top of，别漏掉 the。|We stood at the [top] of the hill.|我们站在山顶。|We watched the [sunrise].|我们看了日出。|foot
+#7 Outdoor fun
+谈论户外爱好|go 后可接表示活动的 ing 形式，如 go cycling。|cycle 去掉末尾不发音的 e 再加 ing。|We often go [cycling].|我们经常骑车出游。|They enjoy [hiking].|他们喜欢远足。|cycle
+读骑行日记中的因果|Simon 一行使用手机地图，但乡间细节不够，结果迷路。先找原因，再判断感受。|got lost 表示迷路，不能当成丢了某件物品。|The map lacked [details].|地图缺少细节。|They got [lost] in the countryside.|他们在乡间迷了路。|colours
+一般过去时中的 be|表示过去的状态，第一和第三人称单数常用 was，其他人称用 were。|过去时间状语不能和当前状态混为一谈。|I [was] tired yesterday.|我昨天很累。|They [were] happy after the trip.|旅行后他们很开心。|were
+过去式词尾的读音|清辅音后常读 /t/，浊辅音或元音后常读 /d/，在 /t/ 或 /d/ 后读 /ɪd/。|根据末尾的音判断，不只看字母。|We [walked] home.|我们走路回家了。|They [visited] a farm.|他们参观了农场。|walk
+叙述户外活动|先交代时间和出发地点，再用 later 和 finally 组织事件。|同一段已经结束的经历，注意动词用过去式。|We set [off] at noon.|我们中午出发。|We finally [arrived] at the campsite.|我们终于抵达营地。|up
+#8 Wonderland
+介绍幻想故事|用 be about 概括故事主线，用 character 介绍人物。|区分 story 的内容与作者身份。|The story is [about] a fisherman.|这个故事讲的是一名渔夫。|He finds a magic [paintbrush].|他找到一支神笔。|under
+追踪爱丽丝的行动线|爱丽丝先听见声音，又看见穿外套的兔子掏出怀表，随后才跑过田野去追它。|按先后次序找动作，不要把兔子和爱丽丝的动作混淆。|The rabbit took out a [watch].|兔子拿出了一块表。|Alice ran [across] the field.|爱丽丝跑过田野。|key
+一般过去时中的实义动词|过去肯定句中实义动词用过去式。疑问句用 did 提问，实义动词还原。|did 已经标记过去，后面不能再用过去式。|Alice [saw] a rabbit.|爱丽丝看见了一只兔子。|Did she [see] a watch?|她看见表了吗？|see
+按意群停顿|读长句时把时间、地点或完整动作作为一个意义单位。|不要在冠词与名词之间随意停顿。|[After lunch], we read a story.|午饭后，我们读了一个故事。|We sat [by the river].|我们坐在河边。|Before lunch
+构思故事结局|用 suddenly 制造转折，接着说明主人公的决定和结果。|decide 后接 to 和动词原形。|She decided [to] enter the garden.|她决定进入花园。|Suddenly, the door [opened].|突然，门开了。|for

@@ -1,0 +1,30 @@
+{
+  "unitId": null,
+  "title": "电磁波与现代通信",
+  "edition": "2025年12月第4版，ISBN 978-7-5713-5810-5。排除2013年第3版。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "未注册，先核查跨册 ID"
+  ],
+  "nodes": {},
+  "outline": [
+    {
+      "section": "信息与信息传播",
+      "bookPage": 64,
+      "pdfPage": 71,
+      "status": "待拆点"
+    },
+    {
+      "section": "电磁波及其传播",
+      "bookPage": 69,
+      "pdfPage": 76,
+      "status": "待拆点"
+    },
+    {
+      "section": "现代通信",
+      "bookPage": 77,
+      "pdfPage": 84,
+      "status": "待拆点"
+    }
+  ]
+}

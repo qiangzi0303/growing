@@ -56,7 +56,7 @@ watch([()=>m.value.view,()=>m.value.lesson?.id,()=>m.value.attempt?.options],()=
 function submitRecall(){const before=m.value.stage;a.submitRecall(recallAnswer.value);if(before==='recall'||m.value.stage!==before)recallAnswer.value='';}
 </script>
 <template>
- <nav class="course-return-nav"><Button tag="a" href="units.html?subject=english&term=upper" data-growing-back>← 返回上一级</Button></nav>
+ <nav class="course-return-nav"><Button tag="a" :href="'units.html?subject=english&term='+encodeURIComponent(m.unit?.term||'upper')" data-growing-back>← 返回上一级</Button></nav>
  <main class="student-english-course" :class="{'student-word-enabled':m.studyEnabled}">
   <template v-if="m.kind==='error'"><h1>{{ m.title }}</h1><p role="status">{{ m.message }}</p><a :href="m.backHref">返回英语目录</a></template>
   <template v-else>

@@ -16,12 +16,12 @@ export async function lookupPhysics({unitId,nodeId,question,previewConcept=false
  const contentHash=q?await physicsHash(q):candidate.contentHash;
  if(contentHash!==candidate.contentHash)return null;
  const context=await window.GrowingQuestionAttempts?.context?.();
- // The standalone preview has no student session. Only its concept player can use local packages.
- if(!context&&!q&&previewConcept&&['127.0.0.1','localhost'].includes(window.location?.hostname)){
+ // Only the local concept player can use digest-checked packages. Keep a live preview account's draft namespace.
+ if(!q&&previewConcept&&context?.active?.()!==false&&['127.0.0.1','localhost'].includes(window.location?.hostname)){
   const entry=window.GrowingLocalPhysics?.[nodeId];
-  if(entry?.unitId===unitId&&entry.contentHash===contentHash&&/^[a-f0-9]{64}$/.test(entry.packageHash)){
-   return {unitId,nodeId,contentHash,id:entry.packageHash,context:{studentId:'local-preview'},
-    previewPath:`/p8a/${unitId}/${nodeId}/${entry.packageHash}/concept.html`};
+  if((!context||entry?.cached===true)&&entry?.unitId===unitId&&entry.contentHash===contentHash&&/^[a-f0-9]{64}$/.test(entry.packageHash)){
+   return {unitId,nodeId,contentHash,id:entry.packageHash,context:context||{studentId:'local-preview'},
+    previewPath:entry.cached?`/app-design/physics-cache/${entry.packageHash}.bin`:`/p8a/${unitId}/${nodeId}/${entry.packageHash}/concept.html`};
   }
  }
  if(!context||context.active?.()===false||!unitId?.startsWith('physics-')||question?.sourcePhoto)return null;

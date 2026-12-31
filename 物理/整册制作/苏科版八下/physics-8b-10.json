@@ -1,0 +1,148 @@
+{
+  "unitId": "physics-8b-10",
+  "title": "从粒子到宇宙",
+  "edition": "2025年第4版，月份空缺。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-molecules": {
+      "title": "分子间隙与扩散",
+      "section": "10.1 走进分子世界",
+      "pages": "节起始书页 100 / PDF 107",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，10.1 走进分子世界，书页 100-102，PDF 107–109。原创教学补充",
+      "dailyVersion": "0de9031101c71b7b15a99437",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-136132-6,jnhphysics-148086-18,jnhphysics-136132-9,jnhphysics-136144-10"
+      },
+      "gaps": []
+    },
+    "phy-molecular-force": {
+      "title": "分子作用力与纳米尺度",
+      "section": "10.1 走进分子世界",
+      "pages": "节起始书页 100 / PDF 107",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，10.1 走进分子世界，书页 103-105，PDF 110–112。原创教学补充",
+      "dailyVersion": "52b72b8ce38fbc60df6edb69",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-149740-4,jnhphysics-111163-12,jnhphysics-136132-17,jnhphysics-136144-22"
+      },
+      "gaps": []
+    },
+    "phy-charge": {
+      "title": "电荷种类与相互作用",
+      "section": "10.2 静电现象",
+      "pages": "节起始书页 106 / PDF 113",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，10.2 静电现象，书页 106-109，PDF 113–116。原创教学补充",
+      "dailyVersion": "c656c726b1768fb636877327",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-136132-10,jnhphysics-148086-13,jnhphysics-148086-11,jnhphysics-136144-31"
+      },
+      "gaps": []
+    },
+    "phy-transfer": {
+      "title": "摩擦起电与静电防护",
+      "section": "10.2 静电现象",
+      "pages": "节起始书页 106 / PDF 113",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，10.2 静电现象，书页 107-109，PDF 114–116。原创教学补充",
+      "dailyVersion": "fbd9ee05f9c30353f4786d2c",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-136132-2,jnhphysics-136132-14,jnhphysics-136144-36,jnhphysics-136132-29"
+      },
+      "gaps": []
+    },
+    "phy-atom": {
+      "title": "原子结构与散射证据",
+      "section": "10.3 探索更小的微粒",
+      "pages": "节起始书页 110 / PDF 117",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，10.3 探索更小的微粒，书页 110-113，PDF 117–120。原创教学补充",
+      "dailyVersion": "4aa255ad55478c03b44c6199",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-149740-1,jnhphysics-136132-22,jnhphysics-148086-9,jnhphysics-136132-12"
+      },
+      "gaps": []
+    },
+    "phy-solar": {
+      "title": "日心说与太阳系",
+      "section": "10.4 日心说与太阳系",
+      "pages": "节起始书页 114 / PDF 121",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，10.4 日心说与太阳系，书页 114-118，PDF 121–125。原创教学补充",
+      "dailyVersion": "1cf46c5f8f57ebd5009e5de5",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-149738-1,jnhphysics-149738-16,jnhphysics-136132-26,jnhphysics-149738-18"
+      },
+      "gaps": []
+    },
+    "phy-universe": {
+      "title": "宇宙层次与光年",
+      "section": "10.5 宇宙探秘",
+      "pages": "节起始书页 119 / PDF 126",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，10.5 宇宙探秘，书页 119-124，PDF 126–131。原创教学补充",
+      "dailyVersion": "976cf88d95652212d91f8649",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-149738-11,jnhphysics-149738-14,jnhphysics-149738-4,jnhphysics-149738-7"
+      },
+      "gaps": []
+    }
+  },
+  "outline": [
+    {
+      "section": "走进分子世界",
+      "bookPage": 100,
+      "pdfPage": 107,
+      "status": "分子间隙与扩散（齐）、分子作用力与纳米尺度（齐）"
+    },
+    {
+      "section": "静电现象",
+      "bookPage": 106,
+      "pdfPage": 113,
+      "status": "电荷种类与相互作用（齐）、摩擦起电与静电防护（齐）"
+    },
+    {
+      "section": "探索更小的微粒",
+      "bookPage": 110,
+      "pdfPage": 117,
+      "status": "原子结构与散射证据（齐）"
+    },
+    {
+      "section": "日心说与太阳系",
+      "bookPage": 114,
+      "pdfPage": 121,
+      "status": "日心说与太阳系（齐）"
+    },
+    {
+      "section": "宇宙探秘",
+      "bookPage": 119,
+      "pdfPage": 126,
+      "status": "宇宙层次与光年（齐）"
+    }
+  ]
+}

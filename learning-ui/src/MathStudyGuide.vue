@@ -3,7 +3,7 @@ import {computed} from 'vue';
 import {mathProofStories} from './math-proof-model.js';
 import {courseMathHtml} from './course-math.js';
 const props=defineProps({node:Object,guide:Object,chapterLesson:Object});
-const lesson=computed(()=>mathProofStories[props.node.id]?.lesson);
+const lesson=computed(()=>mathProofStories[props.node.id]?.lesson??props.chapterLesson?.concept);
 const html=text=>courseMathHtml(text,window.GrowingMathFormat);
 </script>
 <template>

@@ -1,0 +1,199 @@
+{
+  "unitId": "physics-8a-03",
+  "title": "光的折射 透镜",
+  "edition": "2024年8月第4版，ISBN 978-7-5713-4500-6。旧节点注明2025年7月，保留旧来源，逐节对照本册。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-refraction": {
+      "title": "折射方向与法线",
+      "section": "3.1 光的折射",
+      "pages": "节起始书页 62 / PDF 69",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第3章，印刷页62—64；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "806df75d6e036860160dc658",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-169831-point1-6,jnhphysics-129298-15,jnhphysics-141605-16,jnhphysics-129299-25"
+      },
+      "gaps": []
+    },
+    "phy-shallow": {
+      "title": "水底为何看起来浅",
+      "section": "3.1 光的折射",
+      "pages": "节起始书页 62 / PDF 69",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第3章，印刷页64—65；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "d659760dc2c927868514283e",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-169831-point1-5,jnhphysics-129298-13,jnhphysics-129299-19,jnhphysics-129299-30"
+      },
+      "gaps": []
+    },
+    "phy-lens": {
+      "title": "凸透镜与凹透镜",
+      "section": "3.2 透镜",
+      "pages": "节起始书页 67 / PDF 74",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第3章，印刷页67—69；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "78feaa98a271656dceae34fe",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-129298-3,jnhphysics-129299-13,jnhphysics-129299-23,jnhphysics-171017-focus1-example-2"
+      },
+      "gaps": []
+    },
+    "phy-focus": {
+      "title": "焦点、焦距与特殊光线",
+      "section": "3.2 透镜",
+      "pages": "节起始书页 67 / PDF 74",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第3章，印刷页68—69；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "d4d2ac06ecc9bde88507bab6",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-169831-point2-7,jnhphysics-171017-advanced-9,jnhphysics-171017-focus1-example-3,jnhphysics-129298-23"
+      },
+      "gaps": []
+    },
+    "phy-imaging": {
+      "title": "一倍焦距分虚实，二倍分大小",
+      "section": "3.3 凸透镜成像的规律",
+      "pages": "节起始书页 71 / PDF 78",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第3章，印刷页71—74；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "6607716dc4776f71f3e14dfe",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-171017-focus2-variant-1-1,jnhphysics-129298-20,jnhphysics-169831-point3-5,jnhphysics-169831-point3-6"
+      },
+      "gaps": []
+    },
+    "phy-lens-lab": {
+      "title": "怎样找到清晰的实像",
+      "section": "3.3 凸透镜成像的规律",
+      "pages": "节起始书页 71 / PDF 78",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第3章，印刷页71—74；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "c51d69bb6e870fa87e667435",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-171017-focus3-variant-1-1,jnhphysics-171017-advanced-5,jnhphysics-129298-26,jnhphysics-141605-22"
+      },
+      "gaps": []
+    },
+    "phy-applications": {
+      "title": "照相、投影与放大观察",
+      "section": "3.4 透镜的应用",
+      "pages": "节起始书页 75 / PDF 82",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第3章，印刷页75；结合73页规律拓展；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "7ccfec1f2e028e5d3c797f33",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-169831-point4-1,jnhphysics-169831-point4-8,jnhphysics-169831-point4-7,jnhphysics-169639-21"
+      },
+      "gaps": []
+    },
+    "phy-eye": {
+      "title": "人眼成像与视力矫正",
+      "section": "3.4 透镜的应用",
+      "pages": "节起始书页 75 / PDF 82",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第3章，印刷页75—77；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "dc69aedb9b0824dd2e1831a4",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-129298-12,jnhphysics-129298-19,jnhphysics-129299-16,jnhphysics-169639-24"
+      },
+      "gaps": []
+    },
+    "phy-instruments": {
+      "title": "望远镜与显微镜",
+      "section": "3.4 透镜的应用",
+      "pages": "节起始书页 75 / PDF 82",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第3章，印刷页77—80；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "ff2722129bf61ad9ef0870ff",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-171017-focus2-example-3,jnhphysics-129298-14,jnhphysics-169639-5,jnhphysics-129298-7"
+      },
+      "gaps": []
+    },
+    "phy-invisible": {
+      "title": "红外线与紫外线",
+      "section": "3.5 人眼看不见的光",
+      "pages": "节起始书页 82 / PDF 89",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第3章，印刷页82—85；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "58e82c5c8c4fa878763030b6",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-169831-point5-1,jnhphysics-169639-13,jnhphysics-129299-2,jnhphysics-169831-point5-2"
+      },
+      "gaps": []
+    }
+  },
+  "outline": [
+    {
+      "section": "光的折射",
+      "bookPage": 62,
+      "pdfPage": 69,
+      "status": "折射方向与法线（齐）、水底为何看起来浅（齐）"
+    },
+    {
+      "section": "透镜",
+      "bookPage": 67,
+      "pdfPage": 74,
+      "status": "凸透镜与凹透镜（齐）、焦点、焦距与特殊光线（齐）"
+    },
+    {
+      "section": "凸透镜成像的规律",
+      "bookPage": 71,
+      "pdfPage": 78,
+      "status": "一倍焦距分虚实，二倍分大小（齐）、怎样找到清晰的实像（齐）"
+    },
+    {
+      "section": "透镜的应用",
+      "bookPage": 75,
+      "pdfPage": 82,
+      "status": "照相、投影与放大观察（齐）、人眼成像与视力矫正（齐）、望远镜与显微镜（齐）"
+    },
+    {
+      "section": "人眼看不见的光",
+      "bookPage": 82,
+      "pdfPage": 89,
+      "status": "红外线与紫外线（齐）"
+    },
+    {
+      "section": "自制天文望远镜",
+      "bookPage": 86,
+      "pdfPage": 93,
+      "status": "见补充课，未注册"
+    }
+  ]
+}

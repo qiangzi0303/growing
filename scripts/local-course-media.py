@@ -50,8 +50,15 @@ def request(path,method,body,key):
             records=json.loads(published.read_text(encoding='utf-8'))['items']
             entry=next((v['item'] for v in records.values() if v['item']['type']=='math-lesson'
                         and v['item']['manifest']['mediaId']==match[1]),None)
-        if entry:
-            file=(ROOT/entry['files']['concept']['path']).resolve()
+        # A checkout can have the catalog and a verified R2 copy without the publisher's index.
+        file=(ROOT/entry['files']['concept']['path']).resolve() if entry else None
+        if not file or not file.is_file():
+            cached=(ROOT/'.nmai/tmp/media-release/blobs'/(match[1]+'.html')).resolve()
+            catalog=REPO/'learning-ui/src/math-lesson-video-catalog.json'
+            if (cached.is_relative_to(ROOT) and cached.is_file() and catalog.is_file()
+                    and any(row.get('mediaId')==match[1] for row in json.loads(catalog.read_text(encoding='utf-8')))):
+                file=cached
+        if file:
             if not file.is_relative_to(ROOT):raise RuntimeError('知识点视频路径无效。')
             data=file.read_bytes()
             if hashlib.sha256(data).hexdigest()!=match[1]:raise RuntimeError('知识点视频校验失败。')

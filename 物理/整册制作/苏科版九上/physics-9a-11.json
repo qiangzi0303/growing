@@ -1,0 +1,202 @@
+{
+  "unitId": "physics-9a-11",
+  "title": "简单机械和功",
+  "edition": "第4版，版权页年月空缺，2025仅见于文件名与旧课程。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-lever-arm": {
+      "title": "支点和力臂",
+      "section": "11.1 杠杆",
+      "pages": "节起始书页 2 / PDF 9",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第11章，11.1 杠杆（起始页 2），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-lever-balance": {
+      "title": "探究杠杆平衡条件",
+      "section": "11.1 杠杆",
+      "pages": "节起始书页 2 / PDF 9",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第11章，11.1 杠杆（起始页 2），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-lever-use": {
+      "title": "省力与省距离",
+      "section": "11.1 杠杆",
+      "pages": "节起始书页 2 / PDF 9",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第11章，11.1 杠杆（起始页 2），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-pulley-fixed": {
+      "title": "定滑轮与动滑轮",
+      "section": "11.2 滑轮",
+      "pages": "节起始书页 10 / PDF 17",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第11章，11.2 滑轮（起始页 10），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-pulley-group": {
+      "title": "滑轮组的绳段与距离",
+      "section": "11.2 滑轮",
+      "pages": "节起始书页 10 / PDF 17",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第11章，11.2 滑轮（起始页 10），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-mechanical-work": {
+      "title": "判断力是否做功",
+      "section": "11.3 功",
+      "pages": "节起始书页 15 / PDF 22",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第11章，11.3 功（起始页 15），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-work-power": {
+      "title": "功率与做功快慢",
+      "section": "11.4 功率",
+      "pages": "节起始书页 18 / PDF 25",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第11章，11.4 功率（起始页 18），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-machine-efficiency": {
+      "title": "有用功与机械效率",
+      "section": "11.5 机械效率",
+      "pages": "节起始书页 21 / PDF 28",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第11章，11.5 机械效率（起始页 21），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-lifting-design": {
+      "title": "跨学科实践 · 设计提物装置",
+      "section": "11.6 跨学科实践",
+      "pages": "节起始书页 24 / PDF 31",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第11章，11.6 跨学科实践（起始页 24），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    }
+  },
+  "outline": [
+    {
+      "section": "杠杆",
+      "bookPage": 2,
+      "pdfPage": 9,
+      "status": "支点和力臂（待补）、探究杠杆平衡条件（待补）、省力与省距离（待补）"
+    },
+    {
+      "section": "滑轮",
+      "bookPage": 10,
+      "pdfPage": 17,
+      "status": "定滑轮与动滑轮（待补）、滑轮组的绳段与距离（待补）"
+    },
+    {
+      "section": "功",
+      "bookPage": 15,
+      "pdfPage": 22,
+      "status": "判断力是否做功（待补）"
+    },
+    {
+      "section": "功率",
+      "bookPage": 18,
+      "pdfPage": 25,
+      "status": "功率与做功快慢（待补）"
+    },
+    {
+      "section": "机械效率",
+      "bookPage": 21,
+      "pdfPage": 28,
+      "status": "有用功与机械效率（待补）"
+    },
+    {
+      "section": "调查机械并制作机械模型",
+      "bookPage": 24,
+      "pdfPage": 31,
+      "status": "跨学科实践 · 设计提物装置（待补）"
+    }
+  ]
+}

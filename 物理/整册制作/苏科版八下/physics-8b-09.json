@@ -1,0 +1,215 @@
+{
+  "unitId": "physics-8b-09",
+  "title": "压强和浮力",
+  "edition": "2025年第4版，月份空缺。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-pressure-force": {
+      "title": "压力与受力面积",
+      "section": "9.1 压强",
+      "pages": "节起始书页 68 / PDF 75",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，9.1 压强，书页 68-69，PDF 75–76。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "压力与受力面积的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-pressure": {
+      "title": "压强计算与增减方法",
+      "section": "9.1 压强",
+      "pages": "节起始书页 68 / PDF 75",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，9.1 压强，书页 69-72，PDF 76–79。原创教学补充",
+      "dailyVersion": "55af998a849663d4dd11ba90",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-159959-2,jnhphysics-163497-14,jnhphysics-163497-13,jnhphysics-163497-30"
+      },
+      "gaps": []
+    },
+    "phy-liquid-pressure": {
+      "title": "液体压强与深度",
+      "section": "9.2 液体的压强",
+      "pages": "节起始书页 73 / PDF 80",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，9.2 液体的压强，书页 73-76，PDF 80–83。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "液体压强与深度的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-vessels": {
+      "title": "连通器与船闸",
+      "section": "9.2 液体的压强",
+      "pages": "节起始书页 73 / PDF 80",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，9.2 液体的压强，书页 76-78，PDF 83–85。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "连通器与船闸的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-atmosphere": {
+      "title": "大气压与估测",
+      "section": "9.3 气体的压强",
+      "pages": "节起始书页 79 / PDF 86",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，9.3 气体的压强，书页 79-82，PDF 86–89。原创教学补充",
+      "dailyVersion": "928af27d791295c6a254c826",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-136135-3,jnhphysics-163497-17,jnhphysics-136135-2,jnhphysics-163497-12"
+      },
+      "gaps": []
+    },
+    "phy-flow-pressure": {
+      "title": "流速与压强的关系",
+      "section": "9.3 气体的压强",
+      "pages": "节起始书页 79 / PDF 86",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，9.3 气体的压强，书页 82-84，PDF 89–91。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "流速与压强的关系的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-buoyancy": {
+      "title": "称重法与浮力方向",
+      "section": "9.4 浮力",
+      "pages": "节起始书页 85 / PDF 92",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，9.4 浮力，书页 85-88，PDF 92–95。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "称重法与浮力方向的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-archimedes": {
+      "title": "阿基米德原理与排水量",
+      "section": "9.4 浮力",
+      "pages": "节起始书页 85 / PDF 92",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，9.4 浮力，书页 86-88，PDF 93–95。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "阿基米德原理与排水量的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-floating": {
+      "title": "浮沉条件与漂浮应用",
+      "section": "9.5 物体的浮与沉",
+      "pages": "节起始书页 89 / PDF 96",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，9.5 物体的浮与沉，书页 89-92，PDF 96–99。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "浮沉条件与漂浮应用的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-hydrometer": {
+      "title": "跨学科实践 · 设计制作简易密度计",
+      "section": "9.6 跨学科实践",
+      "pages": "节起始书页 93 / PDF 100",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，9.6 跨学科实践，书页 93-95，PDF 100–102。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "跨学科实践 · 设计制作简易密度计的物理每日一练尚未配置。"
+      ]
+    }
+  },
+  "outline": [
+    {
+      "section": "压强",
+      "bookPage": 68,
+      "pdfPage": 75,
+      "status": "压力与受力面积（待补）、压强计算与增减方法（齐）"
+    },
+    {
+      "section": "液体的压强",
+      "bookPage": 73,
+      "pdfPage": 80,
+      "status": "液体压强与深度（待补）、连通器与船闸（待补）"
+    },
+    {
+      "section": "气体的压强",
+      "bookPage": 79,
+      "pdfPage": 86,
+      "status": "大气压与估测（齐）、流速与压强的关系（待补）"
+    },
+    {
+      "section": "浮力",
+      "bookPage": 85,
+      "pdfPage": 92,
+      "status": "称重法与浮力方向（待补）、阿基米德原理与排水量（待补）"
+    },
+    {
+      "section": "物体的浮与沉",
+      "bookPage": 89,
+      "pdfPage": 96,
+      "status": "浮沉条件与漂浮应用（待补）"
+    },
+    {
+      "section": "设计制作简易密度计",
+      "bookPage": 93,
+      "pdfPage": 100,
+      "status": "跨学科实践 · 设计制作简易密度计（待补）"
+    }
+  ]
+}

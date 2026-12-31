@@ -1,0 +1,158 @@
+{
+  "unitId": "physics-8b-06",
+  "title": "物质的物理属性",
+  "edition": "2025年第4版，月份空缺。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-mass": {
+      "title": "质量与单位估测",
+      "section": "6.1 质量及其测量",
+      "pages": "节起始书页 2 / PDF 9",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，6.1 质量及其测量，书页 2-5，PDF 9–12。原创教学补充",
+      "dailyVersion": "b992a804760adc50e527d337",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-160067-1,jnhphysics-159377-14,jnhphysics-160067-7,jnhphysics-160068-13"
+      },
+      "gaps": []
+    },
+    "phy-balance": {
+      "title": "托盘天平与累积测量",
+      "section": "6.1 质量及其测量",
+      "pages": "节起始书页 2 / PDF 9",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，6.1 质量及其测量，书页 2-6，PDF 9–13。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "托盘天平与累积测量的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-density": {
+      "title": "密度与质量体积图像",
+      "section": "6.2 密度",
+      "pages": "节起始书页 7 / PDF 14",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，6.2 密度，书页 7-11，PDF 14–18。原创教学补充",
+      "dailyVersion": "0fc8f7518ebf2b57063192ee",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-160067-9,jnhphysics-160067-14,jnhphysics-160067-22,jnhphysics-160067-23"
+      },
+      "gaps": []
+    },
+    "phy-measure-density": {
+      "title": "测量固体与液体密度",
+      "section": "6.3 密度知识的应用",
+      "pages": "节起始书页 12 / PDF 19",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，6.3 密度知识的应用，书页 12-13，PDF 19–20。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "测量固体与液体密度的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-density-use": {
+      "title": "鉴别物质与空心判断",
+      "section": "6.3 密度知识的应用",
+      "pages": "节起始书页 12 / PDF 19",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，6.3 密度知识的应用，书页 14-16，PDF 21–23。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "鉴别物质与空心判断的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-properties": {
+      "title": "从物理属性选择材料",
+      "section": "6.4 物质的物理属性",
+      "pages": "节起始书页 17 / PDF 24",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，6.4 物质的物理属性，书页 17-21，PDF 24–28。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "从物理属性选择材料的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-insulation": {
+      "title": "跨学科实践 · 设计制作保温盒",
+      "section": "6.5 跨学科实践",
+      "pages": "节起始书页 22 / PDF 29",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，6.5 跨学科实践，书页 22-23，PDF 29–30。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "跨学科实践 · 设计制作保温盒的物理每日一练尚未配置。"
+      ]
+    }
+  },
+  "outline": [
+    {
+      "section": "质量及其测量",
+      "bookPage": 2,
+      "pdfPage": 9,
+      "status": "质量与单位估测（齐）、托盘天平与累积测量（待补）"
+    },
+    {
+      "section": "密度",
+      "bookPage": 7,
+      "pdfPage": 14,
+      "status": "密度与质量体积图像（齐）"
+    },
+    {
+      "section": "密度知识的应用",
+      "bookPage": 12,
+      "pdfPage": 19,
+      "status": "测量固体与液体密度（待补）、鉴别物质与空心判断（待补）"
+    },
+    {
+      "section": "物质的物理属性",
+      "bookPage": 17,
+      "pdfPage": 24,
+      "status": "从物理属性选择材料（待补）"
+    },
+    {
+      "section": "设计制作保温盒",
+      "bookPage": 22,
+      "pdfPage": 29,
+      "status": "跨学科实践 · 设计制作保温盒（待补）"
+    }
+  ]
+}

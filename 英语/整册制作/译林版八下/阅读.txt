@@ -1,0 +1,16 @@
+Amy|the town museum|Monday morning|compare old and new maps|A narrow path on the old map is now a greenway. Amy marks the change in blue.|Our town has grown [since] 2010.|从2010年起我们镇发展起来了。
+Eric|the station|Friday evening|interview a train driver|The driver used to spend four hours on the journey. It now takes only one hour.|The driver has [worked] here for years.|司机在这里已经工作多年了。
+Lin|the city gate|Saturday afternoon|sketch the old wall|Lin climbs the steps first. From the top she can see the river and the old market.|I have stayed here [for] a week.|我已在这里住了一周。
+Toby|the flower garden|Tuesday morning|learn about peonies|A guide points out two colours. Toby takes a photo of each flower for the class display.|My aunt has [been] to China twice.|我姑姑来过中国两次。
+Nina|the school library|Wednesday afternoon|join an online tour|The screen shows a bridge. When Nina clicks on it, a street map appears.|We [saw] the bridge last year.|我们去年看到了那座桥。
+Ben|the media room|Thursday evening|edit a travel video|Ben cuts a long scene and adds the sound of waves. His classmates will see it next week.|I have never [seen] this film.|我从未看过这部电影。
+Zoe|the book fair|Sunday morning|find a mystery story|Zoe reads the first page of three books. The one about a lost key makes her want to read more.|Tell me where [to] start.|告诉我从哪里开始。
+Alan|the reading club|Friday afternoon|share a book review|Alan tells the group about a brave sailor. He stops before the ending so that others can guess.|You [must] return the book today.|你必须今天归还这本书。
+Kitty|the school hall|Monday afternoon|practise a welcome speech|Kitty asks a friend to listen from the back row. This helps her speak clearly without shouting.|He is too young [to] drive.|他太小了，还不能开车。
+Sam|the community centre|Tuesday evening|design a sign for visitors|The first drawing shows an ear and a finger. Sam adds two words asking people to speak softly.|Is the child tall [enough] to reach it?|孩子够高，能摸到它吗？
+Dora|the sports centre|Saturday morning|guide visitors to their seats|Dora checks the map before the doors open. She marks a shorter route that has no steps.|It is nice [of] her to wait.|她愿意等候，真好。
+Leo|the village school|Wednesday morning|teach a science class|Leo puts a seed in a wet cloth. The children will check it every day and draw what they see.|It is important [for] children to read.|阅读对孩子们很重要。
+Mia|the local clinic|Friday morning|talk to a visiting nurse|The nurse shows Mia a bag of tools. Each tool has a label in two languages.|The bags [were] packed yesterday.|这些包昨天装好了。
+Paul|the charity shop|Sunday afternoon|sort donated books|Paul puts picture books near the door. The lowest shelf is easy for young readers to reach.|The shop is [opened] at nine every day.|商店每天九点由人开门。
+Cindy|the recycling centre|Thursday morning|follow the journey of a bottle|A machine breaks glass into small pieces. Later the pieces will be melted to make new bottles.|The glass will [be] reused.|玻璃将被再利用。
+Mark|the school garden|Saturday evening|measure water use|Mark reads the meter before and after watering the plants. He records the difference in a notebook.|The trees will be [watered] tonight.|今晚将给树浇水。

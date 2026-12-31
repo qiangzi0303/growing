@@ -1,0 +1,142 @@
+{
+  "unitId": "physics-8a-05",
+  "title": "物体的运动",
+  "edition": "2024年8月第4版，ISBN 978-7-5713-4500-6。旧节点注明2025年7月，保留旧来源，逐节对照本册。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-length": {
+      "title": "刻度尺读数与单位",
+      "section": "5.1 长度与时间的测量",
+      "pages": "节起始书页 122 / PDF 129",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第5章，印刷页122—124；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "07843fdde2bc96b383ffd408",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-157008-4,jnhphysics-157007-13,jnhphysics-171019-focus1-example-2,jnhphysics-157007-22"
+      },
+      "gaps": []
+    },
+    "phy-error": {
+      "title": "误差不是错误",
+      "section": "5.1 长度与时间的测量",
+      "pages": "节起始书页 122 / PDF 129",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第5章，印刷页124—125；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "b77c6d9c85bca61e4666c108",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-157008-7,jnhphysics-157007-15,jnhphysics-171019-focus1-variant-1-1,jnhphysics-98284-1"
+      },
+      "gaps": []
+    },
+    "phy-time": {
+      "title": "计时与累积测量",
+      "section": "5.1 长度与时间的测量",
+      "pages": "节起始书页 122 / PDF 129",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第5章，印刷页126—127；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "36a08186d62211f7c877b751",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-157007-6,jnhphysics-170699-regular-4,jnhphysics-170699-regular-5,jnhphysics-98283-20"
+      },
+      "gaps": []
+    },
+    "phy-speed": {
+      "title": "速度计算与单位换算",
+      "section": "5.2 速度",
+      "pages": "节起始书页 130 / PDF 137",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第5章，印刷页130—134；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "9e562d6f300d4fbcbbd11f16",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-98283-3,jnhphysics-98283-12,jnhphysics-170699-regular-16,jnhphysics-157007-29"
+      },
+      "gaps": []
+    },
+    "phy-uniform": {
+      "title": "匀速直线运动与s—t图",
+      "section": "5.3 直线运动",
+      "pages": "节起始书页 135 / PDF 142",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第5章，印刷页135—136；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "10ad3a36959651e246c32d88",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-157007-10,jnhphysics-98283-18,jnhphysics-98283-7,jnhphysics-157008-25"
+      },
+      "gaps": []
+    },
+    "phy-average": {
+      "title": "平均速度与列车过桥",
+      "section": "5.3 直线运动",
+      "pages": "节起始书页 135 / PDF 142",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第5章，印刷页137—138；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "1bbd842255e8bbbe0475774d",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-170699-regular-22,jnhphysics-170699-regular-14,jnhphysics-98284-22,jnhphysics-157008-27"
+      },
+      "gaps": []
+    },
+    "phy-reference": {
+      "title": "先选参照物再说动静",
+      "section": "5.4 运动的相对性",
+      "pages": "节起始书页 140 / PDF 147",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第5章，印刷页140—143；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "ff6410b4b23d14b4c2ef836c",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-157007-5,jnhphysics-170699-regular-41,jnhphysics-171019-focus2-variant-3-1,jnhphysics-157008-6"
+      },
+      "gaps": []
+    }
+  },
+  "outline": [
+    {
+      "section": "长度与时间的测量",
+      "bookPage": 122,
+      "pdfPage": 129,
+      "status": "刻度尺读数与单位（齐）、误差不是错误（齐）、计时与累积测量（齐）"
+    },
+    {
+      "section": "速度",
+      "bookPage": 130,
+      "pdfPage": 137,
+      "status": "速度计算与单位换算（齐）"
+    },
+    {
+      "section": "直线运动",
+      "bookPage": 135,
+      "pdfPage": 142,
+      "status": "匀速直线运动与s—t图（齐）、平均速度与列车过桥（齐）"
+    },
+    {
+      "section": "运动的相对性",
+      "bookPage": 140,
+      "pdfPage": 147,
+      "status": "先选参照物再说动静（齐）"
+    }
+  ]
+}

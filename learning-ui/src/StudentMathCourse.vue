@@ -62,7 +62,7 @@ const motionVideos=[{
  chapters:[[0,'第6题　水平线上的车'],[85.909,'第8题　路程图和速度图'],[169.414,'第9题　两车追及'],[257.723,'第11题　气泡的运动速度'],[362.918,'第12题　闯关与周期']]
 }];
 const hasMotionVideos=computed(()=>m.value.subject==='physics'&&m.value.chapter?.id==='physics-8a-05');
-const localLesson=computed(()=>m.value.chapter?.id.startsWith('physics-8b-')&&window.GrowingLocalPhysics?.[m.value.selected]);
+const localLesson=computed(()=>/^physics-(?:8b|9[ab])-/.test(m.value.chapter?.id)&&window.GrowingLocalPhysics?.[m.value.selected]);
 const conceptVideo=computed(()=>m.value.subject==='physics'&&m.value.chapter?.conceptVideo);
 const physicsVideoAvailable=computed(()=>m.value.subject==='physics'&&hasPhysicsLesson(m.value.chapter?.id,m.value.selected));
 const mathVideoPlayer=ref();
@@ -71,9 +71,9 @@ const videoChapters={
  'math-8a-03':{lessons:chapterLessons,films:proofFilms},
  'math-8a-05':{lessons:linearLessons,films:linearFilms}
 };
-const videoChapter=computed(()=>videoChapters[m.value.chapter?.id]);
+const videoChapter=computed(()=>videoChapters[m.value.chapter?.id]??m.value.chapter?.videoChapter);
 const chapterLesson=computed(()=>videoChapter.value?.lessons[m.value.selected]);
-const mathVideo=computed(()=>m.value.subject==='math'?mathLessonVideos.find(v=>v.unitId===m.value.chapter?.id&&v.id===m.value.selected):null);
+const mathVideo=computed(()=>m.value.subject==='math'?(mathLessonVideos.find(v=>v.unitId===m.value.chapter?.id&&v.id===m.value.selected)??chapterLesson.value?.video):null);
 async function openInteractive(){
  if(mathVideo.value){a.open('home');a.tab('learn');await nextTick();mathVideoPlayer.value?.focus();return;}
  if(physicsVideoAvailable.value){a.open('home');a.tab('learn');await nextTick();await physicsVideo.value?.open();}else a.open('interactive');
@@ -92,12 +92,13 @@ onMounted(async()=>{
 onBeforeUnmount(()=>{unsubscribe();props.controller.destroy();});
 const picker=ref(false),expanded=ref([]),reset=ref(false),confirmed=ref(false),uploadMessage=ref('');
 const showAllPractice=ref(false);
+const bankTitle=computed(()=>m.value.chapter?.bankTitle||'真题题库');
 const mathExperience=computed(()=>['math','physics'].includes(m.value.subject));
 const questionHelpPilot=computed(()=>mathExperience.value);
 const submittedQuestion=q=>!m.value.practice.busy&&m.value.practice.result?.items.find(item=>item.id===q.id&&!item.unanswered&&!item.needsReview&&!(item.type==='solution'&&item.score===null));
 const wrongQuestion=q=>m.value.practice.feedback?.[q.id]?.passed===false;
 const wrongCount=q=>q.wrongCount??0;
-const studyGuide=computed(()=>m.value.subject==='math'?mathStudyGuides[m.value.selected]:null);
+const studyGuide=computed(()=>m.value.subject==='math'?(mathStudyGuides[m.value.selected]??chapterLesson.value?.guide):null);
 const classroomTask=computed(()=>m.value.lessonTask?.nodeId===m.value.selected&&m.value.lessonTask?.tab===m.value.tab?m.value.lessonTask:null);
 const taskQuestions=computed(()=>classroomTask.value?.questionIds||[]);
 const canCheckReview=computed(()=>m.value.pomodoro?.activePlanId===m.value.pomodoro?.selectedPlanId&&m.value.pomodoro?.rounds?.some(r=>r.phase==='learning'&&r.pausedAt==null&&r.planId===m.value.pomodoro?.activePlanId));
@@ -140,13 +141,13 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
    <header class="course-heading"><div><h1>{{m.chapter.title}}课堂</h1></div><div class="progress-ring"><strong>{{m.read}}/{{m.chapter.nodes.length}}</strong></div></header>
    <nav v-if="m.readingOnly" class="course-tools-nav" aria-label="课堂工具"><Button tag="a" :href="'physics-knowledge.html?chapter='+m.chapter.id+'&node='+m.selected">知识图谱</Button></nav>
    <nav v-else class="course-tools-nav" aria-label="课堂工具">
-    <Button v-if="m.chapter.requiresSourceBank" tag="a" :href="m.graphHref">知识图谱</Button>
+    <Button v-if="m.chapter.requiresSourceBank&&!mathVideo" tag="a" :href="m.graphHref">知识图谱</Button>
     <template v-if="mathExperience">
-     <Button :aria-label="m.sourceCounts?`真题题库，已做对 ${m.sourceCounts.bank.correct} 题，做错 ${m.sourceCounts.bank.incorrect} 题，共 ${m.sourceCounts.bank.total} 题`:undefined" @click="a.openBank()">真题题库<span v-if="m.sourceCounts" class="course-entry-counts">（<span class="entry-correct">{{m.sourceCounts.bank.correct}}</span>/<span class="entry-incorrect">{{m.sourceCounts.bank.incorrect}}</span>/{{m.sourceCounts.bank.total}}）</span></Button>
+     <Button :aria-label="m.sourceCounts?`${bankTitle}，已做对 ${m.sourceCounts.bank.correct} 题，做错 ${m.sourceCounts.bank.incorrect} 题，共 ${m.sourceCounts.bank.total} 题`:undefined" @click="a.openBank()">{{bankTitle}}<span v-if="m.sourceCounts" class="course-entry-counts">（<span class="entry-correct">{{m.sourceCounts.bank.correct}}</span>/<span class="entry-incorrect">{{m.sourceCounts.bank.incorrect}}</span>/{{m.sourceCounts.bank.total}}）</span></Button>
      <Button :aria-label="m.sourceCounts?`错题库，剩余 ${m.sourceCounts.wrong.remaining} 题，累计 ${m.sourceCounts.wrong.total} 题`:undefined" @click="a.openWrong()">错题库<span v-if="m.sourceCounts" class="course-entry-counts">（<span class="entry-incorrect">{{m.sourceCounts.wrong.remaining}}</span>/{{m.sourceCounts.wrong.total}}）</span></Button>
      <Button v-if="!m.chapter.requiresSourceBank||m.trainingResources?.length" :aria-label="m.sourceCounts?`专题训练，已做对 ${m.sourceCounts.training.correct} 题，做错 ${m.sourceCounts.training.incorrect} 题，共 ${m.sourceCounts.training.total} 题`:undefined" @click="a.open('training')">专题训练<span v-if="m.sourceCounts" class="course-entry-counts">（<span class="entry-correct">{{m.sourceCounts.training.correct}}</span>/<span class="entry-incorrect">{{m.sourceCounts.training.incorrect}}</span>/{{m.sourceCounts.training.total}}）</span></Button>
     </template>
-    <template v-else-if="m.sourceEnabled"><Button @click="a.openSourceBank(false)">真题题库</Button><Button @click="a.openSourceBank(true)">错题库 · {{m.sourceWrongCount}}</Button></template><template v-else-if="m.subject==='physics'"><Button tag="a" :href="physicsBankHref(m.chapter.id)">真题题库</Button><Button @click="a.open('wrong')">错题库</Button></template><Button v-if="!m.chapter.requiresSourceBank||physicsVideoAvailable" @click="openInteractive">{{mathVideo?'视频讲解':physicsVideoAvailable?'视频讲练':'交互'}}</Button>
+    <template v-else-if="m.sourceEnabled"><Button @click="a.openSourceBank(false)">真题题库</Button><Button @click="a.openSourceBank(true)">错题库 · {{m.sourceWrongCount}}</Button></template><template v-else-if="m.subject==='physics'"><Button tag="a" :href="physicsBankHref(m.chapter.id)">真题题库</Button><Button @click="a.open('wrong')">错题库</Button></template><Button v-if="mathVideo||!m.chapter.requiresSourceBank||physicsVideoAvailable" @click="openInteractive">{{mathVideo?'视频讲解':physicsVideoAvailable?'视频讲练':'交互'}}</Button>
     <Button v-if="hasMotionVideos" :aria-current="m.view==='videos'?'page':undefined" @click="a.open('videos')">视频讲解</Button>
    </nav>
    <StudentMathPomodoro v-if="m.pomodoro" :key="m.chapter.id" :model="m.pomodoro" :actions="a" :chapter="m.chapter" :task-id="m.lessonTask?.id"/>
@@ -174,7 +175,7 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
     <section v-if="m.tab==='learn'" class="course-panel"><template v-if="mathVideo">
      <MathStudyGuide v-if="studyGuide" :node="m.node" :guide="studyGuide" :chapter-lesson="chapterLesson"/>
      <DerivationFilms v-if="chapterLesson" ref="chapterModels" :key="mathVideo.unitId+':'+m.selected" :unit-id="mathVideo.unitId" :films="videoChapter.films" :lesson="chapterLesson" @open="mathVideoPlayer?.pause()"/>
-     <MathLessonVideo ref="mathVideoPlayer" :key="mathVideo.unitId+':'+mathVideo.id+':'+mathVideo.version" :lesson="mathVideo" :opening="chapterLesson" @playing="chapterModels?.close()"/>
+     <MathLessonVideo ref="mathVideoPlayer" :key="mathVideo.unitId+':'+mathVideo.id+':'+mathVideo.version" :lesson="mathVideo" :exam-storage="dailyContext?.storage" :opening="chapterLesson" @playing="chapterModels?.close()"/>
      <div class="course-actions"><Button type="primary" @click="a.markRead('video')">开始复述</Button></div>
     </template>
     <template v-else-if="physicsVideoAvailable || conceptVideo">
@@ -200,13 +201,13 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
       :node="m.node" :ready="!!m.record.attempts.length" :daily="dailyAvailable" :account="controller.unitChat" @recall="a.tab('recall')" @daily="a.tab('daily')">
       <template #material>
        <PhysicsConceptVideo v-if="physicsVideoAvailable || localLesson?.concept" :unit-id="m.chapter.id" :node-id="m.selected" :title="m.node.title" :local-src="conceptVideo ? localLesson?.concept : undefined"/>
-       <MathLessonVideo v-else-if="mathVideo" :lesson="mathVideo" :opening="chapterLesson"/>
+       <MathLessonVideo v-else-if="mathVideo" :key="mathVideo.id" :lesson="mathVideo" :exam-storage="dailyContext?.storage" :opening="chapterLesson"/>
        <MathStudyGuide v-else-if="studyGuide" :node="m.node" :guide="studyGuide" :chapter-lesson="chapterLesson"/>
        <PhysicsTextbookReading v-else-if="m.node.textbook" :reading="m.node.textbook"/>
       </template>
     </OralAssessment>
     <template v-else-if="m.tab==='daily'&&dailyAvailable"/>
-    <section v-else-if="m.sourceEnabled" class="course-panel"><MathSourcePractice v-if="controller.sourcePractice" :controller="controller.sourcePractice" :review-details="mathExperience" :handwriting-enabled="mathExperience" :context-key="m.selected+':'+m.lessonTask?.id+':'+m.pomodoro?.rounds?.at(-1)?.id"/><p v-else role="alert">{{m.storageError||'原资料练习尚未完整加载，请刷新重试。'}}</p></section>
+    <section v-else-if="m.sourceEnabled" class="course-panel"><MathSourcePractice v-if="controller.sourcePractice" :bank-title="bankTitle" :controller="controller.sourcePractice" :review-details="mathExperience" :handwriting-enabled="mathExperience" :context-key="m.selected+':'+m.lessonTask?.id+':'+m.pomodoro?.rounds?.at(-1)?.id"/><p v-else role="alert">{{m.storageError||'原资料练习尚未完整加载，请刷新重试。'}}</p></section>
     <section v-else class="course-panel application-round" :class="{'math-choice-layout':mathExperience}">
      <template v-if="!mathExperience"><h2>{{taskQuestions.length&&!showAllPractice?'本轮指定练习':'应用练习'}} · {{taskQuestions.length&&!showAllPractice?taskQuestions.length:m.questions.length}} 题</h2><p>选择题点选答案，解答题拍照上传。可提交已作答的题目，未作答题按未通过计。</p></template><Button v-if="taskQuestions.length" class="practice-scope-toggle" data-action="practice-scope" @click="showAllPractice=!showAllPractice">{{showAllPractice?'只看本轮指定题':'查看本知识点全部练习'}}</Button>
      <StudentWeek13Exercises v-if="m.subject==='math'" :unit="m.chapter.id" :node="m.selected"/>
@@ -237,7 +238,7 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
     </section>
    </div>
    <section v-else-if="m.view==='calendar'" class="course-panel"><div class="section-heading"><h2>学习日历</h2><Button icon="cross" aria-label="关闭学习日历" @click="a.open('home')"/></div><Calendar :poppable="false" :show-confirm="false" :style="{height:'440px'}" :min-date="new Date(2020,0,1)" :max-date="new Date(2040,11,31)" switch-mode="month" :formatter="formatDay" @select="a.calendarDay"><template #prev-month><Button icon="arrow-left" aria-label="上个月"/></template><template #next-month><Button icon="arrow" aria-label="下个月"/></template></Calendar><Button @click="a.calendarDay(new Date())">查看今天记录</Button><h3>{{m.calendar.day}} 学习记录</h3><p class="calendar-totals">新增掌握 {{m.calendar.totals.newCount}} 项 · AI复述 {{m.calendar.totals.grades}} 次 · 应用练习 {{m.calendar.totals.practice}} 轮 · 专项 {{m.calendar.totals.special}} 题 · 有效学习 {{duration(m.calendar.totals.ms)}}</p><p v-if="!m.calendar.rows.length">这一天还没有学习记录。</p><CellGroup><Cell v-for="row in m.calendar.rows" :key="row.id" :title="row.title" :label="'阅读 '+(row.reads||0)+' 次 · AI评分 '+(row.grades||0)+' 次（最高 '+(row.best||0)+'/10） · 应用 '+(row.practice||0)+' 轮 · 专项 '+(row.special||0)+' 题 · 答对 '+(row.correct||0)+'/'+(row.total||0)+' 题 · 有效学习 '+duration(row.ms)" is-link @click="a.choose(row.id)"/></CellGroup><h3>成长记录：已掌握 {{m.calendar.total}} / {{m.calendar.maximum}}</h3><svg viewBox="0 0 710 200" style="width:100%;height:auto" role="img" aria-label="本章累计首次达标知识点成长曲线"><title>首次达标累计成长曲线</title><line x1="40" y1="155" x2="660" y2="155" stroke="#9aa89d"/><text x="12" y="40">{{m.calendar.maximum}}</text><text x="18" y="158">0</text><path :d="growthPath" fill="none" stroke="#22634b" stroke-width="3"/><text x="40" y="185">{{m.calendar.points[0]?.date||'暂无带日期记录'}}</text></svg><p v-if="m.calendar.baseline">历史达标 {{m.calendar.baseline}} 个知识点，保留原成绩。</p><p v-for="point in m.calendar.points" :key="point.date">{{point.date}} · 累计掌握 {{point.total}} 个知识点</p><Collapse v-model="expanded"><CollapseItem title="本章知识点进度" name="metrics"><Cell v-for="row in m.metrics" :key="row.id" :title="row.title" :label="row.label+' · '+row.time" is-link @click="a.choose(row.id)"/></CollapseItem></Collapse></section>
-   <section v-else-if="m.view==='bank'&&mathExperience" class="course-panel" aria-label="本单元真题题库"><Button @click="a.open('home')">返回课堂</Button><h2>真题题库</h2><p role="status">{{m.chapter.title}}暂无已录入的真题。</p><Button tag="a" :href="m.subject==='physics'?physicsBankHref(m.chapter.id):mathBankHref(m.chapter.id)">个人拍照题库</Button></section>
+   <section v-else-if="m.view==='bank'&&mathExperience" class="course-panel" :aria-label="'本单元'+bankTitle"><Button @click="a.open('home')">返回课堂</Button><h2>{{bankTitle}}</h2><p role="status">{{m.chapter.title}}暂无已录入的真题。</p><Button tag="a" :href="m.subject==='physics'?physicsBankHref(m.chapter.id):mathBankHref(m.chapter.id)">个人拍照题库</Button></section>
    <section v-else-if="m.view==='training'" class="course-panel" aria-label="本单元专题训练"><Button @click="a.open('home')">返回课堂</Button><h2>专题训练</h2><CellGroup v-if="m.trainingResources?.length"><Cell v-for="resource in m.trainingResources" :key="resource.documentId" :title="resource.title" :label="resource.count+' 题'" is-link clickable @click="a.trainResource(resource.documentId)"/></CellGroup><p>{{m.sourceEnabled?'选择知识点，练习本单元真题。':'选择知识点，进入对应的应用练习。'}}</p><CellGroup><Cell v-for="topic in m.chapter.nodes" :key="topic.id" :title="topic.title" :label="m.sourceEnabled?'真题训练':'应用练习'" is-link clickable @click="a.trainTopic(topic.id)"/></CellGroup></section>
    <section v-else-if="m.view==='wrong'" class="course-panel"><Button @click="a.open('home')">返回课堂</Button><p v-if="m.physicsWrongError" role="alert">{{m.physicsWrongError}}</p><PhysicsWrongBank v-else :unit-id="m.chapter.id" :items="m.physicsWrongItems||[]" :photo-href="m.subject==='physics'?physicsBankHref(m.chapter.id,true):mathBankHref(m.chapter.id,true)" :actions="a"/><Button v-if="m.subject==='math'&&m.wrongHref" @click="a.navigate(m.wrongHref)">历史试卷错题</Button></section>
    <section v-else-if="m.view==='settings'" class="course-panel"><Button @click="confirmed=false;reset=true">重置本章进度</Button><p>仅重置当前章节；其他章节、奖励和作答原稿保留。</p></section>

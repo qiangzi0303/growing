@@ -1,0 +1,42 @@
+{
+  "unitId": null,
+  "title": "能源与可持续发展",
+  "edition": "2025年12月第4版，ISBN 978-7-5713-5810-5。排除2013年第3版。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "未注册，先核查跨册 ID"
+  ],
+  "nodes": {},
+  "outline": [
+    {
+      "section": "能源利用与社会发展",
+      "bookPage": 86,
+      "pdfPage": 93,
+      "status": "待拆点"
+    },
+    {
+      "section": "核能 太阳能",
+      "bookPage": 90,
+      "pdfPage": 97,
+      "status": "待拆点"
+    },
+    {
+      "section": "能量转化的基本规律",
+      "bookPage": 98,
+      "pdfPage": 105,
+      "status": "待拆点"
+    },
+    {
+      "section": "能源与可持续发展",
+      "bookPage": 103,
+      "pdfPage": 110,
+      "status": "待拆点"
+    },
+    {
+      "section": "家庭能耗调查与节能环保小屋制作",
+      "bookPage": 107,
+      "pdfPage": 114,
+      "status": "待拆点"
+    }
+  ]
+}

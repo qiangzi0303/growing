@@ -1,0 +1,148 @@
+{
+  "unitId": "physics-8b-08",
+  "title": "力与运动",
+  "edition": "2025年第4版，月份空缺。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-equilibrium": {
+      "title": "平衡状态与二力平衡",
+      "section": "8.1 二力平衡",
+      "pages": "节起始书页 48 / PDF 55",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，8.1 二力平衡，书页 48-50，PDF 55–57。原创教学补充",
+      "dailyVersion": "4b86bcdf19135665ecc5ed4f",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-161375-1,jnhphysics-160071-16,jnhphysics-161375-5,jnhphysics-160071-25"
+      },
+      "gaps": []
+    },
+    "phy-force-pairs": {
+      "title": "平衡力与相互作用力",
+      "section": "8.1 二力平衡",
+      "pages": "节起始书页 48 / PDF 55",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，8.1 二力平衡，书页 49-51，PDF 56–58。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "平衡力与相互作用力的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-newton": {
+      "title": "阻力实验与牛顿第一定律",
+      "section": "8.2 牛顿第一定律",
+      "pages": "节起始书页 52 / PDF 59",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，8.2 牛顿第一定律，书页 52-54，PDF 59–61。原创教学补充",
+      "dailyVersion": "bee62dd7b12cd326370ada34",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-160071-5,jnhphysics-136134-28,jnhphysics-161377-15,jnhphysics-161375-4"
+      },
+      "gaps": []
+    },
+    "phy-inertia": {
+      "title": "惯性与乘车安全",
+      "section": "8.2 牛顿第一定律",
+      "pages": "节起始书页 52 / PDF 59",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，8.2 牛顿第一定律，书页 54-56，PDF 61–63。原创教学补充",
+      "dailyVersion": "0d6ed975917fadd26a022584",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-160071-8,jnhphysics-161375-15,jnhphysics-161377-21,jnhphysics-160071-22"
+      },
+      "gaps": []
+    },
+    "phy-resultant": {
+      "title": "同一直线上力的合成",
+      "section": "8.3 力与运动的关系",
+      "pages": "节起始书页 57 / PDF 64",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，8.3 力与运动的关系，书页 58-60，PDF 65–67。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "同一直线上力的合成的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-motion-force": {
+      "title": "合力怎样改变运动",
+      "section": "8.3 力与运动的关系",
+      "pages": "节起始书页 57 / PDF 64",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，8.3 力与运动的关系，书页 57-61，PDF 64–68。原创教学补充",
+      "dailyVersion": "2b39fd7bbc31e67bc2ee7a59",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-161375-3,jnhphysics-136134-14,jnhphysics-160071-17,jnhphysics-160071-23"
+      },
+      "gaps": []
+    },
+    "phy-bridge": {
+      "title": "跨学科实践 · 桥梁调查与模型制作",
+      "section": "8.4 跨学科实践",
+      "pages": "节起始书页 62 / PDF 69",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，8.4 跨学科实践，书页 62-64，PDF 69–71。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "跨学科实践 · 桥梁调查与模型制作的物理每日一练尚未配置。"
+      ]
+    }
+  },
+  "outline": [
+    {
+      "section": "二力平衡",
+      "bookPage": 48,
+      "pdfPage": 55,
+      "status": "平衡状态与二力平衡（齐）、平衡力与相互作用力（待补）"
+    },
+    {
+      "section": "牛顿第一定律",
+      "bookPage": 52,
+      "pdfPage": 59,
+      "status": "阻力实验与牛顿第一定律（齐）、惯性与乘车安全（齐）"
+    },
+    {
+      "section": "力与运动的关系",
+      "bookPage": 57,
+      "pdfPage": 64,
+      "status": "同一直线上力的合成（待补）、合力怎样改变运动（齐）"
+    },
+    {
+      "section": "桥梁调查与模型制作",
+      "bookPage": 62,
+      "pdfPage": 69,
+      "status": "跨学科实践 · 桥梁调查与模型制作（待补）"
+    }
+  ]
+}

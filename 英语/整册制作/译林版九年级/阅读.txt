@@ -1,0 +1,24 @@
+Lily|the art club|find a creative partner|Two students draw different plans for the school wall. She likes the one with space for everyone's name.|Both students [have] good ideas.|两个学生都有好主意。
+Max|the school hall|choose a monitor|He checks who has kept promises this term. The quietest candidate has helped six new classmates.|Either you or she [is] right.|要么你对要么她对。
+Ann|the paint shop|choose a colour for her room|The small cards look different by the window. She takes two samples home to compare them.|I wonder [if] he agrees.|我想知道他是否同意。
+Mike|the design studio|test a new poster|Three readers miss the date printed in grey. He prints it in black and asks another group to read it.|She said she [was] tired.|她说她累了。
+Rose|the advice centre|discuss her study plan|She has missed breakfast twice this week. A teacher helps her set an earlier bedtime.|I know where he [works].|我知道他在哪里工作。
+Tim|the school library|learn useful reading methods|He used to look up every new word. Now he reads a whole paragraph before checking the dictionary.|How about [reading] aloud?|大声读怎么样？
+Ivy|the sports centre|join a basketball team|Last year she missed the final test. This time she arrives an hour early and warms up carefully.|Wait [until] I return.|等到我回来。
+Joe|the town museum|learn about a local writer|A photo shows the writer at the age of twelve. Beside it is a letter about his first story.|We have known him [since] May.|我们从五月起就认识他。
+Jane|the concert hall|listen to a new piece of music|A musician shakes a box of stones. The sound reminds her of heavy rain on a roof.|I left [because] it was late.|我离开是因为时间晚了。
+Ivan|the gallery|meet a local artist|The artist uses tea instead of paint. Darker tea gives the houses in his pictures deeper shadows.|[Since] it is sunny, we can draw outside.|既然阳光明媚，我们可以在外面画画。
+Bob|the TV studio|watch a game show|Each player has ten seconds to answer. The final question is about the longest river in Asia.|If she [wins], I will call you.|如果她赢了我会给你打电话。
+May|the media club|record a news report|She checks every name with the guests. Then she reads the report slowly into a microphone.|You cannot enter [unless] you have a ticket.|没有票你就不能进场。
+Jim|the cinema|see a science fiction film|The first show is full. He buys a ticket for the next one and waits in a nearby shop.|The hall was [so] dark that I stopped.|大厅太暗了，我停了下来。
+Eva|the theatre|interview an actor|Her first question is about his childhood. He remembers making a stage out of old boxes.|[Although] it was cold, we stayed.|虽然冷，我们还是留下了。
+Tom|the police station|report a lost bike|The officer asks about its colour. He also describes a small bell with a red star on it.|The boy [who] ran away was tall.|跑开的男孩个子高。
+Amy|the book club|solve a mystery|The first page mentions a wet coat. Only at the end does the group learn why it matters.|The book [which] I bought is new.|我买的书是新的。
+Ben|the city gate|meet a tour guide|The group will walk along the old wall. Their guide has marked three stops on a map.|[It] is hot today.|今天很热。
+Kate|the craft market|learn paper cutting|She folds a square of red paper twice. When she opens it again, four birds appear.|We find [it] easy to learn.|我们觉得学习很容易。
+Dan|the science museum|study space travel|He compares two models and notices a change in their wings. A guide explains the design.|She [visited] us yesterday.|她昨天看望了我们。
+Liz|the school farm|study a new kind of rice|She measures ten plants in each field. She will return in a month to measure them again.|He has [grown] rice before.|他以前种过水稻。
+Eric|the robot show|test a cleaning robot|He puts a box in its way. The machine stops and chooses a different route.|I know what [to] do.|我知道做什么。
+Nina|the service desk|return a faulty machine|The machine stops after two minutes. She shows a short video of the problem to the assistant.|He went out [to] buy parts.|他出去买零件。
+Sue|the space centre|try a space suit|The gloves feel heavy. She needs two attempts to pick up a coin from a table.|The trip stopped because [of] rain.|旅行因下雨而中止。
+Leo|the school lab|compare two models of Mars|One model shows mountains and the other shows possible homes. He adds a small greenhouse to the second one.|The man [with] glasses is my teacher.|戴眼镜的男士是我的老师。

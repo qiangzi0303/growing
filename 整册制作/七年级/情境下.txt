@@ -1,0 +1,88 @@
+#1
+Is this a cottage?|这是小屋吗？|It is a farmhouse.|这是一座农舍。|Where is the nearest town?|最近的城镇在哪里？|A mile to the west.|往西一英里。
+Do you live in a town house?|你住在联排住宅里吗？|I live in a mobile home.|我住在活动房屋里。|Do you have your own bedroom?|你有自己的卧室吗？|I share one with my sister.|我和妹妹共用一间。
+Which room faces south?|哪个房间朝南？|The living room does.|客厅朝南。|Can I see the view from here?|我能从这里看到风景吗？|Come out onto the balcony.|到阳台上来吧。
+Where do you relax?|你在哪里放松？|On the carpet in my study.|在书房的地毯上。|Is it quiet there?|那里安静吗？|Yes, reading there is relaxing.|是的，在那里读书很放松。
+Where is your village?|你们村子在哪里？|Next to a river.|在一条河旁。|Is that a hen in the yard?|院子里那是母鸡吗？|Yes, I collect eggs every morning.|是的，我每天早晨捡鸡蛋。
+How big is the garden?|花园多大？|A hundred square metres.|一百平方米。|Is there space for a BBQ?|有地方烧烤吗？|Yes, by the stone wall.|有，在石墙旁。
+How many zeros are in a million?|一百万里有几个零？|Six in all.|一共六个。|Which number comes before one?|哪个数字在一前面？|It is zero.|是零。
+Is the festival on this calendar?|这个日历上有这个节日吗？|Check the lunar calendar.|看看农历。|Can we watch fireworks by the seaside?|我们能在海边看烟花吗？|Yes, on the east side.|能，在东边。
+What can hold up the roof?|什么能撑起屋顶？|Strong pieces of wood.|结实的木料。|Why use seagrass on top?|为什么在屋顶铺海草？|It helps keep the house dry.|它有助于保持房子干燥。
+Can we build a tent here?|我们能在这里搭帐篷吗？|Find some flat ground first.|先找块平地。|Can we ride across the grassland?|我们能骑马穿过草原吗？|Yes, before the wind gets strong.|可以，在风变大之前。
+#2
+Who works at the police station?|谁在警察局工作？|My neighbour is a police officer.|我的邻居是警察。|Does she live in this neighbourhood?|她住在这个街区吗？|Yes, above the restaurant.|是的，在餐厅楼上。
+Do you know a lawyer?|你认识律师吗？|My uncle knows a lot about law.|我叔叔很懂法律。|Does he visit the community centre?|他去社区中心吗？|Yes, from time to time.|去，偶尔去。
+Can a volunteer check my laptop?|志愿者能帮我检查笔记本电脑吗？|What is wrong with it?|它怎么了？|The screen is broken.|屏幕坏了。|An engineer can repair it.|工程师能修它。
+Is anyone willing to help?|有人愿意帮忙吗？|Ask someone at the college.|问问学院里的人。|When can they come?|他们什么时候能来？|Any time after lunch.|午饭后随时都行。
+How can we keep the park tidy?|我们怎样保持公园整洁？|Pick up rubbish near the bench.|捡起长椅边的垃圾。|What if I am in a hurry?|如果我赶时间怎么办？|Just take your own things away.|把你自己的东西带走就行。
+Shall we invite the exchange student?|我们邀请那位交换生好吗？|That is such a good idea!|这个主意真好！|Does he need anything?|他需要什么吗？|Send him the address.|把地址发给他。
+Did you read the notice?|你读了通知吗？|I need more information.|我需要更多信息。|Where can I find it?|我能在哪里找到它？|Look below the picture.|看看图片下方。
+Is your sister feeling well?|你妹妹感觉好吗？|She has a sore throat.|她嗓子疼。|Does she have a fever?|她发烧吗？|No, she is resting now.|没有，她现在在休息。
+Is the washing machine working?|洗衣机能用吗？|Yes, the trouble is with the fridge.|能，是冰箱出了问题。|Who can deal with it?|谁能处理这个问题？|I wonder if Dad is able to help.|我想知道爸爸能否帮忙。
+Why did you put up that post?|你为什么发了那条帖子？|We want to raise money.|我们想筹款。|Can I give away some books?|我能捐一些书吗？|Yes, please help organize the sale.|能，请帮忙组织义卖。
+#3
+How far is the Olympic park?|奥林匹克公园有多远？|Just one kilometre.|只有一千米。|What can we see on the way?|路上能看到什么？|A museum about the past and present.|一座介绍过去和现在的博物馆。
+Shall I show you around the capital?|要我带你参观首都吗？|Yes, what attracts visitors here?|好，什么吸引游客来这里？|The ancient palace is a wonder.|那座古老的宫殿是个奇观。|An emperor once lived there.|曾有一位皇帝住在那里。
+Is the exhibition worth a visit?|展览值得一看吗？|There are many treasures.|有许多珍宝。|Which object do you like best?|你最喜欢哪件展品？|The golden cup.|那只金杯。
+Why are we in the square so early?|我们为什么这么早到广场？|To see the raising of the national flag.|为了看升国旗。|Where should we stand?|我们应该站在哪里？|On this side of the road.|站在路的这一边。
+Can we taste some local food?|我们能尝尝当地美食吗？|Try the shop in that courtyard.|试试那个院子里的店。|Is the theatre nearby?|剧院在附近吗？|Yes, we can enjoy an opera later.|是的，稍后我们可以去欣赏戏曲。
+Which place of interest do you recommend?|你推荐哪处名胜？|Go to the stadium.|去体育场吧。|Does it date from the last century?|它建于上个世纪吗？|No, it is quite new.|不，它很新。
+Why does the shopkeeper smile?|店主为什么微笑？|He remembers my favourite sandwich.|他记得我最喜欢的三明治。|What is that above his door?|他门上方是什么？|A sign in the shape of a leaf.|一块树叶形状的招牌。
+Can you see the high tower?|你能看到那座高塔吗？|Yes, behind a row of trees.|能，在一排树后面。|Does its roof look like a wave?|它的屋顶像波浪吗？|It looks like a bird cage to me.|我觉得像鸟笼。
+Where shall we walk at sunset?|日落时我们去哪里散步？|Walk along the river.|沿河走吧。|What is at the end of the path?|小路尽头有什么？|A fantastic view of the city.|绝佳的城市景色。
+Is fish and chips a British dish?|炸鱼薯条是英国菜吗？|Yes, would you like some?|是的，你想尝点吗？|Everything seems so fresh.|一切看起来都很新鲜。|Let us share one portion.|我们分一份吧。
+#4
+Do you like folk art?|你喜欢民间艺术吗？|I collect fine china.|我收藏精美的瓷器。|Is this teapot made of clay?|这把茶壶是用泥做的吗？|Yes, try some tea.|是的，尝点茶吧。
+How does the tea taste?|茶喝起来怎么样？|Even better than last time.|比上次还好。|Is that a woodcarving?|那是木雕吗？|Yes, my uncle made it.|是的，是我叔叔做的。
+Can you carve a winter scene?|你能雕刻冬景吗？|This craft takes practice.|这门手艺需要练习。|Do you work quickly?|你做得快吗？|No, I add one tree at a time.|不，我一次添一棵树。
+Do I need a knife?|我需要一把刀吗？|Use these scissors instead.|改用这把剪刀吧。|Can I make a landscape paper-cut?|我能剪一幅山水剪纸吗？|Start with a simple hill.|先剪一座简单的小山。
+What does this pair of birds mean?|这对鸟有什么含义？|They express happiness.|它们传达幸福。|Did you make them by hand?|你是手工做的吗？|Yes, they look almost alive.|是的，它们看起来几乎像活的一样。
+Is this postcard yours?|这张明信片是你的吗？|No, mine is still at home.|不是，我的还在家。|Could it be hers?|会是她的吗？|Look for her name.|找找她的名字。
+Which Chinese knot is his?|哪个中国结是他的？|The red one is his.|红色的是他的。|Are the blue ones ours?|蓝色的是我们的吗？|No, they are theirs.|不，是他们的。
+How do you mould a clay figure?|你怎样捏泥人？|I use ordinary tools.|我用普通的工具。|Where do you get creative ideas?|你从哪里获得创意？|From everyday life.|从日常生活中。
+Why do you respect this craftsperson?|你为什么尊敬这位手艺人？|I love her creative spirit.|我喜欢她的创造精神。|Can she teach us a basic skill?|她能教我们一项基本技能吗？|She has an outdoor handicraft class.|她有一节户外手工课。
+What is the main use of an inkstick?|墨锭的主要用途是什么？|A painter can make ink with it.|画家可以用它研墨。|Does the quality matter?|质量重要吗？|Yes, it affects the painting itself.|是的，它影响画作本身。
+#5
+Is a bat an insect?|蝙蝠是昆虫吗？|No, but a butterfly is.|不是，但蝴蝶是。|Does the bat have wings?|蝙蝠有翅膀吗？|Yes, it flies at night.|有，它在夜间飞行。
+How strong is an ant?|蚂蚁力气有多大？|It can lift many times its own weight.|它能举起体重很多倍的东西。|Where does the worker go?|工蚁去哪里？|Into a small hole.|进入一个小洞里。
+Is the snail awake?|蜗牛醒着吗？|Look at it move!|看它在动！|Can it stick to glass?|它能贴在玻璃上吗？|Yes, that is a useful trick.|能，这个本领很有用。
+Does your cat bite?|你的猫咬人吗？|Only when she is afraid.|只在她害怕的时候。|May I touch her fur?|我能摸摸她的毛吗？|Listen to her purr.|听她打呼噜。
+Who will look after the parrot?|谁来照看鹦鹉？|I will not forget him.|我不会忘记他。|Will he feel lonely alone?|他独自待着会感到孤单吗？|I will talk to him.|我会和他说话。
+What is that loud noise?|那响亮的声音是什么？|It comes from the corner.|它来自角落。|Do the two birds fight?|那两只鸟打架吗？|No, they just sound angry.|不，它们只是听起来很生气。
+Has a giraffe got a long neck?|长颈鹿的脖子长吗？|Yes, count the bones in this picture.|长，数数这张图上的骨头。|How many can you see?|你能看到几块？|Seven, just like a human.|七块，和人一样。
+How can a bat fly safely?|蝙蝠怎样安全飞行？|It can hear an echo.|它能听到回声。|Is that like radar?|那像雷达吗？|Both help find objects.|两者都有助于发现物体。
+Can pets cheer you up?|宠物能让你高兴起来吗？|My goldfish certainly can.|我的金鱼当然能。|What is its name?|它叫什么名字？|I call it Sunny.|我叫它桑尼。
+How do you care for your pet?|你怎样照顾宠物？|I give it the correct food.|我给它合适的食物。|Can I help you today?|今天我能帮你吗？|Please put the bowl down.|请把碗放下。
+#6
+How much of the surface is blue?|表面有多少是蓝色的？|Look at the ocean on the map.|看看地图上的海洋。|What do the green areas show?|绿色区域表示什么？|They show forests.|它们表示森林。
+Is the desert all sand?|沙漠全是沙子吗？|No, there is rock too.|不，还有岩石。|Is the ground flat here?|这里地面平坦吗？|It rises in the east.|东部地势升高。
+Why is the plain good for farming?|这片平原为什么适合耕种？|The land is flat.|土地平坦。|Is there fresh water?|有淡水吗？|A river runs through it.|一条河从中流过。
+Did the flood destroy the bridge?|洪水冲毁了桥吗？|Yes, the water was powerful.|是的，水流很强。|Was anybody on it?|当时有人在桥上吗？|Nobody was there.|那里没有人。
+Can anything survive in these conditions?|在这种条件下有生物能生存吗？|A few plants can.|有几种植物可以。|Do they need much rain?|它们需要很多雨水吗？|They mostly grow near water.|它们大多长在水边。
+Why are trees important to our planet?|树木为什么对我们的星球很重要？|They produce oxygen.|它们产生氧气。|Can we breathe without it?|没有它我们能呼吸吗？|No, we need it to live.|不能，我们需要氧气才能生存。
+Have you tried Arctic char?|你吃过北极红点鲑吗？|Yes, on a northern island.|吃过，在一个北方岛屿上。|Did you cook it at camp?|你们在营地烹饪它吗？|We cooked it over a campfire.|我们在篝火上烤了它。
+What a strange landform!|多么奇特的地貌！|These are sandstone hills.|这些是砂岩丘陵。|How did they form?|它们是怎样形成的？|Water slowly shaped the rock.|水慢慢塑造了岩石。
+What makes this rainforest unusual?|这片雨林有什么不同寻常之处？|There is a huge waterfall.|这里有一条巨大的瀑布。|What looks like a cloud?|什么东西看起来像云？|The water in the air.|空中的水雾。
+Can we see the sunrise?|我们能看到日出吗？|We must stay overnight.|我们必须过夜。|Which path goes to the top?|哪条路通往山顶？|Follow the stone steps.|沿石阶走。
+#7
+Do you prefer cycling or horse riding?|你更喜欢骑自行车还是骑马？|I prefer skating.|我更喜欢滑冰。|Is it hard to balance?|保持平衡难吗？|It takes practice.|这需要练习。
+Shall we take a break?|我们休息一下好吗？|We might miss the bus.|我们可能赶不上公交车。|Would you go skiing on your own?|你会独自去滑雪吗？|Not without more experience.|没有更多经验不会去。
+When did you set off?|你们什么时候出发的？|Just before noon.|快到中午的时候。|Did you follow the map?|你们按地图走了吗？|We missed one small detail.|我们漏看了一个小细节。
+Did you get lost in the countryside?|你们在乡下迷路了吗？|Yes, we were worried.|是的，我们很担心。|Did anyone have a phone?|有人带手机吗？|Luckily, I had a map app.|幸好我有地图应用。
+How did you find out the way?|你们怎么找到路的？|We asked a farmer.|我们问了一位农民。|When did you arrive?|你们何时到达的？|Half an hour later.|半小时后。
+Was the hiking trip enjoyable?|徒步旅行愉快吗？|It was difficult at first.|起初很困难。|Are you proud of the team?|你为团队骄傲吗？|Yes, we improved little by little.|是的，我们一点点进步了。
+Why cancel the picnic?|为什么取消野餐？|Because of the rain.|因为下雨。|Can we stay at the campsite?|我们能留在营地吗？|Yes, until tomorrow.|可以，待到明天。
+Did you ever camp in your childhood?|你小时候露营过吗？|Yes, I felt very relaxed.|露营过，我感到很放松。|Could you fall asleep easily?|你能轻松入睡吗？|My sleeping bag was warm.|我的睡袋很暖和。
+What should a first-time camper bring?|首次露营的人该带什么？|Bring water and any medicine you need.|带上水和需要的药物。|What else matters for safety?|为了安全还有什么重要的？|You had better stay together.|你们最好待在一起。
+Are we going birdwatching?|我们要去观鸟吗？|Yes, take your binoculars.|是的，带上望远镜。|Can you see the bird clearly?|你能看清那只鸟吗？|No problem, I have my camera too.|没问题，我还带了相机。
+#8
+Who is the main character?|主人公是谁？|A poor fisherman.|一位贫穷的渔夫。|Does he have a partner?|他有伙伴吗？|Yes, they share an adventure.|有，他们一起冒险。
+What does the boy find?|男孩发现了什么？|A magic paintbrush.|一支神笔。|Why is it magical?|它为什么神奇？|His pictures become real.|他画的东西能变成真的。
+Is this a collection of stories?|这是一本故事集吗？|Yes, I love fantasy.|是的，我喜欢奇幻作品。|Can you lend it to me?|你能把它借给我吗？|Return it next week, please.|请下周归还。
+Did a rabbit pass by?|有只兔子经过吗？|Yes, the girl followed it.|有，女孩跟着它。|Did she hurt herself?|她伤到自己了吗？|No, she fell onto soft grass.|没有，她落在柔软的草地上。
+Why was the door locked?|门为什么锁着？|Someone wanted to keep her out.|有人想把她挡在外面。|Did the key fit the lock?|钥匙和锁匹配吗？|Yes, but the door was too low.|匹配，但门太矮了。
+What did she notice next?|她接着注意到了什么？|A note on the table.|桌上的一张便条。|What will happen now?|现在会发生什么？|Read the next book in the series.|读这个系列的下一本书吧。
+Where was the writer born?|作家出生在哪里？|In a town near a factory.|在工厂附近的一个小镇。|When did the company publish his book?|公司什么时候出版了他的书？|Just before his birthday.|就在他生日前。
+Is the setting real or imagined?|故事背景是真实的还是想象的？|The town is real.|小镇是真实的。|Can you explain the plot?|你能介绍情节吗？|A fairy works as a nurse.|一位仙女当护士。
+What did the old man lose?|老人丢了什么？|His walking stick.|他的拐杖。|Did he finally find it?|他最后找到了吗？|Yes, under a peach tree.|找到了，在桃树下。
+Why did the girl suddenly stop?|女孩为什么突然停下来？|The wall was too high to climb.|墙太高，她爬不上去。|Did she decide to give up?|她决定放弃了吗？|No, she found another way to reach her goal.|没有，她找到了另一条达成目标的路。

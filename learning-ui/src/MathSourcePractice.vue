@@ -7,7 +7,7 @@ import {hasPrintedBlanks} from './inline-blanks.js';
 import {courseMathHtml} from './course-math.js';
 import './practice-feedback.css';
 import './math-choice-layout.css';
-const props=defineProps({controller:{type:Object,required:true},contextKey:String,reviewDetails:Boolean,handwritingEnabled:Boolean}),a=props.controller.actions,m=shallowRef(props.controller.snapshot());
+const props=defineProps({controller:{type:Object,required:true},contextKey:String,bankTitle:String,reviewDetails:Boolean,handwritingEnabled:Boolean}),a=props.controller.actions,m=shallowRef(props.controller.snapshot());
 const showAll=ref(false);
 const mathExperience=computed(()=>['math','physics'].includes(m.value.subject));
 const englishExperience=computed(()=>m.value.subject==='english');
@@ -24,7 +24,7 @@ onMounted(async()=>{await nextTick();const id=decodeURIComponent(location.hash.s
 const unsubscribe=props.controller.subscribe(s=>m.value=s);
 onBeforeUnmount(unsubscribe);
 const html=s=>courseMathHtml(s,window.GrowingMathFormat);
-const title=()=>m.value.resourceTitle||({application:'应用练习',bank:'真题题库',wrong:'错题库'}[m.value.view]);
+const title=()=>m.value.resourceTitle||({application:'应用练习',bank:props.bankTitle||'真题题库',wrong:'错题库'}[m.value.view]);
 const verdict=r=>r?.unanswered?'未作答':r?.needsReview||r?.type==='solution'&&r?.score===null?'待复核':r?.passed?'答对':'答错';
 const groupedFill=q=>q.type==='solution'&&q.originalType==='fill';
 const mixedFill=q=>q.type==='solution'&&!groupedFill(q)&&hasPrintedBlanks(q.prompt);

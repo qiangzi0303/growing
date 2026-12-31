@@ -7,7 +7,7 @@ import {createEnglishDailyPractice,sectionValues,englishDailyUnits} from './engl
 import {dayKey,LIMIT,GRACE} from './math-daily-practice.js';
 const props=defineProps({context:{type:Object,required:true},visible:Boolean});
 const emit=defineEmits(['marker']);
-const unitTitle=englishDailyUnits[props.context.unitId];
+const unitTitle=props.context.dailyData?.title||englishDailyUnits[props.context.unitId];
 const instruction=q=>q.items.filter(i=>i.maxWords).map(i=>`第${q.items.indexOf(i)+1}题不超过${i.maxWords}个词`).join('；');
 const state=ref({questions:[],attempt:null,history:[],error:'',busy:false,elapsed:0}),printing=ref(false),selection=ref(false);
 let model,unsubscribe,timer;

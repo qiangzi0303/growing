@@ -1,0 +1,2776 @@
+{
+ "english-8b-01": [
+  {
+   "word": "underground",
+   "meaning": "n.地铁",
+   "optional": false,
+   "page": 7,
+   "phonetic": "ˌʌndəɡraʊnd"
+  },
+  {
+   "word": "speed",
+   "meaning": "n.速度",
+   "optional": false,
+   "page": 7,
+   "phonetic": "spiːd"
+  },
+  {
+   "word": "high-speed train",
+   "meaning": "n.高速列车",
+   "optional": false,
+   "page": 7,
+   "phonetic": ""
+  },
+  {
+   "word": "used to",
+   "meaning": "过去常常",
+   "optional": false,
+   "page": 7,
+   "phonetic": ""
+  },
+  {
+   "word": "crowded",
+   "meaning": "adj.拥挤的",
+   "optional": false,
+   "page": 7,
+   "phonetic": "ˈkraʊdɪd"
+  },
+  {
+   "word": "convenient",
+   "meaning": "adj.方便的",
+   "optional": false,
+   "page": 7,
+   "phonetic": "kənˈviːniənt"
+  },
+  {
+   "word": "innovation",
+   "meaning": "n.创新",
+   "optional": true,
+   "page": 8,
+   "phonetic": "ˌɪnəˈveɪʃn"
+  },
+  {
+   "word": "southern",
+   "meaning": "adj.南方的",
+   "optional": false,
+   "page": 8,
+   "phonetic": "ˈsʌðən"
+  },
+  {
+   "word": "high-tech",
+   "meaning": "adj.高科技的",
+   "optional": false,
+   "page": 8,
+   "phonetic": "ˌhaɪ ˈtek"
+  },
+  {
+   "word": "pioneer",
+   "meaning": "n.先驱",
+   "optional": false,
+   "page": 8,
+   "phonetic": "ˌpaɪəˈnɪə(r)"
+  },
+  {
+   "word": "reform",
+   "meaning": "n.改革",
+   "optional": true,
+   "page": 8,
+   "phonetic": "rɪˈfɔːm"
+  },
+  {
+   "word": "at the heart of",
+   "meaning": "在…的核心",
+   "optional": false,
+   "page": 8,
+   "phonetic": ""
+  },
+  {
+   "word": "technology",
+   "meaning": "n.技术",
+   "optional": false,
+   "page": 8,
+   "phonetic": "tekˈnɒlədʒi"
+  },
+  {
+   "word": "industry",
+   "meaning": "n.工业；行业",
+   "optional": false,
+   "page": 8,
+   "phonetic": "ˈɪndəstri"
+  },
+  {
+   "word": "giant",
+   "meaning": "n.大公司；巨人",
+   "optional": true,
+   "page": 8,
+   "phonetic": "ˈdʒaɪənt"
+  },
+  {
+   "word": "lead",
+   "meaning": "v.引领",
+   "optional": false,
+   "page": 8,
+   "phonetic": "liːd"
+  },
+  {
+   "word": "move",
+   "meaning": "n.改变",
+   "optional": false,
+   "page": 8,
+   "phonetic": "muːv"
+  },
+  {
+   "word": "wealth",
+   "meaning": "n.财富",
+   "optional": false,
+   "page": 8,
+   "phonetic": "welθ"
+  },
+  {
+   "word": "a wealth of",
+   "meaning": "大量的",
+   "optional": false,
+   "page": 8,
+   "phonetic": ""
+  },
+  {
+   "word": "facility",
+   "meaning": "n.设施",
+   "optional": true,
+   "page": 8,
+   "phonetic": "fəˈsɪləti"
+  },
+  {
+   "word": "as well as",
+   "meaning": "除了…也",
+   "optional": false,
+   "page": 9,
+   "phonetic": ""
+  },
+  {
+   "word": "excellent",
+   "meaning": "adj.优秀的",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ˈeksələnt"
+  },
+  {
+   "word": "educational",
+   "meaning": "adj.教育的",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ˌedʒuˈkeɪʃənl"
+  },
+  {
+   "word": "honour",
+   "meaning": "n.荣誉",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ˈɒnə(r)"
+  },
+  {
+   "word": "public",
+   "meaning": "n.民众；adj.公共的",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ˈpʌblɪk"
+  },
+  {
+   "word": "citizen",
+   "meaning": "n.市民",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ˈsɪtɪzn"
+  },
+  {
+   "word": "greenway",
+   "meaning": "n.绿道",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ˈɡriːnweɪ"
+  },
+  {
+   "word": "electric",
+   "meaning": "adj.电动的",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ɪˈlektrɪk"
+  },
+  {
+   "word": "planner",
+   "meaning": "n.规划者",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ˈplænə(r)"
+  },
+  {
+   "word": "since",
+   "meaning": "prep.自…以来",
+   "optional": false,
+   "page": 9,
+   "phonetic": "sɪns"
+  },
+  {
+   "word": "development",
+   "meaning": "n.发展",
+   "optional": false,
+   "page": 9,
+   "phonetic": "dɪˈveləpmənt"
+  },
+  {
+   "word": "pioneering",
+   "meaning": "adj.开拓性的",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ˌpaɪəˈnɪərɪŋ"
+  },
+  {
+   "word": "creativity",
+   "meaning": "n.创造力",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ˌkriːeɪˈtɪvəti"
+  },
+  {
+   "word": "certainly",
+   "meaning": "adv.当然",
+   "optional": false,
+   "page": 9,
+   "phonetic": "ˈsɜːtnli"
+  },
+  {
+   "word": "key",
+   "meaning": "n.关键；钥匙",
+   "optional": false,
+   "page": 9,
+   "phonetic": "kiː"
+  },
+  {
+   "word": "make a living",
+   "meaning": "谋生",
+   "optional": false,
+   "page": 11,
+   "phonetic": ""
+  },
+  {
+   "word": "world-famous",
+   "meaning": "adj.世界闻名的",
+   "optional": false,
+   "page": 11,
+   "phonetic": "ˌwɜːld ˈfeɪməs"
+  },
+  {
+   "word": "transport",
+   "meaning": "n.交通运输系统",
+   "optional": true,
+   "page": 12,
+   "phonetic": "ˈtrænspɔːt"
+  },
+  {
+   "word": "recently",
+   "meaning": "adv.最近",
+   "optional": false,
+   "page": 13,
+   "phonetic": "ˈriːsntli"
+  },
+  {
+   "word": "already",
+   "meaning": "adv.已经",
+   "optional": false,
+   "page": 13,
+   "phonetic": "ɔːlˈredi"
+  },
+  {
+   "word": "yet",
+   "meaning": "adv.尚；还",
+   "optional": false,
+   "page": 13,
+   "phonetic": "jet"
+  },
+  {
+   "word": "reporter",
+   "meaning": "n.记者",
+   "optional": false,
+   "page": 14,
+   "phonetic": "rɪˈpɔːtə(r)"
+  },
+  {
+   "word": "line",
+   "meaning": "n.交通线；行",
+   "optional": false,
+   "page": 14,
+   "phonetic": "laɪn"
+  },
+  {
+   "word": "step",
+   "meaning": "v.迈步",
+   "optional": false,
+   "page": 15,
+   "phonetic": "step"
+  },
+  {
+   "word": "wide",
+   "meaning": "adj.宽的",
+   "optional": false,
+   "page": 15,
+   "phonetic": "waɪd"
+  },
+  {
+   "word": "row",
+   "meaning": "n.一排",
+   "optional": false,
+   "page": 15,
+   "phonetic": "rəʊ"
+  },
+  {
+   "word": "muddy",
+   "meaning": "adj.泥泞的",
+   "optional": true,
+   "page": 15,
+   "phonetic": "ˈmʌdi"
+  },
+  {
+   "word": "villager",
+   "meaning": "n.村民",
+   "optional": false,
+   "page": 15,
+   "phonetic": "ˈvɪlɪdʒə(r)"
+  },
+  {
+   "word": "recent",
+   "meaning": "adj.近来的",
+   "optional": false,
+   "page": 15,
+   "phonetic": "ˈriːsnt"
+  },
+  {
+   "word": "hopeful",
+   "meaning": "adj.满怀希望的",
+   "optional": false,
+   "page": 15,
+   "phonetic": "ˈhəʊpfl"
+  },
+  {
+   "word": "guest",
+   "meaning": "n.客人",
+   "optional": false,
+   "page": 16,
+   "phonetic": "ɡest"
+  },
+  {
+   "word": "guest house",
+   "meaning": "n.小旅馆",
+   "optional": false,
+   "page": 16,
+   "phonetic": ""
+  },
+  {
+   "word": "tourism",
+   "meaning": "n.旅游业",
+   "optional": false,
+   "page": 16,
+   "phonetic": "ˈtʊərɪzəm"
+  },
+  {
+   "word": "empty",
+   "meaning": "adj.空的",
+   "optional": false,
+   "page": 17,
+   "phonetic": "ˈempti"
+  },
+  {
+   "word": "common",
+   "meaning": "adj.常见的；共同的",
+   "optional": false,
+   "page": 18,
+   "phonetic": "ˈkɒmən"
+  }
+ ],
+ "english-8b-02": [
+  {
+   "word": "prefer",
+   "meaning": "v.较喜欢",
+   "optional": false,
+   "page": 21,
+   "phonetic": "prɪˈfɜː(r)"
+  },
+  {
+   "word": "ride",
+   "meaning": "n.乘坐的游乐设施",
+   "optional": false,
+   "page": 21,
+   "phonetic": "raɪd"
+  },
+  {
+   "word": "scare",
+   "meaning": "v.使害怕",
+   "optional": false,
+   "page": 21,
+   "phonetic": "skeə(r)"
+  },
+  {
+   "word": "explore",
+   "meaning": "v.探索",
+   "optional": false,
+   "page": 21,
+   "phonetic": "ɪkˈsplɔː(r)"
+  },
+  {
+   "word": "reach",
+   "meaning": "n.河段",
+   "optional": false,
+   "page": 22,
+   "phonetic": "riːtʃ"
+  },
+  {
+   "word": "rich",
+   "meaning": "adj.丰富的",
+   "optional": false,
+   "page": 22,
+   "phonetic": "rɪtʃ"
+  },
+  {
+   "word": "attraction",
+   "meaning": "n.有吸引力的地方",
+   "optional": true,
+   "page": 22,
+   "phonetic": "əˈtrækʃn"
+  },
+  {
+   "word": "choice",
+   "meaning": "n.选择",
+   "optional": false,
+   "page": 22,
+   "phonetic": "tʃɔɪs"
+  },
+  {
+   "word": "historic",
+   "meaning": "adj.历史上重要的",
+   "optional": false,
+   "page": 22,
+   "phonetic": "hɪˈstɒrɪk"
+  },
+  {
+   "word": "learning",
+   "meaning": "n.学问",
+   "optional": false,
+   "page": 22,
+   "phonetic": "ˈlɜːnɪŋ"
+  },
+  {
+   "word": "university",
+   "meaning": "n.大学",
+   "optional": false,
+   "page": 22,
+   "phonetic": "ˌjuːnɪˈvɜːsəti"
+  },
+  {
+   "word": "body",
+   "meaning": "n.机构",
+   "optional": false,
+   "page": 22,
+   "phonetic": "ˈbɒdi"
+  },
+  {
+   "word": "feel",
+   "meaning": "n.氛围",
+   "optional": false,
+   "page": 22,
+   "phonetic": "fiːl"
+  },
+  {
+   "word": "bank",
+   "meaning": "n.河岸",
+   "optional": false,
+   "page": 23,
+   "phonetic": "bæŋk"
+  },
+  {
+   "word": "birthplace",
+   "meaning": "n.发源地",
+   "optional": true,
+   "page": 23,
+   "phonetic": "ˈbɜːθpleɪs"
+  },
+  {
+   "word": "seat of power",
+   "meaning": "n.权力中心",
+   "optional": false,
+   "page": 23,
+   "phonetic": ""
+  },
+  {
+   "word": "dynasty",
+   "meaning": "n.朝代",
+   "optional": true,
+   "page": 23,
+   "phonetic": "ˈdɪnəsti"
+  },
+  {
+   "word": "cave",
+   "meaning": "n.洞穴",
+   "optional": true,
+   "page": 23,
+   "phonetic": "keɪv"
+  },
+  {
+   "word": "carving",
+   "meaning": "n.雕刻品",
+   "optional": true,
+   "page": 23,
+   "phonetic": "ˈkɑːvɪŋ"
+  },
+  {
+   "word": "lover",
+   "meaning": "n.爱好者",
+   "optional": false,
+   "page": 23,
+   "phonetic": "ˈlʌvə(r)"
+  },
+  {
+   "word": "peony",
+   "meaning": "n.牡丹",
+   "optional": true,
+   "page": 23,
+   "phonetic": "ˈpiːəni"
+  },
+  {
+   "word": "abroad",
+   "meaning": "adv.在国外",
+   "optional": false,
+   "page": 23,
+   "phonetic": "əˈbrɔːd"
+  },
+  {
+   "word": "admire",
+   "meaning": "v.欣赏；钦佩",
+   "optional": false,
+   "page": 23,
+   "phonetic": "ədˈmaɪə(r)"
+  },
+  {
+   "word": "make one's way (to)",
+   "meaning": "前往",
+   "optional": false,
+   "page": 23,
+   "phonetic": ""
+  },
+  {
+   "word": "dreamlike",
+   "meaning": "adj.梦幻般的",
+   "optional": true,
+   "page": 23,
+   "phonetic": "ˈdriːmlaɪk"
+  },
+  {
+   "word": "central",
+   "meaning": "adj.中央的",
+   "optional": false,
+   "page": 25,
+   "phonetic": "ˈsentrəl"
+  },
+  {
+   "word": "soldier",
+   "meaning": "n.士兵",
+   "optional": false,
+   "page": 25,
+   "phonetic": "ˈsəʊldʒə(r)"
+  },
+  {
+   "word": "imagine",
+   "meaning": "v.想象",
+   "optional": false,
+   "page": 25,
+   "phonetic": "ɪˈmædʒɪn"
+  },
+  {
+   "word": "site",
+   "meaning": "n.地点",
+   "optional": true,
+   "page": 25,
+   "phonetic": "saɪt"
+  },
+  {
+   "word": "business",
+   "meaning": "n.商务",
+   "optional": false,
+   "page": 26,
+   "phonetic": "ˈbɪznəs"
+  },
+  {
+   "word": "mix",
+   "meaning": "n.混合",
+   "optional": false,
+   "page": 26,
+   "phonetic": "mɪks"
+  },
+  {
+   "word": "until",
+   "meaning": "prep.直到",
+   "optional": false,
+   "page": 26,
+   "phonetic": "ənˈtɪl"
+  },
+  {
+   "word": "message",
+   "meaning": "n.消息",
+   "optional": false,
+   "page": 27,
+   "phonetic": "ˈmesɪdʒ"
+  },
+  {
+   "word": "anywhere",
+   "meaning": "adv.任何地方",
+   "optional": false,
+   "page": 27,
+   "phonetic": "ˈeniweə(r)"
+  },
+  {
+   "word": "marry",
+   "meaning": "v.结婚",
+   "optional": false,
+   "page": 28,
+   "phonetic": "ˈmæri"
+  },
+  {
+   "word": "artwork",
+   "meaning": "n.艺术作品",
+   "optional": false,
+   "page": 28,
+   "phonetic": "ˈɑːtwɜːk"
+  },
+  {
+   "word": "classical",
+   "meaning": "adj.古典的",
+   "optional": true,
+   "page": 29,
+   "phonetic": "ˈklæsɪkl"
+  },
+  {
+   "word": "theme",
+   "meaning": "n.主题",
+   "optional": true,
+   "page": 29,
+   "phonetic": "θiːm"
+  },
+  {
+   "word": "theme park",
+   "meaning": "n.主题乐园",
+   "optional": false,
+   "page": 29,
+   "phonetic": ""
+  },
+  {
+   "word": "base",
+   "meaning": "n.基地",
+   "optional": true,
+   "page": 30,
+   "phonetic": "beɪs"
+  },
+  {
+   "word": "period",
+   "meaning": "n.时期",
+   "optional": false,
+   "page": 30,
+   "phonetic": "ˈpɪəriəd"
+  },
+  {
+   "word": "record",
+   "meaning": "n.记录",
+   "optional": false,
+   "page": 30,
+   "phonetic": "ˈrekɔːd"
+  },
+  {
+   "word": "hero",
+   "meaning": "n.英雄",
+   "optional": false,
+   "page": 30,
+   "phonetic": "ˈhɪərəʊ"
+  },
+  {
+   "word": "twice",
+   "meaning": "adv.两次",
+   "optional": false,
+   "page": 31,
+   "phonetic": "twaɪs"
+  },
+  {
+   "word": "show off",
+   "meaning": "展示；炫耀",
+   "optional": false,
+   "page": 32,
+   "phonetic": ""
+  },
+  {
+   "word": "no matter",
+   "meaning": "不论",
+   "optional": false,
+   "page": 32,
+   "phonetic": ""
+  }
+ ],
+ "english-8b-03": [
+  {
+   "word": "click",
+   "meaning": "n.点击",
+   "optional": false,
+   "page": 34,
+   "phonetic": "klɪk"
+  },
+  {
+   "word": "coast",
+   "meaning": "n.海岸",
+   "optional": false,
+   "page": 36,
+   "phonetic": "kəʊst"
+  },
+  {
+   "word": "must",
+   "meaning": "n.必做的事",
+   "optional": false,
+   "page": 36,
+   "phonetic": "mʌst"
+  },
+  {
+   "word": "pop",
+   "meaning": "adj.流行音乐的",
+   "optional": true,
+   "page": 36,
+   "phonetic": "pɒp"
+  },
+  {
+   "word": "band",
+   "meaning": "n.乐队",
+   "optional": false,
+   "page": 36,
+   "phonetic": "bænd"
+  },
+  {
+   "word": "be second to none",
+   "meaning": "不亚于任何人",
+   "optional": false,
+   "page": 36,
+   "phonetic": ""
+  },
+  {
+   "word": "live",
+   "meaning": "adj.现场演出的",
+   "optional": false,
+   "page": 36,
+   "phonetic": "laɪv"
+  },
+  {
+   "word": "whether",
+   "meaning": "conj.是否",
+   "optional": false,
+   "page": 36,
+   "phonetic": "ˈweðə(r)"
+  },
+  {
+   "word": "as for",
+   "meaning": "至于",
+   "optional": false,
+   "page": 36,
+   "phonetic": ""
+  },
+  {
+   "word": "slice",
+   "meaning": "n.薄片",
+   "optional": true,
+   "page": 36,
+   "phonetic": "slaɪs"
+  },
+  {
+   "word": "truly",
+   "meaning": "adv.确实",
+   "optional": false,
+   "page": 37,
+   "phonetic": "ˈtruːli"
+  },
+  {
+   "word": "bridge",
+   "meaning": "n.桥",
+   "optional": false,
+   "page": 37,
+   "phonetic": "brɪdʒ"
+  },
+  {
+   "word": "doubt",
+   "meaning": "n.疑问",
+   "optional": false,
+   "page": 37,
+   "phonetic": "daʊt"
+  },
+  {
+   "word": "no doubt",
+   "meaning": "无疑",
+   "optional": false,
+   "page": 37,
+   "phonetic": ""
+  },
+  {
+   "word": "a bit of everything",
+   "meaning": "什么都有点儿",
+   "optional": false,
+   "page": 37,
+   "phonetic": ""
+  },
+  {
+   "word": "count",
+   "meaning": "v.数数",
+   "optional": false,
+   "page": 37,
+   "phonetic": "kaʊnt"
+  },
+  {
+   "word": "count down",
+   "meaning": "倒计时",
+   "optional": false,
+   "page": 37,
+   "phonetic": ""
+  },
+  {
+   "word": "guard",
+   "meaning": "n.卫兵",
+   "optional": false,
+   "page": 39,
+   "phonetic": "ɡɑːd"
+  },
+  {
+   "word": "nightlife",
+   "meaning": "n.夜生活",
+   "optional": false,
+   "page": 39,
+   "phonetic": "ˈnaɪtlaɪf"
+  },
+  {
+   "word": "excitement",
+   "meaning": "n.兴奋",
+   "optional": false,
+   "page": 39,
+   "phonetic": "ɪkˈsaɪtmənt"
+  },
+  {
+   "word": "Italian",
+   "meaning": "adj.意大利的",
+   "optional": false,
+   "page": 39,
+   "phonetic": "ɪˈtæliən"
+  },
+  {
+   "word": "digital",
+   "meaning": "adj.数字的",
+   "optional": false,
+   "page": 41,
+   "phonetic": "ˈdɪdʒɪtl"
+  },
+  {
+   "word": "in person",
+   "meaning": "亲自",
+   "optional": false,
+   "page": 41,
+   "phonetic": ""
+  },
+  {
+   "word": "check out",
+   "meaning": "查看；借出",
+   "optional": false,
+   "page": 41,
+   "phonetic": ""
+  },
+  {
+   "word": "menu",
+   "meaning": "n.菜单",
+   "optional": false,
+   "page": 41,
+   "phonetic": "ˈmenjuː"
+  },
+  {
+   "word": "sign",
+   "meaning": "v.签名",
+   "optional": false,
+   "page": 42,
+   "phonetic": "saɪn"
+  },
+  {
+   "word": "sign up (for sth)",
+   "meaning": "报名",
+   "optional": false,
+   "page": 42,
+   "phonetic": ""
+  },
+  {
+   "word": "training",
+   "meaning": "n.培训",
+   "optional": false,
+   "page": 42,
+   "phonetic": "ˈtreɪnɪŋ"
+  },
+  {
+   "word": "list",
+   "meaning": "n.清单",
+   "optional": false,
+   "page": 42,
+   "phonetic": "lɪst"
+  },
+  {
+   "word": "report",
+   "meaning": "n.报告",
+   "optional": false,
+   "page": 42,
+   "phonetic": "rɪˈpɔːt"
+  },
+  {
+   "word": "book",
+   "meaning": "v.预订",
+   "optional": false,
+   "page": 42,
+   "phonetic": "bʊk"
+  },
+  {
+   "word": "ticket",
+   "meaning": "n.票",
+   "optional": false,
+   "page": 42,
+   "phonetic": "ˈtɪkɪt"
+  },
+  {
+   "word": "cash",
+   "meaning": "n.现金",
+   "optional": false,
+   "page": 42,
+   "phonetic": "kæʃ"
+  },
+  {
+   "word": "ongoing",
+   "meaning": "adj.进行中的",
+   "optional": false,
+   "page": 43,
+   "phonetic": "ˈɒnɡəʊɪŋ"
+  },
+  {
+   "word": "project",
+   "meaning": "n.项目",
+   "optional": false,
+   "page": 43,
+   "phonetic": "ˈprɒdʒekt"
+  },
+  {
+   "word": "temple",
+   "meaning": "n.寺庙",
+   "optional": true,
+   "page": 43,
+   "phonetic": "ˈtempl"
+  },
+  {
+   "word": "proof",
+   "meaning": "n.证据",
+   "optional": true,
+   "page": 43,
+   "phonetic": "pruːf"
+  },
+  {
+   "word": "communication",
+   "meaning": "n.交流",
+   "optional": false,
+   "page": 43,
+   "phonetic": "kəˌmjuːnɪˈkeɪʃn"
+  },
+  {
+   "word": "three-D",
+   "meaning": "adj.三维的",
+   "optional": true,
+   "page": 43,
+   "phonetic": ""
+  },
+  {
+   "word": "article",
+   "meaning": "n.文章",
+   "optional": false,
+   "page": 44,
+   "phonetic": "ˈɑːtɪkl"
+  },
+  {
+   "word": "closely",
+   "meaning": "adv.细致地",
+   "optional": false,
+   "page": 44,
+   "phonetic": "ˈkləʊsli"
+  },
+  {
+   "word": "complete",
+   "meaning": "v.完成",
+   "optional": false,
+   "page": 44,
+   "phonetic": "kəmˈpliːt"
+  },
+  {
+   "word": "although",
+   "meaning": "conj.尽管",
+   "optional": false,
+   "page": 45,
+   "phonetic": "ɔːlˈðəʊ"
+  },
+  {
+   "word": "introduction",
+   "meaning": "n.介绍",
+   "optional": false,
+   "page": 45,
+   "phonetic": "ˌɪntrəˈdʌkʃn"
+  },
+  {
+   "word": "French",
+   "meaning": "adj.法国的",
+   "optional": false,
+   "page": 46,
+   "phonetic": "frentʃ"
+  },
+  {
+   "word": "queen",
+   "meaning": "n.女王",
+   "optional": false,
+   "page": 46,
+   "phonetic": "kwiːn"
+  },
+  {
+   "word": "tour",
+   "meaning": "v.游览",
+   "optional": false,
+   "page": 46,
+   "phonetic": "tʊə(r)"
+  },
+  {
+   "word": "zoom",
+   "meaning": "v.快速移动",
+   "optional": true,
+   "page": 46,
+   "phonetic": "zuːm"
+  },
+  {
+   "word": "zoom in",
+   "meaning": "放大",
+   "optional": false,
+   "page": 46,
+   "phonetic": ""
+  },
+  {
+   "word": "crowd",
+   "meaning": "n.人群",
+   "optional": true,
+   "page": 46,
+   "phonetic": "kraʊd"
+  },
+  {
+   "word": "completely",
+   "meaning": "adv.完全地",
+   "optional": false,
+   "page": 46,
+   "phonetic": "kəmˈpliːtli"
+  }
+ ],
+ "english-8b-04": [
+  {
+   "word": "a good read",
+   "meaning": "好读物",
+   "optional": false,
+   "page": 48,
+   "phonetic": ""
+  },
+  {
+   "word": "fiction",
+   "meaning": "n.小说",
+   "optional": true,
+   "page": 49,
+   "phonetic": "ˈfɪkʃn"
+  },
+  {
+   "word": "non-fiction",
+   "meaning": "n.非虚构作品",
+   "optional": true,
+   "page": 49,
+   "phonetic": "ˌnɒn ˈfɪkʃn"
+  },
+  {
+   "word": "make up",
+   "meaning": "编造",
+   "optional": false,
+   "page": 49,
+   "phonetic": ""
+  },
+  {
+   "word": "novel",
+   "meaning": "n.长篇小说",
+   "optional": false,
+   "page": 49,
+   "phonetic": "ˈnɒvl"
+  },
+  {
+   "word": "crash",
+   "meaning": "v.碰撞",
+   "optional": true,
+   "page": 50,
+   "phonetic": "kræʃ"
+  },
+  {
+   "word": "be tired out",
+   "meaning": "累极了",
+   "optional": false,
+   "page": 50,
+   "phonetic": ""
+  },
+  {
+   "word": "stomach",
+   "meaning": "n.腹部；胃",
+   "optional": false,
+   "page": 50,
+   "phonetic": "ˈstʌmək"
+  },
+  {
+   "word": "fall over",
+   "meaning": "摔倒",
+   "optional": false,
+   "page": 50,
+   "phonetic": ""
+  },
+  {
+   "word": "continue",
+   "meaning": "v.继续",
+   "optional": false,
+   "page": 50,
+   "phonetic": "kənˈtɪnjuː"
+  },
+  {
+   "word": "either",
+   "meaning": "adv.也",
+   "optional": false,
+   "page": 50,
+   "phonetic": "ˈaɪðə(r)"
+  },
+  {
+   "word": "break free",
+   "meaning": "挣脱",
+   "optional": false,
+   "page": 51,
+   "phonetic": ""
+  },
+  {
+   "word": "pull",
+   "meaning": "v.拉；抽出",
+   "optional": false,
+   "page": 51,
+   "phonetic": "pʊl"
+  },
+  {
+   "word": "rope",
+   "meaning": "n.绳子",
+   "optional": false,
+   "page": 51,
+   "phonetic": "rəʊp"
+  },
+  {
+   "word": "army",
+   "meaning": "n.大群；陆军",
+   "optional": false,
+   "page": 51,
+   "phonetic": "ˈɑːmi"
+  },
+  {
+   "word": "straight",
+   "meaning": "adv.径直",
+   "optional": false,
+   "page": 51,
+   "phonetic": "streɪt"
+  },
+  {
+   "word": "whom",
+   "meaning": "pron.谁（宾格）",
+   "optional": false,
+   "page": 54,
+   "phonetic": "huːm"
+  },
+  {
+   "word": "review",
+   "meaning": "n.评论",
+   "optional": false,
+   "page": 54,
+   "phonetic": "rɪˈvjuː"
+  },
+  {
+   "word": "discuss",
+   "meaning": "v.讨论",
+   "optional": false,
+   "page": 54,
+   "phonetic": "dɪˈskʌs"
+  },
+  {
+   "word": "certain",
+   "meaning": "adj.确定的",
+   "optional": false,
+   "page": 54,
+   "phonetic": "ˈsɜːtn"
+  },
+  {
+   "word": "advise",
+   "meaning": "v.建议",
+   "optional": false,
+   "page": 54,
+   "phonetic": "ədˈvaɪz"
+  },
+  {
+   "word": "hand in",
+   "meaning": "提交",
+   "optional": false,
+   "page": 54,
+   "phonetic": ""
+  },
+  {
+   "word": "timetable",
+   "meaning": "n.时间表",
+   "optional": false,
+   "page": 55,
+   "phonetic": "ˈtaɪmteɪbl"
+  },
+  {
+   "word": "paragraph",
+   "meaning": "n.段落",
+   "optional": false,
+   "page": 55,
+   "phonetic": "ˈpærəɡrɑːf"
+  },
+  {
+   "word": "summary",
+   "meaning": "n.总结",
+   "optional": true,
+   "page": 55,
+   "phonetic": "ˈsʌməri"
+  },
+  {
+   "word": "ending",
+   "meaning": "n.结局",
+   "optional": false,
+   "page": 55,
+   "phonetic": "ˈendɪŋ"
+  },
+  {
+   "word": "rule",
+   "meaning": "n.规则",
+   "optional": false,
+   "page": 56,
+   "phonetic": "ruːl"
+  },
+  {
+   "word": "first of all",
+   "meaning": "首先",
+   "optional": false,
+   "page": 56,
+   "phonetic": ""
+  },
+  {
+   "word": "librarian",
+   "meaning": "n.图书管理员",
+   "optional": true,
+   "page": 56,
+   "phonetic": "laɪˈbreəriən"
+  },
+  {
+   "word": "publishing house",
+   "meaning": "n.出版社",
+   "optional": false,
+   "page": 57,
+   "phonetic": ""
+  },
+  {
+   "word": "unwilling",
+   "meaning": "adj.不愿意的",
+   "optional": false,
+   "page": 57,
+   "phonetic": "ʌnˈwɪlɪŋ"
+  },
+  {
+   "word": "sales",
+   "meaning": "n.销售量",
+   "optional": false,
+   "page": 57,
+   "phonetic": "seɪlz"
+  },
+  {
+   "word": "copy",
+   "meaning": "n.一本；复制品",
+   "optional": false,
+   "page": 57,
+   "phonetic": "ˈkɒpi"
+  },
+  {
+   "word": "especially",
+   "meaning": "adv.尤其",
+   "optional": false,
+   "page": 58,
+   "phonetic": "ɪˈspeʃəli"
+  },
+  {
+   "word": "literature",
+   "meaning": "n.文学",
+   "optional": false,
+   "page": 58,
+   "phonetic": "ˈlɪtrətʃə(r)"
+  },
+  {
+   "word": "publisher",
+   "meaning": "n.出版人",
+   "optional": false,
+   "page": 58,
+   "phonetic": "ˈpʌblɪʃə(r)"
+  },
+  {
+   "word": "pirate",
+   "meaning": "v.盗印",
+   "optional": true,
+   "page": 58,
+   "phonetic": "ˈpaɪrət"
+  },
+  {
+   "word": "reader",
+   "meaning": "n.读者",
+   "optional": false,
+   "page": 58,
+   "phonetic": "ˈriːdə(r)"
+  },
+  {
+   "word": "difficulty",
+   "meaning": "n.困难",
+   "optional": false,
+   "page": 58,
+   "phonetic": "ˈdɪfɪkəlti"
+  },
+  {
+   "word": "have difficulty (in) doing sth",
+   "meaning": "做某事有困难",
+   "optional": false,
+   "page": 58,
+   "phonetic": ""
+  },
+  {
+   "word": "copyright",
+   "meaning": "n.版权",
+   "optional": true,
+   "page": 58,
+   "phonetic": "ˈkɒpiraɪt"
+  },
+  {
+   "word": "agreement",
+   "meaning": "n.协议",
+   "optional": false,
+   "page": 58,
+   "phonetic": "əˈɡriːmənt"
+  },
+  {
+   "word": "market",
+   "meaning": "n.市场",
+   "optional": false,
+   "page": 58,
+   "phonetic": "ˈmɑːkɪt"
+  },
+  {
+   "word": "excuse",
+   "meaning": "v.原谅",
+   "optional": false,
+   "page": 59,
+   "phonetic": "ɪkˈskjuːz"
+  },
+  {
+   "word": "excuse me",
+   "meaning": "劳驾",
+   "optional": false,
+   "page": 59,
+   "phonetic": ""
+  },
+  {
+   "word": "within",
+   "meaning": "prep.在…之内",
+   "optional": false,
+   "page": 59,
+   "phonetic": "wɪˈðɪn"
+  },
+  {
+   "word": "journal",
+   "meaning": "n.日志；杂志",
+   "optional": true,
+   "page": 60,
+   "phonetic": "ˈdʒɜːnl"
+  },
+  {
+   "word": "title",
+   "meaning": "n.标题",
+   "optional": true,
+   "page": 60,
+   "phonetic": "ˈtaɪtl"
+  },
+  {
+   "word": "naughty",
+   "meaning": "adj.调皮的",
+   "optional": true,
+   "page": 60,
+   "phonetic": "ˈnɔːti"
+  },
+  {
+   "word": "describe",
+   "meaning": "v.描述",
+   "optional": false,
+   "page": 60,
+   "phonetic": "dɪˈskraɪb"
+  },
+  {
+   "word": "faraway",
+   "meaning": "adj.遥远的",
+   "optional": true,
+   "page": 60,
+   "phonetic": "ˈfɑːrəweɪ"
+  },
+  {
+   "word": "island",
+   "meaning": "n.岛",
+   "optional": false,
+   "page": 60,
+   "phonetic": "ˈaɪlənd"
+  },
+  {
+   "word": "opinion",
+   "meaning": "n.看法",
+   "optional": false,
+   "page": 60,
+   "phonetic": "əˈpɪnjən"
+  },
+  {
+   "word": "though",
+   "meaning": "conj.尽管",
+   "optional": false,
+   "page": 60,
+   "phonetic": "ðəʊ"
+  }
+ ],
+ "english-8b-05": [
+  {
+   "word": "manners",
+   "meaning": "n.礼貌",
+   "optional": false,
+   "page": 64,
+   "phonetic": "ˈmænəz"
+  },
+  {
+   "word": "litter",
+   "meaning": "n.垃圾",
+   "optional": false,
+   "page": 65,
+   "phonetic": "ˈlɪtə(r)"
+  },
+  {
+   "word": "tap",
+   "meaning": "n.水龙头",
+   "optional": false,
+   "page": 65,
+   "phonetic": "tæp"
+  },
+  {
+   "word": "wait in line",
+   "meaning": "排队等候",
+   "optional": false,
+   "page": 65,
+   "phonetic": ""
+  },
+  {
+   "word": "patiently",
+   "meaning": "adv.耐心地",
+   "optional": false,
+   "page": 65,
+   "phonetic": "ˈpeɪʃntli"
+  },
+  {
+   "word": "congratulations",
+   "meaning": "n.祝贺",
+   "optional": false,
+   "page": 65,
+   "phonetic": "kənˌɡrætʃuˈleɪʃnz"
+  },
+  {
+   "word": "hallway",
+   "meaning": "n.走廊",
+   "optional": true,
+   "page": 65,
+   "phonetic": "ˈhɔːlweɪ"
+  },
+  {
+   "word": "on time",
+   "meaning": "准时",
+   "optional": false,
+   "page": 65,
+   "phonetic": ""
+  },
+  {
+   "word": "feel at home",
+   "meaning": "舒适自在",
+   "optional": false,
+   "page": 66,
+   "phonetic": ""
+  },
+  {
+   "word": "normally",
+   "meaning": "adv.通常",
+   "optional": true,
+   "page": 66,
+   "phonetic": "ˈnɔːməli"
+  },
+  {
+   "word": "address",
+   "meaning": "v.称呼",
+   "optional": false,
+   "page": 66,
+   "phonetic": "əˈdres"
+  },
+  {
+   "word": "politeness",
+   "meaning": "n.礼貌",
+   "optional": false,
+   "page": 66,
+   "phonetic": "pəˈlaɪtnəs"
+  },
+  {
+   "word": "realize",
+   "meaning": "v.意识到",
+   "optional": false,
+   "page": 66,
+   "phonetic": "ˈrɪəlaɪz"
+  },
+  {
+   "word": "behave",
+   "meaning": "v.表现",
+   "optional": false,
+   "page": 66,
+   "phonetic": "bɪˈheɪv"
+  },
+  {
+   "word": "differently",
+   "meaning": "adv.不同地",
+   "optional": false,
+   "page": 66,
+   "phonetic": "ˈdɪfrəntli"
+  },
+  {
+   "word": "when it comes to (doing) sth",
+   "meaning": "当涉及某事时",
+   "optional": false,
+   "page": 66,
+   "phonetic": ""
+  },
+  {
+   "word": "praise",
+   "meaning": "n.赞美；v.称赞",
+   "optional": false,
+   "page": 66,
+   "phonetic": "preɪz"
+  },
+  {
+   "word": "pleased",
+   "meaning": "adj.高兴的",
+   "optional": false,
+   "page": 66,
+   "phonetic": "pliːzd"
+  },
+  {
+   "word": "instead of",
+   "meaning": "代替",
+   "optional": false,
+   "page": 66,
+   "phonetic": ""
+  },
+  {
+   "word": "reply",
+   "meaning": "v.回答",
+   "optional": false,
+   "page": 66,
+   "phonetic": "rɪˈplaɪ"
+  },
+  {
+   "word": "modest",
+   "meaning": "adj.谦虚的",
+   "optional": true,
+   "page": 66,
+   "phonetic": "ˈmɒdɪst"
+  },
+  {
+   "word": "openly",
+   "meaning": "adv.公开地",
+   "optional": false,
+   "page": 66,
+   "phonetic": "ˈəʊpənli"
+  },
+  {
+   "word": "host",
+   "meaning": "n.主人",
+   "optional": false,
+   "page": 67,
+   "phonetic": "həʊst"
+  },
+  {
+   "word": "hospitable",
+   "meaning": "adj.好客的",
+   "optional": true,
+   "page": 67,
+   "phonetic": "hɒˈspɪtəbl"
+  },
+  {
+   "word": "plate",
+   "meaning": "n.盘子",
+   "optional": false,
+   "page": 67,
+   "phonetic": "pleɪt"
+  },
+  {
+   "word": "refuse",
+   "meaning": "v.拒绝",
+   "optional": false,
+   "page": 67,
+   "phonetic": "rɪˈfjuːz"
+  },
+  {
+   "word": "get used to sth",
+   "meaning": "习惯于某事",
+   "optional": false,
+   "page": 67,
+   "phonetic": ""
+  },
+  {
+   "word": "fully",
+   "meaning": "adv.充分地",
+   "optional": false,
+   "page": 70,
+   "phonetic": "ˈfʊli"
+  },
+  {
+   "word": "all at once",
+   "meaning": "同时",
+   "optional": false,
+   "page": 70,
+   "phonetic": ""
+  },
+  {
+   "word": "jump the line",
+   "meaning": "插队",
+   "optional": false,
+   "page": 70,
+   "phonetic": ""
+  },
+  {
+   "word": "loudly",
+   "meaning": "adv.大声地",
+   "optional": false,
+   "page": 70,
+   "phonetic": "ˈlaʊdli"
+  },
+  {
+   "word": "cool off",
+   "meaning": "冷静下来",
+   "optional": false,
+   "page": 70,
+   "phonetic": ""
+  },
+  {
+   "word": "case",
+   "meaning": "n.特殊情况",
+   "optional": false,
+   "page": 70,
+   "phonetic": "keɪs"
+  },
+  {
+   "word": "in case",
+   "meaning": "以防万一",
+   "optional": false,
+   "page": 70,
+   "phonetic": ""
+  },
+  {
+   "word": "run into sb or sth",
+   "meaning": "撞上",
+   "optional": false,
+   "page": 70,
+   "phonetic": ""
+  },
+  {
+   "word": "push",
+   "meaning": "v.推动",
+   "optional": false,
+   "page": 71,
+   "phonetic": "pʊʃ"
+  },
+  {
+   "word": "past",
+   "meaning": "prep.经过",
+   "optional": false,
+   "page": 71,
+   "phonetic": "pɑːst"
+  },
+  {
+   "word": "in one's way",
+   "meaning": "挡路",
+   "optional": false,
+   "page": 71,
+   "phonetic": ""
+  },
+  {
+   "word": "discussion",
+   "meaning": "n.讨论",
+   "optional": false,
+   "page": 72,
+   "phonetic": "dɪˈskʌʃn"
+  },
+  {
+   "word": "cheat",
+   "meaning": "v.欺骗",
+   "optional": false,
+   "page": 72,
+   "phonetic": "tʃiːt"
+  },
+  {
+   "word": "promise",
+   "meaning": "v.承诺",
+   "optional": false,
+   "page": 72,
+   "phonetic": "ˈprɒmɪs"
+  },
+  {
+   "word": "keep one's word",
+   "meaning": "信守诺言",
+   "optional": false,
+   "page": 72,
+   "phonetic": ""
+  },
+  {
+   "word": "pear",
+   "meaning": "n.梨",
+   "optional": false,
+   "page": 72,
+   "phonetic": "peə(r)"
+  },
+  {
+   "word": "even though",
+   "meaning": "即使",
+   "optional": false,
+   "page": 72,
+   "phonetic": ""
+  },
+  {
+   "word": "own",
+   "meaning": "v.拥有",
+   "optional": false,
+   "page": 72,
+   "phonetic": "əʊn"
+  },
+  {
+   "word": "respectfully",
+   "meaning": "adv.尊敬地",
+   "optional": false,
+   "page": 73,
+   "phonetic": "rɪˈspektfəli"
+  },
+  {
+   "word": "move",
+   "meaning": "v.感动",
+   "optional": false,
+   "page": 73,
+   "phonetic": "muːv"
+  },
+  {
+   "word": "earphones",
+   "meaning": "n.耳机",
+   "optional": false,
+   "page": 73,
+   "phonetic": "ˈɪəfəʊnz"
+  },
+  {
+   "word": "circle",
+   "meaning": "n.圈子",
+   "optional": false,
+   "page": 74,
+   "phonetic": "ˈsɜːkl"
+  },
+  {
+   "word": "tip",
+   "meaning": "n.小费",
+   "optional": true,
+   "page": 74,
+   "phonetic": "tɪp"
+  },
+  {
+   "word": "peaceful",
+   "meaning": "adj.安宁的",
+   "optional": false,
+   "page": 74,
+   "phonetic": "ˈpiːsfl"
+  },
+  {
+   "word": "impolite",
+   "meaning": "adj.粗鲁的",
+   "optional": false,
+   "page": 74,
+   "phonetic": "ˌɪmpəˈlaɪt"
+  },
+  {
+   "word": "trouble",
+   "meaning": "v.打扰",
+   "optional": false,
+   "page": 74,
+   "phonetic": "ˈtrʌbl"
+  },
+  {
+   "word": "one another",
+   "meaning": "互相",
+   "optional": false,
+   "page": 75,
+   "phonetic": ""
+  },
+  {
+   "word": "hug",
+   "meaning": "v.拥抱",
+   "optional": false,
+   "page": 75,
+   "phonetic": "hʌɡ"
+  },
+  {
+   "word": "kiss",
+   "meaning": "v.亲吻",
+   "optional": false,
+   "page": 75,
+   "phonetic": "kɪs"
+  },
+  {
+   "word": "quietly",
+   "meaning": "adv.安静地",
+   "optional": false,
+   "page": 75,
+   "phonetic": "ˈkwaɪətli"
+  },
+  {
+   "word": "tasty",
+   "meaning": "adj.可口的",
+   "optional": false,
+   "page": 75,
+   "phonetic": "ˈteɪsti"
+  },
+  {
+   "word": "rush",
+   "meaning": "v.仓促行事",
+   "optional": false,
+   "page": 75,
+   "phonetic": "rʌʃ"
+  },
+  {
+   "word": "unless",
+   "meaning": "conj.除非",
+   "optional": false,
+   "page": 75,
+   "phonetic": "ənˈles"
+  },
+  {
+   "word": "be about to do sth",
+   "meaning": "正要做某事",
+   "optional": false,
+   "page": 75,
+   "phonetic": ""
+  }
+ ],
+ "english-8b-06": [
+  {
+   "word": "blind",
+   "meaning": "adj.失明的",
+   "optional": false,
+   "page": 79,
+   "phonetic": "blaɪnd"
+  },
+  {
+   "word": "deaf",
+   "meaning": "adj.聋的",
+   "optional": false,
+   "page": 79,
+   "phonetic": "def"
+  },
+  {
+   "word": "disabled",
+   "meaning": "adj.有残疾的",
+   "optional": true,
+   "page": 79,
+   "phonetic": "dɪsˈeɪbld"
+  },
+  {
+   "word": "elderly",
+   "meaning": "adj.年长的",
+   "optional": true,
+   "page": 79,
+   "phonetic": "ˈeldəli"
+  },
+  {
+   "word": "disability",
+   "meaning": "n.障碍",
+   "optional": true,
+   "page": 79,
+   "phonetic": "ˌdɪsəˈbɪləti"
+  },
+  {
+   "word": "service",
+   "meaning": "n.服务",
+   "optional": false,
+   "page": 79,
+   "phonetic": "ˈsɜːvɪs"
+  },
+  {
+   "word": "donate",
+   "meaning": "v.捐赠",
+   "optional": false,
+   "page": 79,
+   "phonetic": "dəʊˈneɪt"
+  },
+  {
+   "word": "expect",
+   "meaning": "v.期待",
+   "optional": false,
+   "page": 80,
+   "phonetic": "ɪkˈspekt"
+  },
+  {
+   "word": "athlete",
+   "meaning": "n.运动员",
+   "optional": false,
+   "page": 80,
+   "phonetic": "ˈæθliːt"
+  },
+  {
+   "word": "confidence",
+   "meaning": "n.信心",
+   "optional": false,
+   "page": 80,
+   "phonetic": "ˈkɒnfɪdəns"
+  },
+  {
+   "word": "require",
+   "meaning": "v.需要",
+   "optional": false,
+   "page": 80,
+   "phonetic": "rɪˈkwaɪə(r)"
+  },
+  {
+   "word": "spare",
+   "meaning": "adj.空闲的",
+   "optional": false,
+   "page": 80,
+   "phonetic": "speə(r)"
+  },
+  {
+   "word": "receive",
+   "meaning": "v.收到",
+   "optional": false,
+   "page": 80,
+   "phonetic": "rɪˈsiːv"
+  },
+  {
+   "word": "necessary",
+   "meaning": "adj.必要的",
+   "optional": false,
+   "page": 80,
+   "phonetic": "ˈnesəsəri"
+  },
+  {
+   "word": "wheelchair",
+   "meaning": "n.轮椅",
+   "optional": false,
+   "page": 81,
+   "phonetic": "ˈwiːltʃeə(r)"
+  },
+  {
+   "word": "remind",
+   "meaning": "v.提醒",
+   "optional": false,
+   "page": 81,
+   "phonetic": "rɪˈmaɪnd"
+  },
+  {
+   "word": "remind sb to do sth",
+   "meaning": "提醒某人做某事",
+   "optional": false,
+   "page": 81,
+   "phonetic": ""
+  },
+  {
+   "word": "seat belt",
+   "meaning": "n.安全带",
+   "optional": false,
+   "page": 81,
+   "phonetic": ""
+  },
+  {
+   "word": "medal",
+   "meaning": "n.奖牌",
+   "optional": false,
+   "page": 81,
+   "phonetic": "ˈmedl"
+  },
+  {
+   "word": "gold",
+   "meaning": "n.金牌；金",
+   "optional": false,
+   "page": 81,
+   "phonetic": "ɡəʊld"
+  },
+  {
+   "word": "silver",
+   "meaning": "n.银牌；银",
+   "optional": false,
+   "page": 81,
+   "phonetic": "ˈsɪlvə(r)"
+  },
+  {
+   "word": "competition",
+   "meaning": "n.比赛",
+   "optional": false,
+   "page": 81,
+   "phonetic": "ˌkɒmpəˈtɪʃn"
+  },
+  {
+   "word": "background",
+   "meaning": "n.背景",
+   "optional": false,
+   "page": 81,
+   "phonetic": "ˈbækɡraʊnd"
+  },
+  {
+   "word": "ability",
+   "meaning": "n.能力",
+   "optional": false,
+   "page": 81,
+   "phonetic": "əˈbɪləti"
+  },
+  {
+   "word": "warm-hearted",
+   "meaning": "adj.热心的",
+   "optional": false,
+   "page": 81,
+   "phonetic": "ˌwɔːm ˈhɑːtɪd"
+  },
+  {
+   "word": "courage",
+   "meaning": "n.勇气",
+   "optional": false,
+   "page": 81,
+   "phonetic": "ˈkʌrɪdʒ"
+  },
+  {
+   "word": "achieve",
+   "meaning": "v.达到",
+   "optional": false,
+   "page": 81,
+   "phonetic": "əˈtʃiːv"
+  },
+  {
+   "word": "greatly",
+   "meaning": "adv.非常",
+   "optional": false,
+   "page": 81,
+   "phonetic": "ˈɡreɪtli"
+  },
+  {
+   "word": "influence",
+   "meaning": "v.影响",
+   "optional": false,
+   "page": 81,
+   "phonetic": "ˈɪnfluəns"
+  },
+  {
+   "word": "compete",
+   "meaning": "v.参加比赛",
+   "optional": false,
+   "page": 83,
+   "phonetic": "kəmˈpiːt"
+  },
+  {
+   "word": "smoothly",
+   "meaning": "adv.顺利地",
+   "optional": false,
+   "page": 83,
+   "phonetic": "ˈsmuːðli"
+  },
+  {
+   "word": "voluntary",
+   "meaning": "adj.自愿的",
+   "optional": false,
+   "page": 84,
+   "phonetic": "ˈvɒləntri"
+  },
+  {
+   "word": "cross",
+   "meaning": "v.横过",
+   "optional": false,
+   "page": 84,
+   "phonetic": "krɒs"
+  },
+  {
+   "word": "charity",
+   "meaning": "n.慈善机构",
+   "optional": false,
+   "page": 84,
+   "phonetic": "ˈtʃærəti"
+  },
+  {
+   "word": "western",
+   "meaning": "adj.西部的",
+   "optional": false,
+   "page": 87,
+   "phonetic": "ˈwestən"
+  },
+  {
+   "word": "popularity",
+   "meaning": "n.受欢迎",
+   "optional": true,
+   "page": 87,
+   "phonetic": "ˌpɒpjuˈlærəti"
+  },
+  {
+   "word": "chemistry",
+   "meaning": "n.化学",
+   "optional": false,
+   "page": 87,
+   "phonetic": "ˈkemɪstri"
+  },
+  {
+   "word": "north-western",
+   "meaning": "adj.西北的",
+   "optional": false,
+   "page": 87,
+   "phonetic": "ˌnɔːθ ˈwestən"
+  },
+  {
+   "word": "north-eastern",
+   "meaning": "adj.东北的",
+   "optional": false,
+   "page": 87,
+   "phonetic": "ˌnɔːθ ˈiːstən"
+  },
+  {
+   "word": "suffer",
+   "meaning": "v.遭受",
+   "optional": false,
+   "page": 89,
+   "phonetic": "ˈsʌfə(r)"
+  },
+  {
+   "word": "suffer from",
+   "meaning": "患病；遭受",
+   "optional": false,
+   "page": 89,
+   "phonetic": ""
+  },
+  {
+   "word": "blood",
+   "meaning": "n.血液",
+   "optional": false,
+   "page": 89,
+   "phonetic": "blʌd"
+  },
+  {
+   "word": "disease",
+   "meaning": "n.疾病",
+   "optional": false,
+   "page": 89,
+   "phonetic": "dɪˈziːz"
+  },
+  {
+   "word": "operation",
+   "meaning": "n.手术",
+   "optional": true,
+   "page": 89,
+   "phonetic": "ˌɒpəˈreɪʃn"
+  },
+  {
+   "word": "absent",
+   "meaning": "adj.缺席的",
+   "optional": false,
+   "page": 90,
+   "phonetic": "ˈæbsənt"
+  }
+ ],
+ "english-8b-07": [
+  {
+   "word": "found",
+   "meaning": "v.建立",
+   "optional": false,
+   "page": 93,
+   "phonetic": "faʊnd"
+  },
+  {
+   "word": "medical",
+   "meaning": "adj.医疗的",
+   "optional": false,
+   "page": 93,
+   "phonetic": "ˈmedɪkl"
+  },
+  {
+   "word": "organization",
+   "meaning": "n.组织",
+   "optional": true,
+   "page": 93,
+   "phonetic": "ˌɔːɡənaɪˈzeɪʃn"
+  },
+  {
+   "word": "lip",
+   "meaning": "n.嘴唇",
+   "optional": true,
+   "page": 93,
+   "phonetic": "lɪp"
+  },
+  {
+   "word": "interviewer",
+   "meaning": "n.采访者",
+   "optional": false,
+   "page": 94,
+   "phonetic": "ˈɪntəvjuːə(r)"
+  },
+  {
+   "word": "billion",
+   "meaning": "n.十亿",
+   "optional": true,
+   "page": 94,
+   "phonetic": "ˈbɪljən"
+  },
+  {
+   "word": "cure",
+   "meaning": "v.治愈",
+   "optional": true,
+   "page": 94,
+   "phonetic": "kjʊə(r)"
+  },
+  {
+   "word": "treatment",
+   "meaning": "n.治疗",
+   "optional": true,
+   "page": 94,
+   "phonetic": "ˈtriːtmənt"
+  },
+  {
+   "word": "aim",
+   "meaning": "n.目标；v.力争做到",
+   "optional": false,
+   "page": 94,
+   "phonetic": "eɪm"
+  },
+  {
+   "word": "patient",
+   "meaning": "n.病人",
+   "optional": false,
+   "page": 94,
+   "phonetic": "ˈpeɪʃnt"
+  },
+  {
+   "word": "afford",
+   "meaning": "v.负担得起",
+   "optional": false,
+   "page": 94,
+   "phonetic": "əˈfɔːd"
+  },
+  {
+   "word": "go to hospital",
+   "meaning": "去医院看病",
+   "optional": false,
+   "page": 94,
+   "phonetic": ""
+  },
+  {
+   "word": "on board",
+   "meaning": "在飞机等交通工具上",
+   "optional": false,
+   "page": 95,
+   "phonetic": ""
+  },
+  {
+   "word": "train",
+   "meaning": "v.培训",
+   "optional": false,
+   "page": 95,
+   "phonetic": "treɪn"
+  },
+  {
+   "word": "benefit",
+   "meaning": "v.使受益；n.益处",
+   "optional": false,
+   "page": 95,
+   "phonetic": "ˈbenɪfɪt"
+  },
+  {
+   "word": "eye care",
+   "meaning": "n.眼睛保健",
+   "optional": false,
+   "page": 95,
+   "phonetic": ""
+  },
+  {
+   "word": "operate",
+   "meaning": "v.动手术",
+   "optional": false,
+   "page": 95,
+   "phonetic": "ˈɒpəreɪt"
+  },
+  {
+   "word": "operate on",
+   "meaning": "给…做手术",
+   "optional": false,
+   "page": 95,
+   "phonetic": ""
+  },
+  {
+   "word": "treat",
+   "meaning": "v.医治",
+   "optional": false,
+   "page": 95,
+   "phonetic": "triːt"
+  },
+  {
+   "word": "carry on with",
+   "meaning": "继续做",
+   "optional": false,
+   "page": 95,
+   "phonetic": ""
+  },
+  {
+   "word": "interview",
+   "meaning": "n.采访",
+   "optional": false,
+   "page": 95,
+   "phonetic": "ˈɪntəvjuː"
+  },
+  {
+   "word": "grateful",
+   "meaning": "adj.感激的",
+   "optional": true,
+   "page": 97,
+   "phonetic": "ˈɡreɪtfl"
+  },
+  {
+   "word": "darkness",
+   "meaning": "n.黑暗",
+   "optional": false,
+   "page": 97,
+   "phonetic": "ˈdɑːknəs"
+  },
+  {
+   "word": "blind",
+   "meaning": "v.使失明",
+   "optional": false,
+   "page": 98,
+   "phonetic": "blaɪnd"
+  },
+  {
+   "word": "addition",
+   "meaning": "n.增加",
+   "optional": false,
+   "page": 98,
+   "phonetic": "əˈdɪʃn"
+  },
+  {
+   "word": "in addition (to)",
+   "meaning": "除…以外还",
+   "optional": false,
+   "page": 98,
+   "phonetic": ""
+  },
+  {
+   "word": "directly",
+   "meaning": "adv.直接",
+   "optional": false,
+   "page": 98,
+   "phonetic": "dəˈrektli"
+  },
+  {
+   "word": "leaflet",
+   "meaning": "n.传单",
+   "optional": true,
+   "page": 99,
+   "phonetic": "ˈliːflət"
+  },
+  {
+   "word": "hand out",
+   "meaning": "分发",
+   "optional": false,
+   "page": 99,
+   "phonetic": ""
+  },
+  {
+   "word": "champion",
+   "meaning": "n.拥护者；冠军",
+   "optional": false,
+   "page": 101,
+   "phonetic": "ˈtʃæmpiən"
+  },
+  {
+   "word": "right",
+   "meaning": "n.权利",
+   "optional": false,
+   "page": 101,
+   "phonetic": "raɪt"
+  },
+  {
+   "word": "healthcare",
+   "meaning": "n.医疗服务",
+   "optional": false,
+   "page": 101,
+   "phonetic": "ˈhelθkeə(r)"
+  },
+  {
+   "word": "besides",
+   "meaning": "adv.此外",
+   "optional": true,
+   "page": 101,
+   "phonetic": "bɪˈsaɪdz"
+  },
+  {
+   "word": "progress",
+   "meaning": "n.进步",
+   "optional": false,
+   "page": 101,
+   "phonetic": "ˈprəʊɡres"
+  },
+  {
+   "word": "spread",
+   "meaning": "n.传播",
+   "optional": false,
+   "page": 101,
+   "phonetic": "spred"
+  },
+  {
+   "word": "virus",
+   "meaning": "n.病毒",
+   "optional": false,
+   "page": 101,
+   "phonetic": "ˈvaɪrəs"
+  },
+  {
+   "word": "war",
+   "meaning": "n.战争",
+   "optional": false,
+   "page": 102,
+   "phonetic": "wɔː(r)"
+  },
+  {
+   "word": "miss out (on)",
+   "meaning": "错失机会",
+   "optional": false,
+   "page": 102,
+   "phonetic": ""
+  },
+  {
+   "word": "influential",
+   "meaning": "adj.有影响力的",
+   "optional": true,
+   "page": 103,
+   "phonetic": "ˌɪnfluˈenʃl"
+  }
+ ],
+ "english-8b-08": [
+  {
+   "word": "cause",
+   "meaning": "n.原因",
+   "optional": false,
+   "page": 107,
+   "phonetic": "kɔːz"
+  },
+  {
+   "word": "soil",
+   "meaning": "n.土壤",
+   "optional": false,
+   "page": 107,
+   "phonetic": "sɔɪl"
+  },
+  {
+   "word": "chemical",
+   "meaning": "n.化学制品",
+   "optional": true,
+   "page": 107,
+   "phonetic": "ˈkemɪkl"
+  },
+  {
+   "word": "truck",
+   "meaning": "n.卡车",
+   "optional": false,
+   "page": 107,
+   "phonetic": "trʌk"
+  },
+  {
+   "word": "unclean",
+   "meaning": "adj.不洁净的",
+   "optional": false,
+   "page": 107,
+   "phonetic": "ˌʌnˈkliːn"
+  },
+  {
+   "word": "fuel",
+   "meaning": "n.燃料",
+   "optional": true,
+   "page": 107,
+   "phonetic": "ˈfjuːəl"
+  },
+  {
+   "word": "pour",
+   "meaning": "v.倾倒",
+   "optional": false,
+   "page": 107,
+   "phonetic": "pɔː(r)"
+  },
+  {
+   "word": "clear",
+   "meaning": "adj.清晰的",
+   "optional": false,
+   "page": 107,
+   "phonetic": "klɪə(r)"
+  },
+  {
+   "word": "eco-friendly",
+   "meaning": "adj.环保的",
+   "optional": false,
+   "page": 107,
+   "phonetic": "ˌiːkəʊ ˈfrendli"
+  },
+  {
+   "word": "separate",
+   "meaning": "v.分开",
+   "optional": false,
+   "page": 108,
+   "phonetic": "ˈsepəreɪt"
+  },
+  {
+   "word": "separate ... into",
+   "meaning": "把…分成",
+   "optional": false,
+   "page": 108,
+   "phonetic": ""
+  },
+  {
+   "word": "recycle",
+   "meaning": "v.回收利用",
+   "optional": false,
+   "page": 108,
+   "phonetic": "ˌriːˈsaɪkl"
+  },
+  {
+   "word": "level",
+   "meaning": "n.水平",
+   "optional": false,
+   "page": 108,
+   "phonetic": "ˈlevl"
+  },
+  {
+   "word": "successfully",
+   "meaning": "adv.有效地",
+   "optional": false,
+   "page": 108,
+   "phonetic": "səkˈsesfəli"
+  },
+  {
+   "word": "total",
+   "meaning": "adj.总的",
+   "optional": false,
+   "page": 108,
+   "phonetic": "ˈtəʊtl"
+  },
+  {
+   "word": "strict",
+   "meaning": "adj.严格的",
+   "optional": false,
+   "page": 109,
+   "phonetic": "strɪkt"
+  },
+  {
+   "word": "control",
+   "meaning": "v.控制",
+   "optional": false,
+   "page": 109,
+   "phonetic": "kənˈtrəʊl"
+  },
+  {
+   "word": "break",
+   "meaning": "v.违反；打破",
+   "optional": false,
+   "page": 109,
+   "phonetic": "breɪk"
+  },
+  {
+   "word": "punish",
+   "meaning": "v.惩罚",
+   "optional": false,
+   "page": 109,
+   "phonetic": "ˈpʌnɪʃ"
+  },
+  {
+   "word": "fine",
+   "meaning": "v.罚款",
+   "optional": false,
+   "page": 109,
+   "phonetic": "faɪn"
+  },
+  {
+   "word": "resource",
+   "meaning": "n.资源",
+   "optional": true,
+   "page": 109,
+   "phonetic": "rɪˈsɔːs"
+  },
+  {
+   "word": "wisely",
+   "meaning": "adv.明智地",
+   "optional": false,
+   "page": 109,
+   "phonetic": "ˈwaɪzli"
+  },
+  {
+   "word": "run out",
+   "meaning": "用尽",
+   "optional": false,
+   "page": 109,
+   "phonetic": ""
+  },
+  {
+   "word": "widely",
+   "meaning": "adv.广泛地",
+   "optional": false,
+   "page": 109,
+   "phonetic": "ˈwaɪdli"
+  },
+  {
+   "word": "make a difference",
+   "meaning": "有影响",
+   "optional": false,
+   "page": 109,
+   "phonetic": ""
+  },
+  {
+   "word": "management",
+   "meaning": "n.管理",
+   "optional": false,
+   "page": 111,
+   "phonetic": "ˈmænɪdʒmənt"
+  },
+  {
+   "word": "vote",
+   "meaning": "v.投票",
+   "optional": false,
+   "page": 112,
+   "phonetic": "vəʊt"
+  },
+  {
+   "word": "poster",
+   "meaning": "n.海报",
+   "optional": false,
+   "page": 112,
+   "phonetic": "ˈpəʊstə(r)"
+  },
+  {
+   "word": "pollute",
+   "meaning": "v.污染",
+   "optional": false,
+   "page": 114,
+   "phonetic": "pəˈluːt"
+  },
+  {
+   "word": "affect",
+   "meaning": "v.影响",
+   "optional": true,
+   "page": 114,
+   "phonetic": "əˈfekt"
+  },
+  {
+   "word": "gas",
+   "meaning": "n.气体",
+   "optional": false,
+   "page": 114,
+   "phonetic": "ɡæs"
+  },
+  {
+   "word": "coughing",
+   "meaning": "n.咳嗽",
+   "optional": false,
+   "page": 114,
+   "phonetic": "ˈkɒfɪŋ"
+  },
+  {
+   "word": "seabird",
+   "meaning": "n.海鸟",
+   "optional": false,
+   "page": 114,
+   "phonetic": "ˈsiːbɜːd"
+  },
+  {
+   "word": "according to",
+   "meaning": "根据",
+   "optional": false,
+   "page": 115,
+   "phonetic": ""
+  },
+  {
+   "word": "desertification",
+   "meaning": "n.沙漠化",
+   "optional": true,
+   "page": 115,
+   "phonetic": "dɪˌzɜːtɪfɪˈkeɪʃn"
+  },
+  {
+   "word": "hardly",
+   "meaning": "adv.几乎不",
+   "optional": false,
+   "page": 115,
+   "phonetic": "ˈhɑːdli"
+  },
+  {
+   "word": "single-use",
+   "meaning": "adj.一次性的",
+   "optional": false,
+   "page": 116,
+   "phonetic": "ˌsɪŋɡl ˈjuːs"
+  },
+  {
+   "word": "damage",
+   "meaning": "n.损害",
+   "optional": true,
+   "page": 116,
+   "phonetic": "ˈdæmɪdʒ"
+  },
+  {
+   "word": "solar power",
+   "meaning": "n.太阳能",
+   "optional": true,
+   "page": 117,
+   "phonetic": "ˌsəʊlə ˈpaʊə(r)"
+  },
+  {
+   "word": "second-hand",
+   "meaning": "adj.二手的",
+   "optional": false,
+   "page": 117,
+   "phonetic": "ˌsekənd ˈhænd"
+  },
+  {
+   "word": "battery",
+   "meaning": "n.电池",
+   "optional": true,
+   "page": 117,
+   "phonetic": "ˈbætəri"
+  },
+  {
+   "word": "electronic",
+   "meaning": "adj.电子的",
+   "optional": false,
+   "page": 117,
+   "phonetic": "ɪˌlekˈtrɒnɪk"
+  },
+  {
+   "word": "electricity",
+   "meaning": "n.电能",
+   "optional": true,
+   "page": 118,
+   "phonetic": "ɪˌlekˈtrɪsəti"
+  }
+ ]
+}

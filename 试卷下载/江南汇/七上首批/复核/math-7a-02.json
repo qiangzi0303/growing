@@ -1,0 +1,381 @@
+[
+  {
+    "id": "jnh-169034-1",
+    "section": "2.1",
+    "prompt": "某人转动转盘，如果用+3圈表示沿逆时针方向转了3圈，那么沿顺时针方向转了5圈记作（　）",
+    "options": [
+      "﹣5圈",
+      "﹣2圈",
+      "+5圈",
+      "+8圈"
+    ],
+    "answer": 0,
+    "explanation": "逆时针规定为正，顺时针就为负。记录本次转动的5圈，不要将两次相加。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/169034.aspx",
+    "item": "169034",
+    "number": 1,
+    "version": 1
+  },
+  {
+    "id": "jnh-169048-1",
+    "section": "2.1",
+    "prompt": "中国是最早采用正负数表示相反意义的量、并进行负数运算的国家．若收入10元记作+10元，则支出12元记作（　　）",
+    "options": [
+      "+12元",
+      "﹣12元",
+      "0元",
+      "﹣10元"
+    ],
+    "answer": 1,
+    "explanation": "先看收支方向。收入记为正，支出就记为负。再看金额，支出的是12元，所以记作﹣12元。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/169048.aspx",
+    "item": "169048",
+    "number": 1,
+    "version": 1
+  },
+  {
+    "id": "jnh-168114-2",
+    "section": "2.1",
+    "prompt": "3月22日是“世界水日”，为了增强同学们的节水意识，学校课外兴趣小组进行用水调查．如果小明家节约了4.5吨水，记作+4.5吨，那么小兰家浪费了2.2吨水，可记作（　　）",
+    "options": [
+      "6.7吨",
+      "﹣6.7吨",
+      "2.2吨",
+      "﹣2.2吨"
+    ],
+    "answer": 3,
+    "explanation": "节约记为正，浪费就记为负。题目只问小兰家的记录，保留2.2这个数值，加负号，得到﹣2.2吨。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/168114.aspx",
+    "item": "168114",
+    "number": 2,
+    "version": 1
+  },
+  {
+    "id": "jnh-169048-5",
+    "section": "2.1",
+    "prompt": "下列说法正确的是（　）",
+    "options": [
+      "所有的整数都是正数",
+      "整数和分数统称有理数",
+      "0是最小的有理数",
+      "零既可以是正整数，也可以是负整数"
+    ],
+    "answer": 1,
+    "explanation": "整数包含负整数和零，零既不为正也不为负。负数小于零。整数和分数构成有理数。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/169048.aspx",
+    "item": "169048",
+    "number": 5,
+    "version": 1
+  },
+  {
+    "id": "jnh-168126-2",
+    "section": "2.2",
+    "prompt": "下列图形中是数轴的是（　　）【读图】四图都是向右为正的直线，刻度从左到右如下。",
+    "options": [
+      "等距，﹣1、0、1、2、3",
+      "等距，仅最右刻度标4",
+      "﹣1、0、1、2，其中0到1的间距是其余间距的两倍",
+      "等距，﹣1、﹣2、0、1、2、3"
+    ],
+    "answer": 0,
+    "explanation": "依次检查原点、正方向和单位长度。B没有标原点，C中0到1的间距偏大，D中﹣1与﹣2的位置颠倒。A从左往右每隔一格增加1，符合要求。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/168126.aspx",
+    "item": "168126",
+    "number": 2,
+    "version": 1,
+    "optionFigures": [
+      "168126-2-1.png",
+      "168126-2-2.png",
+      "168126-2-3.png",
+      "168126-2-4.png"
+    ]
+  },
+  {
+    "id": "jnh-169034-3",
+    "section": "2.2",
+    "prompt": "四个有理数在数轴上的对应点A，B，C，D位置如图所示，则这四个点中表示的数最大的是（　　）【读图】正方向向右，A在﹣2与﹣1之间，C在﹣1与0之间，B在1与2之间，D在2与3之间。",
+    "options": [
+      "点A",
+      "点C",
+      "点D",
+      "点B"
+    ],
+    "answer": 2,
+    "explanation": "沿数轴正方向，数越来越大。从左到右依次是A、C、B、D，最右边的点D表示的数最大，对应选项C。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/169034.aspx",
+    "item": "169034",
+    "number": 3,
+    "version": 1,
+    "figure": "169034-3.png"
+  },
+  {
+    "id": "jnh-169048-3",
+    "section": "2.2",
+    "prompt": "若数轴上的点A表示的数是﹣2，则与点A相距5个单位长度的点表示的数是（　）",
+    "options": [
+      "±7",
+      "±3",
+      "3或﹣7",
+      "﹣3或7"
+    ],
+    "answer": 2,
+    "explanation": "从﹣2出发向右走5个单位是3，向左走5个单位是﹣7，两个方向都满足。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/169048.aspx",
+    "item": "169048",
+    "number": 3,
+    "version": 1
+  },
+  {
+    "id": "jnh-169034-8",
+    "section": "2.2",
+    "prompt": "正方形在数轴上的位置如图所示，点A和点D对应的数分别为﹣1和﹣3，若正方形ABCD绕顶点按顺时针在数轴上连续翻转，翻转1次后，点B对应的数是1；翻转2次后，点C对应的数是3…；按此规律继续翻转下去，则数轴上数2027所对应的点是（　　）【读图】起初D、A分别在正方形左下角、右下角，C、B分别在它们正上方。",
+    "options": [
+      "点A",
+      "点B",
+      "点C",
+      "点D"
+    ],
+    "answer": 2,
+    "explanation": "边长是2，每翻一次新落下的顶点向右推进2。落点依次为B在1、C在3、D在5、A在7。再翻四次，同一顶点就向右移动8。2027＝3＋8×253，因此2027对应的顶点与3相同，都是C。",
+    "level": "提高",
+    "source": "https://www.szzx100.cn/Item/169034.aspx",
+    "item": "169034",
+    "number": 8,
+    "version": 1,
+    "figure": "169034-8.png"
+  },
+  {
+    "id": "jnh-168126-1",
+    "section": "2.3",
+    "prompt": "在 0，−0.2，−1/2，−2 这四个数中，最小的数是（　）",
+    "options": [
+      "0",
+      "−0.2",
+      "−1/2",
+      "−2"
+    ],
+    "answer": 3,
+    "explanation": "负数比零小。三个负数中，−2 的绝对值最大，位置最靠左。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/168126.aspx",
+    "item": "168126",
+    "number": 1,
+    "version": 1
+  },
+  {
+    "id": "jnh-168126-4",
+    "section": "2.3",
+    "prompt": "若 |a| = −a，则 a 一定是（　）",
+    "options": [
+      "正数",
+      "负数",
+      "非正数",
+      "非负数"
+    ],
+    "answer": 2,
+    "explanation": "绝对值非负，所以 −a ≥ 0，即 a ≤ 0。a = 0 也满足条件，不能漏掉零。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/168126.aspx",
+    "item": "168126",
+    "number": 4,
+    "version": 1
+  },
+  {
+    "id": "jnh-169048-8",
+    "section": "2.3",
+    "prompt": "已知表示有理数 a，b 的点在数轴上如图所示，则下列结论正确的是（　）【读图】数轴上 −2 < a < −1，3 < b < 4。",
+    "options": [
+      "|a| < 1 < |b|",
+      "1 < a < b",
+      "1 < |a| < b",
+      "−b < −a < −1"
+    ],
+    "answer": 2,
+    "explanation": "由 a 在 −2 和 −1 之间，得 1 < |a| < 2。b 大于 3，所以 1 < |a| < b。",
+    "level": "提高",
+    "source": "https://www.szzx100.cn/Item/169048.aspx",
+    "item": "169048",
+    "number": 8,
+    "version": 1,
+    "figure": "169048-8.png"
+  },
+  {
+    "id": "jnh-168126-9-choice",
+    "section": "2.4",
+    "prompt": "【原题改编】计算 (−3) + |−5| 的结果是（　）",
+    "options": [
+      "−8",
+      "2",
+      "−2",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "先取绝对值，|−5| = 5。−3 与 5 相加，抵消 3 后还剩正的 2。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/168126.aspx",
+    "item": "168126",
+    "number": 9,
+    "version": 1,
+    "adapted": true,
+    "originalType": "fill"
+  },
+  {
+    "id": "jnh-169048-15-choice",
+    "section": "2.4",
+    "prompt": "【原题改编】零件长度标为 40 ± 0.01 毫米。按设计要求生产的零件尺寸最大相差多少毫米？",
+    "options": [
+      "0.01",
+      "39.99",
+      "0.02",
+      "40.01"
+    ],
+    "answer": 2,
+    "explanation": "最大值为 40.01，最小值为 39.99。相差 40.01 − 39.99 = 0.02 毫米。",
+    "level": "提高",
+    "source": "https://www.szzx100.cn/Item/169048.aspx",
+    "item": "169048",
+    "number": 15,
+    "version": 1,
+    "adapted": true,
+    "originalType": "fill"
+  },
+  {
+    "id": "jnh-169034-17-choice",
+    "section": "2.5",
+    "prompt": "【原题改编】计算 −3 × 5 − (−10) 的结果是（　）",
+    "options": [
+      "−25",
+      "−5",
+      "5",
+      "25"
+    ],
+    "answer": 1,
+    "explanation": "先算乘法，−3 × 5 = −15。再减去 −10，相当于加上 10，得 −5。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/169034.aspx",
+    "item": "169034",
+    "number": 17,
+    "version": 1,
+    "adapted": true,
+    "originalType": "calculation"
+  },
+  {
+    "id": "jnh-169034-13-choice",
+    "section": "2.5",
+    "prompt": "【原题改编】若 (−2) ÷ 3 × 9 □ (−6) = 0，方框内应该填哪个运算符号？",
+    "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+    ],
+    "answer": 1,
+    "explanation": "乘除同级，从左到右，先得 −2/3，再乘 9 得 −6。−6 减去 −6 恰好是 0。",
+    "level": "提高",
+    "source": "https://www.szzx100.cn/Item/169034.aspx",
+    "item": "169034",
+    "number": 13,
+    "version": 1,
+    "adapted": true,
+    "originalType": "fill"
+  },
+  {
+    "id": "jnh-168126-3",
+    "section": "2.6",
+    "prompt": "我国西部地区面积约为 640 万平方千米，用科学记数法表示为（　）平方千米。",
+    "options": [
+      "64 × 10⁵",
+      "640 × 10⁴",
+      "6.4 × 10⁷",
+      "6.4 × 10⁶"
+    ],
+    "answer": 3,
+    "explanation": "640 万是 6400000，小数点左移六位得到 6.4。前两项虽然数值相等，系数却不小于 10。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/168126.aspx",
+    "item": "168126",
+    "number": 3,
+    "version": 1
+  },
+  {
+    "id": "jnh-169048-7",
+    "section": "2.6",
+    "prompt": "池塘里的睡莲的面积每天大一倍，若经过 13 天就可以长满整个池塘，则这些睡莲长满半个池塘需要（　）天。",
+    "options": [
+      "6",
+      "7",
+      "10",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "倒推一天，睡莲面积是第 13 天的一半，恰好占半个池塘。",
+    "level": "基础",
+    "source": "https://www.szzx100.cn/Item/169048.aspx",
+    "item": "169048",
+    "number": 7,
+    "version": 1
+  },
+  {
+    "id": "jnh-169034-12-choice",
+    "section": "2.6",
+    "prompt": "【原题改编】在 −(−7)，|−2|，−2²，(−9)⁵ 这四个数中，负数有几个？",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "前两个数为 7 和 2。−2² 表示 −(2²)，而 (−9)⁵ 是负数的奇次幂，后两个都为负。",
+    "level": "提高",
+    "source": "https://www.szzx100.cn/Item/169034.aspx",
+    "item": "169034",
+    "number": 12,
+    "version": 1,
+    "adapted": true,
+    "originalType": "fill"
+  },
+  {
+    "id": "jnh-169034-5",
+    "section": "2.7",
+    "prompt": "规定 ⊗ 是一种新的运算符号，且 a⊗b = a² − ab + b²，则 4⊗(−3) 的值为（　）",
+    "options": [
+      "−12",
+      "37",
+      "13",
+      "19"
+    ],
+    "answer": 1,
+    "explanation": "代入时给负数带上括号。4² − 4 × (−3) + (−3)² = 16 + 12 + 9 = 37。",
+    "level": "提高",
+    "source": "https://www.szzx100.cn/Item/169034.aspx",
+    "item": "169034",
+    "number": 5,
+    "version": 1
+  },
+  {
+    "id": "jnh-169034-7",
+    "section": "2.7",
+    "prompt": "二进制“逢二进一”。例如 (101)₂ = 1×2² + 0×2¹ + 1×2⁰ = 5，且 2⁰ = 1。将二进制 (1011)₂ 转化成十进制，结果为（　）",
+    "options": [
+      "13",
+      "11",
+      "10",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "从右向左，各位的权分别是 1、2、4、8。按位相乘再求和，得 8 + 0 + 2 + 1 = 11。",
+    "level": "提高",
+    "source": "https://www.szzx100.cn/Item/169034.aspx",
+    "item": "169034",
+    "number": 7,
+    "version": 1
+  }
+]

@@ -1,0 +1,163 @@
+{
+  "unitId": "physics-8a-01",
+  "title": "声现象",
+  "edition": "2024年8月第4版，ISBN 978-7-5713-4500-6。旧节点注明2025年7月，保留旧来源，逐节对照本册。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-source": {
+      "title": "声音来自振动",
+      "section": "1.1 声音是什么",
+      "pages": "节起始书页 12 / PDF 19",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第1章，印刷页12—13；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "f3cf8b2872d4c7aad313d0f6",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "32题",
+        "每日一练": "jnhphysics-171015-focus1-variant-1-1,jnh26-168579-16,jnh26-154797-16,jnhphysics-171015-advanced-6"
+      },
+      "gaps": []
+    },
+    "phy-medium": {
+      "title": "声音传播需要介质",
+      "section": "1.1 声音是什么",
+      "pages": "节起始书页 12 / PDF 19",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第1章，印刷页14—15；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "b44f0342abc828318d91ae76",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "28题",
+        "每日一练": "jnh26-168579-5,jnh26-154797-17,jnh26-168579-22,jnhphysics-171015-focus1-variant-3-2"
+      },
+      "gaps": []
+    },
+    "phy-echo": {
+      "title": "声速与回声测距",
+      "section": "1.1 声音是什么",
+      "pages": "节起始书页 12 / PDF 19",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第1章，印刷页15—16；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "366eecb7b13d91684ca61ab8",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "21题",
+        "每日一练": "jnhphysics-152553-6,jnh26-168579-17,jnhphysics-171015-focus3-variant-2-1,jnh26-168579-18"
+      },
+      "gaps": []
+    },
+    "phy-pitch": {
+      "title": "音调由频率决定",
+      "section": "1.2 声音的特性",
+      "pages": "节起始书页 18 / PDF 25",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第1章，印刷页19—20；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "84000e24fc6defb757d6fae9",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "57题",
+        "每日一练": "jnh26-168579-8,jnh26-154797-14,jnh26-168579-24,jnh26-168579-25"
+      },
+      "gaps": []
+    },
+    "phy-loudness": {
+      "title": "响度与振幅",
+      "section": "1.2 声音的特性",
+      "pages": "节起始书页 18 / PDF 25",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第1章，印刷页18—19；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "11e6bd82153844b633a982da",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "10题",
+        "每日一练": "jnh26-168579-1,jnhphysics-152553-22,jnhphysics-152553-31,jnhphysics-154465-27"
+      },
+      "gaps": []
+    },
+    "phy-timbre": {
+      "title": "用音色识别声源",
+      "section": "1.2 声音的特性",
+      "pages": "节起始书页 18 / PDF 25",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第1章，印刷页21—22；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "b77bc0921b16c530bf33e39b",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "18题",
+        "每日一练": "jnh26-154797-3,jnh26-168579-14,jnhphysics-171015-focus2-variant-3-1,jnhphysics-154465-3"
+      },
+      "gaps": []
+    },
+    "phy-noise": {
+      "title": "噪声控制的三个环节",
+      "section": "1.3 噪声及其控制",
+      "pages": "节起始书页 23 / PDF 30",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第1章，印刷页23—26；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "5a6def4abaaede78790cb721",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "33题",
+        "每日一练": "jnh26-168579-11,jnh26-168579-13,jnhphysics-169829-point4-1,jnhphysics-171015-focus4-variant-2-1"
+      },
+      "gaps": []
+    },
+    "phy-ultrasound": {
+      "title": "超声与次声",
+      "section": "1.4 人耳听不到的声音",
+      "pages": "节起始书页 28 / PDF 35",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第1章，印刷页28—30；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "e25530eed343e73da16ba0ff",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "30题",
+        "每日一练": "jnhphysics-169829-point5-4,jnhphysics-154465-14,jnhphysics-169829-point5-6,jnhphysics-169829-point5-3"
+      },
+      "gaps": []
+    }
+  },
+  "outline": [
+    {
+      "section": "声音是什么",
+      "bookPage": 12,
+      "pdfPage": 19,
+      "status": "声音来自振动（齐）、声音传播需要介质（齐）、声速与回声测距（齐）"
+    },
+    {
+      "section": "声音的特性",
+      "bookPage": 18,
+      "pdfPage": 25,
+      "status": "音调由频率决定（齐）、响度与振幅（齐）、用音色识别声源（齐）"
+    },
+    {
+      "section": "噪声及其控制",
+      "bookPage": 23,
+      "pdfPage": 30,
+      "status": "噪声控制的三个环节（齐）"
+    },
+    {
+      "section": "人耳听不到的声音",
+      "bookPage": 28,
+      "pdfPage": 35,
+      "status": "超声与次声（齐）"
+    },
+    {
+      "section": "乐器的调查与制作",
+      "bookPage": 31,
+      "pdfPage": 38,
+      "status": "见补充课，未注册"
+    }
+  ]
+}

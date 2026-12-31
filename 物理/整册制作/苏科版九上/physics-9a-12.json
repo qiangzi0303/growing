@@ -1,0 +1,173 @@
+{
+  "unitId": "physics-9a-12",
+  "title": "机械能和内能",
+  "edition": "第4版，版权页年月空缺，2025仅见于文件名与旧课程。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-kinetic": {
+      "title": "动能与速度、质量",
+      "section": "12.1 机械能",
+      "pages": "节起始书页 30 / PDF 37",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第12章，12.1 机械能（起始页 30），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-potential": {
+      "title": "重力势能和弹性势能",
+      "section": "12.1 机械能",
+      "pages": "节起始书页 30 / PDF 37",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第12章，12.1 机械能（起始页 30），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-energy-change": {
+      "title": "机械能的转化与守恒",
+      "section": "12.1 机械能",
+      "pages": "节起始书页 30 / PDF 37",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第12章，12.1 机械能（起始页 30），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-internal-energy": {
+      "title": "内能和温度的区别",
+      "section": "12.2 内能 热传递",
+      "pages": "节起始书页 38 / PDF 45",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第12章，12.2 内能 热传递（起始页 38），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-heat-transfer": {
+      "title": "热传递的方向与热量",
+      "section": "12.2 内能 热传递",
+      "pages": "节起始书页 38 / PDF 45",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第12章，12.2 内能 热传递（起始页 38），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-specific-heat": {
+      "title": "比较不同物质的吸热能力",
+      "section": "12.3 物质的比热容",
+      "pages": "节起始书页 41 / PDF 48",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第12章，12.3 物质的比热容（起始页 41），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-heat-quantity": {
+      "title": "吸热与放热的计算",
+      "section": "12.3 物质的比热容",
+      "pages": "节起始书页 41 / PDF 48",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第12章，12.3 物质的比热容（起始页 41），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-heat-engine": {
+      "title": "做功、热机与燃料热值",
+      "section": "12.4 机械能与内能的相互转化",
+      "pages": "节起始书页 46 / PDF 53",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第12章，12.4 机械能与内能的相互转化（起始页 46），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    }
+  },
+  "outline": [
+    {
+      "section": "机械能",
+      "bookPage": 30,
+      "pdfPage": 37,
+      "status": "动能与速度、质量（待补）、重力势能和弹性势能（待补）、机械能的转化与守恒（待补）"
+    },
+    {
+      "section": "内能 热传递",
+      "bookPage": 38,
+      "pdfPage": 45,
+      "status": "内能和温度的区别（待补）、热传递的方向与热量（待补）"
+    },
+    {
+      "section": "物质的比热容",
+      "bookPage": 41,
+      "pdfPage": 48,
+      "status": "比较不同物质的吸热能力（待补）、吸热与放热的计算（待补）"
+    },
+    {
+      "section": "机械能与内能的相互转化",
+      "bookPage": 46,
+      "pdfPage": 53,
+      "status": "做功、热机与燃料热值（待补）"
+    }
+  ]
+}

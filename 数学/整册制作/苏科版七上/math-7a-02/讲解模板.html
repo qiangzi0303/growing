@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Microsoft YaHei",sans-serif}
+#vp{position:relative;background:#0c192b;cursor:pointer;margin:auto;overflow:hidden;max-width:1100px}
+.wide #vp{max-width:none;height:100dvh;display:grid;align-content:center}
+canvas{display:block;width:100%;max-height:calc(100dvh - 130px);object-fit:contain}
+#bar{position:relative;cursor:pointer}
+#bar::before,#bar i{position:absolute;display:block;content:""}
+#bar::before{width:100%}
+#bar:focus-visible{outline:2px solid white}
+#sub{font-size:clamp(17px,2.3vw,25px);text-align:center;padding:4px 4% 10px;line-height:1.55;min-height:3.7em;text-wrap:balance}
+#stage{padding-bottom:86px}
+#start{position:absolute;bottom:92px;left:0;right:0;text-align:center;color:#86eddb;font-weight:bold}
+#vp:has(#audio:not([hidden])){isolation:isolate}
+@media(max-width:600px) and (orientation:portrait){#vp canvas{max-height:55dvh}#sub{min-height:5.3em}}
+@media(orientation:landscape) and (max-height:560px){#stage{padding-bottom:0}canvas{max-height:calc(100dvh - 60px)}#sub{min-height:58px;font-size:16px;background:#0c192b}#vp:has(.shown) #sub{transform:translateY(-86px)}}
+</style>
+<body class="pv">
+<main class="shell"><div id="vp">
+<div id="stage"><canvas width="1280" height="650" aria-label="__TITLE__"></canvas><div id="sub"></div></div>
+<audio id="audio" src="data:audio/mpeg;base64,__SOUND__" preload="metadata"></audio>
+<div id="bar" role="slider" aria-label="讲解进度" tabindex="0" aria-valuemin="0"><i class="fill"></i><i class="knob"></i></div>
+<button id="play" hidden>播放或暂停</button>
+</div></main>
+<script>
+const LESSON=__DATA__;
+(()=>{
+const {beats,duration,meta}=LESSON, el=s=>document.querySelector(s);
+const a=el('#audio'),bar=el('#bar'),canvas=el('canvas'),g=canvas.getContext('2d');
+const mint='#74e7d0',gold='#ffcf80',white='#f4f8fe',dim='#b5c7da';
+function txt(s,x,y,size,color=white,align='center',limit=1200){
+ g.fillStyle=color;g.font='600 '+size+'px "Microsoft YaHei",sans-serif';g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y,limit)
+}
+function line(x,y,u,v,c,w=7){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+function sea(i,f){
+ g.fillStyle='#0e3954';g.fillRect(35,340,625,291);
+ line(35,340,660,340,mint,5);txt('水面 0 米',149,299,37,mint)
+ line(324,192,324,562,white,12)
+ for(let n=-3;n<=2;n++){
+  const y=340-74*n;
+  line(300,y,345,y,white,5)
+  if(i>=1)txt(n>0?'+'+n:n,393,y,32,white);
+ }
+ function level(n,c,s,part=1){
+  let y=340-74*n*part;g.beginPath();g.arc(324,y,15,0,2*Math.PI);g.fillStyle=c;g.fill()
+  txt(s,202,y+9,35,c,'right')
+ }
+ if(i===0)level(-3,gold,'水下 3 米')
+ if(i>=2 && i!==6 && i!==9)level(2,gold,'+2 米',i===2?f:1)
+ if(i>=3 && i!==6 && i!==7 && i!==9)level(-3,mint,'−3 米',i===3?f:1)
+ if(i===5){
+  line(462,192,462,562,gold,5);
+  for(let y of [192,340,562])line(447,y,477,y,gold,5)
+  txt('2 米',540,266,37,gold);txt('3 米',540,451,37,mint)
+ }
+ if(i>=6&&i!==9)level(0,gold,'0')
+ if(i===9){level(-.5,mint,'−0.5 米');line(325,377,450,377,mint,3)}
+}
+function axis(i,f){
+ const x=n=>346+78*n,y=370;
+ line(46,y,642,y,white,5)
+ if(i!==1){line(619,y-13,642,y,white,5);line(619,y+13,642,y,white,5)}
+ for(let n=-3;n<=3;n++){
+  if(i>0&&i<3&&n!==0)continue
+  line(x(n),y-18,x(n),y,white,4);txt(n,x(n),y+45,35,white)
+ }
+ function point(v,c,label,portion=1){
+  const u=x(v*portion)
+  line(u,y-80,u,y,c,4);g.beginPath();g.arc(u,y,14,0,2*Math.PI);g.fillStyle=c;g.fill()
+  txt(label,u,y-120,45,c)
+ }
+ if(i===0||i>=4&&i<9)point(-1,gold,'−1',i===4?f:1)
+ if(i===0||i>=5)point(-3,mint,'−3',i===5?f:1)
+ if(i===8)point(1.5,mint,'1.5',f)
+ if(i===9)point(3,gold,'3',f)
+ if(i===3){line(x(0),495,x(1),495,gold,6);txt('一个单位',385,550,38,gold)}
+ if(i===9){line(x(-3),495,x(0),495,mint,5);line(x(0),495,x(3),495,gold,5);txt('3 个单位',223,550,35,mint);txt('3 个单位',462,550,35,gold)}
+}
+function arithmetic(i,f){
+ const clip=meta.clip
+ if(clip==='mirror'||clip==='steps'){
+  const x=n=>345+53*n,y=385
+  line(36,y,655,y,white,4)
+  g.fillStyle=white;g.beginPath();g.moveTo(672,y);g.lineTo(648,y-11);g.lineTo(648,y+11);g.fill()
+  for(let n=-5;n<=5;n++){line(x(n),y-12,x(n),y,white,3);txt(n,x(n),y+40,27)}
+  function mark(n,c){g.beginPath();g.arc(x(n),y,11,0,2*Math.PI);g.fillStyle=c;g.fill()}
+  function segment(a,b,c,h,label){
+   line(x(a),h,x(b),h,c,6);line(x(a),h,x(a),y-6,c,2);line(x(b),h,x(b),y-6,c,2)
+   txt(label,x((a+b)/2),h-35,31,c)
+  }
+  if(clip==='mirror'){
+   let r=i===4?4*(1-f):i<4?4:3
+   if(i===5){txt('离 0 三格',345,248,40,mint);mark(0,gold);return}
+   if(i===7){mark(-5,mint);mark(-3,gold);txt('越靠左，数越小',342,252,42);return}
+   for(let s of [-1,1]){
+    let b=s*r*(i===1&&s<0||i===2&&s>0||i===6?f:1),c=s<0?gold:mint
+    if(i>0&&i!==4)segment(0,b,c,309,r+' 格')
+    mark(b,c)
+   }
+   if(i===3){g.beginPath();g.arc(345,y,212,Math.PI,Math.PI*(1+f));g.strokeStyle=gold;g.lineWidth=4;g.stroke()}
+   txt(i===4?'0 和自己的相反数重合':'位置有方向，距离没有方向',345,525,34,white)
+  }else{
+   if(i===8){txt('−8    +    3    +    8',345,242,47,gold);line(160,291,160+366*f,291,mint);txt('−8 + 8 = 0',345,531,38,mint);return}
+   let a=i>=5&&i<=6?2:-3,b=a+(a===2?-5:5)*(i===0||i===5?0:i===1||i===6?f:1)
+   mark(a,gold);mark(b,mint)
+   if(a!==b)segment(a,b,mint,288,i===1?'向右':a===2?'−5':'＋5')
+   if(i===7)segment(2,2-5*f,gold,200,'−5')
+   txt(a===2?'从 2 出发':'从 −3 出发',345,522,39,gold)
+  }
+ }else if(clip==='product'){
+  if(i<5){
+   for(let j=0;j<=Math.min(i,4);j++){
+    const v=3*j-6,y=196+j*87,c=v<0?gold:mint
+    txt('−3 × ('+(2-j)+')',137,y,35);line(433,y-29,433,y+29,dim,2)
+    line(433,y,433+23*v*(j===i?f:1),y,c,12)
+    if(i!==3||j<3)txt(v,627,y,35,c)
+   }
+  }else{
+   txt(i<=6?'−3 × [2 + (−2)]':'6 ÷ (−3)',349,236,52)
+   txt(i<=6?'−6 + ？ = 0':'6 × (−1/3)',349,365,49,mint)
+   if(i===6||i===8)txt(i===6?'−6 + 6 = 0':'(−2) × (−3) = 6',349,497,44,gold)
+  }
+ }else if(clip==='fold'){
+  if(i<3){
+   const count=[4,16,16][i]
+   for(let k=0;k<count;k++){g.fillStyle=k<count/2?mint:gold;g.fillRect(97,548-k*23,k<count/2?248:248*f,15)}
+   txt(count+' 层',508,354,52,white)
+  }else if(i<7){
+   const odd=i===6,n=odd?3:4
+   txt(Array(n).fill('(−2)').join(' × '),342,249,43,mint,'center',604)
+   txt('−('+Array(n).fill('2').join(' × ')+')',342,415,43,gold)
+   line(74,326,74+535*f,326,dim,3)
+   txt(odd?'两式都得 −8':i<5?'负号出现了几次？':'16 和 −16',342,544,36)
+  }else{
+   txt('3  5  0  0  0  0',345,313,53)
+   g.fillStyle=mint;g.beginPath();g.arc(555-379*(i===7?f:1-f),339,8,0,2*Math.PI);g.fill()
+   txt(i===7?'左移 5 位':'右移 5 位',345,455,43,mint)
+  }
+ }else{
+  const rows=['18 − 12 ÷ (−2)² × 3','18 − 12 ÷ 4 × 3','18 − 3 × 3','18 − 9','9']
+  const stop=[0,0,1,1,2,4,1,1,4][i]
+  for(let j=0;j<=stop;j++)txt(rows[j],338,197+j*86,42,j===stop?mint:white)
+  if(i===6||i===7){txt('18 − 12 ÷ (4 × 3)',338,434,44,gold);txt('18 − 1 = 17',338,521,44,gold)}
+  line(102,234+stop*86,102+470*f,234+stop*86,mint,3)
+ }
+}
+function draw(){
+ const t=a.currentTime,i=Math.max(0,beats.findLastIndex(b=>b[0]<=t)),[at,label,caption,board]=beats[i];
+ const f=Math.min(1,(t-at)/1.6);
+ g.fillStyle='#0c192b';g.fillRect(0,0,1280,650);
+ txt(meta.section+'   '+meta.title,56,65,42,white,'left');txt(label,1220,65,34,mint,'right');line(52,120,1228,120,'#2c425d',2);
+ ({'sea-level':sea,'number-line':axis}[meta.clip]||arithmetic)(i,f);
+ txt(i?'想一想':'今天的问题',730,222,34,dim,'left');
+ txt(board,730,335,53,gold,'left',494);
+ line(730,402,730+474*f,402,mint,5);
+ txt(i===0?'从图中找出数量关系':i===beats.length-1?'换个条件，还成立吗？':beats[i-1][3],730,492,36,dim,'left',490);
+ el('#sub').textContent=caption;
+ for(let s of ['.fill','.knob'])el(s).style[s==='.fill'?'width':'left']=Math.min(100,t*100/duration)+'%';
+ bar.setAttribute('aria-valuenow',Math.round(t));
+}
+bar.setAttribute('aria-valuemax',Math.ceil(duration));
+for(let s of LESSON.scenes){let m=document.createElement('i');m.className='mk';m.style.left=s.at/duration*100+'%';bar.append(m)}
+function seek(e){let r=bar.getBoundingClientRect();a.currentTime=Math.max(0,Math.min(duration,(e.clientX-r.left)*duration/r.width));draw()}
+bar.onpointerdown=e=>{bar.setPointerCapture(e.pointerId);seek(e)};
+bar.onpointermove=e=>{if(bar.hasPointerCapture(e.pointerId))seek(e)};
+bar.onclick=e=>e.stopPropagation();
+function play(){if(a.paused)a.play();else a.pause()}
+el('#play').onclick=e=>{e.stopPropagation();play()};el('#vp').onclick=play;
+window.addEventListener('keydown',e=>{
+ if(e.target.closest('button,select,input'))return;
+ if(e.code==='Space'){e.preventDefault();play()}
+ if(['ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();a.currentTime=Math.max(0,Math.min(duration,a.currentTime+(e.code==='ArrowRight'?5:-5)))}
+});
+let anim;function animate(){draw();if(!a.paused)anim=requestAnimationFrame(animate)}a.onplay=()=>{cancelAnimationFrame(anim);animate()};
+for(let k of ['timeupdate','seeked','play','pause'])a.addEventListener(k,draw);
+a.onended=()=>window.dispatchEvent(new Event('lesson-finished'));
+draw();
+})();
+</script>
+__CONTROLS__
+</body></html>

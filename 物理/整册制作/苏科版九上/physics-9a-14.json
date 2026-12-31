@@ -1,0 +1,196 @@
+{
+  "unitId": "physics-9a-14",
+  "title": "欧姆定律",
+  "edition": "第4版，版权页年月空缺，2025仅见于文件名与旧课程。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-resistance": {
+      "title": "电阻及其影响因素",
+      "section": "14.1 电阻",
+      "pages": "节起始书页 84 / PDF 91",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第14章，14.1 电阻（起始页 84），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-rheostat": {
+      "title": "滑动变阻器的接线与调节",
+      "section": "14.2 变阻器",
+      "pages": "节起始书页 89 / PDF 96",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第14章，14.2 变阻器（起始页 89），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-ohm-lab": {
+      "title": "探究电流与电压、电阻的关系",
+      "section": "14.3 欧姆定律",
+      "pages": "节起始书页 94 / PDF 101",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第14章，14.3 欧姆定律（起始页 94），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-ohm-law": {
+      "title": "欧姆定律与图像",
+      "section": "14.3 欧姆定律",
+      "pages": "节起始书页 94 / PDF 101",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第14章，14.3 欧姆定律（起始页 94），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-measure-resistor": {
+      "title": "伏安法测电阻",
+      "section": "14.4 欧姆定律的应用",
+      "pages": "节起始书页 98 / PDF 105",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第14章，14.4 欧姆定律的应用（起始页 98），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-equivalent-series": {
+      "title": "串联电阻与分压",
+      "section": "14.4 欧姆定律的应用",
+      "pages": "节起始书页 98 / PDF 105",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第14章，14.4 欧姆定律的应用（起始页 98），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-equivalent-parallel": {
+      "title": "并联电阻与分流",
+      "section": "14.4 欧姆定律的应用",
+      "pages": "节起始书页 98 / PDF 105",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第14章，14.4 欧姆定律的应用（起始页 98），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-circuit-fault": {
+      "title": "从电表示数定位故障",
+      "section": "14.4 欧姆定律的应用",
+      "pages": "节起始书页 98 / PDF 105",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第14章，14.4 欧姆定律的应用（起始页 98），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-sensor-design": {
+      "title": "跨学科实践 · 设计简易温度指示器",
+      "section": "14.5 跨学科实践",
+      "pages": "节起始书页 102 / PDF 109",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第14章，14.5 跨学科实践（起始页 102），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    }
+  },
+  "outline": [
+    {
+      "section": "电阻",
+      "bookPage": 84,
+      "pdfPage": 91,
+      "status": "电阻及其影响因素（待补）"
+    },
+    {
+      "section": "变阻器",
+      "bookPage": 89,
+      "pdfPage": 96,
+      "status": "滑动变阻器的接线与调节（待补）"
+    },
+    {
+      "section": "欧姆定律",
+      "bookPage": 94,
+      "pdfPage": 101,
+      "status": "探究电流与电压、电阻的关系（待补）、欧姆定律与图像（待补）"
+    },
+    {
+      "section": "欧姆定律的应用",
+      "bookPage": 98,
+      "pdfPage": 105,
+      "status": "伏安法测电阻（待补）、串联电阻与分压（待补）、并联电阻与分流（待补）、从电表示数定位故障（待补）"
+    },
+    {
+      "section": "设计简单电路",
+      "bookPage": 102,
+      "pdfPage": 109,
+      "status": "跨学科实践 · 设计简易温度指示器（待补）"
+    }
+  ]
+}

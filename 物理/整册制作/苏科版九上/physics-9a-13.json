@@ -1,0 +1,202 @@
+{
+  "unitId": "physics-9a-13",
+  "title": "简单电路",
+  "edition": "第4版，版权页年月空缺，2025仅见于文件名与旧课程。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-circuit-loop": {
+      "title": "电路组成与通断",
+      "section": "13.1 初识家用电器和电路",
+      "pages": "节起始书页 56 / PDF 63",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第13章，13.1 初识家用电器和电路（起始页 56），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-circuit-symbols": {
+      "title": "从实物连接到电路图",
+      "section": "13.1 初识家用电器和电路",
+      "pages": "节起始书页 56 / PDF 63",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第13章，13.1 初识家用电器和电路（起始页 56），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-series-parallel": {
+      "title": "辨认串联与并联",
+      "section": "13.2 电路连接的基本方式",
+      "pages": "节起始书页 62 / PDF 69",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第13章，13.2 电路连接的基本方式（起始页 62），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-current": {
+      "title": "电流方向和大小",
+      "section": "13.3 电流和电流表",
+      "pages": "节起始书页 66 / PDF 73",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第13章，13.3 电流和电流表（起始页 66），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-ammeter": {
+      "title": "电流表的接法与读数",
+      "section": "13.3 电流和电流表",
+      "pages": "节起始书页 66 / PDF 73",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第13章，13.3 电流和电流表（起始页 66），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-voltmeter": {
+      "title": "电压和电压表",
+      "section": "13.4 电压和电压表",
+      "pages": "节起始书页 71 / PDF 78",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第13章，13.4 电压和电压表（起始页 71），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-current-law": {
+      "title": "串并联中的电流规律",
+      "section": "13.5 串、并联电路的特点",
+      "pages": "节起始书页 76 / PDF 83",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第13章，13.5 串、并联电路的特点（起始页 76），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-voltage-law": {
+      "title": "串并联中的电压规律",
+      "section": "13.5 串、并联电路的特点",
+      "pages": "节起始书页 76 / PDF 83",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第13章，13.5 串、并联电路的特点（起始页 76），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    },
+    "phy-circuit-design": {
+      "title": "跨学科实践 · 设计双灯信号装置",
+      "section": "13.6 跨学科实践",
+      "pages": "节起始书页 79 / PDF 86",
+      "source": "苏科版《物理》九年级上册 2025 年第 4 版，第13章，13.6 跨学科实践（起始页 79），原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "缺已入库的江南汇原题"
+      ]
+    }
+  },
+  "outline": [
+    {
+      "section": "初识家用电器和电路",
+      "bookPage": 56,
+      "pdfPage": 63,
+      "status": "电路组成与通断（待补）、从实物连接到电路图（待补）"
+    },
+    {
+      "section": "电路连接的基本方式",
+      "bookPage": 62,
+      "pdfPage": 69,
+      "status": "辨认串联与并联（待补）"
+    },
+    {
+      "section": "电流和电流表",
+      "bookPage": 66,
+      "pdfPage": 73,
+      "status": "电流方向和大小（待补）、电流表的接法与读数（待补）"
+    },
+    {
+      "section": "电压和电压表",
+      "bookPage": 71,
+      "pdfPage": 78,
+      "status": "电压和电压表（待补）"
+    },
+    {
+      "section": "串、并联电路的特点",
+      "bookPage": 76,
+      "pdfPage": 83,
+      "status": "串并联中的电流规律（待补）、串并联中的电压规律（待补）"
+    },
+    {
+      "section": "调查电池的发展并制作水果电池",
+      "bookPage": 79,
+      "pdfPage": 86,
+      "status": "跨学科实践 · 设计双灯信号装置（待补）"
+    }
+  ]
+}

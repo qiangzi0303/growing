@@ -1,0 +1,3536 @@
+{
+ "english-9a-01": [
+  {
+   "word": "eat up",
+   "page": 6
+  },
+  {
+   "word": "creative",
+   "page": 7,
+   "ipa": "/kriˈeɪtɪv/",
+   "pos": "adj."
+  },
+  {
+   "word": "curious",
+   "page": 7,
+   "ipa": "/ˈkjʊəriəs/",
+   "pos": "adj."
+  },
+  {
+   "word": "energetic",
+   "page": 7,
+   "ipa": "/ˌenəˈdʒetɪk/",
+   "pos": "adj."
+  },
+  {
+   "word": "modest",
+   "page": 7,
+   "ipa": "/ˈmɒdɪst/",
+   "pos": "adj."
+  },
+  {
+   "word": "organized",
+   "page": 7,
+   "ipa": "/ˈɔːɡənaɪzd/",
+   "pos": "adj."
+  },
+  {
+   "word": "order",
+   "page": 7,
+   "ipa": "/ˈɔːdə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "keep ... in order",
+   "page": 7
+  },
+  {
+   "word": "show off",
+   "page": 7
+  },
+  {
+   "word": "grammar",
+   "page": 7,
+   "ipa": "/ˈɡræmə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "come up with",
+   "page": 7
+  },
+  {
+   "word": "neither",
+   "page": 7,
+   "ipa": "/ˈnaɪðə(r); ˈniːðə(r)/",
+   "pos": "conj."
+  },
+  {
+   "word": "nor",
+   "page": 7,
+   "ipa": "/nɔː(r)/",
+   "pos": "conj."
+  },
+  {
+   "word": "neither ... nor ...",
+   "page": 7
+  },
+  {
+   "word": "accountant",
+   "page": 7,
+   "ipa": "/əˈkaʊntənt/",
+   "pos": "n."
+  },
+  {
+   "word": "born",
+   "page": 8,
+   "ipa": "/bɔːn/",
+   "pos": "adj."
+  },
+  {
+   "word": "impress",
+   "page": 8,
+   "ipa": "/ɪmˈpres/",
+   "pos": "vt."
+  },
+  {
+   "word": "sculpture",
+   "page": 8,
+   "ipa": "/ˈskʌlptʃə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "praise",
+   "page": 8,
+   "ipa": "/preɪz/",
+   "pos": "n."
+  },
+  {
+   "word": "sales department",
+   "page": 8,
+   "ipa": "/seɪlz dɪˈpɑːtmənt/",
+   "pos": "n."
+  },
+  {
+   "word": "general",
+   "page": 8,
+   "ipa": "/ˈdʒenrəl/",
+   "pos": "adj."
+  },
+  {
+   "word": "race",
+   "page": 8,
+   "ipa": "/reɪs/",
+   "pos": "n."
+  },
+  {
+   "word": "either ... or ...",
+   "page": 8
+  },
+  {
+   "word": "lead",
+   "page": 8,
+   "ipa": "/liːd/",
+   "pos": "n."
+  },
+  {
+   "word": "take the lead",
+   "page": 8
+  },
+  {
+   "word": "fall behind",
+   "page": 8
+  },
+  {
+   "word": "challenge",
+   "page": 8,
+   "ipa": "/ˈtʃælɪndʒ/",
+   "pos": "n."
+  },
+  {
+   "word": "chief",
+   "page": 9,
+   "ipa": "/tʃiːf/",
+   "pos": "adj."
+  },
+  {
+   "word": "high-speed",
+   "page": 9
+  },
+  {
+   "word": "connect",
+   "page": 9,
+   "ipa": "/kəˈnekt/",
+   "pos": "vt."
+  },
+  {
+   "word": "connect to/with",
+   "page": 9
+  },
+  {
+   "word": "miss",
+   "page": 9,
+   "ipa": "/mɪs/",
+   "pos": "n."
+  },
+  {
+   "word": "as good as",
+   "page": 9
+  },
+  {
+   "word": "attention",
+   "page": 9,
+   "ipa": "/əˈtenʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "pay attention to",
+   "page": 9
+  },
+  {
+   "word": "standard",
+   "page": 9,
+   "ipa": "/ˈstændəd/",
+   "pos": "n."
+  },
+  {
+   "word": "pioneer",
+   "page": 9,
+   "ipa": "/ˌpaɪəˈnɪə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "surgeon",
+   "page": 9,
+   "ipa": "/ˈsɜːdʒən/",
+   "pos": "n."
+  },
+  {
+   "word": "carelessness",
+   "page": 9,
+   "ipa": "/ˈkeələsnəs/",
+   "pos": "n."
+  },
+  {
+   "word": "extra",
+   "page": 9,
+   "ipa": "/ˈekstrə/",
+   "pos": "adj."
+  },
+  {
+   "word": "devote",
+   "page": 9,
+   "ipa": "/dɪˈvəʊt/",
+   "pos": "vt."
+  },
+  {
+   "word": "respect",
+   "page": 9,
+   "ipa": "/rɪˈspekt/",
+   "pos": "vt."
+  },
+  {
+   "word": "suitable",
+   "page": 11,
+   "ipa": "/ˈsuːtəbl; ˈsjuːtəbl/",
+   "pos": "adj."
+  },
+  {
+   "word": "partner",
+   "page": 11,
+   "ipa": "/ˈpɑːtnə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "impatient",
+   "page": 12,
+   "ipa": "/ɪmˈpeɪʃnt/",
+   "pos": "adj."
+  },
+  {
+   "word": "think twice (about sth)",
+   "page": 12
+  },
+  {
+   "word": "do the dishes",
+   "page": 14
+  },
+  {
+   "word": "lunar",
+   "page": 15,
+   "ipa": "/ˈluːnə(r)/",
+   "pos": "adj."
+  },
+  {
+   "word": "calendar",
+   "page": 15,
+   "ipa": "/ˈkælɪndə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "animal sign",
+   "page": 15
+  },
+  {
+   "word": "represent",
+   "page": 15,
+   "ipa": "/ˌreprɪˈzent/",
+   "pos": "vt."
+  },
+  {
+   "word": "appear",
+   "page": 15,
+   "ipa": "/əˈpɪə(r)/",
+   "pos": "vi."
+  },
+  {
+   "word": "fixed",
+   "page": 15,
+   "ipa": "/fɪkst/",
+   "pos": "adj."
+  },
+  {
+   "word": "cycle",
+   "page": 15,
+   "ipa": "/ˈsaɪkl/",
+   "pos": "n."
+  },
+  {
+   "word": "powerful",
+   "page": 15,
+   "ipa": "/ˈpaʊəfl/",
+   "pos": "adj."
+  },
+  {
+   "word": "lively",
+   "page": 15,
+   "ipa": "/ˈlaɪvli/",
+   "pos": "adj."
+  },
+  {
+   "word": "practical",
+   "page": 15,
+   "ipa": "/ˈpræktɪkl/",
+   "pos": "adj."
+  },
+  {
+   "word": "loyal",
+   "page": 15,
+   "ipa": "/ˈlɔɪəl/",
+   "pos": "adj."
+  },
+  {
+   "word": "in all",
+   "page": 15
+  },
+  {
+   "word": "star sign",
+   "page": 15
+  },
+  {
+   "word": "divide",
+   "page": 16,
+   "ipa": "/dɪˈvaɪd/",
+   "pos": "vt."
+  },
+  {
+   "word": "divide ... into ...",
+   "page": 16
+  },
+  {
+   "word": "shape",
+   "page": 16,
+   "ipa": "/ʃeɪp/",
+   "pos": "vt."
+  },
+  {
+   "word": "speech",
+   "page": 18,
+   "ipa": "/spiːtʃ/",
+   "pos": "n."
+  },
+  {
+   "word": "absent",
+   "page": 18,
+   "ipa": "/ˈæbsənt/",
+   "pos": "adj."
+  },
+  {
+   "word": "monitor",
+   "page": 19,
+   "ipa": "/ˈmɒnɪtə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "position",
+   "page": 19,
+   "ipa": "/pəˈzɪʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "agree with sb",
+   "page": 19
+  }
+ ],
+ "english-9a-02": [
+  {
+   "word": "indigo",
+   "page": 21,
+   "ipa": "/ˈɪndɪɡəʊ/",
+   "pos": "n."
+  },
+  {
+   "word": "violet",
+   "page": 21,
+   "ipa": "/ˈvaɪələt/",
+   "pos": "n."
+  },
+  {
+   "word": "rainbow",
+   "page": 21,
+   "ipa": "/ˈreɪnbəʊ/",
+   "pos": "n."
+  },
+  {
+   "word": "mood",
+   "page": 22,
+   "ipa": "/muːd/",
+   "pos": "n."
+  },
+  {
+   "word": "influence",
+   "page": 22,
+   "ipa": "/ˈɪnflʊəns/",
+   "pos": "vt."
+  },
+  {
+   "word": "whether",
+   "page": 22,
+   "ipa": "/ˈweðə(r)/",
+   "pos": "conj."
+  },
+  {
+   "word": "characteristic",
+   "page": 22,
+   "ipa": "/ˌkærəktəˈrɪstɪk/",
+   "pos": "n."
+  },
+  {
+   "word": "calm",
+   "page": 22,
+   "ipa": "/kɑːm/",
+   "pos": "adj."
+  },
+  {
+   "word": "relaxed",
+   "page": 22,
+   "ipa": "/rɪˈlækst/",
+   "pos": "adj."
+  },
+  {
+   "word": "peace",
+   "page": 22,
+   "ipa": "/piːs/",
+   "pos": "n."
+  },
+  {
+   "word": "sadness",
+   "page": 22,
+   "ipa": "/ˈsædnəs/",
+   "pos": "n."
+  },
+  {
+   "word": "purity",
+   "page": 22,
+   "ipa": "/ˈpjʊərəti/",
+   "pos": "n."
+  },
+  {
+   "word": "wedding",
+   "page": 22,
+   "ipa": "/ˈwedɪŋ/",
+   "pos": "n."
+  },
+  {
+   "word": "prefer",
+   "page": 23,
+   "ipa": "/prɪˈfɜː(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "create",
+   "page": 23,
+   "ipa": "/kriˈeɪt/",
+   "pos": "vt."
+  },
+  {
+   "word": "feeling",
+   "page": 23,
+   "ipa": "/ˈfiːlɪŋ/",
+   "pos": "n."
+  },
+  {
+   "word": "cheer up",
+   "page": 23
+  },
+  {
+   "word": "remind",
+   "page": 23,
+   "ipa": "/rɪˈmaɪnd/",
+   "pos": "vt."
+  },
+  {
+   "word": "wisdom",
+   "page": 23,
+   "ipa": "/ˈwɪzdəm/",
+   "pos": "n."
+  },
+  {
+   "word": "as",
+   "page": 23,
+   "ipa": "/æz; əz/",
+   "pos": "conj."
+  },
+  {
+   "word": "envy",
+   "page": 23,
+   "ipa": "/ˈenvi/",
+   "pos": "n."
+  },
+  {
+   "word": "green with envy",
+   "page": 23
+  },
+  {
+   "word": "require",
+   "page": 23,
+   "ipa": "/rɪˈkwaɪə(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "strength",
+   "page": 23,
+   "ipa": "/streŋθ/",
+   "pos": "n."
+  },
+  {
+   "word": "heat",
+   "page": 23,
+   "ipa": "/hiːt/",
+   "pos": "n."
+  },
+  {
+   "word": "difficulty",
+   "page": 23,
+   "ipa": "/ˈdɪfɪkəlti/",
+   "pos": "n."
+  },
+  {
+   "word": "have difficulty (in) doing sth",
+   "page": 23
+  },
+  {
+   "word": "decision",
+   "page": 23,
+   "ipa": "/dɪˈsɪʒn/",
+   "pos": "n."
+  },
+  {
+   "word": "relationship",
+   "page": 26,
+   "ipa": "/rɪˈleɪʃnʃɪp/",
+   "pos": "n."
+  },
+  {
+   "word": "certainly",
+   "page": 26,
+   "ipa": "/ˈsɜːtnli/",
+   "pos": "adv."
+  },
+  {
+   "word": "everyday",
+   "page": 26,
+   "ipa": "/ˈevrideɪ/",
+   "pos": "adj."
+  },
+  {
+   "word": "personal",
+   "page": 26,
+   "ipa": "/ˈpɜːsənl/",
+   "pos": "adj."
+  },
+  {
+   "word": "suit",
+   "page": 27,
+   "ipa": "/suːt; sjuːt/",
+   "pos": "vt."
+  },
+  {
+   "word": "celebration",
+   "page": 28,
+   "ipa": "/ˌselɪˈbreɪʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "ancient",
+   "page": 28,
+   "ipa": "/ˈeɪnʃənt/",
+   "pos": "adj."
+  },
+  {
+   "word": "therapy",
+   "page": 29,
+   "ipa": "/ˈθerəpi/",
+   "pos": "n."
+  },
+  {
+   "word": "discover",
+   "page": 29,
+   "ipa": "/dɪˈskʌvə(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "teens",
+   "page": 29,
+   "ipa": "/tiːnz/",
+   "pos": "n."
+  },
+  {
+   "word": "promise",
+   "page": 29,
+   "ipa": "/ˈprɒmɪs/",
+   "pos": "vt."
+  },
+  {
+   "word": "or",
+   "page": 29,
+   "ipa": "/ɔː(r)/",
+   "pos": "conj."
+  },
+  {
+   "word": "work",
+   "page": 29,
+   "ipa": "/wɜːk/",
+   "pos": "vi."
+  },
+  {
+   "word": "practise",
+   "page": 29,
+   "ipa": "/ˈpræktɪs/",
+   "pos": "vt."
+  },
+  {
+   "word": "stressed",
+   "page": 29,
+   "ipa": "/strest/",
+   "pos": "adj."
+  },
+  {
+   "word": "suggest",
+   "page": 30,
+   "ipa": "/səˈdʒest/",
+   "pos": "vt."
+  },
+  {
+   "word": "would rather",
+   "page": 30
+  },
+  {
+   "word": "trust",
+   "page": 32,
+   "ipa": "/trʌst/",
+   "pos": "n."
+  },
+  {
+   "word": "warmth",
+   "page": 32,
+   "ipa": "/wɔːmθ/",
+   "pos": "n."
+  },
+  {
+   "word": "handbag",
+   "page": 32,
+   "ipa": "/ˈhændbæɡ/",
+   "pos": "n."
+  },
+  {
+   "word": "match",
+   "page": 32,
+   "ipa": "/mætʃ/",
+   "pos": "n."
+  },
+  {
+   "word": "balance",
+   "page": 32,
+   "ipa": "/ˈbæləns/",
+   "pos": "vt."
+  }
+ ],
+ "english-9a-03": [
+  {
+   "word": "teenage",
+   "page": 34,
+   "ipa": "/ˈtiːneɪdʒ/",
+   "pos": "adj."
+  },
+  {
+   "word": "mark",
+   "page": 35,
+   "ipa": "/mɑːk/",
+   "pos": "n."
+  },
+  {
+   "word": "mad",
+   "page": 35,
+   "ipa": "/mæd/",
+   "pos": "adj."
+  },
+  {
+   "word": "drive sb mad",
+   "page": 35
+  },
+  {
+   "word": "exam",
+   "page": 35,
+   "ipa": "/ɪɡˈzæm/",
+   "pos": "n."
+  },
+  {
+   "word": "perhaps",
+   "page": 35,
+   "ipa": "/pəˈhæps/",
+   "pos": "adv."
+  },
+  {
+   "word": "deal",
+   "page": 36,
+   "ipa": "/diːl/",
+   "pos": "vi."
+  },
+  {
+   "word": "deal with",
+   "page": 36
+  },
+  {
+   "word": "choice",
+   "page": 36,
+   "ipa": "/tʃɔɪs/",
+   "pos": "n."
+  },
+  {
+   "word": "but",
+   "page": 36,
+   "ipa": "/bʌt/",
+   "pos": "conj."
+  },
+  {
+   "word": "stay up",
+   "page": 36
+  },
+  {
+   "word": "awake",
+   "page": 36,
+   "ipa": "/əˈweɪk/",
+   "pos": "adj."
+  },
+  {
+   "word": "hardly",
+   "page": 36,
+   "ipa": "/ˈhɑːdli/",
+   "pos": "adv."
+  },
+  {
+   "word": "imagine",
+   "page": 36,
+   "ipa": "/ɪˈmædʒɪn/",
+   "pos": "vt."
+  },
+  {
+   "word": "doubt",
+   "page": 36,
+   "ipa": "/daʊt/",
+   "pos": "vt."
+  },
+  {
+   "word": "worth",
+   "page": 36,
+   "ipa": "/wɜːθ/",
+   "pos": "adj."
+  },
+  {
+   "word": "be worth doing sth",
+   "page": 36
+  },
+  {
+   "word": "suggestion",
+   "page": 36,
+   "ipa": "/səˈdʒestʃən/",
+   "pos": "n."
+  },
+  {
+   "word": "cause",
+   "page": 37,
+   "ipa": "/kɔːz/",
+   "pos": "n."
+  },
+  {
+   "word": "strict",
+   "page": 37,
+   "ipa": "/strɪkt/",
+   "pos": "adj."
+  },
+  {
+   "word": "be strict with sb",
+   "page": 37
+  },
+  {
+   "word": "stay out",
+   "page": 37
+  },
+  {
+   "word": "schoolwork",
+   "page": 37,
+   "ipa": "/ˈskuːlwɜːk/",
+   "pos": "n."
+  },
+  {
+   "word": "valuable",
+   "page": 37,
+   "ipa": "/ˈvæljuəbl/",
+   "pos": "adj."
+  },
+  {
+   "word": "friendship",
+   "page": 38,
+   "ipa": "/ˈfrendʃɪp/",
+   "pos": "n."
+  },
+  {
+   "word": "list",
+   "page": 39,
+   "ipa": "/lɪst/",
+   "pos": "n."
+  },
+  {
+   "word": "work out",
+   "page": 39
+  },
+  {
+   "word": "according to",
+   "page": 39,
+   "ipa": "/əˈkɔːdɪŋ tə/",
+   "pos": "prep."
+  },
+  {
+   "word": "whom",
+   "page": 40,
+   "ipa": "/huːm/",
+   "pos": "pron."
+  },
+  {
+   "word": "silence",
+   "page": 40,
+   "ipa": "/ˈsaɪləns/",
+   "pos": "n."
+  },
+  {
+   "word": "worry",
+   "page": 40,
+   "ipa": "/ˈwʌri/",
+   "pos": "n."
+  },
+  {
+   "word": "method",
+   "page": 41,
+   "ipa": "/ˈmeθəd/",
+   "pos": "n."
+  },
+  {
+   "word": "solve",
+   "page": 41,
+   "ipa": "/sɒlv/",
+   "pos": "vt."
+  },
+  {
+   "word": "dictionary",
+   "page": 41,
+   "ipa": "/ˈdɪkʃənri/",
+   "pos": "n."
+  },
+  {
+   "word": "youth",
+   "page": 41,
+   "ipa": "/juːθ/",
+   "pos": "n."
+  },
+  {
+   "word": "reply",
+   "page": 41,
+   "ipa": "/rɪˈplaɪ/",
+   "pos": "n."
+  },
+  {
+   "word": "chemistry",
+   "page": 43,
+   "ipa": "/ˈkemɪstri/",
+   "pos": "n."
+  },
+  {
+   "word": "laugh at",
+   "page": 43
+  },
+  {
+   "word": "bookworm",
+   "page": 43,
+   "ipa": "/ˈbʊkwɜːm/",
+   "pos": "n."
+  },
+  {
+   "word": "progress",
+   "page": 44,
+   "ipa": "/ˈprəʊɡres/",
+   "pos": "n."
+  },
+  {
+   "word": "worried",
+   "page": 44,
+   "ipa": "/ˈwʌrid/",
+   "pos": "adj."
+  },
+  {
+   "word": "go over",
+   "page": 44
+  },
+  {
+   "word": "aloud",
+   "page": 44,
+   "ipa": "/əˈlaʊd/",
+   "pos": "adv."
+  },
+  {
+   "word": "pronounce",
+   "page": 44,
+   "ipa": "/prəˈnaʊns/",
+   "pos": "vt."
+  },
+  {
+   "word": "correctly",
+   "page": 44,
+   "ipa": "/kəˈrektli/",
+   "pos": "adv."
+  },
+  {
+   "word": "pronunciation",
+   "page": 44,
+   "ipa": "/prəˌnʌnsiˈeɪʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "mention",
+   "page": 44,
+   "ipa": "/ˈmenʃn/",
+   "pos": "vt."
+  },
+  {
+   "word": "don’t mention it",
+   "page": 44
+  },
+  {
+   "word": "stress",
+   "page": 46,
+   "ipa": "/stres/",
+   "pos": "n."
+  },
+  {
+   "word": "be of sb’s age",
+   "page": 47
+  }
+ ],
+ "english-9a-04": [
+  {
+   "word": "on one’s mind",
+   "page": 48
+  },
+  {
+   "word": "time",
+   "page": 49,
+   "ipa": "/taɪm/",
+   "pos": "n."
+  },
+  {
+   "word": "whenever",
+   "page": 49,
+   "ipa": "/wenˈevə(r)/",
+   "pos": "conj."
+  },
+  {
+   "word": "through",
+   "page": 49,
+   "ipa": "/θruː/",
+   "pos": "prep."
+  },
+  {
+   "word": "as soon as",
+   "page": 49
+  },
+  {
+   "word": "deal",
+   "page": 49,
+   "ipa": "/diːl/",
+   "pos": "n."
+  },
+  {
+   "word": "a great deal (of)",
+   "page": 49
+  },
+  {
+   "word": "junior high",
+   "page": 50,
+   "ipa": "/ˌdʒuːniə(r) ˈhaɪ/",
+   "pos": "n."
+  },
+  {
+   "word": "try out for sth",
+   "page": 50
+  },
+  {
+   "word": "lose heart",
+   "page": 50
+  },
+  {
+   "word": "score",
+   "page": 50,
+   "ipa": "/skɔː(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "senior",
+   "page": 50,
+   "ipa": "/ˈsiːniə(r)/",
+   "pos": "adj."
+  },
+  {
+   "word": "stand",
+   "page": 50,
+   "ipa": "/stænd/",
+   "pos": "n."
+  },
+  {
+   "word": "change one’s mind",
+   "page": 50
+  },
+  {
+   "word": "leader",
+   "page": 50,
+   "ipa": "/ˈliːdə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "name",
+   "page": 50,
+   "ipa": "/neɪm/",
+   "pos": "vt."
+  },
+  {
+   "word": "university",
+   "page": 50,
+   "ipa": "/ˌjuːnɪˈvɜːsəti/",
+   "pos": "n."
+  },
+  {
+   "word": "simply",
+   "page": 50,
+   "ipa": "/ˈsɪmpli/",
+   "pos": "adv."
+  },
+  {
+   "word": "junior college",
+   "page": 51
+  },
+  {
+   "word": "national",
+   "page": 51,
+   "ipa": "/ˈnæʃnəl/",
+   "pos": "adj."
+  },
+  {
+   "word": "championship",
+   "page": 51,
+   "ipa": "/ˈtʃæmpiənʃɪp/",
+   "pos": "n."
+  },
+  {
+   "word": "succeed",
+   "page": 51,
+   "ipa": "/səkˈsiːd/",
+   "pos": "vi."
+  },
+  {
+   "word": "succeed in doing sth",
+   "page": 51
+  },
+  {
+   "word": "scholarship",
+   "page": 51,
+   "ipa": "/ˈskɒləʃɪp/",
+   "pos": "n."
+  },
+  {
+   "word": "although",
+   "page": 51,
+   "ipa": "/ɔːlˈðəʊ/",
+   "pos": "conj."
+  },
+  {
+   "word": "graduate",
+   "page": 51,
+   "ipa": "/ˈɡrædʒueɪt/",
+   "pos": "vi."
+  },
+  {
+   "word": "force",
+   "page": 51,
+   "ipa": "/fɔːs/",
+   "pos": "vt."
+  },
+  {
+   "word": "league",
+   "page": 51,
+   "ipa": "/liːɡ/",
+   "pos": "n."
+  },
+  {
+   "word": "remain",
+   "page": 51,
+   "ipa": "/rɪˈmeɪn/",
+   "pos": "vi."
+  },
+  {
+   "word": "take notice of",
+   "page": 51
+  },
+  {
+   "word": "achievement",
+   "page": 51,
+   "ipa": "/əˈtʃiːvmənt/",
+   "pos": "n."
+  },
+  {
+   "word": "prove",
+   "page": 51,
+   "ipa": "/pruːv/",
+   "pos": "vt."
+  },
+  {
+   "word": "matter",
+   "page": 51,
+   "ipa": "/ˈmætə(r)/",
+   "pos": "vi."
+  },
+  {
+   "word": "career",
+   "page": 56,
+   "ipa": "/kəˈrɪə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "against",
+   "page": 56,
+   "ipa": "/əˈɡenst; əˈɡeɪnst/",
+   "pos": "prep."
+  },
+  {
+   "word": "break out",
+   "page": 57
+  },
+  {
+   "word": "record",
+   "page": 57,
+   "ipa": "/ˈrekɔːd/",
+   "pos": "n."
+  },
+  {
+   "word": "symbol",
+   "page": 57,
+   "ipa": "/ˈsɪmbl/",
+   "pos": "n."
+  },
+  {
+   "word": "victory",
+   "page": 57,
+   "ipa": "/ˈvɪktəri/",
+   "pos": "n."
+  },
+  {
+   "word": "spirit",
+   "page": 57,
+   "ipa": "/ˈspɪrɪt/",
+   "pos": "n."
+  },
+  {
+   "word": "Jew",
+   "page": 57,
+   "ipa": "/dʒuː/",
+   "pos": "n."
+  },
+  {
+   "word": "go into hiding",
+   "page": 57,
+   "ipa": "/ɡəʊ ˈɪntə ˈhaɪdɪŋ/",
+   "pos": ""
+  },
+  {
+   "word": "Nazi",
+   "page": 57,
+   "ipa": "/ˈnɑːtsi/",
+   "pos": "adj."
+  },
+  {
+   "word": "die of/from",
+   "page": 57
+  },
+  {
+   "word": "German",
+   "page": 58,
+   "ipa": "/ˈdʒɜːmən/",
+   "pos": "adj."
+  },
+  {
+   "word": "thought",
+   "page": 58,
+   "ipa": "/θɔːt/",
+   "pos": "n."
+  },
+  {
+   "word": "survive",
+   "page": 58,
+   "ipa": "/səˈvaɪv/",
+   "pos": "vt."
+  },
+  {
+   "word": "admire",
+   "page": 58,
+   "ipa": "/ədˈmaɪə(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "courage",
+   "page": 58,
+   "ipa": "/ˈkʌrɪdʒ/",
+   "pos": "n."
+  },
+  {
+   "word": "in fear of one’s life",
+   "page": 58
+  },
+  {
+   "word": "unusual",
+   "page": 60,
+   "ipa": "/ʌnˈjuːʒuəl; ʌnˈjuːʒəl/",
+   "pos": "adj."
+  },
+  {
+   "word": "cell",
+   "page": 60,
+   "ipa": "/sel/",
+   "pos": "n."
+  },
+  {
+   "word": "cancer",
+   "page": 60,
+   "ipa": "/ˈkænsə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "surprise",
+   "page": 60,
+   "ipa": "/səˈpraɪz/",
+   "pos": "n."
+  },
+  {
+   "word": "to one’s surprise",
+   "page": 60
+  },
+  {
+   "word": "research",
+   "page": 60,
+   "ipa": "/rɪˈsɜːtʃ/",
+   "pos": "n."
+  },
+  {
+   "word": "death",
+   "page": 60,
+   "ipa": "/deθ/",
+   "pos": "n."
+  }
+ ],
+ "english-9a-05": [
+  {
+   "word": "pleasant",
+   "page": 64,
+   "ipa": "/ˈpleznt/",
+   "pos": "adj."
+  },
+  {
+   "word": "drama",
+   "page": 65,
+   "ipa": "/ˈdrɑːmə/",
+   "pos": "n."
+  },
+  {
+   "word": "photography",
+   "page": 65,
+   "ipa": "/fəˈtɒɡrəfi/",
+   "pos": "n."
+  },
+  {
+   "word": "art form",
+   "page": 65,
+   "ipa": "/ˈɑːt fɔːm/",
+   "pos": "n."
+  },
+  {
+   "word": "pop",
+   "page": 65,
+   "ipa": "/pɒp/",
+   "pos": "n."
+  },
+  {
+   "word": "musical",
+   "page": 65,
+   "ipa": "/ˈmjuːzɪkl/",
+   "pos": "adj."
+  },
+  {
+   "word": "talent",
+   "page": 65,
+   "ipa": "/ˈtælənt/",
+   "pos": "n."
+  },
+  {
+   "word": "boundary",
+   "page": 66,
+   "ipa": "/ˈbaʊndri/",
+   "pos": "n."
+  },
+  {
+   "word": "medal",
+   "page": 66,
+   "ipa": "/ˈmedl/",
+   "pos": "n."
+  },
+  {
+   "word": "present",
+   "page": 66,
+   "ipa": "/prɪˈzent/",
+   "pos": "vt."
+  },
+  {
+   "word": "winner",
+   "page": 66,
+   "ipa": "/ˈwɪnə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "composer",
+   "page": 66,
+   "ipa": "/kəmˈpəʊzə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "central",
+   "page": 66,
+   "ipa": "/ˈsentrəl/",
+   "pos": "adj."
+  },
+  {
+   "word": "instrument",
+   "page": 66,
+   "ipa": "/ˈɪnstrəmənt/",
+   "pos": "n."
+  },
+  {
+   "word": "common",
+   "page": 66,
+   "ipa": "/ˈkɒmən/",
+   "pos": "adj."
+  },
+  {
+   "word": "object",
+   "page": 66,
+   "ipa": "/ˈɒbdʒɪkt/",
+   "pos": "n."
+  },
+  {
+   "word": "stone",
+   "page": 66,
+   "ipa": "/stəʊn/",
+   "pos": "n."
+  },
+  {
+   "word": "musician",
+   "page": 66,
+   "ipa": "/mjuˈzɪʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "be known/famous for",
+   "page": 66
+  },
+  {
+   "word": "control",
+   "page": 67,
+   "ipa": "/kənˈtrəʊl/",
+   "pos": "vt."
+  },
+  {
+   "word": "flow",
+   "page": 67,
+   "ipa": "/fləʊ/",
+   "pos": "n."
+  },
+  {
+   "word": "successfully",
+   "page": 67,
+   "ipa": "/səkˈsesfəli/",
+   "pos": "adv."
+  },
+  {
+   "word": "traditional",
+   "page": 67,
+   "ipa": "/trəˈdɪʃənl/",
+   "pos": "adj."
+  },
+  {
+   "word": "bell",
+   "page": 67,
+   "ipa": "/bel/",
+   "pos": "n."
+  },
+  {
+   "word": "though",
+   "page": 67,
+   "ipa": "/ðəʊ/",
+   "pos": "conj."
+  },
+  {
+   "word": "dividing line",
+   "page": 68,
+   "ipa": "/dɪˈvaɪdɪŋ laɪn/",
+   "pos": "n."
+  },
+  {
+   "word": "highly",
+   "page": 70,
+   "ipa": "/ˈhaɪli/",
+   "pos": "adv."
+  },
+  {
+   "word": "breath",
+   "page": 72,
+   "ipa": "/breθ/",
+   "pos": "n."
+  },
+  {
+   "word": "out of breath",
+   "page": 72
+  },
+  {
+   "word": "last",
+   "page": 72,
+   "ipa": "/lɑːst/",
+   "pos": "vi."
+  },
+  {
+   "word": "concert",
+   "page": 73,
+   "ipa": "/ˈkɒnsət/",
+   "pos": "n."
+  },
+  {
+   "word": "folk",
+   "page": 73,
+   "ipa": "/fəʊk/",
+   "pos": "n."
+  },
+  {
+   "word": "country music",
+   "page": 73
+  },
+  {
+   "word": "jazz",
+   "page": 73,
+   "ipa": "/dʒæz/",
+   "pos": "n."
+  },
+  {
+   "word": "rock",
+   "page": 73,
+   "ipa": "/rɒk/",
+   "pos": "n."
+  },
+  {
+   "word": "country",
+   "page": 73,
+   "ipa": "/ˈkʌntri/",
+   "pos": "n."
+  },
+  {
+   "word": "cowboy",
+   "page": 73,
+   "ipa": "/ˈkaʊbɔɪ/",
+   "pos": "n."
+  },
+  {
+   "word": "guitar",
+   "page": 73,
+   "ipa": "/ɡɪˈtɑː(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "lasting",
+   "page": 73,
+   "ipa": "/ˈlɑːstɪŋ/",
+   "pos": "adj."
+  },
+  {
+   "word": "value",
+   "page": 73,
+   "ipa": "/ˈvæljuː/",
+   "pos": "n."
+  },
+  {
+   "word": "drum",
+   "page": 73,
+   "ipa": "/drʌm/",
+   "pos": "n."
+  },
+  {
+   "word": "African",
+   "page": 73,
+   "ipa": "/ˈæfrɪkən/",
+   "pos": "adj."
+  },
+  {
+   "word": "American",
+   "page": 73,
+   "ipa": "/əˈmerɪkən/",
+   "pos": "n."
+  },
+  {
+   "word": "African American",
+   "page": 73
+  },
+  {
+   "word": "make up",
+   "page": 73
+  },
+  {
+   "word": "local colour",
+   "page": 73
+  },
+  {
+   "word": "tonight",
+   "page": 74,
+   "ipa": "/təˈnaɪt/",
+   "pos": "adv."
+  },
+  {
+   "word": "literature",
+   "page": 76,
+   "ipa": "/ˈlɪtrətʃə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "praise",
+   "page": 77,
+   "ipa": "/preɪz/",
+   "pos": "vt."
+  },
+  {
+   "word": "gift",
+   "page": 77,
+   "ipa": "/ɡɪft/",
+   "pos": "n."
+  },
+  {
+   "word": "have a gift for",
+   "page": 77
+  },
+  {
+   "word": "mark",
+   "page": 77,
+   "ipa": "/mɑːk/",
+   "pos": "n."
+  },
+  {
+   "word": "encourage",
+   "page": 77,
+   "ipa": "/ɪnˈkʌrɪdʒ/",
+   "pos": "vt."
+  }
+ ],
+ "english-9a-06": [
+  {
+   "word": "done",
+   "page": 78,
+   "ipa": "/dʌn/",
+   "pos": "adj."
+  },
+  {
+   "word": "chat show",
+   "page": 79
+  },
+  {
+   "word": "comedy",
+   "page": 79,
+   "ipa": "/ˈkɒmədi/",
+   "pos": "n."
+  },
+  {
+   "word": "documentary",
+   "page": 79,
+   "ipa": "/ˌdɒkjuˈmentri/",
+   "pos": "n."
+  },
+  {
+   "word": "drama series",
+   "page": 79
+  },
+  {
+   "word": "game show",
+   "page": 79
+  },
+  {
+   "word": "real-life",
+   "page": 79
+  },
+  {
+   "word": "dialogue",
+   "page": 79,
+   "ipa": "/ˈdaɪəlɒɡ/",
+   "pos": "n."
+  },
+  {
+   "word": "round-up",
+   "page": 80,
+   "ipa": "/ˈraʊnd ʌp/",
+   "pos": "n."
+  },
+  {
+   "word": "up-to-date",
+   "page": 80
+  },
+  {
+   "word": "fan",
+   "page": 80,
+   "ipa": "/fæn/",
+   "pos": "n."
+  },
+  {
+   "word": "a number of",
+   "page": 80
+  },
+  {
+   "word": "coming",
+   "page": 80,
+   "ipa": "/ˈkʌmɪŋ/",
+   "pos": "adj."
+  },
+  {
+   "word": "cover",
+   "page": 80,
+   "ipa": "/ˈkʌvə(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "live",
+   "page": 80,
+   "ipa": "/laɪv/",
+   "pos": "adv."
+  },
+  {
+   "word": "Asian",
+   "page": 80,
+   "ipa": "/ˈeɪʃn; ˈeɪʒn/",
+   "pos": "adj."
+  },
+  {
+   "word": "vote",
+   "page": 80,
+   "ipa": "/vəʊt/",
+   "pos": "vi."
+  },
+  {
+   "word": "music video",
+   "page": 80
+  },
+  {
+   "word": "announce",
+   "page": 80,
+   "ipa": "/əˈnaʊns/",
+   "pos": "vt."
+  },
+  {
+   "word": "text",
+   "page": 80,
+   "ipa": "/tekst/",
+   "pos": "vt."
+  },
+  {
+   "word": "murder",
+   "page": 81,
+   "ipa": "/ˈmɜːdə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "murderer",
+   "page": 81,
+   "ipa": "/ˈmɜːdərə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "horror",
+   "page": 81,
+   "ipa": "/ˈhɒrə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "direct",
+   "page": 81,
+   "ipa": "/dəˈrekt; dɪˈrekt; daɪˈrekt/",
+   "pos": ""
+  },
+  {
+   "word": "director",
+   "page": 81,
+   "ipa": "/dəˈrektə(r); dɪˈrektə(r); daɪˈrektə(r)/",
+   "pos": ""
+  },
+  {
+   "word": "wealthy",
+   "page": 81,
+   "ipa": "/ˈwelθi/",
+   "pos": "adj."
+  },
+  {
+   "word": "mystery",
+   "page": 81,
+   "ipa": "/ˈmɪstri/",
+   "pos": "n."
+  },
+  {
+   "word": "might",
+   "page": 81,
+   "ipa": "/maɪt/",
+   "pos": "modal v."
+  },
+  {
+   "word": "scared",
+   "page": 81,
+   "ipa": "/skeəd/",
+   "pos": "adj."
+  },
+  {
+   "word": "unless",
+   "page": 81,
+   "ipa": "/ənˈles/",
+   "pos": "conj."
+  },
+  {
+   "word": "animal-lover",
+   "page": 81
+  },
+  {
+   "word": "scene",
+   "page": 81,
+   "ipa": "/siːn/",
+   "pos": "n."
+  },
+  {
+   "word": "latest",
+   "page": 82,
+   "ipa": "/ˈleɪtɪst/",
+   "pos": "adj."
+  },
+  {
+   "word": "record",
+   "page": 82,
+   "ipa": "/rɪˈkɔːd/",
+   "pos": "vt."
+  },
+  {
+   "word": "attack",
+   "page": 85,
+   "ipa": "/əˈtæk/",
+   "pos": "vt."
+  },
+  {
+   "word": "polar",
+   "page": 85,
+   "ipa": "/ˈpəʊlə/",
+   "pos": "adj."
+  },
+  {
+   "word": "male",
+   "page": 85,
+   "ipa": "/meɪl/",
+   "pos": "adj."
+  },
+  {
+   "word": "studio",
+   "page": 86,
+   "ipa": "/ˈstjuːdiəʊ/",
+   "pos": "n."
+  },
+  {
+   "word": "minibus",
+   "page": 86,
+   "ipa": "/ˈmɪnibʌs/",
+   "pos": "n."
+  },
+  {
+   "word": "view",
+   "page": 88,
+   "ipa": "/vjuː/",
+   "pos": "vt."
+  },
+  {
+   "word": "silly",
+   "page": 88,
+   "ipa": "/ˈsɪli/",
+   "pos": "adj."
+  },
+  {
+   "word": "waste",
+   "page": 88,
+   "ipa": "/weɪst/",
+   "pos": "n."
+  },
+  {
+   "word": "twin",
+   "page": 90,
+   "ipa": "/twɪn/",
+   "pos": "n."
+  },
+  {
+   "word": "burglar",
+   "page": 90,
+   "ipa": "/ˈbɜːɡlə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "gun",
+   "page": 90,
+   "ipa": "/ɡʌn/",
+   "pos": "n."
+  }
+ ],
+ "english-9a-07": [
+  {
+   "word": "superstar",
+   "page": 92,
+   "ipa": "/ˈsuːpəstɑː(r); ˈsjuːpəstɑː(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "in your dreams",
+   "page": 92
+  },
+  {
+   "word": "so ... that",
+   "page": 92
+  },
+  {
+   "word": "action film",
+   "page": 93
+  },
+  {
+   "word": "romantic",
+   "page": 93,
+   "ipa": "/rəʊˈmæntɪk/",
+   "pos": "adj."
+  },
+  {
+   "word": "science fiction",
+   "page": 93,
+   "ipa": "/ˌsaɪəns ˈfɪkʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "western",
+   "page": 93,
+   "ipa": "/ˈwestən/",
+   "pos": "n."
+  },
+  {
+   "word": "industry",
+   "page": 93,
+   "ipa": "/ˈɪndəstri/",
+   "pos": "n."
+  },
+  {
+   "word": "such ... that",
+   "page": 93
+  },
+  {
+   "word": "storyteller",
+   "page": 93,
+   "ipa": "/ˈstɔːritelə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "script",
+   "page": 93,
+   "ipa": "/skrɪpt/",
+   "pos": "n."
+  },
+  {
+   "word": "all-time",
+   "page": 94
+  },
+  {
+   "word": "actress",
+   "page": 94,
+   "ipa": "/ˈæktrəs/",
+   "pos": "n."
+  },
+  {
+   "word": "loss",
+   "page": 94,
+   "ipa": "/lɒs/",
+   "pos": "n."
+  },
+  {
+   "word": "humanitarian",
+   "page": 94,
+   "ipa": "/hjuːˌmænɪˈteəriən/",
+   "pos": "n."
+  },
+  {
+   "word": "ballet",
+   "page": 94,
+   "ipa": "/ˈbæleɪ/",
+   "pos": "n."
+  },
+  {
+   "word": "dancer",
+   "page": 94,
+   "ipa": "/ˈdɑːnsə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "charm",
+   "page": 94,
+   "ipa": "/tʃɑːm/",
+   "pos": "n."
+  },
+  {
+   "word": "catch one’s attention",
+   "page": 94
+  },
+  {
+   "word": "insist",
+   "page": 94,
+   "ipa": "/ɪnˈsɪst/",
+   "pos": "vt."
+  },
+  {
+   "word": "lead",
+   "page": 94,
+   "ipa": "/liːd/",
+   "pos": "n."
+  },
+  {
+   "word": "role",
+   "page": 94,
+   "ipa": "/rəʊl/",
+   "pos": "n."
+  },
+  {
+   "word": "base",
+   "page": 94,
+   "ipa": "/beɪs/",
+   "pos": "vt."
+  },
+  {
+   "word": "major",
+   "page": 94,
+   "ipa": "/ˈmeɪdʒə(r)/",
+   "pos": "adj."
+  },
+  {
+   "word": "mark",
+   "page": 94,
+   "ipa": "/mɑːk/",
+   "pos": "vt."
+  },
+  {
+   "word": "play the role of",
+   "page": 95
+  },
+  {
+   "word": "princess",
+   "page": 95,
+   "ipa": "/ˌprɪnˈses; ˈprɪnses/",
+   "pos": "n."
+  },
+  {
+   "word": "lifetime",
+   "page": 95,
+   "ipa": "/ˈlaɪftaɪm/",
+   "pos": "n."
+  },
+  {
+   "word": "nomination",
+   "page": 95,
+   "ipa": "/ˌnɒmɪˈneɪʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "final",
+   "page": 95,
+   "ipa": "/ˈfaɪnl/",
+   "pos": "adj."
+  },
+  {
+   "word": "appearance",
+   "page": 95,
+   "ipa": "/əˈpɪərəns/",
+   "pos": "n."
+  },
+  {
+   "word": "angel",
+   "page": 95,
+   "ipa": "/ˈeɪndʒl/",
+   "pos": "n."
+  },
+  {
+   "word": "beyond",
+   "page": 95,
+   "ipa": "/bɪˈjɒnd/",
+   "pos": "prep."
+  },
+  {
+   "word": "effort",
+   "page": 95,
+   "ipa": "/ˈefət/",
+   "pos": "n."
+  },
+  {
+   "word": "pass away",
+   "page": 95
+  },
+  {
+   "word": "peacefully",
+   "page": 95,
+   "ipa": "/ˈpiːsfəli/",
+   "pos": "adv."
+  },
+  {
+   "word": "attractive",
+   "page": 96,
+   "ipa": "/əˈtræktɪv/",
+   "pos": "adj."
+  },
+  {
+   "word": "rush hour",
+   "page": 98
+  },
+  {
+   "word": "park",
+   "page": 98,
+   "ipa": "/pɑːk/",
+   "pos": "vt."
+  },
+  {
+   "word": "car park",
+   "page": 98
+  },
+  {
+   "word": "row",
+   "page": 98,
+   "ipa": "/rəʊ/",
+   "pos": "n."
+  },
+  {
+   "word": "amazed",
+   "page": 99,
+   "ipa": "/əˈmeɪzd/",
+   "pos": "adj."
+  },
+  {
+   "word": "mistake",
+   "page": 99,
+   "ipa": "/mɪˈsteɪk/",
+   "pos": "vt."
+  },
+  {
+   "word": "mistake ... for ...",
+   "page": 99
+  },
+  {
+   "word": "kung fu",
+   "page": 100,
+   "ipa": "/ˌkʌŋ ˈfuː/",
+   "pos": "n."
+  },
+  {
+   "word": "DVD",
+   "page": 100,
+   "ipa": "/ˌdiː viː ˈdiː/",
+   "pos": "abbr."
+  },
+  {
+   "word": "actor",
+   "page": 100,
+   "ipa": "/ˈæktə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "tale",
+   "page": 101,
+   "ipa": "/teɪl/",
+   "pos": "n."
+  },
+  {
+   "word": "dinosaur",
+   "page": 101,
+   "ipa": "/ˈdaɪnəsɔː(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "fall in love with sb",
+   "page": 101
+  },
+  {
+   "word": "special offer",
+   "page": 102
+  },
+  {
+   "word": "cancel",
+   "page": 102,
+   "ipa": "/ˈkænsl/",
+   "pos": "vt."
+  },
+  {
+   "word": "neither",
+   "page": 102,
+   "ipa": "/ˈnaɪðə(r); ˈniːðə(r)/",
+   "pos": "adv."
+  },
+  {
+   "word": "stupid",
+   "page": 102,
+   "ipa": "/ˈstjuːpɪd/",
+   "pos": "adj."
+  },
+  {
+   "word": "stuntman",
+   "page": 104,
+   "ipa": "/ˈstʌntmæn/",
+   "pos": "n."
+  },
+  {
+   "word": "consider",
+   "page": 105,
+   "ipa": "/kənˈsɪdə(r)/",
+   "pos": "vt."
+  }
+ ],
+ "english-9a-08": [
+  {
+   "word": "detective",
+   "page": 106,
+   "ipa": "/dɪˈtektɪv/",
+   "pos": "n."
+  },
+  {
+   "word": "clue",
+   "page": 106,
+   "ipa": "/kluː/",
+   "pos": "n."
+  },
+  {
+   "word": "missing",
+   "page": 106,
+   "ipa": "/ˈmɪsɪŋ/",
+   "pos": "adj."
+  },
+  {
+   "word": "murder",
+   "page": 107,
+   "ipa": "/ˈmɜːdə(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "suspect",
+   "page": 107,
+   "ipa": "/ˈsʌspekt/",
+   "pos": "n."
+  },
+  {
+   "word": "medium",
+   "page": 107,
+   "ipa": "/ˈmiːdiəm/",
+   "pos": "adj."
+  },
+  {
+   "word": "untidy",
+   "page": 107,
+   "ipa": "/ʌnˈtaɪdi/",
+   "pos": "adj."
+  },
+  {
+   "word": "guilty",
+   "page": 107,
+   "ipa": "/ˈɡɪlti/",
+   "pos": "adj."
+  },
+  {
+   "word": "truth",
+   "page": 107,
+   "ipa": "/truːθ/",
+   "pos": "n."
+  },
+  {
+   "word": "guess",
+   "page": 107,
+   "ipa": "/ɡes/",
+   "pos": "vt."
+  },
+  {
+   "word": "lie",
+   "page": 107,
+   "ipa": "/laɪ/",
+   "pos": "vi."
+  },
+  {
+   "word": "confirm",
+   "page": 108,
+   "ipa": "/kənˈfɜːm/",
+   "pos": "vt."
+  },
+  {
+   "word": "victim",
+   "page": 108,
+   "ipa": "/ˈvɪktɪm/",
+   "pos": "n."
+  },
+  {
+   "word": "crime",
+   "page": 108,
+   "ipa": "/kraɪm/",
+   "pos": "n."
+  },
+  {
+   "word": "somewhere",
+   "page": 108,
+   "ipa": "/ˈsʌmweə(r)/",
+   "pos": "adv."
+  },
+  {
+   "word": "contact",
+   "page": 108,
+   "ipa": "/ˈkɒntækt/",
+   "pos": "vt."
+  },
+  {
+   "word": "wound",
+   "page": 108,
+   "ipa": "/wuːnd/",
+   "pos": "vt."
+  },
+  {
+   "word": "bleed",
+   "page": 108,
+   "ipa": "/bliːd/",
+   "pos": "vi."
+  },
+  {
+   "word": "enemy",
+   "page": 109,
+   "ipa": "/ˈenəmi/",
+   "pos": "n."
+  },
+  {
+   "word": "single",
+   "page": 109,
+   "ipa": "/ˈsɪŋɡl/",
+   "pos": "adj."
+  },
+  {
+   "word": "well-paid",
+   "page": 109
+  },
+  {
+   "word": "charge",
+   "page": 109,
+   "ipa": "/tʃɑːdʒ/",
+   "pos": "vt."
+  },
+  {
+   "word": "break into",
+   "page": 109
+  },
+  {
+   "word": "system",
+   "page": 109,
+   "ipa": "/ˈsɪstəm/",
+   "pos": "n."
+  },
+  {
+   "word": "suppose",
+   "page": 109,
+   "ipa": "/səˈpəʊz/",
+   "pos": "vt."
+  },
+  {
+   "word": "only",
+   "page": 109,
+   "ipa": "/ˈəʊnli/",
+   "pos": "adj."
+  },
+  {
+   "word": "witness",
+   "page": 109,
+   "ipa": "/ˈwɪtnəs/",
+   "pos": "n."
+  },
+  {
+   "word": "report",
+   "page": 109,
+   "ipa": "/rɪˈpɔːt/",
+   "pos": "vt."
+  },
+  {
+   "word": "breathe",
+   "page": 109,
+   "ipa": "/briːð/",
+   "pos": "vi."
+  },
+  {
+   "word": "heavily",
+   "page": 109,
+   "ipa": "/ˈhevɪli/",
+   "pos": "adv."
+  },
+  {
+   "word": "reward",
+   "page": 109,
+   "ipa": "/rɪˈwɔːd/",
+   "pos": "n."
+  },
+  {
+   "word": "arrest",
+   "page": 109,
+   "ipa": "/əˈrest/",
+   "pos": "n."
+  },
+  {
+   "word": "couple",
+   "page": 112,
+   "ipa": "/ˈkʌpl/",
+   "pos": "n."
+  },
+  {
+   "word": "fingerprint",
+   "page": 112,
+   "ipa": "/ˈfɪŋɡəprɪnt/",
+   "pos": "n."
+  },
+  {
+   "word": "probably",
+   "page": 112,
+   "ipa": "/ˈprɒbəbli/",
+   "pos": "adv."
+  },
+  {
+   "word": "criminal",
+   "page": 113,
+   "ipa": "/ˈkrɪmɪnl/",
+   "pos": "adj."
+  },
+  {
+   "word": "female",
+   "page": 113,
+   "ipa": "/ˈfiːmeɪl/",
+   "pos": "adj."
+  },
+  {
+   "word": "boss",
+   "page": 114,
+   "ipa": "/bɒs/",
+   "pos": "n."
+  },
+  {
+   "word": "commit",
+   "page": 114,
+   "ipa": "/kəˈmɪt/",
+   "pos": "vt."
+  },
+  {
+   "word": "turn out",
+   "page": 114
+  },
+  {
+   "word": "have nothing to do with",
+   "page": 114
+  },
+  {
+   "word": "hurry",
+   "page": 114,
+   "ipa": "/ˈhʌri/",
+   "pos": "n."
+  },
+  {
+   "word": "in a hurry",
+   "page": 114
+  },
+  {
+   "word": "kidnapping",
+   "page": 115,
+   "ipa": "/ˈkɪdnæpɪŋ/",
+   "pos": "n."
+  },
+  {
+   "word": "wealth",
+   "page": 115,
+   "ipa": "/welθ/",
+   "pos": "n."
+  },
+  {
+   "word": "prison",
+   "page": 115,
+   "ipa": "/ˈprɪzn/",
+   "pos": "n."
+  },
+  {
+   "word": "in prison",
+   "page": 115
+  },
+  {
+   "word": "kidnap",
+   "page": 116,
+   "ipa": "/ˈkɪdnæp/",
+   "pos": "vt."
+  },
+  {
+   "word": "safety",
+   "page": 116,
+   "ipa": "/ˈseɪfti/",
+   "pos": "n."
+  },
+  {
+   "word": "lock",
+   "page": 116,
+   "ipa": "/lɒk/",
+   "pos": "vt."
+  },
+  {
+   "word": "shut",
+   "page": 116,
+   "ipa": "/ʃʌt/",
+   "pos": "vt."
+  },
+  {
+   "word": "guard",
+   "page": 116,
+   "ipa": "/ɡɑːd/",
+   "pos": "vt."
+  },
+  {
+   "word": "guard against sth",
+   "page": 116
+  },
+  {
+   "word": "necklace",
+   "page": 118,
+   "ipa": "/ˈnekləs/",
+   "pos": "n."
+  },
+  {
+   "word": "theft",
+   "page": 118,
+   "ipa": "/θeft/",
+   "pos": "n."
+  },
+  {
+   "word": "get along/on with",
+   "page": 118
+  },
+  {
+   "word": "jewellery",
+   "page": 118,
+   "ipa": "/ˈdʒuːəlri/",
+   "pos": "n."
+  },
+  {
+   "word": "steal",
+   "page": 118,
+   "ipa": "/stiːl/",
+   "pos": "vt."
+  }
+ ],
+ "english-9b-01": [
+  {
+   "word": "tiring",
+   "page": 6,
+   "ipa": "/ˈtaɪərɪŋ/",
+   "pos": "adj."
+  },
+  {
+   "word": "step",
+   "page": 6,
+   "ipa": "/step/",
+   "pos": "n."
+  },
+  {
+   "word": "Chinese knot",
+   "page": 7,
+   "ipa": "/ˌtʃaɪˈniːz nɒt/",
+   "pos": "n."
+  },
+  {
+   "word": "Chinese opera",
+   "page": 7
+  },
+  {
+   "word": "Chinese paper-cutting",
+   "page": 7
+  },
+  {
+   "word": "chopsticks",
+   "page": 7,
+   "ipa": "/ˈtʃɒpstɪks/",
+   "pos": "n."
+  },
+  {
+   "word": "dragon dance",
+   "page": 7
+  },
+  {
+   "word": "middle",
+   "page": 8,
+   "ipa": "/ˈmɪdl/",
+   "pos": "n."
+  },
+  {
+   "word": "in the middle of",
+   "page": 8
+  },
+  {
+   "word": "emperor",
+   "page": 8,
+   "ipa": "/ˈempərə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "raising",
+   "page": 8,
+   "ipa": "/ˈreɪzɪŋ/",
+   "pos": "n."
+  },
+  {
+   "word": "flag",
+   "page": 8,
+   "ipa": "/flæɡ/",
+   "pos": "n."
+  },
+  {
+   "word": "landscape",
+   "page": 8,
+   "ipa": "/ˈlændskeɪp/",
+   "pos": "n."
+  },
+  {
+   "word": "attraction",
+   "page": 8,
+   "ipa": "/əˈtrækʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "watchtower",
+   "page": 8,
+   "ipa": "/ˈwɒtʃtaʊə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "wonder",
+   "page": 8,
+   "ipa": "/ˈwʌndə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "lie",
+   "page": 9,
+   "ipa": "/laɪ/",
+   "pos": "vi."
+  },
+  {
+   "word": "shape",
+   "page": 9,
+   "ipa": "/ʃeɪp/",
+   "pos": "n."
+  },
+  {
+   "word": "underground",
+   "page": 9,
+   "ipa": "/ˌʌndəˈɡraʊnd/",
+   "pos": "adj."
+  },
+  {
+   "word": "cave",
+   "page": 9,
+   "ipa": "/keɪv/",
+   "pos": "n."
+  },
+  {
+   "word": "hang",
+   "page": 9,
+   "ipa": "/hæŋ/",
+   "pos": "vi."
+  },
+  {
+   "word": "point",
+   "page": 9,
+   "ipa": "/pɔɪnt/",
+   "pos": "vi."
+  },
+  {
+   "word": "upwards",
+   "page": 9,
+   "ipa": "/ˈʌpwədz/",
+   "pos": "adv."
+  },
+  {
+   "word": "hire",
+   "page": 9,
+   "ipa": "/ˈhaɪə(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "eastern",
+   "page": 11,
+   "ipa": "/ˈiːstən/",
+   "pos": "adj."
+  },
+  {
+   "word": "south-east",
+   "page": 11
+  },
+  {
+   "word": "location",
+   "page": 11,
+   "ipa": "/ləʊˈkeɪʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "take up",
+   "page": 12
+  },
+  {
+   "word": "quarter",
+   "page": 12,
+   "ipa": "/ˈkwɔːtə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "either",
+   "page": 12,
+   "ipa": "/ˈaɪðə(r); ˈiːðə(r)/",
+   "pos": "det."
+  },
+  {
+   "word": "level",
+   "page": 14,
+   "ipa": "/ˈlevl/",
+   "pos": "n."
+  },
+  {
+   "word": "service",
+   "page": 14,
+   "ipa": "/ˈsɜːvɪs/",
+   "pos": "n."
+  },
+  {
+   "word": "Japanese",
+   "page": 15,
+   "ipa": "/ˌdʒæpəˈniːz/",
+   "pos": "adj."
+  },
+  {
+   "word": "state",
+   "page": 16,
+   "ipa": "/steɪt/",
+   "pos": "n."
+  },
+  {
+   "word": "Hindi",
+   "page": 18,
+   "ipa": "/ˈhɪndi/",
+   "pos": "n."
+  },
+  {
+   "word": "billion",
+   "page": 18,
+   "ipa": "/ˈbɪljən/",
+   "pos": "num."
+  },
+  {
+   "word": "population",
+   "page": 18,
+   "ipa": "/ˌpɒpjuˈleɪʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "iron",
+   "page": 18,
+   "ipa": "/ˈaɪən/",
+   "pos": "n."
+  },
+  {
+   "word": "IT",
+   "page": 18,
+   "ipa": "/ˌaɪ ˈtiː/",
+   "pos": "abbr."
+  },
+  {
+   "word": "technology",
+   "page": 18,
+   "ipa": "/tekˈnɒlədʒi/",
+   "pos": "n."
+  },
+  {
+   "word": "custom",
+   "page": 18,
+   "ipa": "/ˈkʌstəm/",
+   "pos": "n."
+  },
+  {
+   "word": "fair",
+   "page": 18,
+   "ipa": "/feə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "sari",
+   "page": 18,
+   "ipa": "/ˈsɑːri/",
+   "pos": "n."
+  },
+  {
+   "word": "Indian",
+   "page": 18,
+   "ipa": "/ˈɪndiən/",
+   "pos": "adj."
+  }
+ ],
+ "english-9b-02": [
+  {
+   "word": "inventor",
+   "page": 20,
+   "ipa": "/ɪnˈventə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "invent",
+   "page": 20,
+   "ipa": "/ɪnˈvent/",
+   "pos": "vt."
+  },
+  {
+   "word": "explorer",
+   "page": 21,
+   "ipa": "/ɪkˈsplɔːrə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "South African",
+   "page": 21,
+   "ipa": "/ˌsaʊθ ˈæfrɪkən/",
+   "pos": "n."
+  },
+  {
+   "word": "fighter",
+   "page": 21,
+   "ipa": "/ˈfaɪtə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "invention",
+   "page": 21,
+   "ipa": "/ɪnˈvenʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "Italian",
+   "page": 21,
+   "ipa": "/ɪˈtæliən/",
+   "pos": "n."
+  },
+  {
+   "word": "European",
+   "page": 21,
+   "ipa": "/jʊərəˈpiːən/",
+   "pos": "n."
+  },
+  {
+   "word": "Russian",
+   "page": 21,
+   "ipa": "/ˈrʌʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "pilot",
+   "page": 22,
+   "ipa": "/ˈpaɪlət/",
+   "pos": "n."
+  },
+  {
+   "word": "licence",
+   "page": 22,
+   "ipa": "/ˈlaɪsns/",
+   "pos": "n."
+  },
+  {
+   "word": "navy",
+   "page": 22,
+   "ipa": "/ˈneɪvi/",
+   "pos": "n."
+  },
+  {
+   "word": "serve",
+   "page": 22,
+   "ipa": "/sɜːv/",
+   "pos": "vi."
+  },
+  {
+   "word": "test",
+   "page": 22,
+   "ipa": "/test/",
+   "pos": "vt."
+  },
+  {
+   "word": "aircraft",
+   "page": 22,
+   "ipa": "/ˈeəkrɑːft/",
+   "pos": "n."
+  },
+  {
+   "word": "astronaut",
+   "page": 22,
+   "ipa": "/ˈæstrənɔːt/",
+   "pos": "n."
+  },
+  {
+   "word": "spacecraft",
+   "page": 22,
+   "ipa": "/ˈspeɪskrɑːft/",
+   "pos": "n."
+  },
+  {
+   "word": "spin",
+   "page": 22,
+   "ipa": "/spɪn/",
+   "pos": "vi."
+  },
+  {
+   "word": "control",
+   "page": 22,
+   "ipa": "/kənˈtrəʊl/",
+   "pos": "n."
+  },
+  {
+   "word": "out of control",
+   "page": 22
+  },
+  {
+   "word": "order",
+   "page": 22,
+   "ipa": "/ˈɔːdə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "cut ... short",
+   "page": 22
+  },
+  {
+   "word": "Pacific",
+   "page": 22,
+   "ipa": "/pəˈsɪfɪk/",
+   "pos": "adj."
+  },
+  {
+   "word": "ocean",
+   "page": 22,
+   "ipa": "/ˈəʊʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "land",
+   "page": 23,
+   "ipa": "/lænd/",
+   "pos": "vt."
+  },
+  {
+   "word": "step",
+   "page": 23,
+   "ipa": "/step/",
+   "pos": "n."
+  },
+  {
+   "word": "giant",
+   "page": 23,
+   "ipa": "/ˈdʒaɪənt/",
+   "pos": "adj."
+  },
+  {
+   "word": "leap",
+   "page": 23,
+   "ipa": "/liːp/",
+   "pos": "n."
+  },
+  {
+   "word": "mankind",
+   "page": 23,
+   "ipa": "/mænˈkaɪnd/",
+   "pos": "n."
+  },
+  {
+   "word": "surface",
+   "page": 23,
+   "ipa": "/ˈsɜːfɪs/",
+   "pos": "n."
+  },
+  {
+   "word": "further",
+   "page": 23,
+   "ipa": "/ˈfɜːðə(r)/",
+   "pos": "adj."
+  },
+  {
+   "word": "citizen",
+   "page": 23,
+   "ipa": "/ˈsɪtɪzn/",
+   "pos": "n."
+  },
+  {
+   "word": "pride",
+   "page": 23,
+   "ipa": "/praɪd/",
+   "pos": "n."
+  },
+  {
+   "word": "passage",
+   "page": 27,
+   "ipa": "/ˈpæsɪdʒ/",
+   "pos": "n."
+  },
+  {
+   "word": "by hand",
+   "page": 28
+  },
+  {
+   "word": "mathematics",
+   "page": 29,
+   "ipa": "/ˌmæθəˈmætɪks/",
+   "pos": "n."
+  },
+  {
+   "word": "scientist",
+   "page": 29,
+   "ipa": "/ˈsaɪəntɪst/",
+   "pos": "n."
+  },
+  {
+   "word": "radium",
+   "page": 29,
+   "ipa": "/ˈreɪdiəm/",
+   "pos": "n."
+  },
+  {
+   "word": "laboratory",
+   "page": 29,
+   "ipa": "/ləˈbɒrətri/",
+   "pos": "n."
+  },
+  {
+   "word": "professor",
+   "page": 29,
+   "ipa": "/prəˈfesə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "discovery",
+   "page": 29,
+   "ipa": "/dɪˈskʌvəri/",
+   "pos": "n."
+  },
+  {
+   "word": "unknown",
+   "page": 30,
+   "ipa": "/ˌʌnˈnəʊn/",
+   "pos": "adj."
+  },
+  {
+   "word": "widely",
+   "page": 30,
+   "ipa": "/ˈwaɪdli/",
+   "pos": "adv."
+  },
+  {
+   "word": "hybrid",
+   "page": 32,
+   "ipa": "/ˈhaɪbrɪd/",
+   "pos": "adj."
+  },
+  {
+   "word": "title",
+   "page": 32,
+   "ipa": "/ˈtaɪtl/",
+   "pos": "n."
+  },
+  {
+   "word": "agriculture",
+   "page": 32,
+   "ipa": "/ˈæɡrɪkʌltʃə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "hunger",
+   "page": 32,
+   "ipa": "/ˈhʌŋɡə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "happen to",
+   "page": 32
+  },
+  {
+   "word": "advantage",
+   "page": 32,
+   "ipa": "/ədˈvɑːntɪdʒ/",
+   "pos": "n."
+  },
+  {
+   "word": "at present",
+   "page": 32
+  },
+  {
+   "word": "contribution",
+   "page": 32,
+   "ipa": "/ˌkɒntrɪˈbjuːʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "increase",
+   "page": 32,
+   "ipa": "/ɪnˈkriːs/",
+   "pos": "vt."
+  },
+  {
+   "word": "production",
+   "page": 32,
+   "ipa": "/prəˈdʌkʃn/",
+   "pos": "n."
+  },
+  {
+   "word": "development",
+   "page": 32,
+   "ipa": "/dɪˈveləpmənt/",
+   "pos": "n."
+  }
+ ],
+ "english-9b-03": [
+  {
+   "word": "robot",
+   "page": 36,
+   "ipa": "/ˈrəʊbɒt/",
+   "pos": "n."
+  },
+  {
+   "word": "post",
+   "page": 36,
+   "ipa": "/pəʊst/",
+   "pos": "vt."
+  },
+  {
+   "word": "explore",
+   "page": 37,
+   "ipa": "/ɪkˈsplɔː(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "outer",
+   "page": 37,
+   "ipa": "/ˈaʊtə(r)/",
+   "pos": "adj."
+  },
+  {
+   "word": "brain",
+   "page": 37,
+   "ipa": "/breɪn/",
+   "pos": "n."
+  },
+  {
+   "word": "whatever",
+   "page": 37,
+   "ipa": "/wɒtˈevə(r)/",
+   "pos": "pron."
+  },
+  {
+   "word": "order",
+   "page": 38,
+   "ipa": "/ˈɔːdə(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "suit",
+   "page": 38,
+   "ipa": "/suːt; sjuːt/",
+   "pos": "n."
+  },
+  {
+   "word": "smoothly",
+   "page": 38,
+   "ipa": "/ˈsmuːðli/",
+   "pos": "adv."
+  },
+  {
+   "word": "iron",
+   "page": 38,
+   "ipa": "/ˈaɪən/",
+   "pos": "vt."
+  },
+  {
+   "word": "in general",
+   "page": 39
+  },
+  {
+   "word": "satisfy",
+   "page": 39,
+   "ipa": "/ˈsætɪsfaɪ/",
+   "pos": "vt."
+  },
+  {
+   "word": "need",
+   "page": 39,
+   "ipa": "/niːd/",
+   "pos": "n."
+  },
+  {
+   "word": "virus",
+   "page": 39,
+   "ipa": "/ˈvaɪrəs/",
+   "pos": "n."
+  },
+  {
+   "word": "no longer",
+   "page": 39
+  },
+  {
+   "word": "properly",
+   "page": 39,
+   "ipa": "/ˈprɒpəli/",
+   "pos": "adv."
+  },
+  {
+   "word": "complete",
+   "page": 39,
+   "ipa": "/kəmˈpliːt/",
+   "pos": "adj."
+  },
+  {
+   "word": "mess",
+   "page": 39,
+   "ipa": "/mes/",
+   "pos": "n."
+  },
+  {
+   "word": "lay",
+   "page": 39,
+   "ipa": "/leɪ/",
+   "pos": "vt."
+  },
+  {
+   "word": "store",
+   "page": 39,
+   "ipa": "/stɔː(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "coin",
+   "page": 39,
+   "ipa": "/kɔɪn/",
+   "pos": "n."
+  },
+  {
+   "word": "bill",
+   "page": 39,
+   "ipa": "/bɪl/",
+   "pos": "n."
+  },
+  {
+   "word": "private",
+   "page": 39,
+   "ipa": "/ˈpraɪvət/",
+   "pos": "adj."
+  },
+  {
+   "word": "paper",
+   "page": 39,
+   "ipa": "/ˈpeɪpə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "spread",
+   "page": 39,
+   "ipa": "/spred/",
+   "pos": "vt."
+  },
+  {
+   "word": "wheel",
+   "page": 39,
+   "ipa": "/wiːl/",
+   "pos": "n."
+  },
+  {
+   "word": "pill",
+   "page": 43,
+   "ipa": "/pɪl/",
+   "pos": "n."
+  },
+  {
+   "word": "unsure",
+   "page": 43,
+   "ipa": "/ˌʌnˈʃʊə(r); ˌʌnˈʃɔː(r)/",
+   "pos": "adj."
+  },
+  {
+   "word": "forgetful",
+   "page": 44,
+   "ipa": "/fəˈɡetfl/",
+   "pos": "adj."
+  },
+  {
+   "word": "stair",
+   "page": 44,
+   "ipa": "/steə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "battery",
+   "page": 45,
+   "ipa": "/ˈbætri; ˈbætəri/",
+   "pos": "n."
+  },
+  {
+   "word": "customer",
+   "page": 46,
+   "ipa": "/ˈkʌstəmə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "hold",
+   "page": 46,
+   "ipa": "/həʊld/",
+   "pos": "vi."
+  },
+  {
+   "word": "through",
+   "page": 46,
+   "ipa": "/θruː/",
+   "pos": "adv."
+  },
+  {
+   "word": "put through",
+   "page": 46
+  },
+  {
+   "word": "satisfied",
+   "page": 48,
+   "ipa": "/ˈsætɪsfaɪd/",
+   "pos": "adj."
+  },
+  {
+   "word": "be satisfied with",
+   "page": 48
+  },
+  {
+   "word": "first of all",
+   "page": 48
+  },
+  {
+   "word": "quality",
+   "page": 48,
+   "ipa": "/ˈkwɒləti/",
+   "pos": "n."
+  },
+  {
+   "word": "up to standard",
+   "page": 48
+  },
+  {
+   "word": "completely",
+   "page": 48,
+   "ipa": "/kəmˈpliːtli/",
+   "pos": "adv."
+  },
+  {
+   "word": "regret",
+   "page": 48,
+   "ipa": "/rɪˈɡret/",
+   "pos": "vt."
+  },
+  {
+   "word": "product",
+   "page": 49,
+   "ipa": "/ˈprɒdʌkt/",
+   "pos": "n."
+  }
+ ],
+ "english-9b-04": [
+  {
+   "word": "Mars",
+   "page": 50,
+   "ipa": "/mɑːz/",
+   "pos": "n."
+  },
+  {
+   "word": "helmet",
+   "page": 50,
+   "ipa": "/ˈhelmɪt/",
+   "pos": "n."
+  },
+  {
+   "word": "air tank",
+   "page": 51,
+   "ipa": "/ˈeə tæŋk/",
+   "pos": "n."
+  },
+  {
+   "word": "dried food",
+   "page": 51
+  },
+  {
+   "word": "power pack",
+   "page": 51,
+   "ipa": "/ˈpaʊə pæk/",
+   "pos": "n."
+  },
+  {
+   "word": "sleeping bag",
+   "page": 51
+  },
+  {
+   "word": "gravity",
+   "page": 51,
+   "ipa": "/ˈɡrævəti/",
+   "pos": "n."
+  },
+  {
+   "word": "planet",
+   "page": 52,
+   "ipa": "/ˈplænɪt/",
+   "pos": "n."
+  },
+  {
+   "word": "crowded",
+   "page": 52,
+   "ipa": "/ˈkraʊdɪd/",
+   "pos": "adj."
+  },
+  {
+   "word": "polluted",
+   "page": 52,
+   "ipa": "/pəˈluːtɪd/",
+   "pos": "adj."
+  },
+  {
+   "word": "rapid",
+   "page": 52,
+   "ipa": "/ˈræpɪd/",
+   "pos": "adj."
+  },
+  {
+   "word": "increase",
+   "page": 52,
+   "ipa": "/ˈɪŋkriːs/",
+   "pos": "n."
+  },
+  {
+   "word": "(all) over again",
+   "page": 52
+  },
+  {
+   "word": "passenger",
+   "page": 52,
+   "ipa": "/ˈpæsɪndʒə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "at a/the speed of",
+   "page": 52
+  },
+  {
+   "word": "uncomfortable",
+   "page": 52,
+   "ipa": "/ʌnˈkʌmftəbl/",
+   "pos": "adj."
+  },
+  {
+   "word": "oxygen",
+   "page": 52,
+   "ipa": "/ˈɒksɪdʒən/",
+   "pos": "n."
+  },
+  {
+   "word": "in the form of",
+   "page": 52
+  },
+  {
+   "word": "tasty",
+   "page": 52,
+   "ipa": "/ˈteɪsti/",
+   "pos": "adj."
+  },
+  {
+   "word": "specially",
+   "page": 53,
+   "ipa": "/ˈspeʃəli/",
+   "pos": "adv."
+  },
+  {
+   "word": "float",
+   "page": 53,
+   "ipa": "/fləʊt/",
+   "pos": "vi."
+  },
+  {
+   "word": "compare",
+   "page": 53,
+   "ipa": "/kəmˈpeə(r)/",
+   "pos": "vt."
+  },
+  {
+   "word": "compare to/with",
+   "page": 53
+  },
+  {
+   "word": "interplanetary",
+   "page": 53,
+   "ipa": "/ˌɪntəˈplænɪtri/",
+   "pos": "adj."
+  },
+  {
+   "word": "network",
+   "page": 53,
+   "ipa": "/ˈnetwɜːk/",
+   "pos": "n."
+  },
+  {
+   "word": "challenging",
+   "page": 53,
+   "ipa": "/ˈtʃælɪndʒɪŋ/",
+   "pos": "adj."
+  },
+  {
+   "word": "rapidly",
+   "page": 54,
+   "ipa": "/ˈræpɪdli/",
+   "pos": "adv."
+  },
+  {
+   "word": "aware",
+   "page": 57,
+   "ipa": "/əˈweə(r)/",
+   "pos": "adj."
+  },
+  {
+   "word": "circle",
+   "page": 57,
+   "ipa": "/ˈsɜːkl/",
+   "pos": "vi."
+  },
+  {
+   "word": "agreement",
+   "page": 57,
+   "ipa": "/əˈɡriːmənt/",
+   "pos": "n."
+  },
+  {
+   "word": "distance",
+   "page": 57,
+   "ipa": "/ˈdɪstəns/",
+   "pos": "n."
+  },
+  {
+   "word": "possibility",
+   "page": 57,
+   "ipa": "/ˌpɒsəˈbɪləti/",
+   "pos": "n."
+  },
+  {
+   "word": "alien",
+   "page": 58,
+   "ipa": "/ˈeɪliən/",
+   "pos": "n."
+  },
+  {
+   "word": "doubt",
+   "page": 58,
+   "ipa": "/daʊt/",
+   "pos": "n."
+  },
+  {
+   "word": "stranger",
+   "page": 58,
+   "ipa": "/ˈstreɪndʒə(r)/",
+   "pos": "n."
+  },
+  {
+   "word": "carry out",
+   "page": 59
+  },
+  {
+   "word": "percentage",
+   "page": 59,
+   "ipa": "/pəˈsentɪdʒ/",
+   "pos": "n."
+  },
+  {
+   "word": "disadvantage",
+   "page": 59,
+   "ipa": "/ˌdɪsədˈvɑːntɪdʒ/",
+   "pos": "n."
+  },
+  {
+   "word": "risk",
+   "page": 60,
+   "ipa": "/rɪsk/",
+   "pos": "n."
+  },
+  {
+   "word": "after all",
+   "page": 60
+  },
+  {
+   "word": "goods",
+   "page": 62,
+   "ipa": "/ɡʊdz/",
+   "pos": "n."
+  },
+  {
+   "word": "electronic",
+   "page": 62,
+   "ipa": "/ɪˌlekˈtrɒnɪk/",
+   "pos": "adj."
+  },
+  {
+   "word": "entertainment",
+   "page": 62,
+   "ipa": "/ˌentəˈteɪnmənt/",
+   "pos": "n."
+  }
+ ]
+}

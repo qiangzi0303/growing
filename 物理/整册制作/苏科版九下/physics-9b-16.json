@@ -1,0 +1,42 @@
+{
+  "unitId": null,
+  "title": "电和磁",
+  "edition": "2025年12月第4版，ISBN 978-7-5713-5810-5。排除2013年第3版。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "未注册，先核查跨册 ID"
+  ],
+  "nodes": {},
+  "outline": [
+    {
+      "section": "磁体与磁场",
+      "bookPage": 30,
+      "pdfPage": 37,
+      "status": "待拆点"
+    },
+    {
+      "section": "电流的磁场",
+      "bookPage": 36,
+      "pdfPage": 43,
+      "status": "待拆点"
+    },
+    {
+      "section": "磁场对电流的作用 电动机",
+      "bookPage": 42,
+      "pdfPage": 49,
+      "status": "待拆点"
+    },
+    {
+      "section": "电磁感应 发电机",
+      "bookPage": 49,
+      "pdfPage": 56,
+      "status": "待拆点"
+    },
+    {
+      "section": "制作大棚环境控制系统模型",
+      "bookPage": 59,
+      "pdfPage": 66,
+      "status": "待拆点"
+    }
+  ]
+}

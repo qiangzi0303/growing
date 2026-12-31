@@ -1,0 +1,148 @@
+{
+  "unitId": "physics-8b-07",
+  "title": "力",
+  "edition": "2025年第4版，月份空缺。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-force": {
+      "title": "力的作用与形变",
+      "section": "7.1 力 弹力",
+      "pages": "节起始书页 28 / PDF 35",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，7.1 力 弹力，书页 28-29，PDF 35–36。原创教学补充",
+      "dailyVersion": "cd2812f1763a057071035bf0",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-160069-2,jnhphysics-160069-13,jnhphysics-161382-1,jnhphysics-161382-2"
+      },
+      "gaps": []
+    },
+    "phy-elastic": {
+      "title": "弹力与弹簧测力计",
+      "section": "7.1 力 弹力",
+      "pages": "节起始书页 28 / PDF 35",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，7.1 力 弹力，书页 29-31，PDF 36–38。原创教学补充",
+      "dailyVersion": "100f3fda6b4f006b34ad1955",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-160070-5,jnhphysics-161382-17,jnhphysics-160070-6,jnhphysics-161382-19"
+      },
+      "gaps": []
+    },
+    "phy-gravity": {
+      "title": "重力、质量与重心",
+      "section": "7.2 重力 力的示意图",
+      "pages": "节起始书页 32 / PDF 39",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，7.2 重力 力的示意图，书页 32-34，PDF 39–41。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "重力、质量与重心的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-force-draw": {
+      "title": "力的三要素与示意图",
+      "section": "7.2 重力 力的示意图",
+      "pages": "节起始书页 32 / PDF 39",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，7.2 重力 力的示意图，书页 34-36，PDF 41–43。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "力的三要素与示意图的物理每日一练尚未配置。"
+      ]
+    },
+    "phy-friction": {
+      "title": "滑动摩擦力的探究",
+      "section": "7.3 摩擦力",
+      "pages": "节起始书页 37 / PDF 44",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，7.3 摩擦力，书页 37-38，PDF 44–45。原创教学补充",
+      "dailyVersion": "75a96d4ea521195ede0a5c36",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-160070-10,jnhphysics-160069-16,jnhphysics-160070-17,jnhphysics-160069-20"
+      },
+      "gaps": []
+    },
+    "phy-friction-use": {
+      "title": "增大和减小摩擦",
+      "section": "7.3 摩擦力",
+      "pages": "节起始书页 37 / PDF 44",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，7.3 摩擦力，书页 39-41，PDF 46–48。原创教学补充",
+      "dailyVersion": "48e258b65bba466781533a17",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": "jnhphysics-160069-6,jnhphysics-161376-15,jnhphysics-160070-3,jnhphysics-160070-14"
+      },
+      "gaps": []
+    },
+    "phy-interaction": {
+      "title": "相互作用力的辨认",
+      "section": "7.4 力的作用是相互的",
+      "pages": "节起始书页 42 / PDF 49",
+      "source": "苏科版《物理》八年级下册 2025 年第 4 版，7.4 力的作用是相互的，书页 42-44，PDF 49–51。原创教学补充",
+      "dailyVersion": "",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "",
+        "每日一练": ""
+      },
+      "gaps": [
+        "相互作用力的辨认的物理每日一练尚未配置。"
+      ]
+    }
+  },
+  "outline": [
+    {
+      "section": "力 弹力",
+      "bookPage": 28,
+      "pdfPage": 35,
+      "status": "力的作用与形变（齐）、弹力与弹簧测力计（齐）"
+    },
+    {
+      "section": "重力 力的示意图",
+      "bookPage": 32,
+      "pdfPage": 39,
+      "status": "重力、质量与重心（待补）、力的三要素与示意图（待补）"
+    },
+    {
+      "section": "摩擦力",
+      "bookPage": 37,
+      "pdfPage": 44,
+      "status": "滑动摩擦力的探究（齐）、增大和减小摩擦（齐）"
+    },
+    {
+      "section": "力的作用是相互的",
+      "bookPage": 42,
+      "pdfPage": 49,
+      "status": "相互作用力的辨认（待补）"
+    }
+  ]
+}

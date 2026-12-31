@@ -8,6 +8,30 @@ function memory(){const rows=new Map();return {rows,get length(){return rows.siz
 const success=async(_ai,_messages,_signal,delta)=>{delta('**分步解释**：');delta('答案为 $x=2$。');};
 const make=(unit,storage,request=success,active=()=>true)=>createUnitChat(unit,{storage,active,ai:{}},()=>{},request);
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
+test('seven upper chat persists by chapter and keeps same-number units separate',async()=>{
+ const storage=memory(),chat=make('math-7a-02',storage);
+ chat.draft('原点表示什么？');await chat.send('数轴');chat.dispose();
+ const reopened=make('math-7a-02',storage);
+ assert.equal(reopened.state.turns[0].context,'数轴');
+ assert.equal(reopened.state.turns[0].status,'done');
+ const first=make('math-7a-01',storage);
+ assert.equal(first.state.turns.length,0);
+ first.draft('周长怎样算？');first.dispose();
+ const english=make('english-7a-01',storage);
+ assert.equal(english.state.draft.text,'');
+ english.draft('How do I introduce myself?');english.dispose();
+ assert.equal(make('english-7a-01',storage).state.draft.text,'How do I introduce myself?');
+ assert.equal(make('english-8a-01',storage).state.draft.text,'');
+ assert.equal(make('math-8a-02',storage).state.turns.length,0);
+ for(const unit of ['math-7a-03','math-7a-06','math-7b-07','math-7b-12','english-7a-02','english-7a-08','english-7b-01','english-7b-08','english-8b-01','english-8b-08','math-9a-01','math-9b-08','english-9a-01','english-9b-01','english-9b-04','physics-9a-11','physics-9b-18']){
+  const lesson=make(unit,storage);
+  assert.equal(lesson.state.draft.text,'');
+  lesson.draft(unit);lesson.dispose();
+  assert.equal(make(unit,storage).state.draft.text,unit);
+ }
+ for(const unit of ['math-7a-00','math-7a-07','math-7b-06','math-7b-13','english-7a-09','english-7b-00','english-7b-09','english-8b-09','english-9b-05','physics-9b-14','math-9a-05','math-9b-04','math-7a-01:draft'])
+  assert.throws(()=>make(unit,storage),/单元标识无效/);
+});
 test('one durable transcript across nodes; units and account adapters remain isolated; image-only question and drafts survive reload',async()=>{
  const storage=memory();storage.setItem('learning-score','unchanged');
  let chat=make('math-8a-04',storage);chat.draft('为什么？');await chat.send('一次函数\n定义');chat.dispose();

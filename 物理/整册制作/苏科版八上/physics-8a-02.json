@@ -1,0 +1,142 @@
+{
+  "unitId": "physics-8a-02",
+  "title": "光现象",
+  "edition": "2024年8月第4版，ISBN 978-7-5713-4500-6。旧节点注明2025年7月，保留旧来源，逐节对照本册。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "核对已有资源后才可补作"
+  ],
+  "nodes": {
+    "phy-spectrum": {
+      "title": "光源与白光的色散",
+      "section": "2.1 光的色彩",
+      "pages": "节起始书页 36 / PDF 43",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第2章，印刷页36—37；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "b3ac24cd5238c26a5c879fce",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-152555-1,jnhphysics-152555-17,jnhphysics-152555-5,jnhphysics-152556-25"
+      },
+      "gaps": []
+    },
+    "phy-rgb": {
+      "title": "三原色光与光能",
+      "section": "2.1 光的色彩",
+      "pages": "节起始书页 36 / PDF 43",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第2章，印刷页38—39；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "50d040e33751327a95c95bcb",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-169830-point1-1,jnhphysics-171016-focus4-example-2,jnhphysics-152555-2,jnhphysics-152556-18"
+      },
+      "gaps": []
+    },
+    "phy-straight": {
+      "title": "光的直线传播与小孔成像",
+      "section": "2.2 光的直线传播",
+      "pages": "节起始书页 41 / PDF 48",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第2章，印刷页41—45；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "52f8455bf9b3f3e3032009b1",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-171016-focus1-example-2,jnhphysics-152555-20,jnhphysics-152555-19,jnhphysics-152555-27"
+      },
+      "gaps": []
+    },
+    "phy-mirror": {
+      "title": "平面镜成像的对称性",
+      "section": "2.3 平面镜",
+      "pages": "节起始书页 47 / PDF 54",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第2章，印刷页47—50；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "ad970ab8f0a0ac22ee13b418",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-138078-1,jnhphysics-154860-6,jnhphysics-171016-focus3-example-3,jnhphysics-152556-14"
+      },
+      "gaps": []
+    },
+    "phy-mirror-lab": {
+      "title": "平面镜成像实验",
+      "section": "2.3 平面镜",
+      "pages": "节起始书页 47 / PDF 54",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第2章，印刷页47—49；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "904ff7fc3e64d5c24f6a3364",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-169830-point5-2,jnhphysics-171016-focus3-variant-2-1,jnhphysics-171016-focus3-example-2,jnhphysics-138078-29"
+      },
+      "gaps": []
+    },
+    "phy-reflection": {
+      "title": "反射定律与角度",
+      "section": "2.4 光的反射",
+      "pages": "节起始书页 52 / PDF 59",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第2章，印刷页52—54；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "0ae70f91bcf244ad61db1ff8",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-152555-11,jnhphysics-154860-10,jnhphysics-169830-point6-1,jnhphysics-138078-27"
+      },
+      "gaps": []
+    },
+    "phy-diffuse": {
+      "title": "镜面反射与漫反射",
+      "section": "2.4 光的反射",
+      "pages": "节起始书页 52 / PDF 59",
+      "source": "依据《义务教育教科书·物理·八年级上册》苏科版2025年7月第4版，第2章，印刷页55—57；讲解、例题及练习为本项目原创教学补充",
+      "dailyVersion": "14fe241577b86d3b9866926f",
+      "mode": "",
+      "evidence": {
+        "图文": "review, steps, pitfall",
+        "复述": "recall",
+        "应用练习": "3题",
+        "每日一练": "jnhphysics-138078-9,jnhphysics-152555-23,jnhphysics-138078-14,jnhphysics-152556-11"
+      },
+      "gaps": []
+    }
+  },
+  "outline": [
+    {
+      "section": "光的色彩",
+      "bookPage": 36,
+      "pdfPage": 43,
+      "status": "光源与白光的色散（齐）、三原色光与光能（齐）"
+    },
+    {
+      "section": "光的直线传播",
+      "bookPage": 41,
+      "pdfPage": 48,
+      "status": "光的直线传播与小孔成像（齐）"
+    },
+    {
+      "section": "平面镜",
+      "bookPage": 47,
+      "pdfPage": 54,
+      "status": "平面镜成像的对称性（齐）、平面镜成像实验（齐）"
+    },
+    {
+      "section": "光的反射",
+      "bookPage": 52,
+      "pdfPage": 59,
+      "status": "反射定律与角度（齐）、镜面反射与漫反射（齐）"
+    }
+  ]
+}

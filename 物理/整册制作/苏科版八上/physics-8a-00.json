@@ -1,0 +1,30 @@
+{
+  "unitId": null,
+  "title": "引言",
+  "edition": "2024年8月第4版，ISBN 978-7-5713-4500-6。旧节点注明2025年7月，保留旧来源，逐节对照本册。",
+  "papers": "本地原卷与逐题核准待核",
+  "gaps": [
+    "未注册，先核查跨册 ID"
+  ],
+  "nodes": {},
+  "outline": [
+    {
+      "section": "奇妙的物理现象",
+      "bookPage": 2,
+      "pdfPage": 9,
+      "status": "见补充课，未注册"
+    },
+    {
+      "section": "物理学与科技强国",
+      "bookPage": 5,
+      "pdfPage": 12,
+      "status": "见补充课，未注册"
+    },
+    {
+      "section": "体验科学探究",
+      "bookPage": 8,
+      "pdfPage": 15,
+      "status": "见补充课，未注册"
+    }
+  ]
+}

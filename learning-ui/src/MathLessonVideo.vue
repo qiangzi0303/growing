@@ -6,7 +6,8 @@ import {withLessonKeys} from './lesson-video-keys.js';
 import whiteboardControls from './math-whiteboard-controls.html?raw';
 import {withWhiteboardControls} from './math-whiteboard.js';
 import intro from './math-lesson-intro.html?raw';
-const props=defineProps({lesson:{type:Object,required:true},opening:Object});
+const props=defineProps({lesson:{type:Object,required:true},opening:Object,examStorage:Object});
+const examKey=()=>['growing-math-exam',props.lesson.unitId,props.lesson.id,props.lesson.examRevision].join(':');
 const emit=defineEmits(['playing']);
 const panel=ref(),frame=ref(),html=ref(''),error=ref(''),height=ref(0),expanded=ref(false);
 let request=null,alive=true,previousOverflow='',whiteboard=false;
@@ -49,6 +50,11 @@ async function load(){
    const data=JSON.stringify({section,question,formula,lead,graph}).replaceAll('<','\\u003c');
    text=text.replace('</body>',()=>intro.replace('__INTRO_DATA__',()=>data)+'</body>');
   }
+  if(props.lesson.examRevision){
+   let draft=null;
+   try{draft=props.examStorage?.getItem(examKey())||null;}catch{ /* Storage can be disabled. */ }
+   text=text.replace('__MATH_EXAM_DRAFT__',()=>JSON.stringify(draft).replaceAll('<','\\u003c'));
+  }
   html.value=isolatedMediaHtml(withLessonKeys(text));
  }catch(e){if(alive&&request===current)error.value=e.name==='AbortError'?'视频加载超时。':'视频暂时无法播放。';}
  finally{clearTimeout(timeout);if(request===current)request=null;}
@@ -59,6 +65,9 @@ function message(e){
  if(e.data.event==='resize'&&Number.isFinite(e.data.height))height.value=Math.max(whiteboard?160:260,Math.min(10000,e.data.height-(whiteboard?24:0)));
  if(e.data.event==='playing'){emit('playing');window.dispatchEvent(new CustomEvent('duck:course-audio-start'));}
  if(e.data.event==='fullscreen'&&typeof e.data.active==='boolean')fullscreen(e.data.active);
+ if(e.data.event==='exam-save'&&props.lesson.examRevision&&typeof e.data.draft==='string'&&e.data.draft.length<=65536){
+  try{props.examStorage?.setItem(examKey(),e.data.draft);}catch{ /* The frame retains the current attempt. */ }
+ }
 }
 onMounted(()=>{
  window.addEventListener('message',message);window.addEventListener('keydown',escape);

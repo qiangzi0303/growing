@@ -26,7 +26,14 @@ cloudflare/public/
 console-web/dist/
 private/
 /.nmai/
-/物理/
+/物理/*
+!/物理/整册制作/
+/物理/整册制作/八上原片缓存/
+/数学/知识点视频/
+/整册制作/本地课堂/
+/教材/
+/试卷下载/
+/learning-ui/dist/
 /workspace/skills/**/.env*
 /workspace/skills/**/.cache/
 /workspace/skills/**/dist/
