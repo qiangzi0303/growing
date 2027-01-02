@@ -27,7 +27,7 @@ def ready():
             info = json.load(response)
             if info.get('service') != 'growing-local-course':
                 return False
-            if info.get('version', 0) < 5:
+            if info.get('version', 0) < 6:
                 raise SystemExit(f'{options.port} 仍在运行旧版课堂，请关闭旧课堂进程后重启。')
             return True
     except (OSError, ValueError):
@@ -42,7 +42,8 @@ if not ready():
         child = subprocess.Popen([sys.executable, '-u', str(Path(__file__).with_name('local-course-preview.py')), '--port', str(options.port)],
                                  cwd=root, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
                                  creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-    for _ in range(20):
+    # First launch also compiles the course catalog and restored local lessons.
+    for _ in range(240):
         if ready():
             break
         if child.poll() is not None:

@@ -7,15 +7,25 @@
   <title>逆流 · 数学、英语与物理</title>
   <link rel="icon" href="brand-logo.webp">
   <link rel="stylesheet" href="home.css?v=course-home-2">
-  <script src="student-pages.js?v=1&studentUi=20261130-daily-quote-popup-1&pomodoro=20261129-sync-1&mathSource=20261130-native-1&trial=20261130-v1&thermalPack=20261201-1&jnh=20261202-v1&answerPages=20261202-1&thirdAttempt=20261203-1&hig=20261204-1&inlineFill=20261204-2&questionMedia=20261204-1&physicsMedia=20261206-3&unitChat=20261207-1&learningEvents=20261207-1&studyMethods=20261223-1&monthlyPlan=20261219-1&sprint=20261228-3" defer></script>
+  <script src="student-pages.js?entry=20261229-1&v=1&studentUi=20261130-daily-quote-popup-1&pomodoro=20261129-sync-1&mathSource=20261130-native-1&trial=20261130-v1&thermalPack=20261201-1&jnh=20261202-v1&answerPages=20261202-1&thirdAttempt=20261203-1&hig=20261204-1&inlineFill=20261204-2&questionMedia=20261204-1&physicsMedia=20261206-3&unitChat=20261207-1&learningEvents=20261207-1&studyMethods=20261223-1&monthlyPlan=20261219-1&sprint=20270102-1" defer></script>
   <script src="course-duck.js?studentUi=20261125-reward-entry-2&jnh=20261202-v1&hig=20261204-1" defer></script>
   <link rel="stylesheet" href="course-ai.css">
   <link rel="stylesheet" href="home-settings.css?v=2">
   <script src="course-ai.js?v=unified-account-1&studentUi=20261125-reward-entry-2&jnh=20261202-v1" defer></script>
   <script src="home-settings.js?v=2&studentUi=20261125-reward-entry-2&jnh=20261202-v1" defer></script>
   <script src="vant-home.js?v=1&studentUi=20261127-polish-1&jnh=20261202-v1&hig=20261204-1" defer></script>
-<link rel="stylesheet" href="learning-ui.css?v=workspace-20261111&jnh=20261202-v1&studentUi=20261123-managed-ai-1"><link rel="stylesheet" href="home-layout.css?v=home-v7"></head>
+<link rel="stylesheet" href="learning-ui.css?entry=20261229-1&v=workspace-20261111&jnh=20261202-v1&studentUi=20261123-managed-ai-1"><link rel="stylesheet" href="home-layout.css?v=home-v7"></head>
 <body>
+  <div id="entry-loading" role="status" hidden>加载中</div>
+  <script>
+    if(new URLSearchParams(location.search).get('ui')!=='legacy'){
+      const loading=document.getElementById('entry-loading');
+      loading.hidden=false;
+      document.addEventListener('DOMContentLoaded',()=>{
+        if(!window.GrowingStudentPages?.loadLearningUI)loading.hidden=true;
+      },{once:true});
+    }
+  </script>
 <script>try{if(window.GrowingNative||(window.top!==window&&window.top.GrowingCloud))document.documentElement.classList.add("home-in-shell");}catch{}</script>
   <main class="home">
     <nav class="home-settings-entry" aria-label="首页设置"><button id="open-home-settings" type="button" aria-label="设置"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></nav>

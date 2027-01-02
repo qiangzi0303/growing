@@ -1,7 +1,14 @@
 import {destinations} from './course-catalog.js';
 
 const normalize=text=>String(text||'').normalize('NFKC').toLowerCase().replace(/[\s，。、！!？?：:·…（）()－-]/g,'');
-export const destinationById=id=>destinations.find(d=>d.id===id)||null;
+function availableDestinations(){
+  const profile=globalThis.GrowingCourseAI?.studyProfile?.();
+  if(!profile)return destinations;
+  const editions={math:'suke',physics:'suke',english:'yilin'};
+  return destinations.filter(d=>d.unitId.startsWith(d.subject+'-'+profile.grade)
+    && !(profile.grade===7&&d.subject==='physics') && editions[d.subject]===profile.editions?.[d.subject]);
+}
+export const destinationById=id=>availableDestinations().find(d=>d.id===id)||null;
 const handoffKey='growing-duck-navigation-v1';
 export function openDestination(id,{baseUrl,teach=false,navigate=href=>location.assign(href)}={}){
   const destination=destinationById(id);
@@ -29,12 +36,16 @@ export function navigationIntent(text,{courseId='',choices=[]}={}){
     const index={'第一个':0,'第1个':0,'第一个知识点':0,'第二个':1,'第2个':1,'第三个':2,'第3个':2,'第四个':3,'第4个':3,'第五个':4,'第5个':4}[simple.replace(/^(?:选|选择|打开)/,'').replace(/[吧啊]$/,'')];
     const number=/^[1-5]$/.test(simple)?Number(simple)-1:index;
     const chosen=Number.isInteger(number)?choices[number]:choices.find(d=>[d.title,...d.aliases].some(t=>normalize(t)===simple.replace(/^(?:选|选择|打开)/,'')));
-    if(chosen)return {type:'open',destination:destinationById(chosen.id)};
+    if(chosen){
+      const destination=destinationById(chosen.id);
+      return destination?{type:'open',destination}:{type:'missing',message:'这节课不在当前年级和教材中。'};
+    }
     if(/^(?:取消|算了|不跳了|不用了)$/.test(simple))return {type:'cancel'};
   }
   if(/^(?:请)?(?:切换到|打开|学习)?[上下]一个知识点$/.test(simple)){
-    const current=destinations.find(d=>d.kind!=='unit'&&d.courseId===courseId);
-    const siblings=current?destinations.filter(d=>d.kind!=='unit'&&d.unitId===current.unitId&&d.kind===current.kind):[];
+    const available=availableDestinations();
+    const current=available.find(d=>d.kind!=='unit'&&d.courseId===courseId);
+    const siblings=current?available.filter(d=>d.kind!=='unit'&&d.unitId===current.unitId&&d.kind===current.kind):[];
     const next=siblings[siblings.indexOf(current)+(simple.includes('下一个')?1:-1)];
     return next?{type:'open',destination:next}:{type:'missing',message:'当前已到本单元的边界，请说出想学习的知识点名称。'};
   }
@@ -48,7 +59,7 @@ export function navigationIntent(text,{courseId='',choices=[]}={}){
   const needle=normalize(query);
   if(!needle)return {type:'missing',message:'请说出想学习的课程或知识点，例如“我要学习因式分解”。'};
   const score=d=>Math.max(0,...[d.title,...d.aliases].map(t=>normalize(t)===needle?100:needle.length>=2&&normalize(t).includes(needle)?60:0));
-  const matches=destinations.filter(d=>!subject||d.subject===subject).map(d=>({d,score:score(d)})).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||Number(b.d.kind==='unit')-Number(a.d.kind==='unit'));
+  const matches=availableDestinations().filter(d=>!subject||d.subject===subject).map(d=>({d,score:score(d)})).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||Number(b.d.kind==='unit')-Number(a.d.kind==='unit'));
   if(!matches.length)return {type:'missing',message:'暂时没有找到“'+query+'”的可打开课程，请换用目录中的知识点名称。'};
   const best=matches.filter(r=>r.score===matches[0].score);
   const unit=best.find(r=>r.d.kind==='unit'&&normalize(r.d.title)===needle);

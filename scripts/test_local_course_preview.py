@@ -13,12 +13,16 @@ spec.loader.exec_module(preview)
 
 
 class LocalPreviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.courses = preview.build_courses()
+
     def setUp(self):
         self.loads = 0
         def config():
             self.loads += 1
             return {'models': [{'id': 'chat', 'apiKey': 'fixture-secret'}]}
-        self.server = preview.create_server(0, config)
+        self.server = preview.create_server(0, config, courses=self.courses)
         self.origin = f'http://127.0.0.1:{self.server.server_port}'
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
@@ -35,6 +39,24 @@ class LocalPreviewTests(unittest.TestCase):
             response = error
         with response:
             return response.status, response.headers, response.read().decode('utf-8')
+
+    def test_app_entry_serves_all_grades_and_only_public_course_files(self):
+        for name in ('index.html', 'student-pages.js'):
+            code, headers, body = self.get('/app-design/' + name + '?old=1')
+            self.assertEqual(code, 200)
+            self.assertEqual(headers['Cache-Control'], 'no-store')
+            self.assertIn('七至九年级', body)
+            self.assertIn('八至九年级', body)
+        code, _, curriculum = self.get('/app-design/curriculum.js')
+        self.assertEqual(code, 200)
+        for unit in ('math-7a-01', 'english-7b-08', 'english-8b-08', 'math-9b-08', 'physics-9b-18'):
+            self.assertIn(unit, curriculum)
+        self.assertEqual(self.get('/routes.json')[0], 404)
+        self.assertEqual(self.get('/course-media/../routes.json')[0], 404)
+        audio = next(name for name in self.courses if name.endswith('.mp3'))
+        with urlopen(self.origin + '/' + audio, timeout=3) as response:
+            self.assertEqual(response.headers.get_content_type(), 'audio/mpeg')
+            self.assertGreater(len(response.read()), 0)
 
     def test_same_origin_config_uses_existing_loader_without_caching(self):
         status, headers, body = self.get(preview.CONFIG_ROUTE, {'X-Growing-Local': '1', 'Origin': self.origin})

@@ -7,7 +7,7 @@
   function fingerprint(value){let a=2166136261,b=2246822519;for(const c of text(value)){a=Math.imul(a^c.charCodeAt(0),16777619);b=Math.imul(b^c.charCodeAt(0),3266489917);}return (a>>>0).toString(16)+(b>>>0).toString(16);}
   function validate(e){
     const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    if(!e||!uuid.test(e.id)||!uuid.test(e.deviceId)||!['math','english','physics'].includes(e.subject)||!new RegExp('^'+e.subject+'-8[ab]-\\d{2}$').test(e.unitId)||!Number.isFinite(Date.parse(e.occurredAt)))throw Error('学习事件身份或时间无效');
+    if(!e||!uuid.test(e.id)||!uuid.test(e.deviceId)||!['math','english','physics'].includes(e.subject)||!new RegExp('^'+e.subject+'-[789][ab]-\\d{2}$').test(e.unitId)||!Number.isFinite(Date.parse(e.occurredAt)))throw Error('学习事件身份或时间无效');
     for(const [key,max] of [['contentId',300],['title',2000],['source',80]])if(typeof e[key]!=='string'||!e[key].length||e[key].length>max)throw Error('学习事件字段无效：'+key);
     if(e.kind==='activity'){
       if(!Number.isInteger(e.durationMs)||e.durationMs<1||e.durationMs>120000||!Number.isFinite(Date.parse(e.startedAt))||e.durationMs>Date.parse(e.occurredAt)-Date.parse(e.startedAt))throw Error('有效学习时间无效');
@@ -85,7 +85,7 @@
     function handwriting({subject,unitId,q,doc,key,grade,assisted=false}){if(q?.sourcePhoto||doc.practiceSource&&!q?.bankRevision)return true;const evaluated=!grade.needsReview&&Number.isFinite(grade.score)&&(!grade.knowledge||grade.knowledge.every(k=>Number.isFinite(k.score)));return question({subject,unitId,q:{...q,id:q?.id||doc.sourceQuestionId||'handwriting:'+fingerprint(doc.prompt),prompt:doc.prompt,reference:q?.reference},questionRevision:q?.bankRevision||doc.bankRevision||fingerprint(doc.prompt),source:'handwriting',answer:doc.answerText||doc.blankText||'[手写/照片原稿 '+key+'，版本 '+doc.revision+']',feedback:grade.feedback||grade.comment||grade,verdict:evaluated?(grade.score>=80&&(!grade.knowledge||grade.knowledge.every(k=>k.score>=80))?'correct':'incorrect'):'review',score:evaluated?grade.score:undefined,assisted},'original:'+key+':'+doc.revision+':'+grade.at);}
     let current=null;
     const api={attempt,question,handwriting,fingerprint,context(value){current=value;clock.context(value);},get current(){return current;}};view.GrowingLearning=api;
-    function pageContext(){if(current)return;try{const url=new URL(view.location.href),unitId=url.searchParams.get('unit')||url.searchParams.get('chapter');if(/^(math|physics|english)-8[ab]-\d{2}$/.test(unitId))api.context({subject:unitId.split('-')[0],unitId,contentId:url.searchParams.get('node')||url.searchParams.get('topic')||url.searchParams.get('practice')||url.pathname.split('/').pop(),title:doc.title||'课程学习',source:'course-page'});else if(view.parent!==view&&view.parent.GrowingLearning?.current)api.context({...view.parent.GrowingLearning.current,source:'course-embedded'});}catch{/* A cross-origin embedding cannot supply course identity. */}}
+    function pageContext(){if(current)return;try{const url=new URL(view.location.href),unitId=url.searchParams.get('unit')||url.searchParams.get('chapter');if(/^(math|physics|english)-[789][ab]-\d{2}$/.test(unitId))api.context({subject:unitId.split('-')[0],unitId,contentId:url.searchParams.get('node')||url.searchParams.get('topic')||url.searchParams.get('practice')||url.pathname.split('/').pop(),title:doc.title||'课程学习',source:'course-page'});else if(view.parent!==view&&view.parent.GrowingLearning?.current)api.context({...view.parent.GrowingLearning.current,source:'course-embedded'});}catch{/* A cross-origin embedding cannot supply course identity. */}}
     pageContext();listen(doc,'DOMContentLoaded',pageContext);
     for(const name of ['pointerdown','keydown','touchstart','wheel'])listen(doc,name,()=>{if(visible())clock.input();});
     listen(doc,'visibilitychange',()=>doc.hidden?clock.pause():clock.tick());listen(view,'blur',clock.pause);listen(view,'focus',()=>clock.tick());listen(view,'pagehide',()=>{clock.pause();closed=true;clearInterval(timer);void queue.flush();});
@@ -94,7 +94,7 @@
     listen(view,'online',()=>void queue.flush());
     timer=view.setInterval(()=>clock.tick(),10000);return api;
   }
-  const dailyKey=/^growing-(math|physics)-daily-(?:pilot-)?v1:(\1-8[ab]-\d{2}):([a-z0-9-]+)$|^growing-english-daily-v1:(english-8[ab]-\d{2})$/;
+  const dailyKey=/^growing-(math|physics)-daily-(?:pilot-)?v1:((?=\1-)(?:math-(?:7a-0[1-6]|7b-(?:0[7-9]|1[0-2])|8a-0[1-5]|8b-(?:0[6-9]|1[01])|9a-0[1-4]|9b-0[5-8])|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]|9b-1[5-8]))):([a-z0-9-]+)$|^growing-english-daily-v1:(english-(?:[78][ab]-0[1-8]|9a-0[1-8]|9b-0[1-4]))$/;
   function dailyContext(key){const m=dailyKey.exec(key);return m?{subject:m[1]||'english',unitId:m[2]||m[4],nodeId:m[3]||'unit-daily'}:null;}
   function createDaily({storage,accountId,entries,send,active=()=>true,uuid=()=>globalThis.crypto.randomUUID()}){
     const receiptPrefix='growing-daily-receipt-v1:'+accountId+':';

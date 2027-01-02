@@ -5,7 +5,7 @@ from pathlib import Path
 import struct
 import zipfile
 from resource_bundle import FROZEN, validate_files, MAX_MANIFEST
-from resource_assets import asset_bytes
+from resource_assets import asset_bytes, asset_sources
 
 
 def verify_base_manifest(archive):
@@ -114,15 +114,16 @@ def verify(repo, folder, run_number):
         require(identity['certificateSha256'].replace(':', '').lower() in fingerprints,
                 'Fixed APK signing certificate mismatch')
         assets = repo / 'app/src/main/assets'
-        expected = {'assets/' + p.relative_to(assets).as_posix(): p for p in assets.rglob('*') if p.is_file()}
         actual = {name for name in archive.namelist() if name.startswith('assets/') and not name.endswith('/')}
         generated = {'assets/resource-base-manifest.json'} if (assets / 'resource-update-config.json').exists() else set()
-        require(actual == set(expected) | generated, 'APK packaged asset file list differs from local source')
         if generated:
             verify_base_manifest(archive)
             checked += 1
-        for name, source in expected.items():
-            require(asset_matches(source, archive.read(name)), 'APK asset differs: ' + name)
-            checked += 1
+        with asset_sources(assets) as sources:
+            expected = {'assets/' + name: path for name, path in sources.items()}
+            require(actual == set(expected) | generated, 'APK packaged asset file list differs from local source')
+            for name, source in expected.items():
+                require(asset_matches(source, archive.read(name)), 'APK asset differs: ' + name)
+                checked += 1
     return {'versionName': version, 'versionCode': run_number, 'sha256': digest,
             'matchedAssets': checked, 'certificateSha256': identity['certificateSha256'], 'file': str(apk)}

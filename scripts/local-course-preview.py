@@ -20,6 +20,7 @@ from urllib.error import HTTPError
 
 REPO = Path(__file__).resolve().parents[1]
 PUBLIC = REPO / 'app/src/main/assets/web'
+COURSES = REPO / 'app/build/generated/previewCourses'
 CONFIG_ROUTE = '/api/local-course-ai/config'
 VOICE_ROUTE = '/api/local-course-ai/realtime'
 DUCK_SERVER = REPO.parent / 'app-design/companion-duck/server.py'
@@ -30,6 +31,15 @@ MEDIA_PREFIX = '/api/local-course-media'
 GRADE_LOCK = threading.BoundedSemaphore(2)
 CLASSROOM_PORT = 8797
 LEGACY_PORT = 8798
+
+
+def build_courses():
+    """Layer the App's generated courses over live authoring files, never the entire build tree."""
+    subprocess.run([shutil.which('node') or 'node', '整册制作/生成本地课堂.mjs', '--preview'],
+                   cwd=REPO, check=True, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    routes = json.loads((COURSES / 'routes.json').read_text(encoding='utf8'))
+    return {name.removeprefix('web/'): name for name in routes
+            if name.startswith(('web/app-design/', 'course-media/'))}
 
 
 class NoVoiceRedirect(HTTPRedirectHandler):
@@ -111,7 +121,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path.startswith(MEDIA_PREFIX+'/'):
             return self.media_request()
         if path == '/api/local-course-ai/health':
-            return self.json_response(200, {'service': 'growing-local-course', 'version': 5, 'physicsMedia': True, 'handwriting': True,
+            return self.json_response(200, {'service': 'growing-local-course', 'version': 6, 'physicsMedia': True, 'handwriting': True,
                                             'localPhysics': len(self.server.physics[0])})
         if path == VOICE_ROUTE + '/config':
             if self.headers.get('X-Growing-Local') != '1':
@@ -236,10 +246,12 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             return stream
         parts = Path(relative).parts
-        file = (PUBLIC / relative).resolve()
+        generated = self.server.courses.get(relative)
+        root = COURSES if generated else PUBLIC
+        file = (root / (generated or relative)).resolve()
         if (not self.local_request() or '\\' in relative or ':' in relative
                 or any(p.startswith('.') or p in ('tests', 'node_modules') for p in parts)
-                or not file.is_relative_to(PUBLIC.resolve()) or not file.is_file()):
+                or not file.is_relative_to(root.resolve()) or not file.is_file()):
             self.send_error(404)
             return None
         if file.suffix in ('.html','.js','.css'):
@@ -256,6 +268,15 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header('Content-Length',str(len(data)))
             self.end_headers()
             return io.BytesIO(data)
+        if generated:
+            stream = file.open('rb')
+            self.send_response(200)
+            self.send_header('Content-Type', self.guess_type(str(file)))
+            self.send_header('Content-Length', str(os.fstat(stream.fileno()).st_size))
+            self.send_header('Cache-Control', 'no-cache')
+            self.send_header('X-Content-Type-Options', 'nosniff')
+            self.end_headers()
+            return stream
         return super().send_head()
 
     def log_message(self, *_):
@@ -282,12 +303,13 @@ class OldPhysicsLinks(BaseHTTPRequestHandler):
         pass
 
 
-def create_server(port=CLASSROOM_PORT, config_loader=load_config, grade_loader=grade_handwriting):
+def create_server(port=CLASSROOM_PORT, config_loader=load_config, grade_loader=grade_handwriting, *, courses=None):
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     server.config_loader = config_loader
     server.voice_config = realtime_config
     server.voice_exchange = exchange_voice
     server.grade_loader = grade_loader
+    server.courses = courses or {}
     server.physics = physics_index(REPO, MEDIA['ROOT'])
     return server
 
@@ -296,7 +318,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=CLASSROOM_PORT)
     options = parser.parse_args()
-    with create_server(options.port) as server:
+    with create_server(options.port, courses=build_courses()) as server:
         legacy = None
         if options.port == CLASSROOM_PORT:
             try:

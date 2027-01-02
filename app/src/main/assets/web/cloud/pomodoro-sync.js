@@ -61,7 +61,7 @@
           !Number.isFinite(round.elapsedMs) || round.elapsedMs < 0 || !Array.isArray(round.items)) throw Error('番茄记录格式无效');
     }
     function extract(key, value) {
-      const english = /^growing-english-course-v1:(english-8a-0[1-8])$/.exec(key);
+      const english = /^growing-english-course-v1:(english-(?:[78][ab]-0[1-8]|9a-0[1-8]|9b-0[1-4]))$/.exec(key);
       const subject = english ? 'english' : key === 'growing-math-lessons-v1' ? 'math' : key === 'growing-physics-lessons-v1' ? 'physics' : null;
       if (!subject || value === null) return [];
       const doc = JSON.parse(value);

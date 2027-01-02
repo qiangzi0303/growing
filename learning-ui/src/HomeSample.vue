@@ -36,7 +36,7 @@ window.addEventListener('storage',refreshDuck);
 window.addEventListener('duck:visibility-preference',refreshDuck);
 onBeforeUnmount(()=>{window.removeEventListener('storage',refreshDuck);window.removeEventListener('duck:visibility-preference',refreshDuck);});
 let version=0,controller,alive=true;
-const actions=[['rankings','我的排行榜'],['learningSettings','学习设置'],['account','账号设置'],['device','设备设置']];
+const actions=[['rankings','我的排行榜'],['studyProfile','年级与教材'],['learningSettings','学习设置'],['account','账号设置'],['device','设备设置']];
 const title=computed(()=>page.value==='contact'?'联系我们':page.value==='calendar'?'学习日历':'设置');
 const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const row=computed(()=>records.value.days?.[day(selected.value)]||{});

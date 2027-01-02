@@ -91,6 +91,8 @@ jobs:
           else
             gradle --no-daemon testDebugUnitTest lintRelease assembleRelease assembleReleaseAndroidTest
           fi
+      - name: Verify packaged course directories and student record keys
+        run: node --test scripts/app-courses.test.cjs
       - name: Verify signature and archive APK
         run: |
           set -euo pipefail

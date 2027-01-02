@@ -20,7 +20,9 @@
     }
     byId.forEach((_,id)=>visit(id));
     for(const q of data.questions){
-      if(qids.has(q.id)||!bank.has(q.topic)||!['standard','basic'].includes(q.difficulty)||!q.prompt||!q.explanation||!Array.isArray(q.options)||q.options.length!==4||new Set(q.options).size!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3)throw Error('诊断题无效');
+      const count=q.options?.length;
+      const validCount=count===4||(count===3&&data.variableQuestionNodes?.includes(q.topic));
+      if(qids.has(q.id)||!bank.has(q.topic)||!['standard','basic'].includes(q.difficulty)||!q.prompt||!q.explanation||!Array.isArray(q.options)||!validCount||new Set(q.options).size!==count||!Number.isInteger(q.answer)||q.answer<0||q.answer>=count)throw Error('诊断题无效');
       qids.add(q.id);bank.get(q.topic).push(q);
     }
     bank.forEach((list,id)=>{
@@ -67,7 +69,7 @@
     }
     for(const a of s.answers){
       const current=item();
-      if(!current||!a||a.qid!==current.question.id||(a.choice!==null&&(!Number.isInteger(a.choice)||a.choice<0||a.choice>3)))throw Error('作答记录与出题路径不匹配');
+      if(!current||!a||a.qid!==current.question.id||(a.choice!==null&&(!Number.isInteger(a.choice)||a.choice<0||a.choice>=current.question.options.length)))throw Error('作答记录与出题路径不匹配');
       const id=current.topic, correct=a.choice===current.question.answer;
       const evidence={...a,topic:id,correct};asked.push(evidence);
       (attempts[id]||(attempts[id]=[])).push(evidence);

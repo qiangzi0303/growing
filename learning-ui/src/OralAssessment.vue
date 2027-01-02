@@ -3,6 +3,7 @@ import {computed,onBeforeUnmount,onMounted,ref} from 'vue';
 import RecallChat from './RecallChat.vue';
 import {courseTopic,dimensions,weights,voiceGuide,voiceTurn,keyboardTask,parseTurn,recordTurn,reviewed,startExam,summary} from './oral-assessment';
 import {oralVoice} from './oral-voice';
+import {restorePhysicsQuestion} from './physics-oral';
 
 const props=defineProps({subject:String,unit:String,node:Object,point:Object,ready:Boolean,daily:Boolean,account:Object});
 defineEmits(['recall','daily']);
@@ -24,6 +25,7 @@ function load(){
    sessions.value=data.sessions;
   }
   if(!exam.value)sessions.value.push(startExam(topic));
+  else if(!stats.value.passed)restorePhysicsQuestion(topic,exam.value);
  }catch{unavailable.value=true}
 }
 function save(){
@@ -43,7 +45,7 @@ const localTime=t=>new Date(t).toLocaleTimeString('zh-CN',{hour12:false,hour:'2-
 function commit(answer,reply,typed=false){
  const s=exam.value;
  if(!active()||s.paused||stats.value.passed)return false;
- const turn=typed?parseTurn(s,reply):voiceTurn(topic,s,answer,reply);
+ const turn=typed?parseTurn(s,reply,topic.subject==='physics'?topic:undefined,answer):voiceTurn(topic,s,answer,reply);
  if(!turn)return false;
  if(typed)s.draft='';
  pending.value='';
@@ -51,7 +53,7 @@ function commit(answer,reply,typed=false){
  save();return turn;
 }
 const voice=oralVoice({
- guide:()=>voiceGuide(topic,exam.value),
+ guide:()=>(window.GrowingCourseAI?.studyInstructions?.()||'')+voiceGuide(topic,exam.value),
  change:msg=>{speaking.value=voice.active;notice.value=msg;if(!voice.active)keepAnswer()},
  ready:()=>exam.value.question,
  heard:text=>{pending.value=text},active,finished:()=>stats.value.passed,commit

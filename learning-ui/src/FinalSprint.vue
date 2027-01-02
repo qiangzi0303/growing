@@ -2,7 +2,9 @@
 import {computed,ref,onMounted,onUnmounted} from 'vue';
 import SprintMotionGraph from './SprintMotionGraph.vue';
 import SprintHistory from './SprintHistory.vue';
-import {dates,label,subjects,stages,tasks,agenda,readSprint,writeSprint,nextDay,matchesAnswer,sprintAttempt,canWorkOnTask} from './final-sprint.js';
+import {dates,label,subjects,stages,tasks,readSprint,writeSprint,nextDay,matchesAnswer,sprintAttempt,canWorkOnTask} from './final-sprint.js';
+import SprintPractice from './SprintPractice.vue';
+import {budgets,firstDay,sprintPlan} from './sprint-plan.js';
 const props=defineProps({date:String,storage:Object,papers:Function});
 const figures=import.meta.glob('./sprint-figures/*.svg',{eager:true,query:'?inline',import:'default'});
 const today=dates.indexOf(props.date);
@@ -29,24 +31,31 @@ function refresh(){
 refresh();
 onMounted(()=>window.addEventListener('pageshow',refresh));
 onUnmounted(()=>window.removeEventListener('pageshow',refresh));
-const rows=computed(()=>agenda(records.value,today));
-const total=computed(()=>tasks.filter(t=>records.value[t.id]?.done).length);
+const rows=computed(()=>sprintPlan(records.value,today));
+const required=computed(()=>rows.value.filter(t=>!t.optional));
+const total=computed(()=>required.value.filter(t=>t.done).length);
 const days=computed(()=>dates.map((_,i)=>{
  const items=rows.value.filter(t=>t.day===i);
- const count=items.filter(t=>t.done).length;
- return {items,count,state:!items.length?'已顺延':count===items.length?'已完成':count?'进行中':'待完成'};
+ const must=items.filter(t=>!t.optional),count=must.filter(t=>t.done).length;
+ return {items,count,size:must.length,state:!must.length?'已顺延':count===must.length?'已完成':count?'进行中':'待完成'};
 }));
 const day=computed(()=>days.value[selected.value]);
 const groups=computed(()=>subjects.map((name,s)=>{
- const items=day.value.items.filter(t=>t.subject===s);
- const count=items.filter(t=>t.done).length;
+ const all=day.value.items.filter(t=>t.subject===s),must=all.filter(t=>!t.optional);
+ const items=all.filter(t=>!t.focus),practice=all.filter(t=>t.focus);
+ const count=must.filter(t=>t.done).length;
  const questions=items.reduce((n,t)=>n+(t.items?.length||0),0);
- return {name,s,items,count,questions,finished:count===items.length};
-}).filter(g=>g.items.length).sort((a,b)=>Number(a.finished)-Number(b.finished)));
+ const blocks=[
+  ['错题复测',practice.filter(t=>t.retry)],
+  ['今日必练',practice.filter(t=>!t.retry&&!t.optional)],
+  ['自主加练',practice.filter(t=>t.optional)]
+ ].filter(([,list])=>list.length);
+ return {name,s,items,count,size:must.length,questions,blocks,theme:practice.find(t=>!t.retry)?.theme,finished:count===must.length};
+}).filter(g=>g.size||g.items.length||g.blocks.length).sort((a,b)=>Number(a.finished)-Number(b.finished)));
 const opened=ref({});
 const expanded=g=>opened.value[g.s]??!g.finished;
-const pending=computed(()=>rows.value.filter(t=>t.retry));
-const past=computed(()=>rows.value.find(t=>t.day<today&&!t.done));
+const pending=computed(()=>rows.value.filter(t=>t.retry&&!t.done));
+const past=computed(()=>required.value.find(t=>t.day<today&&!t.done));
 const names=['math','physics','english'];
 const canWork=t=>canWorkOnTask(t,today);
 function choose(i){
@@ -56,6 +65,14 @@ function choose(i){
  const url=new URL(location.href);
  url.searchParams.set('sprintDate',dates[i]);
  history.replaceState(history.state,'',url);
+}
+function commit(t,previous,value){
+ try{
+  const latest=readSprint(props.storage)[t.id]||{};
+  if(JSON.stringify(latest)!==JSON.stringify(previous))throw Error();
+  records.value=writeSprint(props.storage,t.id,value);
+  opened.value[t.subject]=true;error.value='';return true;
+ }catch{error.value='记录已变化或空间不足，请保留本页并检查作答。';return false;}
 }
 function save(t,value){
  try{records.value=writeSprint(props.storage,t.id,value);current.value=null;error.value=''}
@@ -123,9 +140,9 @@ function focus(t){
   </svg>
   <div class="overview-copy">
    <div class="stage">第 {{selected+1}} 天 <span>/ {{dates.length}}</span></div>
-   <h2>{{stages[selected>=24?4:Math.floor(selected/7)]}}</h2>
-   <div class="overall">总进度 <b>{{total}} / {{tasks.length}}</b></div>
-   <progress aria-label="冲刺计划完成进度" :value="total" :max="tasks.length"/>
+   <h2>{{selected>=firstDay?(day.items.some(t=>t.exam)?'限时模拟与专项练习':'今日专项突破'):stages[Math.floor(selected/7)]}}</h2>
+   <div class="overall">总进度 <b>{{total}} / {{required.length}}</b></div>
+   <progress aria-label="冲刺计划完成进度" :value="total" :max="required.length"/>
   </div>
  </div>
  <section v-if="calendar" class="calendar" :aria-label="dates.length+' 天冲刺日历'">
@@ -138,7 +155,8 @@ function focus(t){
  </section>
  <div class="line date">
   <div><h2>{{label(selected)}} 周{{'四五六日一二三'[selected%7]}}</h2>
-   <span v-if="day.items.length" role="status">已完成 {{day.count}} / {{day.items.length}} · {{day.count===day.items.length?'全部完成':'剩余 '+(day.items.length-day.count)+' 项'}}</span>
+   <span v-if="day.size" role="status">已完成 {{day.count}} / {{day.size}} · {{day.count===day.size?'全部完成':'剩余 '+(day.size-day.count)+' 项'}}</span>
+   <span v-if="selected>=firstDay">{{day.items.some(t=>t.exam)?'模拟科目按卷面计时':'三科约 '+budgets(selected).reduce((a,b)=>a+b,0)+' 分钟，含复测'}} · 加练自选</span>
   </div>
   <div class="pager">
    <button v-if="today>=0&&selected!==today" @click="choose(today)">今天</button>
@@ -159,9 +177,14 @@ function focus(t){
      <svg v-else-if="g.s===1" viewBox="0 0 24 24"><ellipse v-for="angle in [0,60,120]" :key="angle" cx="12" cy="12" rx="11" ry="4.4" :transform="'rotate('+angle+' 12 12)'"/></svg>
      <template v-else>Aa</template>
     </span>
-    {{g.name}} <span class="count">{{g.questions?g.questions+' 题 · ':''}}{{g.finished?'✓ 已完成':g.count+' / '+g.items.length+' 项'}}</span>
+    {{g.name}} <span class="count">{{g.theme?budgets(selected)[g.s]+' 分钟 · ':g.questions?g.questions+' 题 · ':''}}{{g.finished?'✓ 已完成':g.count+' / '+g.size+' 项'}}</span>
     <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
    </button></h3>
+   <div v-if="g.theme" v-show="expanded(g)">
+    <h4>{{g.theme}}</h4>
+    <SprintPractice v-for="[title,list] in g.blocks" :key="selected+'-'+title" :title="title" :items="list" :today="today" :records="records" :commit="commit" :schedule="pending"/>
+   </div>
+   <small v-if="expanded(g)&&g.items.some(t=>t.archive)">原计划作答记录 · 不计入必练</small>
    <div v-show="expanded(g)" v-for="t in g.items" :key="t.id" class="row" :class="{done:t.done}">
     <div class="line">
      <div v-if="t.question&&t.href" class="motion-title">
@@ -260,7 +283,7 @@ function focus(t){
        </template>
        <button v-else-if="!t.items||marked" @click="finish(t,!!t.items&&!t.items.every(correct))">{{t.items?'记下结果':t.retry?'独立答对':'已完成'}}</button>
        <button v-if="!t.items&&!t.exam" @click="finish(t,true)">{{t.retry?'仍需练习':'已订正，需复测'}}</button>
-       <button v-if="selected<=today&&!t.retry&&!records[t.id]?.end&&nextDay(today)!=null&&g.items.some(other=>!other.retry&&other.id!==t.id)" @click="save(t,{...records[t.id],defer:nextDay(today)})">移至{{label(nextDay(today))}}</button>
+     <button v-if="selected<=today&&!t.retry&&!t.exam&&!t.archive&&!records[t.id]?.end&&nextDay(today)!=null&&g.items.some(other=>!other.retry&&other.id!==t.id)" @click="save(t,{...records[t.id],defer:nextDay(today)})">移至{{label(nextDay(today))}}</button>
       </div>
      </template>
     </div>
@@ -303,6 +326,7 @@ progress::-webkit-progress-value{background:#4469cf;border-radius:6px}
 .sprint .pager button:disabled{color:#96a2b5}
 .sprint article,.calendar{background:white;box-shadow:0 2px 8px #162c5108,0 0 0 1px #223b5c08;padding:0 20px;border-radius:18px;margin:12px 0}
 .sprint h3{font-size:1.08rem}
+.sprint h4{font-size:1rem;margin:0 0 12px;line-height:1.5}
 .sprint h3 button{width:100%;min-height:62px;gap:10px;color:var(--ink);font-weight:650}
 .symbol{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#e8efff;color:#355ac9}
 .physics .symbol{background:#f1ebff;color:#7249c6}

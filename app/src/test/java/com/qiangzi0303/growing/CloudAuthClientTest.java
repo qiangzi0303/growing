@@ -25,6 +25,7 @@ public class CloudAuthClientTest {
         assertEquals(ID,saved.getJSONObject("user").getString("id"));
         assertEquals("POST",c.getRequestMethod());assertEquals("1",c.getRequestProperty("X-Growing-Client"));
         assertEquals("test-password",new JSONObject(c.sent.toString("UTF-8")).getString("password"));
+        assertFalse(new JSONObject(c.sent.toString("UTF-8")).has("studyProfile"));
         assertFalse(c.getInstanceFollowRedirects());assertTrue(c.disconnected);
     }
     @Test public void registrationSendsExplicitRoleAndNeverTreatsFailureAsLocalSuccess() throws Exception {
@@ -33,6 +34,22 @@ public class CloudAuthClientTest {
         client.authenticate("child","test-password".toCharArray(),true,"Student");
         assertEquals("Student",new JSONObject(c.sent.toString("UTF-8")).getString("role"));
         c.code=409;assertThrows(CloudAuthClient.Rejected.class,()->client.authenticate("child","test-password".toCharArray(),true,"Student"));
+    }
+    @Test public void studentBooksAndDisplayNameRoundTripWithoutAffectingParentRegistration() throws Exception {
+        JSONObject books=new JSONObject().put("grade",7).put("editions",
+            new JSONObject().put("math","pep").put("english","yilin").put("physics","suke"));
+        JSONObject response=result();
+        response.getJSONObject("user").put("studyProfile",books);
+        Connection c=new Connection(new URL("https://learn.test"),response.toString());
+        CloudAuthClient client=new CloudAuthClient("https://learn.test",url->c);
+        JSONObject login=client.authenticate("child","test-password".toCharArray(),true,"Student"," 小一 ",books);
+        JSONObject sent=new JSONObject(c.sent.toString("UTF-8"));
+        assertEquals("小一",sent.getString("displayName"));
+        assertTrue(books.similar(sent.getJSONObject("studyProfile")));
+        assertTrue(books.similar(login.getJSONObject("user").getJSONObject("studyProfile")));
+        c.sent.reset();
+        client.authenticate("child","test-password".toCharArray(),true,"Parent","家长",books);
+        assertFalse(new JSONObject(c.sent.toString("UTF-8")).has("studyProfile"));
     }
     @Test public void rejectsAnotherIdentityMalformedTokenAndInsecureAddress() throws Exception {
         assertThrows(CloudAuthClient.Rejected.class,()->CloudAuthClient.validate(result(),"another"));

@@ -8,6 +8,18 @@ function memory(){const rows=new Map();return {rows,get length(){return rows.siz
 const success=async(_ai,_messages,_signal,delta)=>{delta('**分步解释**：');delta('答案为 $x=2$。');};
 const make=(unit,storage,request=success,active=()=>true)=>createUnitChat(unit,{storage,active,ai:{}},()=>{},request);
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
+test('unit chat includes the current textbook profile in system instructions only',async()=>{
+ const storage=memory(),ai={studyInstructions:()=> '学生为七年级，教材为数学苏科版。'};
+ let sent;
+ const chat=createUnitChat('math-7a-02',{storage,active:()=>true,ai},()=>{},async(_,messages,signal,delta)=>{
+  sent=messages;delta('数轴上表示零的点。');
+ });
+ chat.draft('原点是什么？');await chat.send('数轴');
+ assert.match(sent[0].content,/七年级.*数学苏科版.*math-7a-02/);
+ assert.equal(sent[1].content[0].text,'原点是什么？');
+ assert.equal(chat.state.turns[0].context,'数轴');
+ chat.dispose();
+});
 test('seven upper chat persists by chapter and keeps same-number units separate',async()=>{
  const storage=memory(),chat=make('math-7a-02',storage);
  chat.draft('原点表示什么？');await chat.send('数轴');chat.dispose();

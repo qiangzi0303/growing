@@ -50,7 +50,15 @@ public class NativeRoleTest {
                 assertFalse(((RadioButton)find(v,"我是学生")).isChecked());assertFalse(((RadioButton)find(v,"我是家长")).isChecked());
                 ((EditText)find(v,"用户名")).setText("qa_native_"+Long.toString(System.nanoTime(),36));((EditText)find(v,"密码")).setText("Native-Test-Password");((EditText)find(v,"确认密码")).setText("Native-Test-Password");
                 find(v,"注册并保存身份").performClick();assertNotNull(find(v,"请选择学生或家长身份。"));
-                find(v,"我是家长").performClick();find(v,"注册并保存身份").performClick();assertNotNull(find(v,"请先同意联网注册并保存身份。"));
+                find(v,"显示密码").performClick();assertNotNull(find(v,"隐藏密码"));
+                find(v,"隐藏密码").performClick();assertNotNull(find(v,"显示密码"));
+                find(v,"我是学生").performClick();
+                assertTrue(((RadioButton)find(v,"八年级")).isChecked());
+                assertTrue(find(v,"物理教材版本").isShown());
+                find(v,"七年级").performClick();assertFalse(find(v,"物理教材版本").isShown());
+                find(v,"九年级").performClick();assertTrue(find(v,"物理教材版本").isShown());
+                find(v,"我是家长").performClick();assertFalse(find(v,"数学教材版本").isShown());
+                find(v,"注册并保存身份").performClick();assertNotNull(find(v,"请先确认云账号关联。"));
             });
             assertNull(accounts.currentId());
         }

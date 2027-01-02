@@ -172,14 +172,14 @@ function resetProgress(){if(a.reset(confirmed.value)){reset.value=false;confirme
     <div ref="dailyHost" v-show="dailyAvailable&&m.tab==='daily'"/>
     <Button v-if="showingSourceBank&&m.sourceResource" @click="a.open('training')">返回专题训练</Button>
     <section v-if="classroomTask" class="classroom-task" aria-label="当前课堂任务"><div><strong>{{classroomTask.title}}</strong><span>{{classroomTask.priorMastery?'已有掌握，略过讲解':classroomTask.done?'已完成':'待完成'}}</span></div><p>{{classroomTask.goal}}</p><template v-if="classroomTask.kind==='review'&&classroomTask.tab==='learn'&&!taskQuestions.length"><Button data-action="review-check" :disabled="!canCheckReview||classroomTask.done" @click="a.pomodoroReviewDone">{{classroomTask.done?'已完成回忆自查':'我已回忆并对照检查'}}</Button><p v-if="!canCheckReview&&!classroomTask.done" class="task-start-hint">开始本轮计时后记录复习自查。</p></template></section>
-    <section v-if="m.tab==='learn'" class="course-panel"><template v-if="mathVideo">
+    <section v-if="m.tab==='learn'" class="course-panel"><template v-if="mathVideo || chapterLesson">
      <MathStudyGuide v-if="studyGuide" :node="m.node" :guide="studyGuide" :chapter-lesson="chapterLesson"/>
-     <DerivationFilms v-if="chapterLesson" ref="chapterModels" :key="mathVideo.unitId+':'+m.selected" :unit-id="mathVideo.unitId" :films="videoChapter.films" :lesson="chapterLesson" @open="mathVideoPlayer?.pause()"/>
-     <MathLessonVideo ref="mathVideoPlayer" :key="mathVideo.unitId+':'+mathVideo.id+':'+mathVideo.version" :lesson="mathVideo" :exam-storage="dailyContext?.storage" :opening="chapterLesson" @playing="chapterModels?.close()"/>
+     <DerivationFilms v-if="chapterLesson?.models?.length" ref="chapterModels" :key="m.chapter.id+':'+m.selected" :unit-id="m.chapter.id" :films="videoChapter.films" :lesson="chapterLesson" @open="mathVideoPlayer?.pause()"/>
+     <MathLessonVideo v-if="mathVideo" ref="mathVideoPlayer" :key="mathVideo.unitId+':'+mathVideo.id+':'+mathVideo.version" :lesson="mathVideo" :exam-storage="dailyContext?.storage" :opening="chapterLesson" @playing="chapterModels?.close()"/>
      <div class="course-actions"><Button type="primary" @click="a.markRead('video')">开始复述</Button></div>
     </template>
     <template v-else-if="physicsVideoAvailable || conceptVideo">
-     <PhysicsTextbookReading v-if="m.node.textbook" :reading="m.node.textbook" video/>
+     <PhysicsTextbookReading v-if="m.node.textbook" :reading="m.node.textbook" :video="!!(physicsVideoAvailable || localLesson?.concept)"/>
      <PhysicsConceptVideo v-if="physicsVideoAvailable || localLesson?.concept" ref="physicsVideo" :key="m.chapter.id+':'+m.selected" :unit-id="m.chapter.id" :node-id="m.selected"
        :title="m.node.title" :local-src="conceptVideo ? localLesson?.concept : undefined"/>
      <div class="course-actions"><Button type="primary" @click="a.markRead('video')">开始复述</Button></div>

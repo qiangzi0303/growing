@@ -67,6 +67,27 @@ for(const page of ['english-course.html','units.html'])test('cross-origin previe
 test('migrated home mounts by default and preserves the existing menu host',async()=>{
  const s=await setup();try{assert.equal(s.calls.mount,1);assert.equal(s.calls.name,'home');assert.notEqual(s.w.document.querySelector('.home-settings-entry').style.display,'none');assert.equal(s.w.document.querySelector('.subjects').style.display,'none');}finally{end(s);}
 });
+for(const page of ['index.html?view=study-methods','index.html?view=today','units.html?subject=math']){
+ test('only the loading status is visible before the deferred scripts run: '+page,async()=>{
+  const base=path.join(__dirname,'../app/src/main/assets/web/app-design');
+  const html=fs.readFileSync(path.join(base,page.split('?')[0]),'utf8');
+  const dom=new JSDOM(html,{url:'https://learn.test/app-design/'+page,runScripts:'outside-only'});
+  const w=dom.window,doc=w.document;
+  try{
+   const css=doc.createElement('style');
+   css.textContent=fs.readFileSync(path.join(base,'learning-ui.css'),'utf8');
+   doc.head.append(css);
+   for(const script of doc.querySelectorAll('body script:not([src])'))w.eval(script.textContent);
+   const loading=doc.querySelector('#entry-loading'),main=doc.querySelector('main');
+   assert.equal(w.getComputedStyle(loading).display,'flex');
+   assert.equal(w.getComputedStyle(main).display,'none');
+   // If the bootstrap itself fails, the static links must remain usable.
+   await tick();
+   assert.equal(loading.hidden,true);
+   assert.notEqual(w.getComputedStyle(main).display,'none');
+  }finally{w.close();}
+ });
+}
 test('explicit legacy route does not load Vue resources or defer legacy rendering',async()=>{
  const s=await setup({legacy:true});try{assert.equal(s.calls.mount,0);assert.equal(s.w.document.querySelectorAll('script[src],link').length,0);assert.equal(s.deferred,false);}finally{end(s);}
 });

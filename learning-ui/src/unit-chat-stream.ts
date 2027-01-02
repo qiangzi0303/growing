@@ -1,5 +1,6 @@
 export type ChatMessage = {role: 'system'|'user'|'assistant'; content: string|Array<{type:string;text?:string;image_url?:{url:string}}>};
 export interface ManagedAI {
+ studyInstructions?(): string;
  prepare(): Promise<{config:{endpoint:string;apiKey:string;model:string};current():boolean}>;
  begin(handle:unknown, feature:string): {report(data:unknown):Promise<unknown>};
 }

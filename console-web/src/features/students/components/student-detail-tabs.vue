@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { NButton, NCard, NDescriptions, NDescriptionsItem, NSpace, NTabPane, NTabs } from 'naive-ui';
-import { formatBeijingTime } from '@/utils/datetime';
 import HistoryPanel from '@/features/history/components/history-panel.vue';
 import { legacy } from '@/features/legacy/links';
 import DailyLearning from '@/features/reports/components/daily-learning.vue';
@@ -13,6 +12,9 @@ import type { StudentDetail } from '../api';
 const props = defineProps<{ detail: StudentDetail; showReports?: boolean }>();
 const emit = defineEmits<{ refresh: [] }>();
 const tab = ref(props.showReports ? 'report' : 'daily');
+const profile = computed(() => props.detail.student.studyProfile);
+const grades = { 7: '七年级', 8: '八年级', 9: '九年级' };
+const books = { suke: '苏科版', yilin: '译林版', pep: '人教版' };
 function refresh() {
   emit('refresh');
 }
@@ -28,8 +30,10 @@ function refresh() {
       </template>
       <NDescriptions label-placement="left" :column="2" size="small">
         <NDescriptionsItem label="账号">{{ detail.student.username || '已绑定孩子' }}</NDescriptionsItem>
-        <NDescriptionsItem label="最近同步">
-          {{ formatBeijingTime(detail.report.lastSyncedAt, '暂无同步记录') }}
+        <NDescriptionsItem v-if="profile" label="年级">{{ grades[profile.grade] }}</NDescriptionsItem>
+        <NDescriptionsItem v-if="profile" label="教材" :span="2">
+          数学{{ books[profile.editions.math] }} · 英语{{ books[profile.editions.english] }}
+          <span v-if="profile.grade !== 7">· 物理{{ books[profile.editions.physics] }}</span>
         </NDescriptionsItem>
       </NDescriptions>
     </NCard>

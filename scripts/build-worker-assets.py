@@ -4,7 +4,7 @@ import shutil
 import subprocess
 import runpy
 import os
-from resource_assets import copy_asset
+from resource_assets import APP_ASSETS, asset_sources, copy_asset
 from stamp_public_assets import stamp_public_assets
 
 repo = Path(__file__).resolve().parents[1]
@@ -23,7 +23,6 @@ for name in ('course-ai.js', 'course-ai.css'):
     shutil.copyfile(shared, repo / 'app/src/main/assets/web/cloud' / name)
     if (repo.parent / '一键提交发布.bat').is_file() and (repo.parent / 'app-design/student-pages.js').is_file():
         shutil.copyfile(shared, repo.parent / 'cloud' / name)
-subprocess.run(['node', str(repo / 'scripts/export-english-rules.cjs')], check=True)
 subprocess.run(['node', str(repo / 'scripts/build-english-visual-atlas.cjs')], check=True)
 subprocess.run(['node', str(repo / 'scripts/vendor-math-format.cjs')], check=True)
 # This is a generated, ignored directory. Preserve unchanged files during dev reload.
@@ -41,10 +40,12 @@ stamp_public_assets(target)
 for file in (repo / 'platform-web/vendor').rglob('*'):
     if file.is_file():
         copy(file, target / file.relative_to(repo / 'platform-web'))
-source = repo / 'app/src/main/assets/web'
-for file in source.rglob('*'):
-    if file.is_file():
-        copy(file, target / 'learn' / file.relative_to(source))
+with asset_sources(APP_ASSETS) as files:
+    subprocess.run(['node', str(repo / 'scripts/export-english-rules.cjs'),
+                    str(files['web/app-design/curriculum.js'])], check=True)
+    for name, file in files.items():
+        if name.startswith('web/'):
+            copy(file, target / 'learn' / name.removeprefix('web/'))
 for file in target.rglob('*'):
     if file.is_file() and file not in expected:
         file.unlink()

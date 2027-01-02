@@ -204,7 +204,7 @@ export function browserGrade(W,{subject='math',unitId='math-8a-04',nodeId='coord
       if(answer.doc.subject!==subject||answer.doc.unitId!==unitId)throw Error('原稿所属学科或单元不一致，请核对原稿。');
       if(dailyPrompt(answer.doc)!==dailyPrompt(q))throw Error('原稿与当前题目不一致，请核对原稿。');
       const canvas=W.document.createElement('canvas');canvas.width=C.WIDTH;canvas.height=C.HEIGHT;
-      const hasInk=answer.doc.pages.some(strokes=>{C.draw(canvas,strokes);return canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((n,i)=>i%4===3&&n>20);});
+      const hasInk=answer.doc.photos?.some(Boolean)||answer.doc.pages.some(strokes=>{C.draw(canvas,strokes);return canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((n,i)=>i%4===3&&n>20);});
       if(!hasInk&&!studentText)return {score:0,needsReview:false,feedback:'未留下可见的手写答案。'};
       pages=hasInk?await A.answerPages(answer.doc):A.textPages(studentText);
     }else pages=A.textPages(answer.value);

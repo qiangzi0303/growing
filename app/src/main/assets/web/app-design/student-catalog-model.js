@@ -10,11 +10,15 @@
    progress:{done:ledger.done,total:ledger.total}};
  }
  function create({page='catalog',params=new URLSearchParams(),read=()=>null,storage,load,loadBanks,active=()=>{},wrongSummary=null,wrongError='',now=()=>Date.now()}={}){
-  const subject=params.get('subject')||'math',term=params.get('term')||'upper';
+  const scope=root.GrowingCourseScope;
+  const subject=params.get('subject')||'math',term=params.get('term')||scope?.terms[0]||'upper';
   const course=has(root.GrowingCurriculum,subject)?root.GrowingCurriculum[subject]:null;
   const book=has(course?.terms,term)?course.terms[term]:null;
   const error=()=>({kind:'error',title:'没有找到这个学习目录',description:'请从学科入口重新选择。',backHref:'index.html'});
   if(!book)return error();
+  const terms=Object.entries(course.terms).map(([key,value])=>({key,name:value.name,href:catalogHref(subject,key)}));
+  if(scope&&!book.verified)return {kind:'catalog',subject,subjectName:course.name,title:course.name+' · 课程暂未开放',
+   term,terms,termName:book.name,units:[],unavailable:true,notice:book.edition+' '+book.name+course.name+'课程暂未开放。'};
   const graph=subject==='math'||subject==='physics';
   const label=unit=>graph?`第 ${unit.number} 章`:`Unit ${unit.number}`;
   const state=unit=>!book.verified?'目录待核对':unit.entry?'可学习':'内容筹备中';
@@ -88,7 +92,7 @@
    }
    return {...common,kind:'pending',title:unit.title,label:label(unit),state:state(unit),description:book.verified?'这一课还在准备中，完整学习内容将陆续开放。':'本单元暂为目录占位，待核对下册教材后补充准确名称与内容。',outline:unit.outline||[],graphHref:graph&&book.verified?(subject==='physics'?'physics-knowledge.html':'knowledge.html')+'?'+new URLSearchParams({chapter:unit.id}):null};
   }
-  if(subject==='english'){
+  if(subject==='english'&&term==='upper'){
    const courseState=id=>{
     try{return read('growing-english-course-v1:'+id);}
     catch{return null;}
@@ -115,7 +119,7 @@
    }
    return result;
   });
-  return {...common,kind:'catalog',wrongError,title:course.name+'单元目录',tagline:{math:'宇宙的语言。',english:'通往世界的钥匙。',physics:'现象是观察，发现规律才是智慧。'}[subject],subjects:Object.entries(root.GrowingCurriculum).map(([id,value])=>({id,name:value.name,href:catalogHref(id,'upper')})),terms:Object.entries(course.terms).map(([key,value])=>({key,name:value.name,href:catalogHref(subject,key)})),units,derivationHref:subject==='math'?'geometry-models.html?'+new URLSearchParams({term}):null,resources:{label:'试卷',href:subject+'-resources.html?'+new URLSearchParams({term})},animationHref:subject==='english'?'english-visual-lab.html?'+new URLSearchParams({term}):null,notice:book.verified?'':subject==='physics'?'下册暂不开放，当前先学习上册。上册已按2025年第4版核对。':'下册教材目录待核对，目前预留 8 个单元位置，名称与数量以教材为准。',footnote:graph?(book.verified?'各章均可进入学习，并查看本章图谱与薄弱点诊断。':subject==='physics'?'下册暂不开放，当前先学习上册。':'下册内容待提供教材核对后开放。'):book.verified?'上册8个单元均可学习：单词、闭卷默写、阅读与语法练习、独立奖励进度。':'下册内容待教材核对后开放。'};
+  return {...common,kind:'catalog',wrongError,title:course.name+'单元目录',tagline:{math:'宇宙的语言。',english:'通往世界的钥匙。',physics:'现象是观察，发现规律才是智慧。'}[subject],subjects:Object.entries(root.GrowingCurriculum).map(([id,value])=>({id,name:value.name,href:catalogHref(id,scope?.terms[0]||'upper')})),terms,units,derivationHref:subject==='math'?'geometry-models.html?'+new URLSearchParams({term}):null,resources:{label:'试卷',href:subject+'-resources.html?'+new URLSearchParams({term})},animationHref:subject==='english'?'english-visual-lab.html?'+new URLSearchParams({term}):null,notice:book.verified?'':subject==='physics'?'下册暂不开放，当前先学习上册。上册已按2025年第4版核对。':'下册教材目录待核对，目前预留 8 个单元位置，名称与数量以教材为准。',footnote:graph?(book.verified?'各章均可进入学习，并查看本章图谱与薄弱点诊断。':subject==='physics'?'下册暂不开放，当前先学习上册。':'下册内容待提供教材核对后开放。'):book.verified?'上册8个单元均可学习：单词、闭卷默写、阅读与语法练习、独立奖励进度。':'下册内容待教材核对后开放。'};
  }
  root.GrowingStudentCatalog={create};
 })();

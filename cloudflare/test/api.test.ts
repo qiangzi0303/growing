@@ -220,6 +220,10 @@ before(async () => {
   assert.equal((await db.query<any>('SELECT "Value" FROM "GrowingDocuments" WHERE "StudentId"=?1',[fixture]))[0].Value,'{"preserved":true}');
   const roleMigration=await readFile(new URL('../migrations/0005_role_confirmation.sql',import.meta.url),'utf8');
   await db.batch(roleMigration.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql})));
+  const studyMigration=await readFile(new URL('../migrations/0038_study_profile.sql',import.meta.url),'utf8');
+  await db.batch(studyMigration.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean).map(sql=>({sql})));
+  const [legacyProfile] = await db.query('SELECT "StudyProfile" FROM "GrowingUsers" WHERE "Id"=?1', [fixture]);
+  assert.equal(legacyProfile.StudyProfile, null);
   const [legacyRole]=await db.query<any>('SELECT "Role", "RoleConfirmed" FROM "GrowingUsers" WHERE "Id"=?1',[fixture]);
   assert.equal(legacyRole.Role,'Student');assert.equal(legacyRole.RoleConfirmed,0);
   assert.equal((await db.query<any>('SELECT "Value" FROM "GrowingDocuments" WHERE "StudentId"=?1',[fixture]))[0].Value,'{"preserved":true}');
@@ -346,7 +350,10 @@ test('photo bank authenticates uploads and rejects invalid images or target stud
   assert.equal(aiRequests.length,before);
   aiLimited=true;try{assert.equal((await call(path,'POST',input,s.token)).status,429);}finally{aiLimited=false;}
   const catalog=await (await call('/api/question-bank/catalog','GET',undefined,s.token)).json() as any[];
-  assert.equal(catalog.length,24);assert.ok(catalog.some(u=>u.id==='math-8b-10'));assert.ok(!catalog.some(u=>u.id.startsWith('english-8b')));
+  assert.equal(catalog.length,37);
+  assert.ok(catalog.every(u=>/^(math|english|physics)-8[ab]-/.test(u.id)));
+  assert.ok(catalog.some(u=>u.id==='math-8b-10'));
+  assert.ok(catalog.some(u=>u.id==='english-8b-01'));
 });
 
 test('photo imports atomically retain standard math and originals, classify uncertain questions, deduplicate concurrent retries and allow reviewed corrections',async()=>{
@@ -637,6 +644,57 @@ test("registration, case-insensitive login, secure cookie, token hashing and log
   assert.equal((await call("/api/auth/register", "POST", { username: student.name.toUpperCase(), displayName: "Duplicate", role: "Student", password })).status, 409);
   assert.equal((await call("/api/auth/logout", "POST", undefined, student.token)).status, 204);
   assert.equal((await call("/api/auth/me", "GET", undefined, student.token)).status, 401);
+});
+test('study profile follows the student across sessions and linked family views, preserving history', async () => {
+  const defaultProfile = {grade: 8, editions: {math: 'suke', english: 'yilin', physics: 'suke'}};
+  const legacy = await register(), parent = await register('Parent'), other = await register('Parent');
+  assert.deepEqual(legacy.user.studyProfile, defaultProfile);
+  assert.equal('studyProfile' in parent.user, false);
+  const username = 'profile_' + ++counter;
+  const registration = {username, displayName: username, password, role: 'Student'};
+  const seventh = {grade: 7, editions: {math: 'pep', english: 'yilin'}};
+  const chosen = {...seventh, editions: {...seventh.editions, physics: 'suke'}};
+  const path = '/api/me/study-profile';
+  const invalid = [null, {}, {grade: 10, editions: defaultProfile.editions}, {grade: 8, editions: seventh.editions},
+    {grade: 7, editions: {math: 'yilin', english: 'suke'}}, {grade: '8', editions: defaultProfile.editions}];
+  for (const studyProfile of invalid) {
+    assert.equal((await call('/api/auth/register', 'POST', {...registration, studyProfile})).status, 400);
+  }
+  const student = await (await call('/api/auth/register', 'POST', {...registration, studyProfile: seventh})).json() as any;
+  assert.deepEqual(student.user.studyProfile, chosen);
+  assert.equal('studyProfileJson' in student.user, false);
+  const me = async (token: string) => (await (await call('/api/auth/me', 'GET', undefined, token)).json() as any).studyProfile;
+  const children = async (token: string) => await (await call('/api/parent/children', 'GET', undefined, token)).json() as any[];
+  await bindStudent(student, parent);
+  await bindStudent(legacy, parent);
+  assert.deepEqual((await children(parent.token)).find(c => c.id === student.user.id).studyProfile, chosen);
+  assert.deepEqual(await children(other.token), []);
+  assert.equal((await call(path, 'PUT', defaultProfile)).status, 401);
+  assert.equal((await call(path, 'PUT', defaultProfile, parent.token)).status, 403);
+  assert.equal((await call(path,'PUT',defaultProfile,student.token,{'X-Growing-Learning-Account':legacy.user.id})).status,409);
+  const catalog = async () => (await (await call('/api/question-bank/catalog','GET',undefined,student.token)).json()) as {id:string}[];
+  const sevenUnits = await catalog();
+  assert.equal(sevenUnits.length,16);
+  assert.ok(sevenUnits.every(u=>/^english-7[ab]-/.test(u.id)));
+  for (const value of invalid.slice(1)) assert.equal((await call(path, 'PUT', value, student.token)).status, 400);
+  assert.deepEqual(await me(student.token), chosen);
+  const key = 'growing-math-lessons-v1';
+  await db.query(`INSERT INTO "GrowingDocuments" ("StudentId","Key","Value","Revision","UpdatedAt") VALUES (?1,?2,'{"preserved":true}',2,${nowSql})`,[student.user.id,key]);
+  const ninth = {grade: 9, editions: {math: 'suke', english: 'pep', physics: 'pep'}};
+  const saved = await call(path, 'PUT', {...ninth, studentId: legacy.user.id}, student.token);
+  assert.deepEqual(await saved.json(), {studyProfile: ninth});
+  assert.deepEqual(await me(legacy.token), defaultProfile);
+  assert.deepEqual(await me(student.token), ninth);
+  const nineUnits = await catalog();
+  assert.equal(nineUnits.length,8);
+  assert.ok(nineUnits.every(u=>/^math-9[ab]-/.test(u.id)));
+  const login = await (await call('/api/auth/login', 'POST', {username, password})).json() as any;
+  assert.deepEqual(login.user.studyProfile, ninth);
+  const linked = await children(parent.token);
+  assert.deepEqual(linked.find(c => c.id === student.user.id).studyProfile, ninth);
+  assert.deepEqual(linked.find(c => c.id === legacy.user.id).studyProfile, defaultProfile);
+  assert.deepEqual(await db.query('SELECT "Revision","Value" FROM "GrowingDocuments" WHERE "StudentId"=?1 AND "Key"=?2',[student.user.id,key]),
+    [{Revision: 2, Value: '{"preserved":true}'}]);
 });
 test('legacy users must confirm a role before business access; selection persists across sessions without changing documents',async()=>{
   assert.equal((await call('/api/auth/role','POST',{role:'Student'})).status,401);
@@ -1390,7 +1448,8 @@ test('synced English completions are stored in D1 and visible to bound parents a
   }
   assert.equal((await call('/api/parent/children/'+s.user.id+'/unit-report','GET',undefined,other.token)).status,404);
   assert.equal((await call('/api/student/state/'+key,'PUT',{revision:1,value},p.token)).status,403);
-  assert.equal((await call('/api/student/state/growing-english-sentences-v1:english-8b-01','PUT',{revision:0,value},s.token)).status,400);
+  assert.equal((await call('/api/student/state/growing-english-sentences-v1:english-8b-01','PUT',{revision:0,value:'{}'},s.token)).status,200);
+  assert.equal((await call('/api/student/state/growing-english-sentences-v1:english-8b-09','PUT',{revision:0,value},s.token)).status,400);
 });
 
 test('unit reports are read-only and enforce role, family binding and admin revocation',async()=>{

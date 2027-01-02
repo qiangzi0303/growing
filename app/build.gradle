@@ -20,6 +20,10 @@ if (updateManifestUrl) {
     }
 }
 
+// Restored lesson archives may only be embedded in an explicitly local debug build.
+def localCourseMedia = providers.gradleProperty('localCourseMedia').orNull == 'true'
+def courseAssets = layout.buildDirectory.dir(localCourseMedia ? 'generated/localCourseAssets' : 'generated/canonicalAssets')
+def updateAssets = layout.buildDirectory.dir(localCourseMedia ? 'generated/localUpdateAssets' : 'generated/resourceUpdateAssets')
 android {
     namespace 'com.qiangzi0303.growing'
     compileSdk 35
@@ -54,26 +58,38 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     buildFeatures { buildConfig true }
     testBuildType 'release'
-    sourceSets.main.assets.setSrcDirs([
-        layout.buildDirectory.dir('generated/canonicalAssets'),
-        layout.buildDirectory.dir('generated/resourceUpdateAssets')
-    ])
+    sourceSets.main.assets.setSrcDirs([courseAssets, updateAssets])
+}
+if (localCourseMedia) {
+    androidComponents.beforeVariants(androidComponents.selector().withBuildType('release')) { variant ->
+        variant.enable = false
+    }
 }
 
 def resourcePython = System.getenv('GROWING_RELEASE_PYTHON') ?: (System.getProperty('os.name').toLowerCase().contains('windows') && file('D:/AI/numa/python313/python.exe').exists() ? 'D:/AI/numa/python313/python.exe' : 'python3')
 def canonicalAssets = tasks.register('generateCanonicalAssets', Exec) {
     def source = file('src/main/assets')
-    def output = layout.buildDirectory.dir('generated/canonicalAssets')
+    def output = courseAssets
     inputs.dir(source)
     inputs.file(rootProject.file('scripts/resource_assets.py'))
+    inputs.files(rootProject.fileTree('整册制作') { exclude '本地课堂/**' })
+    for (path in ['数学/整册制作', '英语/整册制作', '试卷下载/江南汇/七上首批/复核']) {
+        inputs.dir(rootProject.file(path))
+    }
+    if (localCourseMedia) {
+        inputs.dir(rootProject.file('数学/知识点视频'))
+        inputs.dir(rootProject.file('物理/知识点视频'))
+        inputs.file(rootProject.file('learning-ui/src/physics-media-catalog.json'))
+    }
     outputs.dir(output)
     workingDir rootProject.projectDir
     commandLine resourcePython, rootProject.file('scripts/resource_assets.py'), '--source', source, '--output', output.get().asFile
+    if (localCourseMedia) args '--local-media'
 }
 def resourceBase = tasks.register('generateResourceBase', Exec) {
     dependsOn(canonicalAssets)
-    def source = layout.buildDirectory.dir('generated/canonicalAssets')
-    def output = layout.buildDirectory.file('generated/resourceUpdateAssets/resource-base-manifest.json')
+    def source = courseAssets
+    def output = updateAssets.map { it.file('resource-base-manifest.json') }
     inputs.dir(source)
     inputs.file(rootProject.file('scripts/resource_bundle.py'))
     outputs.file(output)

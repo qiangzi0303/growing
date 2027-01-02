@@ -2,12 +2,99 @@
 (()=>{
  'use strict';
  const params=new URLSearchParams(location.search),file=location.pathname.split('/').pop();
+ // The authoring preview has no account and must keep its full catalogue.
+ function studyProfile(){
+  let host=window.GrowingCloudHost?.cloud||window.GrowingCloud;
+  try{host||=window.parent.GrowingCloud;}catch{/* cross-origin authoring preview */}
+  if(host?.studyProfile)return host.studyProfile();
+  if(!window.GrowingNative)return window.GrowingStudyProfile||null;
+  const account=localStorage.getItem('growing-learning-account-v1');
+  if(!account)return null;
+  const saved=localStorage.getItem('growing-study-profile-v1:'+account);
+  if(saved){
+   try{
+    const record=JSON.parse(saved);
+    if([7,8,9].includes(record?.grade)&&record.editions)return record;
+   }catch{/* A damaged cache must not unlock the full authoring catalogue. */}
+   return {grade:8,editions:{}};
+  }
+  return {grade:8,editions:{math:'suke',english:'yilin',physics:'suke'}};
+ }
+ function courseScope({grade,editions}){
+  const titles={7:'七年级',8:'八年级',9:'九年级'},editionsAvailable={math:'suke',english:'yilin',physics:'suke'};
+  const terms={7:['sevenUpper','sevenLower'],8:['upper','lower'],9:['nineUpper','nineLower']}[grade];
+  const visible=id=>Object.hasOwn(editionsAvailable,id)&&!(grade===7&&id==='physics');
+  const supports=id=>visible(id)&&editions?.[id]===editionsAvailable[id];
+  const label=id=>({suke:'苏科版',yilin:'译林版',pep:'人教版'})[editions?.[id]]||'请重新选择教材';
+  const describe=id=>label(id)+' · '+titles[grade]+'上下册';
+  const matches=(id,unit)=>supports(id)&&new RegExp('^'+id+'-'+grade+'[ab]-[0-9]{2}$').test(unit);
+  function books(id,course){
+   return Object.fromEntries(terms.map((term,i)=>{
+    const book=supports(id)&&course.terms[term];
+    return [term,book?.verified&&book.units.some(unit=>unit.entry)?book:
+     {name:titles[grade]+(i?'下册':'上册'),edition:label(id),verified:false,units:[]}];
+   }));
+  }
+  function graph(id,data){
+   const chapters=data.chapters.filter(c=>matches(id,c.id));
+   const nodes=data.nodes.filter(n=>n.chapter?matches(id,n.chapter):grade===8);
+   const ids=new Set(nodes.map(n=>n.id));
+   return {...data,chapters,nodes,scopeLabel:titles[grade]+'上下册',
+    edges:data.edges.filter(edge=>ids.has(edge.from)&&ids.has(edge.to)),
+    questions:data.questions.filter(q=>ids.has(q.topic)),
+    variableQuestionNodes:data.variableQuestionNodes?.filter(key=>ids.has(key))};
+  }
+  return {grade,terms,visible,supports,describe,matches,books,graph};
+ }
+ const profile=studyProfile();
+ const scope=profile?courseScope(profile):null;
+ if(scope){
+  window.GrowingStudyProfile=profile;
+  window.GrowingCourseScope=scope;
+ }
  const pages={'index.html':'home','units.html':'catalog','study.html':'study','unit-summary.html':'summary','math-resources.html':'resources','english-resources.html':'resources','physics-resources.html':'resources','math-course.html':'math-course','physics-course.html':'math-course','english-course.html':'english-course','knowledge.html':'knowledge','physics-knowledge.html':'knowledge','handwriting.html':'handwriting','english-visual-lab.html':'english-labs','english-visual-quiz.html':'english-labs','english-sentence-demo.html':'english-labs','math-exam-practice.html':'math-resources-workbench','math-wrong-questions.html':'math-resources-workbench','math-explore-lab.html':'math-labs','geometry-models.html':'math-labs','physics-explore-lab.html':'physics-labs','physics-sound-lab.html':'physics-labs','triangle-centers.html':'triangle-centers','math-exam-midterm.html':'midterm','math-exam-midterm-graph.html':'midterm'},page=pages[file];
  const controllers={'math-course':['student-math-course.js','GrowingStudentMathCourse'],'english-course':['student-english-course.js','GrowingStudentEnglishCourse'],knowledge:['student-knowledge.js','GrowingStudentKnowledgePage'],handwriting:['student-handwriting.js','GrowingStudentHandwriting'],'english-labs':['student-english-labs.js','GrowingStudentEnglishLabs'],'math-resources-workbench':['student-math-resources.js','GrowingStudentMathResources'],'math-labs':['student-math-labs.js','GrowingStudentMathLabs'],'physics-labs':['student-physics-labs.js','GrowingStudentPhysicsLabs'],'triangle-centers':['student-triangle-centers.js','GrowingStudentTriangleCenters'],midterm:['student-midterm.js','GrowingStudentMidterm']};
+ const subject=['study','summary','catalog','handwriting'].includes(page)?params.get('subject')||'math':
+  file.startsWith('physics')?'physics':file.startsWith('english')?'english':'math';
+ const unit=params.get(['math-course','knowledge'].includes(page)?'chapter':'unit');
+ function allowed(){
+  if(!scope||!page||page==='home')return true;
+  if(page==='catalog')return scope.visible(subject);
+  if(!scope.supports(subject))return false;
+  if(['math-course','english-course','knowledge','handwriting','study','summary'].includes(page)||file==='english-sentence-demo.html'){
+   return unit?scope.matches(subject,unit):scope.grade===8;
+  }
+  // Workbooks, midterm papers and the interactive labs target grade eight.
+  return scope.grade===8;
+ }
+ function unavailable(){
+  document.title='课程暂未开放 · 逆流';
+  const card=document.createElement('main');
+  card.className='route-error';
+  card.style.cssText='max-width:32rem;margin:12vh auto;padding:24px;text-align:center;font:16px/1.6 system-ui,sans-serif';
+  card.innerHTML='<h1 style="font-size:1.5rem">课程暂未开放</h1><p>请从首页选择当前年级和教材的课程。</p><a class="primary-link" style="display:inline-flex;align-items:center;min-height:44px" href="index.html">返回选科</a>';
+  document.body.replaceChildren(card);
+ }
+ if(!allowed()){
+  window.GrowingStudentPages={registerLegacy:()=>true};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',unavailable,{once:true});else unavailable();
+  return;
+ }
+ if(scope&&page==='home'){
+  const adapt=()=>{
+   for(const card of document.querySelectorAll('.subjects a[href*="subject="]')){
+    const id=new URL(card.href).searchParams.get('subject');
+    if(!scope.visible(id))card.remove();
+    else card.querySelector('p').textContent=scope.describe(id);
+   }
+   if(scope.grade!==8||!['math','english','physics'].every(scope.supports))document.querySelector('.subjects .sprint')?.remove();
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',adapt,{once:true});else adapt();
+ }
  // 八下物理从原题库选题，旧版固定十题的课堂无法加载。
  const trialPage=['math-8a-05','english-8a-01','physics-8a-01','physics-8a-04'].includes(params.get('chapter')||params.get('unit'))
    ||(file==='physics-course.html'&&/^physics-8b-(0[6-9]|10)$/.test(params.get('chapter')||params.get('unit')));
- const enabled=!!page&&file!=='english-sentence-demo.html'&&(params.get('ui')!=='legacy'||trialPage);
+ const enabled=!!page&&file!=='english-sentence-demo.html'&&(params.get('ui')!=='legacy'||trialPage||!!scope);
  const legacyRenders=[];
  let failed=false,disposed=false,app,root,controller,calendarApp,calendarHost,actionError,routeSubscription,ownedAccount,version=0,startup=0;
  window.GrowingStudentPages={registerLegacy(render){if(!enabled)return false;legacyRenders.push(render);if(failed)render();return true;}};
@@ -42,7 +129,7 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   if(page==='english-course'&&(name.includes('trial-english-bank.js')||name.startsWith('vendor/learning-ui/')))name+=(name.includes('?')?'&':'?')+'inlineBlanks=20261201-1';
   if(page==='english-course'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'compactPomo=20261202-1';
   if(['handwriting-core.js','handwriting-ai.js','math-source-practice.js','student-handwriting.js','student-english-course.js'].includes(name.split('?')[0])||['english-course','handwriting'].includes(page)&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'typedAnswer=20261202-1';
-  if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261130-popup-1&studyMethods=20261219-1&sprint=20261228-3';
+  if(page==='home'&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'daily=20261130-popup-1&studyMethods=20261219-1&sprint=20270102-1';
   if(file==='math-course.html'&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'dailyPractice=20261208-1';
   if(voiceCourse&&name.startsWith('vendor/learning-ui/'))name+=(name.includes('?')?'&':'?')+'dailyGrade=20261228-1';
   if(file==='physics-course.html'&&physicsRevision&&(name.startsWith('vendor/learning-ui/')||name.split('?')[0]==='student-math-course.js'))name+=(name.includes('?')?'&':'?')+'physicsVideos='+encodeURIComponent(physicsRevision);
@@ -78,7 +165,7 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   if(['physics-course.html','handwriting.html'].includes(file)&&(name.startsWith('vendor/learning-ui/')||['student-math-course.js','math-source-session.js','math-source-practice.js','student-handwriting.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'examReview=20261217-1';
   if(['student-math-course.js','student-handwriting.js','jiangnanhui-source-manifest.js'].includes(name.split('?')[0]))name+=(name.includes('?')?'&':'?')+'mathExam=20261218-1';
   if(['home','catalog'].includes(page)&&name.startsWith('vendor/learning-ui/'))name+='&monthlyPlan=20261219-1';
-  if(['catalog','math-course','english-course'].includes(page)&&(name.startsWith('vendor/learning-ui/')||['student-math-course.js','student-english-course.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'oralExam=20261228-3';
+  if(['catalog','math-course','english-course'].includes(page)&&(name.startsWith('vendor/learning-ui/')||['student-math-course.js','student-english-course.js'].includes(name.split('?')[0])))name+=(name.includes('?')?'&':'?')+'oralExam=20261229-1';
   if(name.split('?')[0]==='student-math-course.js')name+='&monthlyRecall=20261219-1';
   if(file==='math-course.html'&&name.startsWith('vendor/learning-ui/'))name+='&mathPlayer=20261220-4';
   if(loads.has(name))return loads.get(name);
@@ -122,9 +209,11 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
  const active=()=>{if(disposed||nativeId&&window.GrowingNative.identityAccount()!==nativeId)throw Error('学习会话已变更，请重新打开课程。');};
  function hide(el){if(!el||root?.contains(el))return;hidden.push([el,el.style.display]);el.style.display='none';}
  function cleanup(){document.documentElement.classList.remove('student-vue-active');version++;routeSubscription?.();routeSubscription=null;calendarApp?.destroy();calendarApp=null;calendarHost?.remove();calendarHost=null;actionError?.remove();actionError=null;app?.destroy();app=null;controller?.destroy();controller=null;if(ownedAccount&&window.GrowingCourseAccount===ownedAccount)delete window.GrowingCourseAccount;ownedAccount=null;root?.remove();root=null;for(const [el,display] of hidden.splice(0))el.style.display=display;}
- function fallback(error){if(disposed||failed)return;failed=true;cleanup();if(!trialPage)for(const render of legacyRenders)render();const note=document.createElement('p');note.dataset.studentFallback='';note.setAttribute('role','status');note.textContent=trialPage?'试点题库加载失败，请刷新后重试。'+(error.message||''):error.message||'新版学习页面暂不可用，已保留原页面。';document.body.append(note);}
+ function fallback(error){if(disposed||failed)return;failed=true;cleanup();if(scope&&page!=='home'){unavailable();return;}if(!trialPage)for(const render of legacyRenders)render();const note=document.createElement('p');note.dataset.studentFallback='';note.setAttribute('role','status');note.textContent=trialPage?'试点题库加载失败，请刷新后重试。'+(error.message||''):error.message||'新版学习页面暂不可用，已保留原页面。';document.body.append(note);}
+ const entryLoading=document.getElementById('entry-loading');
  let loadingTimer,indicator,geometryPending;
  function beginLoading(){
+  if(entryLoading){entryLoading.hidden=false;return;}
   if(loadingTimer!==undefined)return;
   if(file==='geometry-models.html'){
    // The deferred bootstrap runs before the model data and DOMContentLoaded.
@@ -135,6 +224,7 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   loadingTimer=setTimeout(showLoading,300);
  }
  function stopLoading(){
+  if(entryLoading)entryLoading.hidden=true;
   clearTimeout(loadingTimer);loadingTimer=undefined;
   geometryPending?.remove();geometryPending=null;
   indicator?.remove();indicator=null;
@@ -172,6 +262,17 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
   const read=key=>{sessionActive();const raw=storage.getItem(key);return raw===null?null:JSON.parse(raw);};
   try{
    beginLoading();
+   if(scope&&page!=='home'){
+    // The generated App adds more books after curriculum.js. Scope the complete
+    // catalogue only once the deferred scripts have run, before any controller.
+    if(!window.GrowingCurriculum)await load('curriculum.js');
+    sessionActive();
+    window.GrowingCurriculum=Object.fromEntries(Object.entries(window.GrowingCurriculum)
+     .filter(([id])=>scope.visible(id))
+     .map(([id,course])=>[id,{...course,terms:scope.books(id,course)}]));
+    if(unit&&!Object.values(window.GrowingCurriculum[subject]?.terms||{}).some(book=>book.units.some(row=>row.id===unit&&row.entry))){unavailable();return;}
+    if(page==='handwriting'&&unit&&!window.GrowingHandwriting?.units(subject).includes(unit)){unavailable();return;}
+   }
    const uiReady=window.GrowingStudentPages.loadLearningUI();
    const needsBanks=!['home','catalog','math-labs','physics-labs','english-labs','triangle-centers'].includes(page);
    if(needsBanks)preload(requiredBanks());
@@ -184,7 +285,11 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
    if(page!=='home'){
     if(needsBanks){
      await loadBanks();
-     for(const name of ['GrowingMath','GrowingPhysics'])if(window[name]){const previous=window[name];window[name]=window.GrowingTrialSourceAdapter.apply(previous);if(window.GrowingKnowledge===previous)window.GrowingKnowledge=window[name];}
+     for(const name of ['GrowingMath','GrowingPhysics'])if(window[name]){
+      const previous=window[name],data=window.GrowingTrialSourceAdapter.apply(previous);
+      window[name]=scope&&['knowledge','math-labs'].includes(page)?scope.graph(name==='GrowingMath'?'math':'physics',data):data;
+      if(window.GrowingKnowledge===previous)window.GrowingKnowledge=window[name];
+     }
     }else if(page==='catalog'&&!window.GrowingJiangnanhuiManifest)await load('jiangnanhui-source-manifest.js');
     if(['summary','knowledge'].includes(page))await load('math-source-answer.js');
     if(page==='catalog'&&(params.get('subject')||'math')==='math'&&!window.GrowingMathFeedback)await load('math-feedback.js');
@@ -265,7 +370,7 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
     if(controller){controller.actions.refresh?.();return;}
     const currentQuery=new URLSearchParams(location.search);
     let model,wrongSummary=null,wrongError='';
-    if(page==='catalog'&&currentQuery.get('subject')!=='english'&&(currentQuery.get('subject')!=='physics'||!['lower','nineUpper'].includes(currentQuery.get('term'))))try{
+    if(page==='catalog'&&(!scope||scope.supports(subject))&&currentQuery.get('subject')!=='english'&&(currentQuery.get('subject')!=='physics'||!['lower','nineUpper'].includes(currentQuery.get('term'))))try{
      if(!window.GrowingQuestionAttempts)await load('question-attempts.js');
      const target=await window.GrowingQuestionAttempts.context();sessionActive();
      if(target){wrongSummary=await target.api('/question-bank/unit-summary?'+new URLSearchParams({studentId:target.studentId,subject:new URLSearchParams(location.search).get('subject')||'math'}),reload?{cache:'reload'}:undefined);if(wrongSummary.studentId!==target.studentId)throw Error('学生信息已变更');}
@@ -282,22 +387,33 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
     else model=page==='home'?{kind:'home',title:'逆流 · 数学、英语与物理',subjects:[{id:'math',name:'数学',description:'苏科版 · 八年级上下册',icon:'notes-o'},{id:'english',name:'英语',description:'译林版 · 八年级上下册',icon:'description'},{id:'physics',name:'物理',description:'苏科版 · 八上、八下、九上',icon:'bulb-o'}]}:page==='summary'?await window.GrowingStudentSummary.create({params,storage,load,active:sessionActive}):page==='resources'?window.GrowingStudentResources.create({subject:file.split('-')[0],params,openPapers}):await window.GrowingStudentCatalog.create({params:page==='catalog'?new URLSearchParams(location.search):params,page,read,storage,load,loadBanks,active:sessionActive,wrongSummary,wrongError});
     sessionActive();if(request!==version)return;
     if(page==='home'){
+     if(scope){
+      model.subjects=model.subjects.filter(s=>scope.visible(s.id)).map(s=>({...s,description:scope.describe(s.id)}));
+      model.title='逆流 · '+model.subjects.map(s=>s.name).join('、');
+      model.taskSubjects=scope.grade===8?model.subjects.filter(s=>scope.supports(s.id)).map(s=>s.id):[];
+     }
      model.dailyQuoteStorage=storage;
      model.studyMethods=params.get('view')==='study-methods';
      model.todayTasks=params.get('view')==='today';
-     if(model.todayTasks)model.openPapers=openPapers;
+     if(model.todayTasks){
+      model.openPapers=openPapers;
+      await Promise.all([load('handwriting-core.js'),load('math-source-figures.js'),load('../cloud/vendor/katex/katex.min.js'),load('../cloud/vendor/katex/katex.min.css',true)]);
+      await Promise.all([load('handwriting-ai.js'),load('../cloud/math-format.js')]);
+      sessionActive();if(request!==version)return;
+     }
      if(model.todayTasks)model.title='今日任务 · 逆流';
      if(model.studyMethods)model.title='学习方法 · 逆流';
     }
-    if(model.todayTasks||(model.kind==='catalog'&&model.subject==='math')){
+    const planFor=id=>(model.todayTasks||model.kind==='catalog'&&model.subject===id)&&(!scope||scope.grade===8&&scope.supports(id));
+    if(planFor('math')){
      model.monthlyMath={storage,needsReview:window.GrowingPracticeProgress?.mathNeedsReview,
       validGrade:window.GrowingMathFeedback?.validGrade,physicsNeedsReview:window.GrowingPracticeProgress?.physicsNeedsReview};
     }
-    if(model.todayTasks||(model.kind==='catalog'&&model.subject==='physics')){
+    if(planFor('physics')){
      model.monthlyPhysics={storage,needsReview:window.GrowingPracticeProgress?.physicsNeedsReview,
       validGrade:window.GrowingPracticeProgress?.validPhysicsGrade};
     }
-    if(model.todayTasks||(model.kind==='catalog'&&model.subject==='english')){
+    if(planFor('english')){
      model.monthlyEnglish={storage,needsReview:null,validGrade:null};
     }
     if(model.kind==='redirect'){
@@ -324,7 +440,7 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
      }
      if(page==='catalog'&&link.closest('.term-switch')&&url.pathname===location.pathname){
       event.preventDefault();
-      if((url.searchParams.get('term')||'upper')===(new URLSearchParams(location.search).get('term')||'upper'))return;
+      if((url.searchParams.get('term')||scope?.terms[0]||'upper')===(new URLSearchParams(location.search).get('term')||scope?.terms[0]||'upper'))return;
       history.pushState(history.state,'',url.href);refresh().catch(fail);return;
      }
      if(cloud?.navigate){event.preventDefault();cloud.navigate(url.href);}
@@ -356,6 +472,13 @@ const assetUrl=name=>{const url=new URL(name,base);if(['student-math-course.js',
  window.addEventListener('pagehide',stopLoading);
  if(file==='geometry-models.html'&&document.body)beginLoading();
  window.addEventListener('pagehide',()=>{try{controller?.beforeLeave?.();}finally{disposed=true;startup++;cleanup();document.documentElement.classList.remove('student-vue-active');}});
- window.addEventListener('pageshow',event=>{if(event.persisted&&disposed){disposed=false;failed=false;start();}});
+ window.addEventListener('pageshow',event=>{
+  if(!event.persisted||!disposed)return;
+  const current=studyProfile();
+  if(current?.grade!==profile?.grade||['math','english','physics'].some(id=>current?.editions?.[id]!==profile?.editions?.[id])){
+   location.replace('index.html');return;
+  }
+  disposed=false;failed=false;start();
+ });
  if(document.readyState==='loading'||document.readyState!=='complete'&&document.currentScript?.defer)document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

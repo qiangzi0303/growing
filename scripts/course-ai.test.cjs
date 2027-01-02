@@ -34,6 +34,27 @@ function localSetup(url='http://127.0.0.1:8797/app-design/english-course.html',c
  }});
  return {api:window.GrowingCourseAI,window,calls,fail:()=>status=503,unavailable:n=>unavailable=n,billing:v=>billing=v,delay:()=>delayed=true,release:()=>release()};
 }
+test('tutoring uses current grade and textbooks without sending other account fields',async()=>{
+ const t=localSetup();
+ const current={grade:7,editions:{math:'pep',english:'yilin',physics:'suke'},displayName:'private-name'};
+ t.window.parent={GrowingStudyProfile:current};
+ const prompt=async()=>{
+  await t.api.request({task:'讲解',format:'json_object'});
+  const request=JSON.parse(t.calls.at(-1).options.body);
+  assert.deepEqual(request.messages[1],{role:'user',content:'讲解'});
+  assert.equal(request.response_format.type,'json_object');
+  return request.messages[0].content;
+ };
+ const seven=await prompt();
+ assert.match(seven,/七年级.*数学人教版、英语译林版/);
+ assert.doesNotMatch(seven,/物理|private-name|初二/);
+ t.window.GrowingCloud={studyProfile:()=>({grade:9,editions:{math:'suke',english:'pep',physics:'pep'}})};
+ const nine=await prompt();
+ assert.match(nine,/九年级.*数学苏科版、英语人教版、物理人教版/);
+ assert.doesNotMatch(nine,/七年级/);
+ t.window.GrowingCloud.studyProfile=()=>null;
+ assert.equal(t.api.studyInstructions(),'');
+});
 test('local configuration retries one temporary failure without resending the answer',async()=>{
  const t=localSetup();t.unavailable(1);
  await t.api.request({task:'grade'});

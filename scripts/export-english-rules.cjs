@@ -18,11 +18,9 @@ const diagnosisTarget=path.join(root,'cloudflare/src/diagnosis-rules.json'),diag
 if(!fs.existsSync(diagnosisTarget)||fs.readFileSync(diagnosisTarget,'utf8')!==diagnosisOutput)fs.writeFileSync(diagnosisTarget,diagnosisOutput);
 vm.runInContext(fs.readFileSync(path.join(web,'curriculum.js'),'utf8'),context);
 const curriculum=context.window.GrowingCurriculum,ranking=[];
-const questionUnits=[];
 for(const [subject,course] of Object.entries(curriculum))for(const [term,book] of Object.entries(course.terms)){
   if(!book.verified)continue;
   for(const u of book.units){
-    questionUnits.push({id:u.id,title:u.title,subject,subjectName:course.name,termName:book.name,summary:u.summary,outline:u.outline});
     const row={id:u.id,title:u.title,subject,subjectName:course.name,term,termName:book.name};
     if(subject==='english')Object.assign(row,{kind:'english',rules:rules[u.id]});
     else Object.assign(row,{kind:subject,topics:(subject==='math'?math:physics).chapters.find(c=>c.id===u.id).nodes.map(n=>n.id)});
@@ -30,8 +28,22 @@ for(const [subject,course] of Object.entries(curriculum))for(const [term,book] o
     if(subject!=='english')row.diagnosisTopics=(subject==='math'?math:physics).chapters.find(c=>c.id===u.id).nodes.map(n=>n.id);
   }
 }
-const questionTarget=path.join(root,'cloudflare/src/question-unit-rules.json'),questionOutput=JSON.stringify(questionUnits,null,2)+'\n';
-if(!fs.existsSync(questionTarget)||fs.readFileSync(questionTarget,'utf8')!==questionOutput)fs.writeFileSync(questionTarget,questionOutput);
+// Only the staged curriculum includes the additional books. Keep scoring rules
+// tied to their existing datasets and export the full question catalogue separately.
+if(process.argv[2]){
+  const full={window:{}},questionUnits=[];
+  vm.runInNewContext(fs.readFileSync(process.argv[2],'utf8'),full);
+  for(const [subject,course] of Object.entries(full.window.GrowingCurriculum)){
+    for(const book of Object.values(course.terms)){
+      if(!book.verified)continue;
+      for(const u of book.units){
+        questionUnits.push({id:u.id,title:u.title,subject,subjectName:course.name,termName:book.name,summary:u.summary,outline:u.outline});
+      }
+    }
+  }
+  const questionTarget=path.join(root,'cloudflare/src/question-unit-rules.json'),questionOutput=JSON.stringify(questionUnits,null,2)+'\n';
+  if(!fs.existsSync(questionTarget)||fs.readFileSync(questionTarget,'utf8')!==questionOutput)fs.writeFileSync(questionTarget,questionOutput);
+}
 const rankingTarget=path.join(root,'cloudflare/src/ranking-rules.json'),rankingOutput=JSON.stringify(ranking,null,2)+'\n';
 if(!fs.existsSync(rankingTarget)||fs.readFileSync(rankingTarget,'utf8')!==rankingOutput)fs.writeFileSync(rankingTarget,rankingOutput);
 const target=path.join(root,'cloudflare/src/english-rules.json'),output=JSON.stringify(rules,null,2)+'\n';

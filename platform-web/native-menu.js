@@ -25,6 +25,12 @@
   bar.querySelector('#my-rankings').after(calendarButton);
   const menu=bar.querySelector('#account-menu'),toggle=menu.querySelector('summary'),rankButton=bar.querySelector('#my-rankings'),status=bar.querySelector('#native-account-status');
   rankButton.hidden=profile.role!=='Student'||profile.roleSelectionRequired!==false;
+  if(!rankButton.hidden&&document.querySelector('.home')){
+    const books=document.createElement('button');
+    books.type='button';books.id='open-study-profile';books.textContent='年级与教材';
+    books.onclick=()=>{menu.open=false;location.replace(new URL('index.html#study-profile',resources).href);};
+    rankButton.after(books);
+  }
   calendarButton.hidden=profile.role!=='Student'||profile.roleSelectionRequired!==false;
   calendarButton.addEventListener('click',async()=>{
     status.textContent='';

@@ -33,15 +33,17 @@ const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered
   <StudentRewardDialog v-if="rewardUnit" :unit="rewardUnit" :read-reward="model.readReward" @close="rewardUnit=null"/>
   <template v-if="model.kind==='catalog'">
    <nav class="page-nav" aria-label="页面导航"><Button tag="a" href="index.html" class="back-link" icon="arrow-left">返回选科</Button></nav>
-   <div class="catalog-actions"><nav class="term-switch" aria-label="选择学期"><Button v-for="term in model.terms" :key="term.key" tag="a" :href="term.href" :aria-current="term.key===model.term?'page':undefined">{{term.name}}</Button></nav><Button v-if="model.subject!=='physics'||model.term==='upper'" tag="a" :href="model.resources.href" class="resources-link">{{model.resources.label}}</Button></div>
-   <MathCatalogTools v-if="model.derivationHref" :key="model.term" :derivation-href="model.derivationHref" :monthly-math="model.monthlyMath"/>
+   <div class="catalog-actions"><nav class="term-switch" aria-label="选择教材册次"><Button v-for="term in model.terms" :key="term.key" tag="a" :href="term.href" :aria-current="term.key===model.term?'page':undefined">{{term.name}}</Button></nav><Button v-if="!model.unavailable&&(model.term==='upper'||(model.subject==='math'&&model.term==='lower'))" tag="a" :href="model.resources.href" class="resources-link">{{model.resources.label}}</Button></div>
+   <p v-if="model.unavailable" class="verification-note" role="status">{{model.notice}}</p>
+   <template v-else>
+   <MathCatalogTools v-if="model.derivationHref && ['upper','lower'].includes(model.term)" :key="model.term" :derivation-href="model.derivationHref" :monthly-math="model.monthlyMath"/>
    <template v-else-if="model.subject==='physics'&&model.term==='upper'">
     <CatalogPaperTools v-model="physicsPanel" :key="model.term" subject="physics" :has-review="!!model.monthlyPhysics"/>
     <div v-if="model.monthlyPhysics" id="physics-today" v-show="physicsPanel==='review'">
      <MonthlyPlan subject="physics" :context="model.monthlyPhysics"/>
     </div>
    </template>
-   <nav v-if="model.animationHref" class="catalog-tools" aria-label="英语学习工具">
+   <nav v-if="model.animationHref && model.term==='upper'" class="catalog-tools" aria-label="英语学习工具">
     <Button tag="a" :href="model.animationHref" class="english-animation-button">动画记单词 →</Button>
     <Button class="english-animation-button" :aria-expanded="grammarOpen" aria-controls="grammar-lessons" @click="grammarOpen=!grammarOpen">
      语法闯关 <span class="chevron" aria-hidden="true"></span>
@@ -63,6 +65,7 @@ const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered
      <div class="unit-row" :class="{'is-ready':unit.available}" :data-mastery-level="progressLevel(unit.mastery)"><span class="unit-number" aria-hidden="true">{{String(unit.number).padStart(2,'0')}}</span><div class="unit-copy"><div class="unit-title"><span v-if="model.subject!=='english'&&unit.wrongCount>0" class="wrong-dot" role="img" :aria-label="unit.wrongCount+'道错题待订正'" :title="unit.wrongCount+'道错题待订正'"></span><span v-if="model.subject==='english'&&unit.available&&unit.reviewDueCount>0" class="review-dot" role="img" :aria-label="unit.reviewDueCount+'个单词待复习'" :title="unit.reviewDueCount+'个单词待复习'"></span><h3><Cell tag="a" :href="unit.href" :title="unit.title" :aria-label="unit.label+' '+unit.title+'，'+(unit.state||'可学习')"/></h3><WeakPointMarker v-if="unit.needsReview" unit/></div><div v-if="unit.summaryHref" class="unit-actions"><Button v-if="['math','english'].includes(model.subject)" @click="rewardUnit=unit" aria-haspopup="dialog" class="unit-reward-trigger">奖励</Button><Button tag="a" :href="unit.summaryHref" class="unit-reward-trigger">单元总结</Button></div><div v-if="unit.available&&Number.isFinite(unit.mastery)&&unit.mastery>0" class="unit-progress student-mastery" :data-mastery-level="progressLevel(unit.mastery)" role="progressbar" :aria-label="unit.title+'掌握度'" :aria-valuenow="unit.mastery" aria-valuemin="0" aria-valuemax="100"><span>{{unit.mastery}}%</span><Progress :percentage="unit.mastery" :show-pivot="false" stroke-width="7" color="var(--mastery-color, var(--accent, #557b3c))" track-color="#dfe8d5"/></div><p v-if="unit.masteryError" class="student-record-error" role="status">{{unit.masteryError}}</p><p v-if="unit.reviewError" class="student-record-error" role="status">{{unit.reviewError}}</p></div><span v-if="!unit.available" class="unit-state">{{unit.state}}</span></div>
     </li></ol>
    </section>
+   </template>
   </template>
   <template v-else-if="model.kind==='pending'">
    <nav class="student-pending-nav" aria-label="页面导航"><Button tag="a" :href="model.backHref" class="back-link" icon="arrow-left">{{model.subjectName}}目录</Button><Button tag="a" href="index.html" class="back-link">选择课程</Button></nav>
@@ -85,8 +88,9 @@ const progressLevel=value=>!Number.isFinite(value)?undefined:value>=90?'mastered
 @media(max-width:600px){.resources-link.van-button{min-height:53px;padding:11px 12px;font-size:13px}.student-pending-nav{padding:16px 18px}}
 .student-catalog .term-switch :deep(.van-button__text){font-size:15px;line-height:1.7;white-space:nowrap}.student-catalog .unit-actions .unit-reward-trigger{font:400 11px/normal "Segoe UI","Microsoft YaHei",system-ui,sans-serif;min-height:0;height:auto;padding:5px 9px;background:#ecf4e1}.student-catalog .resources-link{border-color:var(--ui-control);border-radius:8px;color:var(--ui-ink)}
 @media(max-width:600px){.student-catalog .term-switch :deep(.van-button__text){font-size:14px}.student-catalog .unit-actions .unit-reward-trigger{min-height:44px;font-size:12px;padding:8px}}
-@media(max-width:600px){
- .student-catalog .term-switch:has(>a:nth-child(3)){flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.student-catalog .term-switch:has(>a:nth-child(3)){max-width:none}
+@media(max-width:880px){
+ .student-catalog .term-switch:has(>a:nth-child(3)){flex:1 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .student-catalog .term-switch:has(>a:nth-child(3))>.van-button{min-width:0;padding-inline:2px;white-space:nowrap}
  .student-catalog .catalog-actions:has(.term-switch>a:nth-child(3)){display:flex;flex-wrap:wrap}
 }

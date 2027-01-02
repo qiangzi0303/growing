@@ -16,7 +16,7 @@ const invalid = (): never => { throw new HttpError(400, '每日一练记录格�
 const object = (value: unknown): value is Row => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 const string = (value: unknown, max: number): value is string => typeof value === 'string' && value.length > 0 && value.length <= max && !value.includes('\0');
 const text = (value: unknown): string => typeof value === 'string' ? value : value == null ? '' : JSON.stringify(value);
-const keyPattern = /^growing-(math|physics)-daily-(?:pilot-)?v1:(\1-8[ab]-\d{2}):([a-z0-9-]+)$|^growing-english-daily-v1:(english-8[ab]-\d{2})$/;
+const keyPattern = /^growing-(math|physics)-daily-(?:pilot-)?v1:((?=\1-)(?:math-(?:7a-0[1-6]|7b-(?:0[7-9]|1[0-2])|8a-0[1-5]|8b-(?:0[6-9]|1[01])|9a-0[1-4]|9b-0[5-8])|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]|9b-1[5-8]))):([a-z0-9-]+)$|^growing-english-daily-v1:(english-(?:[78][ab]-0[1-8]|9a-0[1-8]|9b-0[1-4]))$/;
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const dayAt = (at: number) => new Date(at + 28800000).toISOString().slice(0, 10);
 function validOriginal(doc: unknown, subject: unknown, unitId: unknown) {

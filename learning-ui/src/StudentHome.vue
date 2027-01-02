@@ -12,7 +12,9 @@ import {active,dates} from './final-sprint.js';
 import {localDay} from './math-monthly-plan.js';
 const props=defineProps({model:{type:Object,required:true}});
 const date=ref(localDay());
-const sprint=computed(()=>active(date.value));
+// The existing monthly and sprint plans refer to specific eighth-grade books.
+const tasks=computed(()=>props.model.taskSubjects??['math','english','physics']);
+const sprint=computed(()=>tasks.value.length===3&&active(date.value));
 let timer;
 function refresh(){
  date.value=localDay();
@@ -20,7 +22,7 @@ function refresh(){
 }
 onMounted(()=>{refresh();timer=setInterval(refresh,30000);window.addEventListener('pageshow',refresh)});
 onUnmounted(()=>{clearInterval(timer);window.removeEventListener('pageshow',refresh)});
-const daily=computed(()=>['english','physics'].map(id=>({
+const daily=computed(()=>['english','physics'].filter(id=>tasks.value.includes(id)).map(id=>({
  name:id==='english'?'英语':'物理',
  ...subjectTask(id,props.model.dailyQuoteStorage,props.model.monthlyMath?.physicsNeedsReview)
 })));
@@ -31,6 +33,7 @@ const daily=computed(()=>['english','physics'].map(id=>({
  <section v-else-if="model.todayTasks" class="today-tasks" aria-labelledby="today-title">
   <a href="index.html" class="home-link">← 返回首页</a>
   <h1 id="today-title">今日任务</h1>
+  <p v-if="!tasks.length">当前教材暂无今日任务，请返回首页选择课程。</p>
   <MathMonthlyPlan v-if="model.monthlyMath" :context="model.monthlyMath" compact/>
   <MathMonthlyPlan v-if="model.monthlyPhysics" :context="model.monthlyPhysics" subject="physics" compact/>
   <MathMonthlyPlan v-if="model.monthlyEnglish" :context="model.monthlyEnglish" subject="english" compact/>
@@ -48,13 +51,13 @@ const daily=computed(()=>['english','physics'].map(id=>({
      <div class="subject-copy"><h3 :id="subject.id+'-title'">{{subject.name}}</h3><p :id="subject.id+'-topic'">{{subject.description}}</p></div>
     </template>
    </Cell>
-   <Cell tag="a" href="index.html?view=today" class="subject-card student-subject" aria-labelledby="tasks-title tasks-topic">
+   <Cell v-if="tasks.length" tag="a" href="index.html?view=today" class="subject-card student-subject" aria-labelledby="tasks-title tasks-topic">
     <span class="subject-icon" aria-hidden="true">
      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="6" y="8" width="36" height="34" rx="7"/><path d="M15 5v7m18-7v7M6 18h36M16 29l5 5 11-11"/>
      </svg>
     </span>
-    <div class="subject-copy"><h3 id="tasks-title">{{sprint?'期末冲刺':'今日任务'}}</h3><p id="tasks-topic">{{sprint?dates.length+' 天 · 三科冲刺计划':'三科学习安排'}}</p></div>
+    <div class="subject-copy"><h3 id="tasks-title">{{sprint?'期末冲刺':'今日任务'}}</h3><p id="tasks-topic">{{sprint?dates.length+' 天 · 三科冲刺计划':tasks.length===3?'三科学习安排':'学习安排'}}</p></div>
    </Cell>
    <Cell tag="a" href="index.html?view=study-methods" class="subject-card student-subject study-methods" aria-labelledby="methods-title methods-topic">
     <span class="subject-icon" aria-hidden="true">
@@ -72,7 +75,7 @@ const daily=computed(()=>['english','physics'].map(id=>({
 <style scoped>
 @media(min-width:761px){#student-subjects.student-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){
- #student-subjects.student-subjects{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+ #student-subjects.student-subjects{grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr));gap:14px}
  #student-subjects.student-subjects .student-subject.van-cell{padding:26px 16px;min-width:0}
  #student-subjects .subject-copy p{font-size:14px}
 }

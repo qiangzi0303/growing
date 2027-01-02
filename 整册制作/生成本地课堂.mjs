@@ -9,9 +9,10 @@ import {extras} from './八年级/补练.mjs'
 import {eightBooks,eightCards,dir as eightDir} from './八年级/英语编课.mjs'
 import {englishBooks} from './七年级/英语编课.mjs'
 import {pairedSets,practice} from './七年级/配套题.mjs'
-import {readFileSync as read,writeFileSync as write,copyFileSync as copy,mkdirSync as mkdir} from 'node:fs'
+import {readFileSync as read,writeFileSync as write,copyFileSync as copy,mkdirSync as mkdir,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {createRequire} from 'node:module'
+import {resolve,sep} from 'node:path'
 import {mathSets} from './数学日练.mjs'
 import {withExam} from './数学片尾.mjs'
 import {englishDaily} from './英语日练.mjs'
@@ -20,13 +21,19 @@ import * as reading from '../英语/整册制作/译林版七上/english-7a-01/r
 import {more} from '../英语/整册制作/译林版七上/english-7a-01/more.mjs'
 import {moreWords} from '../英语/整册制作/译林版七上/english-7a-01/more-words.mjs'
 import {topic,vocabulary} from '../英语/整册制作/译林版七上/english-7a-01/extension.mjs'
-const folder='整册制作/本地课堂/'
+const preview=process.argv[2]==='--preview'
+const app=preview||process.argv[2]==='--app'
+const localMedia=preview||!app||process.argv.includes('--local-media')
+const folder=preview?resolve('app/build/generated/previewCourses')+'/':app?resolve(process.argv[3])+'/':'整册制作/本地课堂/'
+if(app&&!folder.startsWith(resolve('app/build/generated')+sep))throw Error('需要独立的 App 生成目录')
 const assets='app/src/main/assets/web/app-design/'
 const bank='试卷下载/江南汇/七上首批/复核/'
 const json=file=>JSON.parse(read(file,'utf8'))
 const manifest={}
 function emit(name,text){
- const path='七上/'+name
+ const media=/^(seven-lessons|physics-8b|physics-9)\//.test(name)
+ const path=(app?(media?'course-media/':'web/app-design/'):'七上/')+name
+ if(!resolve(folder,path).startsWith(resolve(folder)+sep))throw Error('无效的课程资源路径')
  mkdir(folder+path.slice(0,path.lastIndexOf('/')),{recursive:true})
  write(folder+path,text)
  manifest[name]=path
@@ -67,7 +74,7 @@ for(const [id,title,prepared] of [['math-7a-01','数学与我们同行'],['math-
   videoChapter.films[n.clip]=n.title
   const concept={...(n.concept||concepts[n.id]),symbols:n.example}
   videoChapter.lessons[n.id]={section:n.section,definition:n.review,formula:concept.formula,question:n.question,concept,
-   models:[n.clip],video:{file,id:n.id,title:n.title,unitId:id,version:'20261230-1'},
+   models:app?[]:[n.clip],video:{file,id:n.id,title:n.title,unitId:id,version:'20261230-1'},
    guide:{exam:{text:n.steps.join(' ')},mistake:{text:n.pitfall}}}
   for(const from of n.prerequisites??[])edges.push({from,to:n.id,strength:'hard',reason:'先掌握前置知识点的概念和表示方法。'})
   Object.assign(n,{chapter:id,sectionCode:n.section,criterion:n.rubric,practice:[]})
@@ -83,9 +90,12 @@ for(const [id,title,prepared] of [['math-7a-01','数学与我们同行'],['math-
   dailySets[n.id]=prepared?pairedSets(n,id,revision):mathSets(n,id,revision,items)
   if(prepared)items.push(...practice(n,dailySets[n.id]))
   const video=videoChapter.lessons[n.id].video
-  const exam=withExam(read('数学/知识点视频/'+id+'/'+n.id+'/lesson.html','utf8'),n,dailySets[n.id][0])
+   const lesson='数学/知识点视频/'+id+'/'+n.id+'/lesson.html'
+   if(!localMedia||(preview&&!existsSync(lesson))){delete videoChapter.lessons[n.id].video;continue}
+   const exam=withExam(read(lesson,'utf8'),n,dailySets[n.id][0])
   video.examRevision=exam.revision
   emit(video.file,exam.html)
+   if(app)video.file='../../course-media/'+video.file
  }
  banks[id]={unit:id,subject:'math',revision,variableCount:true,preserveHistory:true,nodes:nodes.map(n=>n.id),questions:items,
   dailyNodes:Object.keys(dailySets),dailySets}
@@ -94,8 +104,14 @@ for(const [id,title,prepared] of [['math-7a-01','数学与我们同行'],['math-
 }
 append('math-data.js',function add(chapters){
  const d=window.GrowingMath
+ const nodes=chapters.flatMap(c=>c.nodes)
+ const extra=window.GrowingTrialSourceAdapter?.apply({chapters,nodes,questions:[]})
+ d.variableQuestionNodes=[...d.variableQuestionNodes||[],...nodes.map(n=>n.id)]
+ if(extra)d.questions.push(...extra.questions)
+ d.title='初中数学知识图谱'
  d.chapters.push(...chapters)
- for(const c of chapters){d.nodes.push(...c.nodes);d.edges.push(...c.edges)}
+ d.nodes.push(...nodes)
+ for(const c of chapters)d.edges.push(...c.edges)
 },chapters)
 Object.assign(banks,physicsBanks)
 append('physics-nine.js',function add(lower){
@@ -148,9 +164,9 @@ adapt('physics-figures.js',[
   }
   window.GrowingPhysicsFigure=n=>{`]
 ])
-append('physics-lower.js',function add(catalog){
+if(localMedia)append('physics-lower.js',function add(catalog){
  window.GrowingLocalPhysics={...window.GrowingLocalPhysics,...catalog}
-},localPhysics(emit,[...createRequire(import.meta.url)('../'+assets+'physics-nine.js'),...lower]))
+},localPhysics(emit,[...createRequire(import.meta.url)('../'+assets+'physics-nine.js'),...lower],app,preview))
 
 const packs=[greetings,reading,...more]
 const additions=[...englishBooks(),...eightBooks(),...nineBooks()]
@@ -166,6 +182,9 @@ append('curriculum.js',function add(catalog){
    if(!units.some(u=>u.term===term))continue
    window.GrowingCurriculum[subject].terms[term]={name,...(subject==='physics'?{edition:'苏科版2025年第4版'}:{}),verified:true,units:units.filter(u=>u.term===term)}
   }
+   const course=window.GrowingCurriculum[subject]
+   const order=['sevenUpper','sevenLower','upper','lower','nineUpper','nineLower']
+   course.terms=Object.fromEntries(order.filter(key=>course.terms[key]).map(key=>[key,course.terms[key]]))
  }
 },catalog)
 const words=[...vocabulary,...moreWords].map(v=>({...v,id:v.word,optional:false,meaning:v.pos+' '+v.meaning}))
@@ -284,11 +303,23 @@ adapt('student-english-course.js',[
    }
   }`]
 ])
-adapt('student-catalog-model.js',[
+const englishKeys=[
  ['GrowingEnglishVocabulary[unit.number]','GrowingEnglishVocabulary[unit.id?.startsWith("english-8a-")?unit.number:unit.id]'],
- ['GrowingEnglishLessons[unit.number]','GrowingEnglishLessons[unit.id?.startsWith("english-8a-")?unit.number:unit.id]'],
+ ['GrowingEnglishLessons[unit.number]','GrowingEnglishLessons[unit.id?.startsWith("english-8a-")?unit.number:unit.id]']
+]
+adapt('student-summary-model.js',englishKeys)
+adapt('student-catalog-model.js',[
+ ...englishKeys,
  ["footnote:graph?", "footnote:(term?.startsWith('seven')||term?.startsWith('nine'))?'':graph?"]
 ])
-write(folder+'课堂资源.json',JSON.stringify(manifest,null,2))
-copy('整册制作/index.html',folder+'index.html')
+for(const file of ['index.html','student-pages.js'])adapt(file,[
+ ['苏科版 · 八年级上下册','苏科版 · 七至九年级'],
+ ['译林版 · 八年级上下册','译林版 · 七至九年级'],
+ [file==='index.html'?'苏科版 · 八年级上册':'苏科版 · 八上、八下、九上','苏科版 · 八至九年级']
+])
+if(preview)write(folder+'routes.json',JSON.stringify(Object.values(manifest)))
+if(!app){
+ write(folder+'课堂资源.json',JSON.stringify(manifest,null,2))
+ copy('整册制作/index.html',folder+'index.html')
+}
 console.log('本地课堂新增及扩展',chapters.length,'章',chapters.flatMap(c=>c.nodes).length,'节数学课',catalog.english.flatMap(u=>u.outline).length,'节英语课')

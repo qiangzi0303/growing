@@ -26,7 +26,46 @@
   function paperCanLeave(root){const handle=root?.__studentPapers;if(!handle?.canLeave||handle.canLeave())return true;hint('本次原稿尚未保存，请先在工作台保存后再返回。');return false;}
   function papersCanLeave(){return ['#photo-content','#photo-bank-page','#question-bank-page'].every(selector=>paperCanLeave($(selector)));}
   function clearAiConfig(){if(raw.getItem('growing-learning-account-v1')===user?.id)raw.removeItem('growing-learning-account-v1');window.GrowingCourseAI?.clear?.();window.GrowingPomodoroSyncStatus=null;window.GrowingPomodoroFlush=null;window.dispatchEvent(new CustomEvent('growing:pomodoro-sync',{detail:null}));try{$('#course')?.contentWindow?.GrowingCourseAI?.clear?.();}catch{}}
-  function disposeMain(){ui()?.dispose($('#app'));}
+  function disposeMain(){document.getElementById('study-profile-dialog')?.close();ui()?.dispose($('#app'));}
+  function studyProfile(){
+    if(user?.role!=='Student'||needsRole(user))return null;
+    return user.studyProfile||{grade:8,editions:{math:'suke',english:'yilin',physics:'suke'}};
+  }
+  function rememberStudyProfile(){
+    const current=studyProfile();
+    if(isNative&&current)raw.setItem('growing-study-profile-v1:'+user.id,JSON.stringify(current));
+  }
+  async function editStudyProfile(){
+    if(!studyProfile()||!ui()||!papersCanLeave()||document.getElementById('study-profile-dialog'))return;
+    const version=generation,id=user.id,dialog=document.createElement('dialog');
+    const active=()=>version===generation&&user?.id===id&&dialog.isConnected;
+    dialog.id='study-profile-dialog';dialog.setAttribute('aria-label','年级与教材');
+    document.body.append(dialog);
+    const controller=ui().auth({switchMode:()=>dialog.close(),submit:async value=>{
+      if(!active())return;
+      const result=await api('/me/study-profile',{method:'PUT',headers:{'X-Growing-Learning-Account':id},body:JSON.stringify(value)});
+      if(!active())return;
+      if(!result?.studyProfile)throw Error('年级与教材未保存，请重试。');
+      user={...user,studyProfile:result.studyProfile};
+      rememberStudyProfile();
+      if(isNative)await rememberNativeSession(user);
+      if(!active())return;
+      raw.removeItem('growing-photo-unit-v1:'+id);
+      dialog.close('saved');
+    }});
+    controller.update({kind:'study-profile',studyProfile:studyProfile()});
+    dialog.oncancel=event=>{if(controller.model.busy)event.preventDefault();};
+    dialog.onclose=()=>{
+      ui()?.dispose(dialog);dialog.remove();
+      if(version!==generation||user?.id!==id)return;
+      if(isNative||dialog.returnValue==='saved'){
+        window.GrowingDuckCourse?.reset();
+        openCourse();
+      }else document.getElementById('vant-menu-trigger')?.focus();
+    };
+    if(await ui().mount(dialog,'platform-auth',controller,active)&&active())dialog.showModal();
+    else{ui()?.dispose(dialog);dialog.remove();if(isNative)openCourse();else hint('暂时无法打开年级与教材，请重试。');}
+  }
   async function authenticate(values){
     const attempt=++authAttempt,mode=authMode;
     const operation=authPending.catch(()=>{}).then(async()=>{if(attempt!==authAttempt)return;const result=await api('/auth/'+mode,{method:'POST',body:JSON.stringify(values)});if(attempt!==authAttempt){await api('/auth/logout',{method:'POST'});return;}if(isNative)token=result.token;await enter(result.user);});authPending=operation;return operation;
@@ -37,6 +76,7 @@
   async function showStudentNav(){
     if(user?.role!=='Student'||needsRole(user)||!ui())return;const version=generation,id=user.id;removeStudentNav();const active=()=>{if(user?.id!==id||generation!==version)throw Error('账号已切换，请重新打开菜单。');};
     const actions={rankings:showRankings,logout:async()=>{try{active();await logout();}catch(e){hint(e.message);}},learningSettings:()=>accountView('settings')};
+    actions.studyProfile=()=>{active();return editStudyProfile();};
     const adapter=ui().menu({identity:user.username||'当前账号',storage:storage(),active,actions});
     studentNav=document.createElement('div');studentNav.dataset.studentShell='';$('.bar').after(studentNav);const host=studentNav;studentNavModel=ui().storeModel({kind:'navigation',identity:user.username||'当前账号',adapter,canDownload:!isNative,returnTo:legacyContext().legacy?legacyContext().returnTo:'',downloading:false},{download:()=>downloadApk()});
     if(await ui().mount(host,'platform-navigation',studentNavModel,()=>version===generation&&host.isConnected)){if(version===generation){ui().navigationActive=true;$('.bar').style.display='none';updateShellNavigation();}}
@@ -332,7 +372,7 @@
   $('#photo-dialog').addEventListener('cancel',event=>{if(!paperCanLeave($('#photo-content')))event.preventDefault();});
   document.addEventListener('click',event=>{if(!event.target.closest('#account-menu'))$('#account-menu').open=false;});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#account-menu').open){$('#account-menu').open=false;$('#account-menu>summary').focus();}});
-  window.GrowingCloud={storage,activity,learningAttach,back:courseBack,pageReady:courseReady,openQuestionBank,openPapers,
+  window.GrowingCloud={storage,activity,learningAttach,back:courseBack,pageReady:courseReady,openQuestionBank,openPapers,studyProfile,
   aiContext(){
     if(!user||needsRole(user))throw Error('请先登录并选择身份后使用 AI。');
     const id=user.id,version=generation,sessionToken=token;
@@ -421,6 +461,7 @@
     management?.dispose();clearInterval(timer);clearTimeout(saveTimer);cloudReady=false;hideRankings();courseTrail.length=0;$('#photo-dialog').close();user=null;generation++;clearAiConfig();const version=generation;if(await rememberNativeSession(profile)===false||version!==generation)return;user=profile;$('#account-menu').hidden=false;$('#account-menu').open=false;$('#account-identity').textContent=user.username||'当前账号';$('#logout').hidden=false;$('#learning-reports').hidden=true;$('#question-bank').hidden=needsRole(user)||user.role==='Student';hint('');
     const back=$('#console-return');back.hidden=isNative||!context.legacy||!!context.error;back.href=context.returnTo||'/console/home';
     raw.setItem('growing-learning-account-v1',profile.id);
+    rememberStudyProfile();
     questionBankPage=null;document.body.classList.toggle('admin-console',user.role==='Admin'&&view==='management');
     window.GrowingDuckCourse?.reset();
     if(['Student','Admin'].includes(user.role)&&!needsRole(user))mountDuck();
@@ -434,7 +475,9 @@
     $('#my-rankings').hidden=user.role!=='Student';
     $('#learning-reports').hidden=!['Parent','Admin'].includes(user.role);
     $('#learning-reports').setAttribute('aria-pressed',String(view==='reports'));
+    const editNative=isNative&&location.hash==='#study-profile'&&user.role==='Student'&&ui();
     history.replaceState(null,'',location.pathname+location.search+(view==='my-papers'?'#my-papers':view==='question-bank'?'#question-bank':view==='reports'&&user.role!=='Student'?'#learning-reports':''));
+    if(editNative){$('#app').replaceChildren();await editStudyProfile();return;}
     document.querySelectorAll('[data-admin-view]').forEach(button=>{const active=button.dataset.adminView===view;button.classList.toggle('primary',active);button.setAttribute('aria-pressed',String(active));});
     if(view==='my-papers'){
       $('#app').innerHTML='<div id="question-bank-page"></div>';
@@ -489,7 +532,11 @@
     const data=await api(isAdmin?'/admin/members?'+new URLSearchParams({q:query,role:'Student',page}):'/parent/children');
     if(version!==generation||request!==parentRequest||!$('#children'))return;
     const rows=isAdmin?data.rows:data;
-    $('#children').innerHTML=rows.length?rows.map(c=>`<button data-child="${esc(c.id)}">${esc(c.displayName)}${isAdmin?'（'+esc(c.username)+'）':''} · 查看学习情况</button>`).join(''):isAdmin?'<p>暂无符合条件的学生。</p>':'<p>暂未添加孩子，点击「添加孩子」即可开始。</p>';
+    $('#children').innerHTML=rows.length?rows.map(c=>{
+      const p=c.studyProfile,books={suke:'苏科版',yilin:'译林版',pep:'人教版'};
+      const grade=p&&({7:'七年级',8:'八年级',9:'九年级'})[p.grade];
+      const label=grade?[grade,'数学'+books[p.editions.math],'英语'+books[p.editions.english],...(p.grade===7?[]:['物理'+books[p.editions.physics]])].join(' · '):'';
+      return `<button data-child="${esc(c.id)}">${esc(c.displayName)}${isAdmin?'（'+esc(c.username)+'）':''} · 查看学习情况${label?'<br>'+esc(label):''}</button>`;}).join(''):isAdmin?'<p>暂无符合条件的学生。</p>':'<p>暂未添加孩子，点击「添加孩子」即可开始。</p>';
     if(isAdmin)$('#child-pages').innerHTML=`<button data-child-page="${page-1}" ${page<=1?'disabled':''}>上一页</button><span>第 ${page} 页 · 共 ${data.total} 位学生</span><button data-child-page="${page+1}" ${page*data.pageSize>=data.total?'disabled':''}>下一页</button>`;
     if(rows.length)await report(rows[0].id);
   }
@@ -531,7 +578,7 @@
   window.addEventListener('beforeunload',event=>{if(!papersCanLeave()){event.preventDefault();event.returnValue='';}});
   window.addEventListener('growing-storage-change',event=>{const key=event.detail?.key;if(!restoring&&(key===null||GrowingSync.allowed(key||'')||window.GrowingLearningEvents.dailyContext(key||'')))queueSave();});
   window.addEventListener('pagehide',()=>{tick();sync();$('#photo-dialog').close();$('#rankings-dialog').close();});
-  window.addEventListener('pageshow',event=>{if(!event.persisted)return;const restore=async()=>{if(!user){await restoreSession();return;}const previous=user,profile=await api('/auth/me');if(user?.id!==previous.id)return;if(profile.id!==previous.id||profile.role!==previous.role||needsRole(profile)){await enter(profile);return;}user=profile;if($('#course')){await showStudentNav();updateShellNavigation();}else await enter(profile);};restore().catch(error=>{hint(error.message);if(user?.role==='Student')showStudentNav().catch(e=>hint(e.message));});});
+  window.addEventListener('pageshow',event=>{if(!event.persisted)return;const restore=async()=>{if(!user){await restoreSession();return;}const previous=user,profile=await api('/auth/me');if(user?.id!==previous.id)return;if(profile.id!==previous.id||profile.role!==previous.role||JSON.stringify(profile.studyProfile)!==JSON.stringify(previous.studyProfile)||needsRole(profile)){await enter(profile);return;}user=profile;if($('#course')){await showStudentNav();updateShellNavigation();}else await enter(profile);};restore().catch(error=>{hint(error.message);if(user?.role==='Student')showStudentNav().catch(e=>hint(e.message));});});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){tick();sync();}});
   let startupAttempt=0;
   async function restoreSession(){
@@ -551,6 +598,18 @@
     if(pending){const values=JSON.parse(pending);authMode='register';await authenticate({...values,consent:true});return;}
     const session=read(sessionKey,null);token=session?.token||'';
     if(!token){auth();return;}
-    if(session.user?.role==='Student'&&!needsRole(session.user)&&native.identityAccount?.()===session.user.id&&raw.getItem(bindingKey)===session.user.id){await enter(session.user);return;}
+    if(session.user?.role==='Student'&&!needsRole(session.user)&&native.identityAccount?.()===session.user.id&&raw.getItem(bindingKey)===session.user.id){
+      // Use the last account-bound books offline. Pick up changes from another device on startup.
+      let current=session.user;
+      if(navigator.onLine!==false){
+        try{
+          const latest=await api('/auth/me',{signal:AbortSignal.timeout(3000)});
+          if(latest?.id===current.id)current=latest;
+        }catch(error){
+          if(error.status===401||error.status===403){raw.removeItem(sessionKey);token='';auth();return;}
+        }
+      }
+      await enter(current);return;
+    }
   }await restoreSession();}catch(e){auth();if(e.status!==401)hint(e.message);}})();
 })();

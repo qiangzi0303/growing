@@ -97,6 +97,14 @@ def encode(value):
 
 def base_manifest(assets, canonical_text=False):
     assets = Path(assets).resolve()
+    if canonical_text:
+        from resource_assets import asset_sources, asset_bytes
+        with asset_sources(assets) as sources:
+            return _manifest(sources, asset_bytes)
+    return _manifest(_web_files(assets), Path.read_bytes)
+
+
+def _web_files(assets):
     files = []
     for path in sorted((assets / 'web').rglob('*')):
         if path.is_symlink():
@@ -104,17 +112,22 @@ def base_manifest(assets, canonical_text=False):
         if not path.is_file():
             continue
         name = path.relative_to(assets).as_posix()
-        if name in FROZEN:
+        if not path.resolve().is_relative_to(assets):
+            raise ValueError('Unsafe resource file path')
+        files.append((name, path))
+    return dict(files)
+
+
+def _manifest(sources, read):
+    files = []
+    for name, path in sorted(sources.items()):
+        if not name.startswith('web/') or name in FROZEN:
             continue
-        if not valid_path(name) or not path.resolve().is_relative_to(assets):
+        if not valid_path(name):
             raise ValueError('Unsafe resource file path')
         if path.stat().st_size > MAX_FILE:
             raise ValueError('Resource exceeds 25 MiB: ' + name)
-        if canonical_text:
-            from resource_assets import asset_bytes
-            content = asset_bytes(path)
-        else:
-            content = path.read_bytes()
+        content = read(path)
         files.append({'path': name, 'sha256': hashlib.sha256(content).hexdigest(), 'sizeBytes': len(content)})
     validate_files(files)
     return {'schemaVersion': 1, 'files': files}

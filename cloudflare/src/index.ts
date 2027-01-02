@@ -1,4 +1,4 @@
-import { connect, Store, HttpError, profile, requiresRoleSelection, type Database, type User } from "./database";
+import { connect, Store, HttpError, profile, requiresRoleSelection, validateStudyProfile, type Database, type User } from "./database";
 import { hash, passwordHash, random, sessionCookie, sessionToken, verifyPassword } from "./auth";
 import { studyReport } from './study-time';
 import { Pomodoros } from './pomodoros';
@@ -42,11 +42,11 @@ export interface Env extends ReleaseEnv, ResourceReleaseEnv, MediaReleaseEnv, Vi
 const nativeOrigin = "https://appassets.androidplatform.net";
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 export const allowedKey = (key: string) => ["growing-math-lessons-v1", "growing-physics-lessons-v1", "growing-english-source-lessons-v1", "fraction-minute-v1", "wordops_8A_unit3"].includes(key) ||
-  /^growing-oral-v1:(?:math-8[ab]-\d{2}|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4])|english-8a-0[1-8]):[a-zA-Z0-9_-]{1,96}(?::[a-zA-Z0-9_-]{1,96})?$/.test(key) ||
-  /^growing-english-(?:doubts|sentences)-v1:english-8a-0[1-8]$/.test(key) ||
-  /^growing-diagnosis-(?:year8|physics)-v1:(?:math-8a-0[1-5]|math-8b-(?:0[6-9]|1[01])|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]))$/.test(key) ||
-  /^growing-diagnosis-v1:(math-8a-0[1-5]|math-8b-(?:0[6-9]|1[01])|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]))$/.test(key) ||
-  /^growing-(english-course|unit-rewards)-v1:(english-8a-0[1-8]|math-8[ab]-\d{2}|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]))$/.test(key) ||
+  /^growing-oral-v1:(?:math-(?:7a-0[1-6]|7b-(?:0[7-9]|1[0-2])|8[ab]-\d{2}|9a-0[1-4]|9b-0[5-8])|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]|9b-1[5-8])|english-(?:[78][ab]-0[1-8]|9a-0[1-8]|9b-0[1-4])):[a-zA-Z0-9_-]{1,96}(?::[a-zA-Z0-9_-]{1,96})?$/.test(key) ||
+  /^growing-english-(?:doubts|sentences)-v1:english-(?:[78][ab]-0[1-8]|9a-0[1-8]|9b-0[1-4])$/.test(key) ||
+  /^growing-diagnosis-(?:year8|physics)-v1:(?:math-(?:7a-0[1-6]|7b-(?:0[7-9]|1[0-2])|8a-0[1-5]|8b-(?:0[6-9]|1[01])|9a-0[1-4]|9b-0[5-8])|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]|9b-1[5-8]))$/.test(key) ||
+  /^growing-diagnosis-v1:(math-(?:7a-0[1-6]|7b-(?:0[7-9]|1[0-2])|8a-0[1-5]|8b-(?:0[6-9]|1[01])|9a-0[1-4]|9b-0[5-8])|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]|9b-1[5-8]))$/.test(key) ||
+  /^growing-(english-course|unit-rewards)-v1:(english-(?:[78][ab]-0[1-8]|9a-0[1-8]|9b-0[1-4])|math-(?:7a-0[1-6]|7b-(?:0[7-9]|1[0-2])|8[ab]-\d{2}|9a-0[1-4]|9b-0[5-8])|physics-(?:8a-0[1-5]|8b-(?:0[6-9]|10)|9a-1[1-4]|9b-1[5-8]))$/.test(key) ||
   (key.startsWith("growing-activity-v1:") && uuid.test(key.slice("growing-activity-v1:".length))) || handwriting.KEY.test(key) || chatKey.test(key);
 const json = (data: unknown, status = 200, headers?: HeadersInit) => Response.json(data, { status, headers });
 const error = (status: number, message: string): never => { throw new HttpError(status, message); };
@@ -134,7 +134,9 @@ export function createHandler(database: (env: Env) => Database = env => {
         if (path.endsWith("register")) {
           const display = typeof data.displayName === "string" ? data.displayName.trim() : "";
           if (!display || display.length > 40 || (data.role !== "Student" && data.role !== "Parent")) error(400, "请填写有效的姓名和身份。");
-          user = { id: crypto.randomUUID(), username: name, displayName: display, role: data.role as User["role"], roleConfirmed: 1, passwordHash: await passwordHash(data.password as string) };
+          const studyProfileJson = data.role === 'Student' && data.studyProfile !== undefined
+            ? JSON.stringify(validateStudyProfile(data.studyProfile)) : null;
+          user = { id: crypto.randomUUID(), username: name, displayName: display, role: data.role as User["role"], roleConfirmed: 1, studyProfileJson, passwordHash: await passwordHash(data.password as string) };
           await store.register(user);
         } else {
           const found = await store.findUser(name.toUpperCase());
@@ -234,7 +236,16 @@ export function createHandler(database: (env: Env) => Database = env => {
           const data=await body(request,40000),student=await bank.authorize(data.studentId);
           return decorate(await paperAI(db,student,path.split('/').at(-2)!,data,env,current.id,request.signal,aiFetch),request);
         }
-        if(path==='/api/question-bank/catalog'&&request.method==='GET')return decorate(json(questionUnits),request);
+        if(path==='/api/question-bank/catalog'&&request.method==='GET'){
+          const books = profile(current).studyProfile;
+          if (!books) return decorate(json(questionUnits),request);
+          const units = questionUnits.filter(unit => {
+            const subject = unit.subject as keyof typeof books.editions;
+            return unit.id.startsWith(subject+'-'+books.grade) &&
+              books.editions[subject] === (subject === 'english' ? 'yilin' : 'suke');
+          });
+          return decorate(json(units),request);
+        }
         if(path==='/api/question-bank/exams'&&request.method==='POST')
           return decorate(json(await bank.examPaper(await body(request,13000000))),request);
         if(path==='/api/question-bank/unit-wrong'&&request.method==='POST')
@@ -477,6 +488,13 @@ export function createHandler(database: (env: Env) => Database = env => {
           const headers = new Headers(result.headers); headers.delete("Content-Length"); headers.delete("ETag"); headers.delete("Content-Encoding");
           result = new Response(html, { status: result.status, headers });
         }
+      } else if (path === '/api/me/study-profile' && request.method === 'PUT') {
+        if (current.role !== 'Student') error(403, '仅学生本人可以修改年级和教材。');
+        const expected = request.headers.get('X-Growing-Learning-Account');
+        if (expected !== null && expected !== current.id) error(409, '账号已切换，请重新登录后修改教材。');
+        const studyProfile = validateStudyProfile(await body(request, 2048));
+        await store.saveStudyProfile(current.id, studyProfile);
+        result = json({ studyProfile });
       } else if (path === "/api/auth/me" && request.method === "GET") result = json(profile(current));
       else if (path === "/api/auth/logout" && request.method === "POST") { await store.logout(tokenHash); result = new Response(null, { status: 204, headers: { "Set-Cookie": sessionCookie("", request) } }); }
       else if (path === "/api/student/state" && request.method === "GET") result = json(await store.state(current.id));

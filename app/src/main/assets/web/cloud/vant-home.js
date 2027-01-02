@@ -47,7 +47,7 @@
       actions.account=()=>{active();location.assign(account.href);};
       actions.rankings=()=>{active();account.hash='my-rankings';location.assign(account.href);};
     }else{
-      for(const [action,id] of Object.entries({rankings:'my-rankings',device:'open-device-settings',logout:'logout'}))if(document.getElementById(id)&&!document.getElementById(id).hidden)actions[action]=click(id);
+      for(const [action,id] of Object.entries({rankings:'my-rankings',studyProfile:'open-study-profile',device:'open-device-settings',logout:'logout'}))if(document.getElementById(id)&&!document.getElementById(id).hidden)actions[action]=click(id);
       const learning=document.querySelector('[data-account-view=settings]');
       if(learning&&!learning.hidden)actions.learningSettings=()=>{active();learning.click();};
     }
@@ -60,7 +60,7 @@
       deepseek:{info:configured(()=>ai.info()),save:configured(values=>ai.save(values)),clear:configured(()=>ai.clear()),test:configured(async signal=>{await ai.request({task:'只回复“连接成功”。',signal});active();})},
       voice:{info:configured(async signal=>{const info=await (voice.settingsInfo?voice.settingsInfo({signal}):voice.info());active();return info;}),save:configured(values=>voice.save(values)),clear:configured(()=>voice.clear()),voices:voice.voices,test:configured(async signal=>{await voice.connectionInfo({signal});active();})},
       calendar:{
-        async units(){await calendarAssets();return Object.values(window.GrowingCurriculum).flatMap(subject=>Object.values(subject.terms).filter(term=>term.verified).flatMap(term=>term.units.map(unit=>({id:unit.id,label:`${subject.name} · ${term.name} · ${unit.number} ${unit.title}`}))));},
+        async units(){await calendarAssets();const scope=ctx.doc.defaultView?.GrowingCourseScope;return Object.entries(window.GrowingCurriculum).flatMap(([id,subject])=>Object.values(scope?scope.books(id,subject):subject.terms).filter(term=>term.verified).flatMap(term=>term.units.map(unit=>({id:unit.id,label:`${subject.name} · ${term.name} · ${unit.number} ${unit.title}`}))));},
         async read(unit){await calendarAssets();const topics=Object.entries(window.GrowingHandwriting.knowledgeNodes).map(([id,title])=>({id,title,unitId:window.GrowingHandwriting.nodeUnit(id)}));return window.GrowingUnitCalendar.collect(unit,key=>{active();const raw=store.getItem(key);return raw===null?null:JSON.parse(raw);},topics);}
       }
     };

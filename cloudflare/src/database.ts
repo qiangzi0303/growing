@@ -29,6 +29,7 @@ export interface User {
   id: string; username: string; displayName: string; role: "Student" | "Parent" | "Admin";
   roleConfirmed: number;
   passwordHash: string;
+  studyProfileJson?: string | null;
 }
 export interface Document {
   key: string; value: string | null; revision: number; updatedAt: string;
@@ -36,13 +37,30 @@ export interface Document {
 export class HttpError extends Error {
   constructor(public status: number, message: string, public extra: object = {}) { super(message); }
 }
+export interface StudyProfile {
+  grade: 7 | 8 | 9;
+  editions: { math: 'suke' | 'pep'; english: 'yilin' | 'pep'; physics: 'suke' | 'pep' };
+}
+export function validateStudyProfile(input: unknown): StudyProfile {
+  const { grade, editions } = (input ?? {}) as Partial<StudyProfile>;
+  if (grade !== 7 && grade !== 8 && grade !== 9) throw new HttpError(400, '请选择七、八或九年级。');
+  const { math, english, physics = grade === 7 ? 'suke' : undefined } = editions ?? {};
+  if ((math !== 'suke' && math !== 'pep') || (english !== 'yilin' && english !== 'pep') ||
+      (physics !== 'suke' && physics !== 'pep')) throw new HttpError(400, '请选择各学科对应的教材版本。');
+  return { grade, editions: { math, english, physics } };
+}
+function readStudyProfile(raw?: string | null): StudyProfile {
+  return raw == null ? { grade: 8, editions: { math: 'suke', english: 'yilin', physics: 'suke' } }
+                     : validateStudyProfile(JSON.parse(raw));
+}
 export function profile(user: User) {
-  return { id: user.id, username: user.username, displayName: user.displayName, role: user.role, roleSelectionRequired: requiresRoleSelection(user) };
+  return { id: user.id, username: user.username, displayName: user.displayName, role: user.role, roleSelectionRequired: requiresRoleSelection(user),
+    ...(user.role === 'Student' ? { studyProfile: readStudyProfile(user.studyProfileJson) } : {}) };
 }
 export function requiresRoleSelection(user: User) {
   return user.role !== 'Admin' && (user.roleConfirmed !== 1 || !['Student','Parent'].includes(user.role));
 }
-const userFields = '"Id" AS id, "Username" AS username, "DisplayName" AS "displayName", CASE WHEN EXISTS (SELECT 1 FROM "GrowingAdministrators" a WHERE a."UserId"="GrowingUsers"."Id") THEN \'Admin\' ELSE "Role" END AS role, "RoleConfirmed" AS "roleConfirmed", "PasswordHash" AS "passwordHash"';
+const userFields = '"Id" AS id, "Username" AS username, "DisplayName" AS "displayName", CASE WHEN EXISTS (SELECT 1 FROM "GrowingAdministrators" a WHERE a."UserId"="GrowingUsers"."Id") THEN \'Admin\' ELSE "Role" END AS role, "RoleConfirmed" AS "roleConfirmed", "PasswordHash" AS "passwordHash", "GrowingUsers"."StudyProfile" AS "studyProfileJson"';
 const documentFields = '"Key" AS key, "Value" AS value, "Revision" AS revision, "UpdatedAt" AS "updatedAt"';
 function documents(rows: Document[]): Document[] {
   return rows.map(row => ({ ...row, updatedAt: new Date(row.updatedAt).toISOString() }));
@@ -50,7 +68,7 @@ function documents(rows: Document[]): Document[] {
 export class Store {
   constructor(public db: Database) {}
   async ready() {
-    await this.db.query('SELECT "Id", "RoleConfirmed" FROM "GrowingUsers" LIMIT 1');
+    await this.db.query('SELECT "Id", "RoleConfirmed", "GrowingUsers"."StudyProfile" FROM "GrowingUsers" LIMIT 1');
     for (const table of ['GrowingAdministrators','GrowingDailySnapshots','GrowingRewardConfirmations','GrowingRankings','GrowingStudyTime','GrowingQuestionAttempts']) await this.db.query(`SELECT 1 FROM "${table}" LIMIT 0`);
   }
   async findUser(normalized: string) {
@@ -58,12 +76,19 @@ export class Store {
   }
   async register(user: User) {
     try {
-      await this.db.query(`INSERT INTO "GrowingUsers" ("Id","Username","NormalizedName","DisplayName","Role","PasswordHash","CreatedAt","SearchName","RoleConfirmed") VALUES (?1,?2,?3,?4,?5,?6,${nowSql},?7,1)`,
-        [user.id, user.username, user.username.toUpperCase(), user.displayName, user.role, user.passwordHash, user.displayName.toUpperCase()]);
+      await this.db.query(`INSERT INTO "GrowingUsers" ("Id","Username","NormalizedName","DisplayName","Role","PasswordHash","CreatedAt","SearchName","RoleConfirmed","StudyProfile") VALUES (?1,?2,?3,?4,?5,?6,${nowSql},?7,1,?8)`,
+        [user.id, user.username, user.username.toUpperCase(), user.displayName, user.role, user.passwordHash, user.displayName.toUpperCase(), user.studyProfileJson ?? null]);
     } catch (error) {
       if (String(error).includes('UNIQUE constraint failed: GrowingUsers.NormalizedName')) throw new HttpError(409, "用户名已被使用。");
       throw error;
     }
+  }
+  async saveStudyProfile(id: string, value: StudyProfile) {
+    const [saved] = await this.db.query(`UPDATE "GrowingUsers" SET "StudyProfile"=?2
+      WHERE "Id"=?1 AND "Role"='Student' AND "RoleConfirmed"=1
+        AND NOT EXISTS (SELECT 1 FROM "GrowingAdministrators" WHERE "UserId"=?1)
+      RETURNING "Id"`, [id, JSON.stringify(value)]);
+    if (!saved) throw new HttpError(403, '仅学生本人可以修改年级和教材。');
   }
   async createSession(hash: string, userId: string, expires: string, expectedPasswordHash: string, expectedRole: User['role']) {
     const rows = await this.db.query(`INSERT INTO "GrowingSessions" ("TokenHash","UserId","ExpiresAt") SELECT ?1,?2,?3 WHERE EXISTS (SELECT 1 FROM "GrowingUsers" WHERE "Id"=?2 AND "PasswordHash"=?4 AND CASE WHEN EXISTS (SELECT 1 FROM "GrowingAdministrators" WHERE "UserId"=?2) THEN 'Admin' ELSE "Role" END=?5) RETURNING "UserId"`, [hash, userId, expires, expectedPasswordHash, expectedRole]);
@@ -170,7 +195,9 @@ export class Store {
     return link;
   }
   async children(parent: string) {
-    return this.db.query('SELECT u."Id" AS id,u."DisplayName" AS "displayName",l."CreatedAt" AS "createdAt" FROM "GrowingFamilyLinks" l JOIN "GrowingUsers" u ON u."Id"=l."StudentId" WHERE l."ParentId"=?1', [parent]);
+    const rows = await this.db.query<{id: string; displayName: string; createdAt: string; studyProfileJson: string | null}>(
+      'SELECT u."Id" AS id,u."DisplayName" AS "displayName",l."CreatedAt" AS "createdAt",u."StudyProfile" AS "studyProfileJson" FROM "GrowingFamilyLinks" l JOIN "GrowingUsers" u ON u."Id"=l."StudentId" WHERE l."ParentId"=?1', [parent]);
+    return rows.map(({studyProfileJson, ...child}) => ({...child, studyProfile: readStudyProfile(studyProfileJson)}));
   }
   async revoke(student: string, parent: string) {
     const deleted = await this.db.query('DELETE FROM "GrowingFamilyLinks" WHERE "StudentId"=?1 AND "ParentId"=?2 RETURNING "ParentId"', [student, parent]);

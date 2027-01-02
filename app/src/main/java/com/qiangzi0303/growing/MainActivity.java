@@ -29,15 +29,18 @@ import android.content.ClipData;
 import android.provider.MediaStore;
 import androidx.core.content.FileProvider;
 import java.io.File;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.webkit.WebViewAssetLoader;
@@ -148,6 +151,71 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);params.topMargin=dp(10);e.setLayoutParams(params);
         e.setInputType(password?InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD:InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         return e;}
+    private EditText passwordField(LinearLayout form,String hint,String label){
+        FrameLayout row=new FrameLayout(this);
+        EditText field=input(hint,true);
+        form.addView(row,field.getLayoutParams());
+        field.setContentDescription(label);
+        field.setPaddingRelative(dp(12),dp(14),dp(52),dp(14));
+        row.addView(field,new FrameLayout.LayoutParams(-1,-2));
+        ImageButton eye=new ImageButton(this);
+        eye.setBackgroundResource(android.R.color.transparent);
+        eye.setImageResource(R.drawable.ic_show_password);
+        eye.setContentDescription("显示"+label);
+        eye.setOnClickListener(v->{
+            boolean reveal=field.getTransformationMethod()!=null;
+            int start=field.getSelectionStart(),end=field.getSelectionEnd();
+            field.setTransformationMethod(reveal?null:android.text.method.PasswordTransformationMethod.getInstance());
+            if(start>=0&&end>=0)field.setSelection(start,end);
+            eye.setImageResource(reveal?R.drawable.ic_hide_password:R.drawable.ic_show_password);
+            eye.setContentDescription((reveal?"隐藏":"显示")+label);
+        });
+        row.addView(eye,new FrameLayout.LayoutParams(dp(48),dp(48),Gravity.END|Gravity.CENTER_VERTICAL));
+        return field;
+    }
+    private Spinner editionRow(LinearLayout group,String subject,String edition){
+        LinearLayout row=new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(text(subject,16,getColor(R.color.app_ink)),new LinearLayout.LayoutParams(0,-2,1));
+        Spinner spinner=new Spinner(this,Spinner.MODE_DROPDOWN);
+        spinner.setContentDescription(subject+"教材版本");
+        ArrayAdapter<String> options=new ArrayAdapter<>(this,android.R.layout.simple_spinner_item,new String[]{edition,"人教版"});
+        options.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(options);
+        spinner.setMinimumHeight(dp(48));
+        row.addView(spinner,new LinearLayout.LayoutParams(0,-2,2));
+        group.addView(row);
+        return spinner;
+    }
+    private final class RegistrationBooks {
+        final LinearLayout group=column();
+        final RadioGroup grades=new RadioGroup(MainActivity.this);
+        final Spinner math,english,physics;
+        RegistrationBooks(){
+            group.setVisibility(View.GONE);
+            group.addView(text("年级（包含上下两册）",16,getColor(R.color.app_ink)));
+            grades.setOrientation(RadioGroup.HORIZONTAL);
+            for(String title:new String[]{"七年级","八年级","九年级"}){
+                RadioButton grade=new RadioButton(MainActivity.this);
+                grade.setId(View.generateViewId());grade.setText(title);grade.setMinHeight(dp(48));
+                grades.addView(grade,new RadioGroup.LayoutParams(0,-2,1));
+            }
+            grades.check(grades.getChildAt(1).getId());group.addView(grades);
+            group.addView(text("教材版本",16,getColor(R.color.app_ink)));
+            math=editionRow(group,"数学","苏科版");
+            english=editionRow(group,"英语","译林版");
+            physics=editionRow(group,"物理","苏科版");
+            View physicsRow=(View)physics.getParent();
+            grades.setOnCheckedChangeListener((g,id)->physicsRow.setVisibility(id==grades.getChildAt(0).getId()?View.GONE:View.VISIBLE));
+        }
+        JSONObject snapshot() throws org.json.JSONException {
+            int grade=7+grades.indexOfChild(grades.findViewById(grades.getCheckedRadioButtonId()));
+            JSONObject editions=new JSONObject().put("math",math.getSelectedItemPosition()==0?"suke":"pep")
+                .put("english",english.getSelectedItemPosition()==0?"yilin":"pep")
+                .put("physics",physics.getSelectedItemPosition()==0?"suke":"pep");
+            return new JSONObject().put("grade",grade).put("editions",editions);
+        }
+    }
     private void showLogin(){
         destroyWeb();
         LinearLayout outer=column();attachRoot(outer);
@@ -156,15 +224,25 @@ public final class MainActivity extends Activity {
         LinearLayout form=loginForm();center.addView(form,new FrameLayout.LayoutParams(-1,-2,Gravity.CENTER));
         ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.brand_logo);logo.setScaleType(ImageView.ScaleType.FIT_CENTER);logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);LinearLayout.LayoutParams logoParams=new LinearLayout.LayoutParams(dp(96),dp(96));logoParams.gravity=Gravity.CENTER_HORIZONTAL;form.addView(logo,logoParams);
         TextView title=text("逆流",34,Color.rgb(45,68,52));title.setTypeface(null,Typeface.BOLD);title.setGravity(Gravity.CENTER);title.setPadding(0,0,0,dp(24));form.addView(title);
-        if(registering){TextView hint=text("创建你的学习账号",18,Color.rgb(80,110,70));hint.setPadding(0,dp(12),0,dp(24));form.addView(hint);}
+        if(registering)form.addView(text("创建云账号",22,getColor(R.color.app_ink)));
         EditText name=input("用户名",false);name.setContentDescription("用户名");form.addView(name);
-        EditText password=input("密码",true);password.setContentDescription("密码");form.addView(password);
-        EditText confirm=input("再次输入密码",true);confirm.setContentDescription("确认密码");if(registering)form.addView(confirm);
+        EditText password=passwordField(form,registering?"设置至少 8 位密码":"密码","密码");
+        EditText confirm=registering?passwordField(form,"再次输入密码","确认密码"):null;
+        EditText nickname=input("希望怎样称呼你",false);nickname.setContentDescription("称呼");
         RadioGroup roles=new RadioGroup(this);roles.setContentDescription("账号身份");
         RadioButton student=new RadioButton(this);student.setId(View.generateViewId());student.setText("我是学生");roles.addView(student);
         RadioButton parent=new RadioButton(this);parent.setId(View.generateViewId());parent.setText("我是家长");roles.addView(parent);
-        CheckBox consent=new CheckBox(this);consent.setText("同意联网注册并将身份保存到后台；学生学习记录将同步，AI 模型由管理员统一配置。");consent.setContentDescription("同意云账号注册");
-        if(registering){form.addView(text("请选择身份（必选）",16,Color.rgb(80,110,70)));form.addView(roles);form.addView(consent);}
+        CheckBox consent=new CheckBox(this);consent.setText("同意登录云账号并关联本机学习记录");consent.setMinHeight(dp(48));
+        RegistrationBooks books=registering?new RegistrationBooks():null;
+        if(registering){
+            form.addView(nickname);
+            TextView label=text("身份",16,getColor(R.color.app_ink));label.setPadding(0,dp(16),0,0);form.addView(label);
+            roles.setOrientation(RadioGroup.HORIZONTAL);
+            student.setMinHeight(dp(48));parent.setMinHeight(dp(48));
+            student.setLayoutParams(new RadioGroup.LayoutParams(0,-2,1));parent.setLayoutParams(new RadioGroup.LayoutParams(0,-2,1));
+            roles.setOnCheckedChangeListener((g,id)->books.group.setVisibility(id==student.getId()?View.VISIBLE:View.GONE));
+            form.addView(roles);form.addView(books.group);form.addView(consent);
+        }
         TextView error=text("",14,Color.rgb(160,90,60));error.setPadding(0,dp(12),0,dp(8));form.addView(error);
         Button submit=button(registering?"注册并保存身份":"登录");submit.setBackgroundResource(R.drawable.app_button_primary);submit.setTextColor(Color.WHITE);form.addView(submit);
         Button toggle=button(registering?"已有账号？去登录":"还没有账号？注册");form.addView(toggle);
@@ -172,14 +250,20 @@ public final class MainActivity extends Activity {
         toggle.setOnClickListener(v->{registering=!registering;showLogin();});
         submit.setOnClickListener(v->{
             if(registering&&roles.getCheckedRadioButtonId()==-1){error.setText("请选择学生或家长身份。");return;}
-            if(registering&&!consent.isChecked()){error.setText("请先同意联网注册并保存身份。");return;}
+            if(registering&&!consent.isChecked()){error.setText("请先确认云账号关联。");return;}
+            String displayName=nickname.getText().toString().trim();
+            if(registering&&(displayName.isEmpty()||displayName.length()>40)){error.setText("请输入 1 至 40 个字符的称呼。");return;}
+            if(registering&&(password.length()<8||password.length()>128)){error.setText("密码需要 8 至 128 个字符。");return;}
+            boolean register=registering;String role=roles.getCheckedRadioButtonId()==student.getId()?"Student":"Parent";
+            JSONObject studyProfile;
+            try{studyProfile=register&&"Student".equals(role)?books.snapshot():null;}
+            catch(org.json.JSONException e){error.setText("请重新选择年级与教材。");return;}
             String username=name.getText().toString();char[] secret=password.getText().toString().toCharArray();
             if(registering && !Arrays.equals(secret,confirm.getText().toString().toCharArray())){Arrays.fill(secret,'\0');error.setText("两次输入的密码不一致。");return;}
-            boolean register=registering;String role=roles.getCheckedRadioButtonId()==student.getId()?"Student":"Parent";
             submit.setEnabled(false);toggle.setEnabled(false);error.setText("正在验证，请稍候…");
             executor.execute(()->{
                 try{String id;
-                    id=accounts.loginCloud(username,secret,new CloudAuthClient(BuildConfig.CLOUD_API_URL).authenticate(username,secret,register,role));
+                    id=accounts.loginCloud(username,secret,new CloudAuthClient(BuildConfig.CLOUD_API_URL).authenticate(username,secret,register,role,displayName,studyProfile));
                     final String loggedIn=id;
                     runOnUiThread(()->{if(isFinishing()||isDestroyed())return;pendingRegistration=null;currentId=loggedIn;epoch++;showLearning();});}
                 catch(Exception e){String message=e instanceof java.io.IOException?"无法连接云服务，请检查网络后重试。":e.getMessage();runOnUiThread(()->{if(isFinishing()||isDestroyed())return;error.setText(message==null?"操作未完成，请重试。":message);submit.setEnabled(true);toggle.setEnabled(true);});}
@@ -260,6 +344,9 @@ public final class MainActivity extends Activity {
                 if(request.isForMainFrame()&&ORIGIN.equals(url.getScheme()+"://"+url.getHost())&&url.getPath()!=null&&url.getPath().startsWith("/assets/web/")
                         &&!url.getPath().startsWith("/assets/web/cloud/")&&(!learningReady||identity==null||identity.role.equals("Parent"))){view.loadUrl(CLOUD);return true;}
                 if("https".equals(url.getScheme())&&"appassets.androidplatform.net".equals(url.getHost())&&url.getPath()!=null&&url.getPath().startsWith("/assets/web/"))return false;
+                if(BuildConfig.DEBUG && !request.isForMainFrame() && learningReady && identity!=null && !"Parent".equals(identity.role)
+                        && ORIGIN.equals(url.getScheme()+"://"+url.getAuthority()) && url.getPath()!=null
+                        && url.getPath().matches("/assets/course-media/physics-(8b|9)/[a-zA-Z0-9_-]+/index[.]html"))return false;
                 if(request.isForMainFrame()&&"https".equals(url.getScheme())){try{startActivity(new Intent(Intent.ACTION_VIEW,url));}catch(Exception ignored){}}
                 return true;
             }

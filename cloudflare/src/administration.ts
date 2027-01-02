@@ -60,7 +60,7 @@ export class Administration {
     return { member, children: await store.children(id), confirmations: await this.confirmations(1, "", id) };
   }
   async requireStudent(id: string) {
-    const [user] = await this.db.query<User>(`SELECT ${memberFields} FROM "GrowingUsers" u LEFT JOIN "GrowingAdministrators" a ON a."UserId"=u."Id" WHERE u."Id"=?1 AND ${roleSql}='Student'`, [id]);
+    const [user] = await this.db.query<User>(`SELECT ${memberFields},u."RoleConfirmed" AS "roleConfirmed",u."StudyProfile" AS "studyProfileJson" FROM "GrowingUsers" u LEFT JOIN "GrowingAdministrators" a ON a."UserId"=u."Id" WHERE u."Id"=?1 AND ${roleSql}='Student'`, [id]);
     if (!user) throw new HttpError(404, "未找到学生。");
     return user;
   }

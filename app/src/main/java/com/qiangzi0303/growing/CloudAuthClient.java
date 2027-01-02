@@ -19,6 +19,9 @@ final class CloudAuthClient {
     CloudAuthClient(String origin) { this(origin,url->(HttpURLConnection)url.openConnection()); }
     CloudAuthClient(String origin,ConnectionFactory connections) { this.origin=origin;this.connections=connections; }
     JSONObject authenticate(String username,char[] password,boolean register,String role) throws Exception {
+        return authenticate(username,password,register,role,username,null);
+    }
+    JSONObject authenticate(String username,char[] password,boolean register,String role,String displayName,JSONObject studyProfile) throws Exception {
         if(origin.isEmpty())throw new Rejected("此安装包尚未配置云服务，请更新安装包。");
         URL url=new URL(origin+"/api/auth/"+(register?"register":"login"));
         if(!"https".equals(url.getProtocol()))throw new Rejected("云登录地址必须使用 HTTPS。");
@@ -29,7 +32,10 @@ final class CloudAuthClient {
             connection.setRequestProperty("Content-Type","application/json; charset=utf-8");
             connection.setRequestProperty("X-Growing-Client","1");
             JSONObject body=new JSONObject().put("username",username.trim()).put("password",new String(password));
-            if(register)body.put("displayName",username.trim()).put("role",role);
+            if(register){
+                body.put("displayName",displayName.trim()).put("role",role);
+                if("Student".equals(role)&&studyProfile!=null)body.put("studyProfile",studyProfile);
+            }
             byte[] payload=body.toString().getBytes(StandardCharsets.UTF_8);
             connection.setFixedLengthStreamingMode(payload.length);
             try(java.io.OutputStream output=connection.getOutputStream()){output.write(payload);}
